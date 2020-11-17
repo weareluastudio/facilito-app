@@ -1,5 +1,4 @@
 // REACT
-// REACT
 import React from 'react'
 
 // COMPONENTES
