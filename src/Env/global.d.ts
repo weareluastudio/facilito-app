@@ -1,0 +1,20 @@
+// INPUTS
+interface InputData {
+	name: string
+	value: string | number
+}
+
+interface FormInput {
+	label: string
+	name: string
+	field: string
+	data?: string[]
+	type: string
+}
+
+// COLORES
+interface IColor {
+	name: string
+	value: string
+	darkValue: string
+}

@@ -10,10 +10,11 @@ import { Es } from 'Env/Strings'
 interface ContextProps {
 	lang: Es
 	langCode: string
+	darkMode: boolean
 }
 
 // VALOR POR DEFECTO
-const DefContext: ContextProps = { lang: Strings.es, langCode: 'ES' }
+const DefContext: ContextProps = { lang: Strings.es, langCode: 'ES', darkMode: false }
 
 // CONTEXTO
 const MainContext: Context<ContextProps> = createContext(DefContext)

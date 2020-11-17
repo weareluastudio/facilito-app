@@ -1,3 +1,14 @@
 {
-	"es":{}
+	"es": {
+		"login": {
+			"formInputs": [
+				{
+					"label": "Correo electrónico",
+					"name": "email",
+					"type": "email",
+					"field": "email"
+				}
+			]
+		}
+	}
 }

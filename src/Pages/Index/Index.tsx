@@ -1,9 +1,12 @@
 // REACT
+// REACT
 import React from 'react'
 
+// VISTAS
+import Login from 'Views/Login/Login'
 
 const Index: React.FC = () => {
-	return <></>
+	return <Login />
 }
 
 export default Index

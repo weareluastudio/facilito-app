@@ -1,11 +1,30 @@
+@font-face {
+	src: url('./Fonts/orkney-light.otf');
+	font-family: 'Orkney';
+	font-weight: 300;
+}
+@font-face {
+	src: url('./Fonts/orkney-regular.otf');
+	font-family: 'Orkney';
+	font-weight: 400;
+}
+@font-face {
+	src: url('./Fonts/orkney-medium.otf');
+	font-family: 'Orkney';
+	font-weight: 500;
+}
+@font-face {
+	src: url('./Fonts/orkney-bold.otf');
+	font-family: 'Orkney';
+	font-weight: 600;
+}
+
 * {
 	padding: 0;
 	margin: 0;
 	box-sizing: border-box;
-	user-select: none;
 	outline: none;
-	-webkit-user-drag: none;
-	-webkit-tap-highlight-color: transparent;
+	font-family: 'Orkney';
 }
 
 *:focus {

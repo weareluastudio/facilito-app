@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { useState } from 'react'
 
 // ROUTER
 import { BrowserRouter, Switch, Route } from 'react-router-dom'
@@ -16,8 +16,18 @@ import Index from 'Pages/Index/Index'
 // INTERFACE
 import { Es } from 'Env/Strings'
 
+// HOOKS
+import { useDarkmode } from 'Hooks/Fx'
+
+// PROVIDERS
+import { ThemeProvider } from '@material-ui/core'
+import withAlerts from '@weareluastudio/lualert'
+import AuthProvider from 'Providers/Auth'
+import { theme } from 'Providers/Theme'
+
 // ESTADO
 interface AppState {
+	darkMode: boolean
 	langCode: string
 	lang: Es
 }
@@ -25,19 +35,34 @@ interface AppState {
 // ESTADO POR DEFECTO
 const DefState: AppState = {
 	langCode: 'ES',
+	darkMode: false,
 	lang: Strings.es,
 }
 
 const App: React.FC = () => {
+	// ESTADO
+	const [darkMode, setDarkmode] = useState<boolean>(false)
+
+	// HOOKS
+	useDarkmode(setDarkmode)
+
 	return (
-		<MainContext.Provider value={{ ...DefState }}>
-			<BrowserRouter>
-				<Switch>
-					<Route exact path='/' component={Index} />
-				</Switch>
-			</BrowserRouter>
+		<MainContext.Provider value={{ ...DefState, darkMode }}>
+			<ThemeProvider theme={theme}>
+				<BrowserRouter>
+					<AuthProvider>
+						<Switch>
+							<Route exact path='/' component={Index} />
+						</Switch>
+					</AuthProvider>
+				</BrowserRouter>
+			</ThemeProvider>
 		</MainContext.Provider>
 	)
 }
 
-export default App
+export default withAlerts(App, {
+	confirmText: 'Aceptar',
+	cancelText: 'Cancelar',
+	confirmColor: '#511F73',
+})
