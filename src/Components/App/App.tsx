@@ -17,7 +17,7 @@ import Index from 'Pages/Index/Index'
 import { Es } from 'Env/Strings'
 
 // HOOKS
-import { useDarkmode } from 'Hooks/Fx'
+import { useDarkmode, useUpdate } from 'Hooks/Fx'
 
 // PROVIDERS
 import { ThemeProvider } from '@material-ui/core'
@@ -45,6 +45,7 @@ const App: React.FC = () => {
 
 	// HOOKS
 	useDarkmode(setDarkmode)
+	useUpdate()
 
 	return (
 		<MainContext.Provider value={{ ...DefState, darkMode }}>
