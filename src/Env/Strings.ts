@@ -3,6 +3,7 @@ export interface Strings {
 }
 
 export interface Es {
+    hola:  string;
     login: Login;
 }
 

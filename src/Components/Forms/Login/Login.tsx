@@ -1,5 +1,5 @@
 // REACT
-import React, { useContext } from 'react'
+import React from 'react'
 
 // ESTILOS
 import Styles from './Login.module.scss'
@@ -7,12 +7,12 @@ import Styles from './Login.module.scss'
 // COMPONENTES
 import Input from 'Components/Inputs/Text'
 
-// CONTEXTOS
-import MainContext from 'Context/MainContext'
+// HOOKS
+import { useStrings } from 'Hooks/Context'
 
 const LoginForm = () => {
 	// LENGUAJE
-	const { lang } = useContext(MainContext)
+	const lang = useStrings()
 
 	return (
 		<div className={Styles.container}>
