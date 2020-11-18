@@ -27,9 +27,10 @@ import Button from '@material-ui/core/Button'
 const inputIcons: JSX.Element[] = [<AlternateEmail />, <Lock />]
 
 // INICIALES
-const defLoginData: LoginData = {
-	email: '',
-	password: '',
+const defLoginData: SigningData = {
+	semail: '',
+	spassword: '',
+	name: '',
 }
 
 // PROPIEDADES
@@ -42,7 +43,7 @@ const SigningForm: React.FC<FormProps> = (props: FormProps) => {
 	const lang = useStrings()
 
 	// REFERENCIAS
-	const loginDataRef: MutableRefObject<LoginData> = useRef({ ...defLoginData })
+	const loginDataRef: MutableRefObject<SigningData> = useRef({ ...defLoginData })
 
 	// ENVIAR FORMULARIO
 	const handleSubmit = (event: MouseEvent | FormEvent, _unlock?: () => any) => {
