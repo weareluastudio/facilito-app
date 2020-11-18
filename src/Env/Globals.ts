@@ -9,7 +9,8 @@ interface IPColor {
 // COLORES PRIMARIOS
 const primaryColors: IPColor[] = [
 	{ name: '--purple', value: '#511F73' },
-	{ name: '--red', value: '#FF0000' },
+	{ name: '--lightblue', value: '#1AA5BB' },
+	{ name: '--blue', value: '#346898' },
 ]
 
 // COLORES INMUTABLES

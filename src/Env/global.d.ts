@@ -10,6 +10,7 @@ interface FormInput {
 	field: string
 	data?: string[]
 	type: string
+	autocomplete?: string
 }
 
 // COLORES

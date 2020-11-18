@@ -1,13 +1,31 @@
 {
 	"es": {
-		"hola": "Hola mundo",
+		"signing": {
+			"nameInput": "Nombre de usuario",
+			"create": "Crea una cuenta"
+		},
 		"login": {
+			"facebook": "Iniciar con Facebook",
+			"google": "Iniciar con Google",
+			"welcome": "¡Bienvenido!",
+			"forgot": "¿Olvidaste tu contraseña?",
+			"signing": "Registrarme",
+			"remember": "Recuérdame",
+			"cta": "Iniciar sesión",
 			"formInputs": [
 				{
 					"label": "Correo electrónico",
 					"name": "email",
 					"type": "email",
-					"field": "email"
+					"field": "email",
+					"autocomplete": "username"
+				},
+				{
+					"label": "Contraseña",
+					"name": "password",
+					"type": "password",
+					"field": "password",
+					"autocomplete": "new-password"
 				}
 			]
 		}
