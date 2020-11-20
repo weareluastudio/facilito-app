@@ -12,6 +12,7 @@ import MainContext from 'Context/MainContext'
 
 // PAGINAS
 import Index from 'Pages/Index/Index'
+import Forms from './../../Pages/Forms/Forms';
 
 // INTERFACE
 import { Es } from 'Env/Strings'
@@ -53,6 +54,7 @@ const App: React.FC = () => {
 					<AuthProvider>
 						<Switch>
 							<Route exact path='/' component={Index} />
+							<Route exact path='/forms' component={Forms} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>

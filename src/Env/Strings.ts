@@ -5,6 +5,15 @@ export interface Strings {
 export interface Es {
     signing: Signing;
     login:   Login;
+    forms:   Forms;
+    summary: Summary;
+}
+
+export interface Forms {
+    forms:         string;
+    "forms-desc":  string;
+    filter:        string;
+    "create-form": string;
 }
 
 export interface Login {
@@ -29,4 +38,9 @@ export interface FormInput {
 export interface Signing {
     nameInput: string;
     create:    string;
+}
+
+export interface Summary {
+    title: string;
+    desc:  string;
 }

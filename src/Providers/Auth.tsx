@@ -21,16 +21,16 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	count++
 
 	// VALIDAR RUTA
-	const order = /orden\/.+/.test(path)
-	const validate = user === null && path !== '/' && !order
+	// const order = /orden\/.+/.test(path)
+	// const validate = user === null && path !== '/' && !order
 
-	if (validate) history.replace('/')
+	// if (validate) history.replace('/')
 
 	// LISTENER
 	useAuth((cUser: firebase.default.User | null) => {
 		// ACTUALIZAR ESTADO Y RUTA
 		setUser(cUser)
-		if (cUser && !order) history.push(tmpPath)
+		// if (cUser && !order) history.push(tmpPath)
 		if (cUser && tmpPath === '/') history.push('/enviar')
 	})
 

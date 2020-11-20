@@ -1,0 +1,47 @@
+@mixin flexPosition ($dir, $pos, $alg){
+    display: flex;
+    flex-direction: $dir;
+    justify-content: $pos;
+    align-items: $alg;
+}
+
+.container{
+    width: 100%;
+    min-height: 106px;
+    @include flexPosition(row, space-between, center);
+    background-color: #fff;
+    padding: 0px 30px;
+}
+
+.cont_1{
+    @include flexPosition(row, space-between, center);
+
+    .menu {
+        width: 32px;
+        height: 21px;
+        @include flexPosition(column, space-between, center);
+        margin-right: 30px;
+
+        span {
+            width: 100%;
+            min-height: 3px;
+            background-color: #000;
+            border-radius: 2;
+        }
+    }
+
+    img{
+        width: 145px;
+        height: 57px;
+    }
+}
+
+.cont_2{
+    @include flexPosition(row, space-between, center);
+
+    img{
+        width: 54px;
+        height: 54px;
+        border-radius: 27px;
+    }
+}
