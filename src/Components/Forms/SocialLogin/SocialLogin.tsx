@@ -7,15 +7,20 @@ import Styles from './SocialLogin.module.scss'
 // COMPONENTES
 import Button from '@material-ui/core/Button'
 
+// ASSETS
+import Google from 'Assets/icons/google.svg'
+
 // STRINGS
 import { useStrings } from 'Hooks/Context'
 
 // ICONOS
 import Facebook from '@material-ui/icons/Facebook'
-import Email from '@material-ui/icons/Email'
+
+// AUTH
+import { facebookSigning, googleSigning } from 'Utils/Auth'
 
 // ICONOS
-const icons = [<Facebook />, <Email />]
+const icons = [<Facebook />]
 
 const SocialLogin = () => {
 	// STRINGS
@@ -23,12 +28,12 @@ const SocialLogin = () => {
 
 	return (
 		<div className={Styles.container}>
-			<Button>
+			<Button onClick={facebookSigning}>
 				{icons[0]}
 				{lang.login.facebook}
 			</Button>
-			<Button>
-				{icons[1]}
+			<Button onClick={googleSigning}>
+				<img src={Google} alt='Google Logo' />
 				{lang.login.google}
 			</Button>
 		</div>

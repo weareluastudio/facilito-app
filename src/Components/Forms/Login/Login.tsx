@@ -43,7 +43,7 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 	const lang = useStrings()
 
 	// ESTADO
-	const [remember, setRemember] = useState<boolean>(false)
+	const [remember, setRemember] = useState<boolean>(true)
 
 	// REFERENCIAS
 	const loginDataRef: MutableRefObject<LoginData> = useRef({ ...defLoginData })
