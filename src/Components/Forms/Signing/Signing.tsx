@@ -1,11 +1,12 @@
 // REACT
-import React, { FormEvent, MutableRefObject, useRef } from 'react'
+import React, { FormEvent, MutableRefObject, RefObject, MouseEvent, useRef } from 'react'
 
 // ESTILOS
 import Styles from './Signing.module.scss'
 
 // COMPONENTES
 import SocialLogin from 'Components/Forms/SocialLogin/SocialLogin'
+import { startSigning } from '../Login/LoginVerification'
 import Input from 'Components/Inputs/Text'
 
 // HOOKS
@@ -20,6 +21,7 @@ import Lock from '@material-ui/icons/Lock'
 import Logo from 'Assets/brand/logo.png'
 
 // MATERIAL
+import LinearProgress from '@material-ui/core/LinearProgress'
 import CTAButton from 'Components/Button/Cta'
 import Button from '@material-ui/core/Button'
 
@@ -29,7 +31,7 @@ const inputIcons: JSX.Element[] = [<AlternateEmail />, <Lock />]
 // INICIALES
 const defLoginData: SigningData = {
 	semail: '',
-	spassword: '',
+	spass: '',
 	name: '',
 }
 
@@ -44,14 +46,15 @@ const SigningForm: React.FC<FormProps> = (props: FormProps) => {
 
 	// REFERENCIAS
 	const loginDataRef: MutableRefObject<SigningData> = useRef({ ...defLoginData })
+	const progressRef: RefObject<HTMLDivElement> = useRef(null)
 
 	// ENVIAR FORMULARIO
 	const handleSubmit = (event: MouseEvent | FormEvent, _unlock?: () => any) => {
 		// EVITAR RELOAD
 		event.preventDefault()
 
-		// DESBLOQUEAR BOTÓN
-		console.log(loginDataRef.current)
+		// CREAR USUARIO
+		startSigning(event, loginDataRef, progressRef, true)
 	}
 
 	// GUARDAR DATOS
@@ -60,6 +63,9 @@ const SigningForm: React.FC<FormProps> = (props: FormProps) => {
 
 	return (
 		<div className={Styles.container}>
+			<div className={Styles.lockScreen} ref={progressRef}>
+				<LinearProgress className={Styles.progress} />
+			</div>
 			<div className={Styles.content}>
 				{/* TITULO */}
 				<div className={Styles.title}>

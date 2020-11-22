@@ -66,4 +66,5 @@ export default withAlerts(App, {
 	confirmText: 'Aceptar',
 	cancelText: 'Cancelar',
 	confirmColor: '#511F73',
+	blurred: true,
 })

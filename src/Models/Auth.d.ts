@@ -1,12 +1,12 @@
 interface LoginData {
 	[index: string]: string
 	email: string
-	password: string
+	pass: string
 }
 
 interface SigningData {
 	[index: string]: string
 	semail: string
-	spassword: string
+	spass: string
 	name: string
 }

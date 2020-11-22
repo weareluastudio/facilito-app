@@ -62,3 +62,11 @@ export const updateApp = () => {
 		})
 	})
 }
+
+// ALERTA DE ERROR
+export const onError = (body: string) =>
+	window.Alert({
+		type: 'error',
+		title: 'Ocurrió un error',
+		body,
+	})

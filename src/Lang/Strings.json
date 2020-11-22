@@ -24,7 +24,7 @@
 					"label": "Contraseña",
 					"name": "password",
 					"type": "password",
-					"field": "password",
+					"field": "pass",
 					"autocomplete": "new-password"
 				}
 			]

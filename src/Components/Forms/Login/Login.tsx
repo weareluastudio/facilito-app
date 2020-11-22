@@ -1,11 +1,20 @@
 // REACT
-import React, { ChangeEvent, FormEvent, MutableRefObject, useState, useRef } from 'react'
+import React, {
+	ChangeEvent,
+	FormEvent,
+	MouseEvent,
+	MutableRefObject,
+	useState,
+	useRef,
+	RefObject,
+} from 'react'
 
 // ESTILOS
 import Styles from './Login.module.scss'
 
 // COMPONENTES
 import SocialLogin from 'Components/Forms/SocialLogin/SocialLogin'
+import { startSigning } from './LoginVerification'
 import Input from 'Components/Inputs/Text'
 
 // HOOKS
@@ -20,6 +29,7 @@ import Logo from 'Assets/brand/logo.png'
 
 // MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
+import LinearProgress from '@material-ui/core/LinearProgress'
 import Checkbox from '@material-ui/core/Checkbox'
 import CTAButton from 'Components/Button/Cta'
 import Button from '@material-ui/core/Button'
@@ -30,7 +40,7 @@ const inputIcons: JSX.Element[] = [<AlternateEmail />, <Lock />]
 // INICIALES
 const defLoginData: LoginData = {
 	email: '',
-	password: '',
+	pass: '',
 }
 
 // PROPIEDADES
@@ -47,6 +57,7 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 
 	// REFERENCIAS
 	const loginDataRef: MutableRefObject<LoginData> = useRef({ ...defLoginData })
+	const progressRef: RefObject<HTMLDivElement> = useRef(null)
 
 	// ASIGNAR RECORDAR
 	const handleRememberChange = (event: ChangeEvent) => {
@@ -55,12 +66,12 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 	}
 
 	// ENVIAR FORMULARIO
-	const handleSubmit = (event: MouseEvent | FormEvent, _unlock?: () => any) => {
+	const handleSubmit = (event: FormEvent | MouseEvent) => {
 		// EVITAR RELOAD
 		event.preventDefault()
 
-		// DESBLOQUEAR BOTÓN
-		console.log(loginDataRef.current)
+		// INICIAR SESIÓN
+		startSigning(event, loginDataRef, progressRef)
 	}
 
 	// GUARDAR DATOS
@@ -69,6 +80,9 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 
 	return (
 		<div className={Styles.container}>
+			<div className={Styles.lockScreen} ref={progressRef}>
+				<LinearProgress className={Styles.progress} />
+			</div>
 			<div className={Styles.content}>
 				{/* TITULO */}
 				<div className={Styles.title}>
@@ -100,7 +114,7 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 						}
 						label={lang.login.remember}
 					/>
-					<CTAButton text={lang.login.cta} onClick={handleSubmit} />
+					<CTAButton text={lang.login.cta} onClick={handleSubmit} prevent />
 				</form>
 
 				{/* SOCIAL */}

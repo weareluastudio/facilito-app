@@ -1,7 +1,30 @@
 // GLOBALES
+import { getCollection } from './DB'
+import AuthErrorsJSON from './firebase-errors.json'
 let globalAuth: (() => firebase.default.auth.Auth) | null = null
 let fbProvider: firebase.default.auth.FacebookAuthProvider | null = null
 let gProvider: firebase.default.auth.GoogleAuthProvider | null = null
+
+// MENSAJES DE ERROR
+interface AuthErrorES {
+	[index: string]: string
+	'auth/user-not-found': string
+}
+
+const authErrors: AuthErrorES = AuthErrorsJSON
+
+// ERROR HANDLER
+const authErrorHandler = (cb?: (message: string) => any) => (
+	err: firebase.default.auth.AuthError
+) => {
+	// MENSAJE EN CONSOLA
+	console.log(err)
+	console.error('Ocurrió un error de auth')
+
+	// SELECCIONAR ERROR
+	if (err.code in authErrors && cb) cb(authErrors[err.code])
+	else if (cb) cb(err.message)
+}
 
 // INSTANCIA DE AUTH
 export const getAuth = async () => {
@@ -23,7 +46,7 @@ export const getAuth = async () => {
 }
 
 // INICIAR CON FACEBOOK
-export const facebookSigning = async () => {
+export const facebookSigning = async (onError?: (error: string) => any) => {
 	// AUTH
 	const auth = await getAuth()
 
@@ -32,11 +55,16 @@ export const facebookSigning = async () => {
 		auth()
 			.signInWithPopup(fbProvider)
 			// @ts-ignore
-			.then((res) => window.localStorage.setItem('fbToken', res.credential.accessToken))
+			.then((res) => {
+				// @ts-ignore
+				window.localStorage.setItem('fbToken', res.credential.accessToken)
+				if (res.credential) saveUser(true)(res)
+			})
+			.catch(authErrorHandler(onError))
 }
 
 // INICIAR CON GOOGLE
-export const googleSigning = async () => {
+export const googleSigning = async (onError?: (error: string) => any) => {
 	// AUTH
 	const auth = await getAuth()
 
@@ -44,6 +72,103 @@ export const googleSigning = async () => {
 	if (gProvider)
 		auth()
 			.signInWithPopup(gProvider)
-			// @ts-ignore
-			.then((res) => window.localStorage.setItem('gToken', res.credential.accessToken))
+			.then((res) => {
+				// @ts-ignore
+				window.localStorage.setItem('gToken', res.credential.accessToken)
+				if (res.credential) saveUser(true)(res)
+			})
+			.catch(authErrorHandler(onError))
+}
+
+// VERIFICAR CORREO
+const verifyEmail = (email: string) => {
+	const rg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+	return rg.test(String(email).toLowerCase())
+}
+
+// VERIFICAR LOGIN
+const verifyLoginFields = (email: string, pass: string) => {
+	// GLOBALES
+	let verify: boolean = false
+	let msg: string = ''
+
+	// VERIFICAR
+	if (pass.length < 8)
+		msg = 'La contraseña debe tener al menos 8 caracteres para considerarla segura.'
+	else if (!verifyEmail(email)) msg = 'El email no tiene un formato correcto (example@domain.com).'
+	else verify = true
+
+	return { verify, msg }
+}
+
+// SIGNING
+export const signingUser = async (
+	email: string,
+	pass: string,
+	name?: string,
+	onError?: (error: string) => any
+) => {
+	// VERIFICAR
+	const handler = verifyLoginFields(email, pass)
+
+	if (handler.verify) {
+		// AUTH
+		const auth = await getAuth()
+
+		// CREACIÓN/LOGIN
+		if (name)
+			auth()
+				.createUserWithEmailAndPassword(email, pass)
+				.then(saveUser(false, name))
+				.catch(authErrorHandler(onError))
+		else
+			auth()
+				.signInWithEmailAndPassword(email, pass)
+				.then(saveUser(false, name))
+				.catch(authErrorHandler(onError))
+	} else {
+		if (onError) onError(handler.msg)
+		return null
+	}
+}
+
+// CERRAR SESIÓN
+export const logout = async () => {
+	const auth = await getAuth()
+	return auth().signOut()
+}
+
+// RECUPERAR PASSWORD
+export const forgotPass = async (email: string, onError?: (error: string) => any) => {
+	const auth = await getAuth()
+	return auth().sendPasswordResetEmail(email).catch(authErrorHandler(onError))
+}
+
+// GUARDAR USUARIO EN FIRESTORE
+const setUserFirestore = async (userData: User, merge?: boolean) => {
+	// REFERENCIA
+	const col: firebase.default.firestore.CollectionReference = await getCollection('users')
+
+	// GUARDAR
+	const doc = col.doc(userData.email)
+	if (merge) return doc.set(userData, { merge })
+	else return doc.set(userData)
+}
+
+// GUARDAR USUARIO
+export const saveUser = (merge: boolean, name?: string) => (
+	credential: firebase.default.auth.UserCredential
+) => {
+	if (credential.user?.uid && credential.user.email)
+		return setUserFirestore(
+			{
+				uid: credential.user?.uid,
+				name: name || credential.user.displayName || '',
+				email: credential.user.email,
+				provider: credential.additionalUserInfo?.providerId || 'password',
+				phone: credential.user?.phoneNumber || null,
+				picture: credential.user?.photoURL || null,
+			},
+			merge
+		)
 }
