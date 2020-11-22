@@ -58,7 +58,7 @@ export const facebookSigning = async (onError?: (error: string) => any) => {
 			.then((res) => {
 				// @ts-ignore
 				window.localStorage.setItem('fbToken', res.credential.accessToken)
-				if (res.credential) saveUser(true)(res)
+				if (res.credential && res.additionalUserInfo?.isNewUser) saveUser()(res)
 			})
 			.catch(authErrorHandler(onError))
 }
@@ -75,7 +75,7 @@ export const googleSigning = async (onError?: (error: string) => any) => {
 			.then((res) => {
 				// @ts-ignore
 				window.localStorage.setItem('gToken', res.credential.accessToken)
-				if (res.credential) saveUser(true)(res)
+				if (res.credential && res.additionalUserInfo?.isNewUser) saveUser()(res)
 			})
 			.catch(authErrorHandler(onError))
 }
@@ -123,15 +123,11 @@ export const signingUser = async (
 				.createUserWithEmailAndPassword(email, pass)
 				.then((cred: firebase.default.auth.UserCredential) => {
 					// ACTUALIZAR OBJETO EN AUTH Y FIRESTORE
-					saveUser(false, name)(cred)
+					saveUser(name)(cred)
 					updateUserName(name, cred)
 				})
 				.catch(authErrorHandler(onError))
-		else
-			auth()
-				.signInWithEmailAndPassword(email, pass)
-				.then(saveUser(false, name))
-				.catch(authErrorHandler(onError))
+		else auth().signInWithEmailAndPassword(email, pass).catch(authErrorHandler(onError))
 	} else {
 		// MOSTRAR ERROR EN VERIFICACIÓN DE CAMPOS
 		if (onError) onError(handler.msg)
@@ -173,20 +169,15 @@ export const updateUserName = (
 ) => credential.user?.updateProfile({ displayName })
 
 // GUARDAR USUARIO
-export const saveUser = (merge: boolean, name?: string) => (
-	credential: firebase.default.auth.UserCredential
-) => {
+export const saveUser = (name?: string) => (credential: firebase.default.auth.UserCredential) => {
 	// VERIFICAR CREDENCIAL
 	if (credential.user?.uid && credential.user.email)
-		return setUserFirestore(
-			{
-				uid: credential.user?.uid,
-				name: name || credential.user.displayName || '',
-				email: credential.user.email,
-				provider: credential.additionalUserInfo?.providerId || 'password',
-				phone: credential.user?.phoneNumber || null,
-				picture: credential.user?.photoURL || null,
-			},
-			merge
-		)
+		return setUserFirestore({
+			uid: credential.user?.uid,
+			name: name || credential.user.displayName || '',
+			email: credential.user.email,
+			provider: credential.additionalUserInfo?.providerId || 'password',
+			phone: credential.user?.phoneNumber || null,
+			picture: credential.user?.photoURL || null,
+		})
 }

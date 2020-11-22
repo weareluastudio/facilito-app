@@ -1,4 +1,5 @@
 interface User {
+	role?: 'admin' | 'user'
 	uid: string
 	email: string
 	provider: string // 'password' | 'google.com' | 'facebook.com'
