@@ -14,6 +14,7 @@ import Styles from './Login.module.scss'
 
 // COMPONENTES
 import SocialLogin from 'Components/Forms/SocialLogin/SocialLogin'
+import resetPass from 'Components/ForgotPass/ForgotPass'
 import { startSigning } from './LoginVerification'
 import Input from 'Components/Inputs/Text'
 
@@ -124,7 +125,7 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 
 				{/* ACCIONES */}
 				<div className={Styles.actions}>
-					<Button>{lang.login.forgot}</Button>
+					<Button onClick={resetPass}>{lang.login.forgot}</Button>
 					<Button onClick={props.onSigning}>{lang.login.signing}</Button>
 				</div>
 			</div>

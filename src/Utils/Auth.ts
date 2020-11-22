@@ -146,9 +146,13 @@ export const logout = async () => {
 }
 
 // RECUPERAR PASSWORD
-export const forgotPass = async (email: string, onError?: (error: string) => any) => {
+export const forgotPass = async (
+	email: string,
+	onSuccess: () => any,
+	onError?: (error: string) => any
+) => {
 	const auth = await getAuth()
-	return auth().sendPasswordResetEmail(email).catch(authErrorHandler(onError))
+	return auth().sendPasswordResetEmail(email).then(onSuccess).catch(authErrorHandler(onError))
 }
 
 // GUARDAR USUARIO EN FIRESTORE
