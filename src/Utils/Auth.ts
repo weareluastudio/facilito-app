@@ -82,6 +82,7 @@ export const googleSigning = async (onError?: (error: string) => any) => {
 
 // VERIFICAR CORREO
 const verifyEmail = (email: string) => {
+	// REGEX DE EMAIL
 	const rg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 	return rg.test(String(email).toLowerCase())
 }
@@ -98,6 +99,7 @@ const verifyLoginFields = (email: string, pass: string) => {
 	else if (!verifyEmail(email)) msg = 'El email no tiene un formato correcto (example@domain.com).'
 	else verify = true
 
+	// RETORNAR MENSAJE Y ESTADO DE VERIFICACIÓN
 	return { verify, msg }
 }
 
@@ -119,7 +121,11 @@ export const signingUser = async (
 		if (name)
 			auth()
 				.createUserWithEmailAndPassword(email, pass)
-				.then(saveUser(false, name))
+				.then((cred: firebase.default.auth.UserCredential) => {
+					// ACTUALIZAR OBJETO EN AUTH Y FIRESTORE
+					saveUser(false, name)(cred)
+					updateUserName(name, cred)
+				})
 				.catch(authErrorHandler(onError))
 		else
 			auth()
@@ -127,6 +133,7 @@ export const signingUser = async (
 				.then(saveUser(false, name))
 				.catch(authErrorHandler(onError))
 	} else {
+		// MOSTRAR ERROR EN VERIFICACIÓN DE CAMPOS
 		if (onError) onError(handler.msg)
 		return null
 	}
@@ -155,10 +162,17 @@ const setUserFirestore = async (userData: User, merge?: boolean) => {
 	else return doc.set(userData)
 }
 
+// ACTUALIZAR USUARIO
+export const updateUserName = (
+	displayName: string,
+	credential: firebase.default.auth.UserCredential
+) => credential.user?.updateProfile({ displayName })
+
 // GUARDAR USUARIO
 export const saveUser = (merge: boolean, name?: string) => (
 	credential: firebase.default.auth.UserCredential
 ) => {
+	// VERIFICAR CREDENCIAL
 	if (credential.user?.uid && credential.user.email)
 		return setUserFirestore(
 			{

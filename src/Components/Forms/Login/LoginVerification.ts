@@ -10,9 +10,6 @@ export const startSigning = async (
 	progressRef: RefObject<HTMLDivElement>,
 	isNew?: boolean
 ) => {
-	// BOTÓN
-	const btn = ev.target as HTMLElement
-
 	// EVITAR RELOAD
 	ev.preventDefault()
 
@@ -23,7 +20,6 @@ export const startSigning = async (
 			title: 'Ocurrió un error',
 			onHide: () => {
 				if (progressRef.current) progressRef.current.style.display = 'none'
-				btn.style.pointerEvents = 'initial'
 			},
 			body: typeof error === 'string' ? error : error.message,
 		})

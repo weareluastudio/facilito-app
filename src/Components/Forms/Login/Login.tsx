@@ -80,9 +80,11 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 
 	return (
 		<div className={Styles.container}>
+			{/* BLOQUEAR PANTALLA CON PROGRESS BAR */}
 			<div className={Styles.lockScreen} ref={progressRef}>
 				<LinearProgress className={Styles.progress} />
 			</div>
+
 			<div className={Styles.content}>
 				{/* TITULO */}
 				<div className={Styles.title}>
