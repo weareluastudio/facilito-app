@@ -1,5 +1,5 @@
 // REACT
-import React, { ComponentProps, useState } from 'react'
+import React, { ComponentProps, useCallback, useState } from 'react'
 
 // CONTEXTO
 import AuthContext from 'Context/AuthContext'
@@ -8,11 +8,14 @@ import AuthContext from 'Context/AuthContext'
 import { useHistory } from 'react-router-dom'
 import { useAuth } from 'Hooks/Auth'
 
-let tmpPath: string = '/enviar'
+// UTILS
+import { getUser } from 'Utils/User'
+
+let tmpPath: string = '/forms'
 let count: number = 0
 const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	// ESTADO
-	const [user, setUser] = useState<firebase.default.User | null>(null)
+	const [user, setUser] = useState<User | null>(null)
 
 	// HISTORY
 	const history = useHistory()
@@ -21,18 +24,33 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	count++
 
 	// VALIDAR RUTA
-	const order = /orden\/.+/.test(path)
-	const validate = user === null && path !== '/' && !order
+	const form = /form\/.+/.test(path)
+	const validate = user === null && path !== '/' && !form
 
 	if (validate) history.replace('/')
 
 	// LISTENER
-	useAuth((cUser: firebase.default.User | null) => {
-		// ACTUALIZAR ESTADO Y RUTA
-		setUser(cUser)
-		if (cUser && !order) history.push(tmpPath)
-		if (cUser && tmpPath === '/') history.push('/enviar')
-	})
+	useAuth(
+		useCallback(
+			(cUser: firebase.default.User | null) => {
+				if (cUser && cUser.email) {
+					// LEER DE FIRESTORE
+					getUser(cUser.email).then((user: User) => {
+						// ACTUALIZAR ESTADO
+						setUser(user)
+						if (cUser && !form && tmpPath !== '/') history.push(tmpPath)
+
+						// VERIFICAR ESTADO DE RUTA
+						if (cUser && tmpPath === '/') {
+							if (user.role) history.push('/forms')
+							else history.push('/empresa')
+						}
+					})
+				} else setUser(null)
+			},
+			[history, form]
+		)
+	)
 
 	return <AuthContext.Provider value={{ user }}>{props.children}</AuthContext.Provider>
 }

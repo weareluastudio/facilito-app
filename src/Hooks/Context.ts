@@ -17,7 +17,7 @@ export const useDarkValue = () => {
 	return darkMode
 }
 
-// AUTh
+// AUTH
 export const useAuth = () => {
 	const { user } = useContext(AuthContext)
 	return user

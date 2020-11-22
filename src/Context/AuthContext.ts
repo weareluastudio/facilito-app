@@ -2,7 +2,7 @@ import { createContext, Context } from 'react'
 
 // KEYS
 interface ContextProps {
-	user: firebase.default.User | null
+	user: User | null
 }
 
 // VALOR POR DEFECTO
