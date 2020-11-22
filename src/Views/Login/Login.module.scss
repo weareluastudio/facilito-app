@@ -15,5 +15,19 @@
 	.forms {
 		height: 100vh;
 		display: flex;
+		transition: transform 0.5s ease-in-out;
+		transition-timing-function: cubic-bezier(0.67, -0.48, 0.27, 0.92);
+	}
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		.cover {
+			display: none;
+		}
+
+		.forms {
+			width: 200%;
+		}
 	}
 }
