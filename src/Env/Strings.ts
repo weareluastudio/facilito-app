@@ -14,6 +14,8 @@ export interface Forms {
     "forms-desc":  string;
     filter:        string;
     "create-form": string;
+    public:        string;
+    answers:       string;
 }
 
 export interface Login {

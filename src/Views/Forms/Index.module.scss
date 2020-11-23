@@ -17,11 +17,13 @@
 	padding: 0px 100px;
 	min-height: 285px;
 	padding-bottom: 40px;
-	background: transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box;
+	background: transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat
+		padding-box;
 	color: #fff;
 
 	.header_info {
-		min-width: 545px;
+		min-width: 600px;
+		height: auto;
 		height: 106px;
 		@include flexPosition(row, space-between, center);
 
@@ -43,31 +45,51 @@
 				font-size: 1.5em;
 			}
 		}
+
+		& > * {
+			margin: 100px 0px;
+		}
 	}
 }
 
 .div_center {
-    width: 87%;
-    height: 85px;
-    @include flexPosition(row, space-between, center);
-    background-color: #fff;
-    padding: 21px 30px;
-    margin: 0px 100px;
-    border-radius: 20px;
-    position: absolute;
-    top: 351px;
-    z-index: 2;
-    box-shadow: 4px 4px 20px #0000001A;
+	width: 87%;
+	height: 85px;
+	@include flexPosition(row, space-between, center);
+	background-color: #fff;
+	padding: 21px 30px;
+	margin: 0px 100px;
+	border-radius: 20px;
+	position: absolute;
+	top: 351px;
+	z-index: 2;
+	box-shadow: 4px 4px 20px #0000001a;
 
-    h1{
-        color: #511F73;
-        font-size: 1.5em;
-    }
+	h1 {
+		color: #511f73;
+		font-size: 1.5em;
+	}
 }
 
-.make_forms{
-    width: 100%;
-    @include flexPosition(row, space-between, center);
+.make_forms {
+	width: 100%;
+	@include flexPosition(column, flex-start, flex-start);
 	padding: 0px 100px;
-    margin-top: 75px;
+	margin-top: 75px;
+
+	.make_forms_titles {
+		width: 100%;
+		@include flexPosition(row, flex-start, center);
+		margin-bottom: 20px;
+		
+		h1 {
+			margin-right: 100px;
+		}
+	}
+
+	.make_forms_view {
+		width: 100%;
+		@include flexPosition(row, flex-start, center);
+		flex-wrap: wrap;
+	}
 }
