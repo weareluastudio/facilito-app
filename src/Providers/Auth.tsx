@@ -38,12 +38,13 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 					getUser(cUser.email).then((user: User) => {
 						// ACTUALIZAR ESTADO
 						setUser(user)
-						if (cUser && !form && tmpPath !== '/') history.push(tmpPath)
 
 						// VERIFICAR ESTADO DE RUTA
-						if (cUser && tmpPath === '/') {
-							if (user.role) history.push('/forms')
-							else history.push('/empresa')
+						if (cUser) {
+							if (user.role) {
+								if (!form && tmpPath !== '/') history.push(tmpPath)
+								else history.push('/forms')
+							} else history.push('/empresa')
 						}
 					})
 				} else setUser(null)

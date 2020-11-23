@@ -3,8 +3,41 @@ export interface Strings {
 }
 
 export interface Es {
-    signing: Signing;
-    login:   Login;
+    components: Components;
+    signing:    Signing;
+    business:   Business;
+    login:      Login;
+}
+
+export interface Business {
+    steps:    string[];
+    yetBrand: Brand;
+    newBrand: Brand;
+}
+
+export interface Brand {
+    title:    string;
+    info:     string;
+    inputs:   Category[];
+    category: Category;
+}
+
+export interface Category {
+    label:         string;
+    name:          string;
+    type:          string;
+    data?:         string[];
+    field:         string;
+    autocomplete?: string;
+}
+
+export interface Components {
+    stepper: Stepper;
+}
+
+export interface Stepper {
+    next: string;
+    back: string;
 }
 
 export interface Login {
@@ -15,15 +48,7 @@ export interface Login {
     signing:    string;
     remember:   string;
     cta:        string;
-    formInputs: FormInput[];
-}
-
-export interface FormInput {
-    label:        string;
-    name:         string;
-    type:         string;
-    field:        string;
-    autocomplete: string;
+    formInputs: Category[];
 }
 
 export interface Signing {

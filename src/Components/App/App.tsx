@@ -11,6 +11,7 @@ import Strings from 'Lang/Strings.json'
 import MainContext from 'Context/MainContext'
 
 // PAGINAS
+import Company from 'Pages/Company/Company'
 import Index from 'Pages/Index/Index'
 
 // INTERFACE
@@ -54,6 +55,7 @@ const App: React.FC = () => {
 					<AuthProvider>
 						<Switch>
 							<Route exact path='/' component={Index} />
+							<Route exact path='/empresa' component={Company} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>

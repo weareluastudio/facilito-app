@@ -1,8 +1,67 @@
 {
 	"es": {
+		"components": {
+			"stepper": {
+				"next": "Siguiente",
+				"back": "Atrás"
+			}
+		},
 		"signing": {
 			"nameInput": "Nombre de usuario",
 			"create": "Crea una cuenta"
+		},
+		"business": {
+			"steps": ["Usuario", "Empresa", "My Forms"],
+			"yetBrand": {
+				"title": "Selecciona tu empresa",
+				"info": "Si ya perteneces a una empresa registrada en Facilito, puedes buscarla y solicitar tu admisión al administrador.",
+				"inputs": [
+					{
+						"label": "Buscar empresa",
+						"name": "business",
+						"type": "search",
+						"field": "business"
+					}
+				],
+				"category": {
+					"label": "",
+					"name": "",
+					"type": "",
+					"data": [""],
+					"field": ""
+				}
+			},
+			"newBrand": {
+				"title": "Registra tu empresa",
+				"info": "Si eres nuevo en Facilito crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información: ",
+				"inputs": [
+					{
+						"label": "Nombre de tu empresa",
+						"name": "name",
+						"type": "text",
+						"field": "name"
+					},
+					{
+						"label": "Descripción",
+						"name": "description",
+						"type": "text",
+						"field": "description"
+					},
+					{
+						"label": "Numero de teléfono",
+						"name": "phone",
+						"type": "number",
+						"field": "phone"
+					}
+				],
+				"category": {
+					"label": "Categoría",
+					"name": "category",
+					"type": "text",
+					"data": ["Seleccionar categoría", "Tecnología"],
+					"field": "category"
+				}
+			}
 		},
 		"login": {
 			"facebook": "Iniciar con Facebook",

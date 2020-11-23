@@ -2,7 +2,7 @@
 import React, { useState, ChangeEvent } from 'react'
 
 // ESTILOS
-import Styles from './Text.module.scss'
+import Styles from './Inputs.module.scss'
 
 // ICONOS
 import Visibility from '@material-ui/icons/Visibility'
