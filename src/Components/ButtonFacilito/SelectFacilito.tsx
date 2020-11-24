@@ -5,16 +5,15 @@ import React from 'react'
 import Styles from './ButtonFacilito.module.scss'
 
 // COMPONENTES
-import { Select } from '@material-ui/core'
 
 // INTERFACE PROPS
 interface SelectFAProps {
-	name: string
 	options: SelectOption[]
 	defaultValue?: any
 	background?: string
 	color?: string
 	onChange?: any
+	width?: string
 }
 
 interface SelectOption {
@@ -25,15 +24,15 @@ interface SelectOption {
 const SelectFA: React.FC<SelectFAProps> = (props: SelectFAProps) => {
 	return (
 		<div className={Styles.container}>
-			<Select
+			<select
 				onChange={props.onChange}
-				style={{ color: props.color, background: props.background }}
+				style={{ color: props.color, background: props.background, width: props.width, height: '42px' }}
 				className={Styles.select}
 				defaultValue={props.defaultValue}>
 				{props.options.map((option: SelectOption) => {
 					return <option value={option.value}>{option.name}</option>
 				})}
-			</Select>
+			</select>
 		</div>
 	)
 }

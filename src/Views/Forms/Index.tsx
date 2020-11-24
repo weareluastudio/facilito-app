@@ -11,10 +11,10 @@ import FormViewResults from 'Components/CreateForm/FormViewResult'
 // ESTILOS
 import Styles from './Index.module.scss'
 import { Visibility } from '@material-ui/icons'
-import { Button } from '@material-ui/core'
 
 // LENGUAJE
 import { useStrings } from 'Hooks/Context'
+import SelectFA from 'Components/ButtonFacilito/SelectFacilito'
 
 // COMPONENTE
 const Index = () => {
@@ -41,6 +41,12 @@ const Index = () => {
 		qualification: [5, 10],
 	}
 
+	const optionsSelect = [
+		{name: 'Fecha de creacion', value: 0},
+		{name: 'Fecha de inicio', value: 0},
+		{name: 'Fecha de publicado', value: 0},
+	]
+
 	return (
 		<div className={Styles.container}>
 			<Topbar search={true} />
@@ -64,7 +70,7 @@ const Index = () => {
 					<h1>{lang.forms.forms}</h1>
 					<p>{`${dataTmp.forms.length} ${lang.forms['forms-desc']} ${dataTmp.name}`}</p>
 				</div>
-				<Button>Filtrar por fecha de creacion</Button>
+				<SelectFA options={optionsSelect} width='355px' background='#F0F0F0'/>
 			</div>
 			<section className={Styles.make_forms}>
 				<div className={Styles.make_forms_titles}>
