@@ -4,8 +4,6 @@ import React from 'react'
 // ESTILOS
 import Styles from './ButtonFacilito.module.scss'
 
-// COMPONENTES
-
 // INTERFACE PROPS
 interface SelectFAProps {
 	options: SelectOption[]
