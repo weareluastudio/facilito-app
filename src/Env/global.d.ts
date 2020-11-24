@@ -19,3 +19,8 @@ interface IColor {
 	value: string
 	darkValue: string
 }
+
+// STRINGS
+interface String {
+	reset: () => any
+}

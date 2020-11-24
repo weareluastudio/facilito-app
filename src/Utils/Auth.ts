@@ -152,7 +152,7 @@ export const forgotPass = async (
 }
 
 // GUARDAR USUARIO EN FIRESTORE
-const setUserFirestore = async (userData: User, merge?: boolean) => {
+export const setUserFirestore = async (userData: any, merge?: boolean) => {
 	// REFERENCIA
 	const col: firebase.default.firestore.CollectionReference = await getCollection('users')
 

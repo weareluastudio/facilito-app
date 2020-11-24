@@ -1,52 +1,123 @@
 // REACT
-import React, { FormEvent, MouseEvent, MutableRefObject, useRef } from 'react'
+import React, { FormEvent, MouseEvent, useCallback, useState } from 'react'
 
 // ESTILOS
 import Styles from './Company.module.scss'
 
 // COMPONENTES
+import BusinessSearch from 'Components/BusinessSearch/BusinessSearch'
 import CustomStepper from 'Components/Stepper/Stepper'
 import Select from 'Components/Inputs/Select'
 import Input from 'Components/Inputs/Text'
 
-// HOOKS
-import { useStrings } from 'Hooks/Context'
+// MATERIAL
+import Button from '@material-ui/core/Button'
 
-import Description from '@material-ui/icons/Description'
+// HOOKS
+import { useStrings, useUser } from 'Hooks/Context'
+
+// ICONOS
+import AlternateEmail from '@material-ui/icons/AlternateEmail'
+import ArrowForward from '@material-ui/icons/ArrowForward'
 import Assignment from '@material-ui/icons/Assignment'
 import Category from '@material-ui/icons/Category'
 import Business from '@material-ui/icons/Business'
-import Search from '@material-ui/icons/Search'
-import Phone from '@material-ui/icons/Phone'
 import Person from '@material-ui/icons/Person'
+import Phone from '@material-ui/icons/Phone'
+
+import newBusiness, { setUserRole } from 'Utils/Business'
+// UTILS
+import { useHistory } from 'react-router-dom'
 
 // INICIALES
 const defBusiness: Business = {
 	name: '',
-	description: '',
 	phone: '',
-	category: 'Tecnología',
+	url: '',
+	// @ts-ignore
+	category: '',
 }
 
 // ICONOS
-const inputIcons = [<Business />, <Description />, <Phone />, <Category />]
+const inputIcons = [<Business />, <AlternateEmail />, <Phone />, <Category />]
 const stepsIcons = [<Person />, <Business />, <Assignment />]
 
-const CompanyView = () => {
-	// LENGUAJE
-	const lang = useStrings()
+// GLOBALES
+const w: number = window.innerWidth
 
-	// REFERENCIAS
-	const businessData: MutableRefObject<Business> = useRef<Business>({ ...defBusiness })
+const CompanyView = () => {
+	// LENGUAJE Y AUTH
+	const lang = useStrings()
+	const user = useUser()
+
+	// HISTORY
+	const history = useHistory()
+
+	// ESTADO
+	const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(null)
+	const [businessData, setBusinessData] = useState<Business>({ ...defBusiness })
+	const [isNewCompany, setCompanyForm] = useState<boolean>(true)
 
 	// GUARDAR DATOS
 	const saveOnBusinessData = (data: InputData) =>
-		(businessData.current[data.name] = data.value.toString())
+		setBusinessData((prevData: Business) => ({
+			...prevData,
+			[data.name]: data.value.toString(),
+		}))
 
 	// ENVIAR FORMULARIO
-	const saveFormData = (event: MouseEvent | FormEvent) => {
-		event.preventDefault()
-		console.log(businessData)
+	const saveFormData = useCallback(
+		(event: MouseEvent | FormEvent) => {
+			event.preventDefault()
+
+			// ENVIAR SI ES NUEVA
+			if (isNewCompany) {
+				// ALERTA DE INICIO
+				window.Alert({ ...lang.business.wait, type: 'window' })
+
+				// NUEVA EMPRESA
+				if (isNewCompany && user) {
+					newBusiness(businessData, user.email)
+						.then(() => {
+							setUserRole(user?.email, 'admin').then(() => {
+								window.hideAlert()
+								history.push('/forms')
+							})
+						})
+						.catch((err: string) =>
+							window.Alert({
+								title: lang.business.errors,
+								body: err.toString(),
+								type: 'error',
+							})
+						)
+				}
+			}
+		},
+		[isNewCompany, user, businessData, lang.business.errors, lang.business.wait, history]
+	)
+
+	// CAMBIAR DE FORMULARIO
+	const toggleForm = () => setCompanyForm(!isNewCompany)
+	const changeForm = (slide: boolean) => () => {
+		if (w > 850) setCompanyForm(slide)
+	}
+
+	// HABILITAR BOTÓN DE CONTINUAR
+	const validateContinue = () => {
+		if (isNewCompany) {
+			if (
+				businessData.name.length > 0 &&
+				businessData.url.length > 0 &&
+				businessData.category.length > 0 &&
+				businessData.phone.length === 8
+			)
+				return false
+			else return true
+		} else {
+			if (selectedBusiness) return false
+			else return true
+		}
 	}
 
 	return (
@@ -58,8 +129,15 @@ const CompanyView = () => {
 				static
 				steps={lang.business.steps}
 			/>
-			<div className={Styles.content}>
-				<div className={Styles.newBrand}>
+			<div
+				className={Styles.content}
+				style={{ transform: w <= 850 ? `translateX(-${isNewCompany ? '0%' : '50%'})` : 'none' }}>
+				<div
+					className={Styles.newBrand}
+					style={{
+						opacity: isNewCompany ? '1' : '0.4',
+					}}
+					onClick={changeForm(true)}>
 					<h1>{lang.business.newBrand.title}</h1>
 					<p>{lang.business.newBrand.info}</p>
 					<form onSubmit={saveFormData}>
@@ -77,6 +155,7 @@ const CompanyView = () => {
 						<Select
 							icon={inputIcons[3]}
 							required
+							onWrite={saveOnBusinessData}
 							defaultValue={
 								lang.business.newBrand.category.data
 									? lang.business.newBrand.category.data[0]
@@ -88,22 +167,37 @@ const CompanyView = () => {
 						/>
 					</form>
 				</div>
-				<div className={Styles.newBrand}>
+				<div
+					className={Styles.newBrand}
+					onClick={changeForm(false)}
+					style={{
+						opacity: !isNewCompany ? '1' : '0.4',
+					}}>
 					<h1>{lang.business.yetBrand.title}</h1>
 					<p>{lang.business.yetBrand.info}</p>
-					{lang.business.yetBrand.inputs.map((input: FormInput, key: number) => (
-						<Input
-							required
-							key={key}
-							icon={<Search />}
-							onWrite={saveOnBusinessData}
-							type={input.type}
-							id={input.field}
-							placeholder={input.label}
-						/>
-					))}
+
+					{/* BUSCADOR POR EMPRESAS */}
+					<BusinessSearch onSelect={setSelectedBusiness} onClear={setSelectedBusiness} />
+
+					{/* MENSAJE DE CORREO */}
+					{!isNewCompany && selectedBusiness && lang.business.yetBrand.emailMsg && (
+						<p className={Styles.emailMsg}>
+							{lang.business.yetBrand.emailMsg[0]} <strong>{lang.business.next}</strong>{' '}
+							{lang.business.yetBrand.emailMsg[1]} <strong>{selectedBusiness?.name}</strong>{' '}
+							{lang.business.yetBrand.emailMsg[2]}
+						</p>
+					)}
 				</div>
 			</div>
+			{w <= 850 && (
+				<Button onClick={toggleForm} className={Styles.altBtn}>
+					{isNewCompany ? lang.business.yetBrand.altBtn : lang.business.newBrand.altBtn}
+				</Button>
+			)}
+			<Button className={Styles.continue} disabled={validateContinue()} onClick={saveFormData}>
+				{lang.business.next}
+				<ArrowForward />
+			</Button>
 		</div>
 	)
 }

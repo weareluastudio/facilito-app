@@ -70,3 +70,12 @@ export const onError = (body: string) =>
 		title: 'Ocurrió un error',
 		body,
 	})
+
+// STRINGS
+// eslint-disable-next-line no-extend-native
+String.prototype.reset = function () {
+	return this.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.trim()
+}

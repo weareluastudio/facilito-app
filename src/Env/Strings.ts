@@ -10,16 +10,21 @@ export interface Es {
 }
 
 export interface Business {
+    wait:     Wait;
+    errors:   string;
     steps:    string[];
+    next:     string;
     yetBrand: Brand;
     newBrand: Brand;
 }
 
 export interface Brand {
-    title:    string;
-    info:     string;
-    inputs:   Category[];
-    category: Category;
+    altBtn:    string;
+    title:     string;
+    info:      string;
+    inputs:    Category[];
+    category:  Category;
+    emailMsg?: string[];
 }
 
 export interface Category {
@@ -29,6 +34,11 @@ export interface Category {
     data?:         string[];
     field:         string;
     autocomplete?: string;
+}
+
+export interface Wait {
+    title: string;
+    body:  string;
 }
 
 export interface Components {

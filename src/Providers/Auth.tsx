@@ -42,7 +42,7 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 						// VERIFICAR ESTADO DE RUTA
 						if (cUser) {
 							if (user.role) {
-								if (!form && tmpPath !== '/') history.push(tmpPath)
+								if (!form && tmpPath !== '/' && tmpPath !== '/empresa') history.push(tmpPath)
 								else history.push('/forms')
 							} else history.push('/empresa')
 						}

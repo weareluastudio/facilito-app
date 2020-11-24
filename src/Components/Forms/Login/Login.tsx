@@ -22,7 +22,7 @@ import Input from 'Components/Inputs/Text'
 import { useStrings } from 'Hooks/Context'
 
 // ICONOS
-import AlternateEmail from '@material-ui/icons/AlternateEmail'
+import Email from '@material-ui/icons/Email'
 import Lock from '@material-ui/icons/Lock'
 
 // ASSETS
@@ -36,7 +36,7 @@ import CTAButton from 'Components/Button/Cta'
 import Button from '@material-ui/core/Button'
 
 // ICONOS
-const inputIcons: JSX.Element[] = [<AlternateEmail />, <Lock />]
+const inputIcons: JSX.Element[] = [<Email />, <Lock />]
 
 // INICIALES
 const defLoginData: LoginData = {
