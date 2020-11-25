@@ -55,6 +55,7 @@ const App: React.FC = () => {
 						<Switch>
 							<Route exact path='/' component={Index} />
 							<Route exact path='/forms' component={Forms} />
+							<Route exact path='/forms/answers' component={Forms} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>

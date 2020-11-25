@@ -7,6 +7,15 @@ export interface Es {
     login:   Login;
     forms:   Forms;
     summary: Summary;
+    answers: Answers;
+}
+
+export interface Answers {
+    list:    string;
+    name:    string;
+    send:    string;
+    state:   string;
+    actions: string;
 }
 
 export interface Forms {

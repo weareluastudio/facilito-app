@@ -40,6 +40,13 @@
 		"summary": {
 			"title": "Resumen de respuestas",
 			"desc": "Periodo"
+		},
+		"answers": {
+			"list": "Listado de respuestas",
+			"name": "Nombre",
+			"send": "Enviando",
+			"state": "Estado",
+			"actions": "Acciones"
 		}
 	}
 }

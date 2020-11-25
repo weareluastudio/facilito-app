@@ -9,6 +9,7 @@ import { useStrings } from 'Hooks/Context'
 
 // ICONOS
 import { Chat, CloudOutlined, MailOutline, MoreVert } from '@material-ui/icons'
+import { useHistory } from 'react-router-dom'
 
 // PROPS
 interface FormViewResultProps {
@@ -21,6 +22,14 @@ interface FormViewResultProps {
 const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultProps) => {
 	// LENGUAJE
 	const lang = useStrings()
+
+	// HISTORY
+	const history = useHistory()
+
+	// REDIRECCIONAR A ANSWERS
+	const redirectRuter = () => {
+		history.push('/forms/answers')
+	}
 
 	return (
 		<div className={Styles.container}>
@@ -41,7 +50,7 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 					</div>
 				</div>
 				<div className={Styles.answers}>
-					<div className={Styles.ans}>
+					<div className={Styles.ans} onClick={redirectRuter}>
 						{props.respuestas} {lang.forms.answers}
 					</div>
 					<MoreVert />

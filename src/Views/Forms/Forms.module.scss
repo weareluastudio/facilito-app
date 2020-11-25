@@ -22,7 +22,7 @@
 	color: #fff;
 
 	.header_info {
-		min-width: 600px;
+		min-width: 500px;
 		height: auto;
 		height: 106px;
 		@include flexPosition(row, space-between, center);
@@ -31,11 +31,13 @@
 			width: 106px;
 			height: 106px;
 			border-radius: 53px;
+			margin-right: 20px;
 		}
 
 		.header_info_text {
 			height: 100%;
 			@include flexPosition(column, space-evenly, flex-start);
+			margin-right: 20px;
 
 			h1 {
 				font-size: 2em;
@@ -54,7 +56,7 @@
 
 .div_center {
 	width: 87%;
-	height: 85px;
+	height: auto;
 	@include flexPosition(row, space-between, center);
 	background-color: #fff;
 	padding: 21px 30px;
@@ -69,6 +71,31 @@
 		color: #511f73;
 		font-size: 1.5em;
 	}
+
+	.list_header {
+		color: #511f73;
+		@include flexPosition(row, flex-start, flex-start);
+		margin-bottom: 25px;
+	}
+
+	table {
+		width: 100%;
+
+		.table_header {
+			background: #511f731a;
+			height: 40px;
+			border: 0px;
+
+			th {
+				width: 16%;
+			}
+		}
+
+		td {
+			flex: 1;
+			text-align: center;
+		}
+	}
 }
 
 .make_forms {
@@ -81,7 +108,7 @@
 		width: 100%;
 		@include flexPosition(row, flex-start, center);
 		margin-bottom: 20px;
-		
+
 		h1 {
 			margin-right: 100px;
 		}

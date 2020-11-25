@@ -9,7 +9,7 @@ import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import FormViewResults from 'Components/CreateForm/FormViewResult'
 
 // ESTILOS
-import Styles from './Index.module.scss'
+import Styles from './Forms.module.scss'
 import { Visibility } from '@material-ui/icons'
 
 // LENGUAJE
