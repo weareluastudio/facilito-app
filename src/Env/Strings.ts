@@ -14,17 +14,16 @@ export interface Business {
     errors:   string;
     steps:    string[];
     next:     string;
-    yetBrand: Brand;
-    newBrand: Brand;
+    yetBrand: YetBrand;
+    newBrand: NewBrand;
 }
 
-export interface Brand {
-    altBtn:    string;
-    title:     string;
-    info:      string;
-    inputs:    Category[];
-    category:  Category;
-    emailMsg?: string[];
+export interface NewBrand {
+    altBtn:   string;
+    title:    string;
+    info:     string;
+    inputs:   Category[];
+    category: Category;
 }
 
 export interface Category {
@@ -39,6 +38,16 @@ export interface Category {
 export interface Wait {
     title: string;
     body:  string;
+}
+
+export interface YetBrand {
+    onSend:   Wait;
+    emailMsg: string[];
+    altBtn:   string;
+    title:    string;
+    info:     string;
+    inputs:   Category[];
+    category: Category;
 }
 
 export interface Components {

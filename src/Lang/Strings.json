@@ -19,6 +19,10 @@
 			"steps": ["Usuario", "Empresa", "My Forms"],
 			"next": "Continuar",
 			"yetBrand": {
+				"onSend": {
+					"title": "Solicitud enviada",
+					"body": "Ya se envió tu solicitud a la empresa, de momento no podrás acceder hasta que se conceda tu acceso por el administrador."
+				},
 				"emailMsg": [
 					"Ahora presiona el botón de ",
 					" y enviaremos un correo a ",

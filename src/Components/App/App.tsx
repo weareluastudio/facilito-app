@@ -12,6 +12,7 @@ import MainContext from 'Context/MainContext'
 
 // PAGINAS
 import Company from 'Pages/Company/Company'
+import NewForm from 'Pages/NewForm/NewForm'
 import Index from 'Pages/Index/Index'
 
 // INTERFACE
@@ -25,6 +26,7 @@ import { ThemeProvider } from '@material-ui/core'
 import withAlerts from '@weareluastudio/lualert'
 import AuthProvider from 'Providers/Auth'
 import { theme } from 'Providers/Theme'
+import ROUTES from 'Env/Routes'
 
 // ESTADO
 interface AppState {
@@ -55,7 +57,8 @@ const App: React.FC = () => {
 					<AuthProvider>
 						<Switch>
 							<Route exact path='/' component={Index} />
-							<Route exact path='/empresa' component={Company} />
+							<Route exact path={ROUTES.company} component={Company} />
+							<Route exact path={ROUTES.newForm} component={NewForm} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>

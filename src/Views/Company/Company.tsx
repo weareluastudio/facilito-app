@@ -25,8 +25,8 @@ import Business from '@material-ui/icons/Business'
 import Person from '@material-ui/icons/Person'
 import Phone from '@material-ui/icons/Phone'
 
-import newBusiness, { setUserRole } from 'Utils/Business'
 // UTILS
+import newBusiness, { setUserRole } from 'Utils/Business'
 import { useHistory } from 'react-router-dom'
 
 // INICIALES
@@ -66,8 +66,9 @@ const CompanyView = () => {
 		}))
 
 	// ENVIAR FORMULARIO
+	const preventReload = (ev: FormEvent) => ev.preventDefault()
 	const saveFormData = useCallback(
-		(event: MouseEvent | FormEvent) => {
+		(event: MouseEvent) => {
 			event.preventDefault()
 
 			// ENVIAR SI ES NUEVA
@@ -79,7 +80,7 @@ const CompanyView = () => {
 				if (isNewCompany && user) {
 					newBusiness(businessData, user.email)
 						.then(() => {
-							setUserRole(user?.email, 'admin').then(() => {
+							setUserRole(businessData.url, user?.email, 'admin').then(() => {
 								window.hideAlert()
 								history.push('/forms')
 							})
@@ -92,9 +93,20 @@ const CompanyView = () => {
 							})
 						)
 				}
+			} else {
+				// ALERTA DE INICIO
+				window.Alert({ ...lang.business.yetBrand.onSend, type: 'window', fixed: true })
 			}
 		},
-		[isNewCompany, user, businessData, lang.business.errors, lang.business.wait, history]
+		[
+			isNewCompany,
+			user,
+			businessData,
+			lang.business.errors,
+			lang.business.wait,
+			history,
+			lang.business.yetBrand.onSend,
+		]
 	)
 
 	// CAMBIAR DE FORMULARIO
@@ -140,7 +152,7 @@ const CompanyView = () => {
 					onClick={changeForm(true)}>
 					<h1>{lang.business.newBrand.title}</h1>
 					<p>{lang.business.newBrand.info}</p>
-					<form onSubmit={saveFormData}>
+					<form onSubmit={preventReload}>
 						{lang.business.newBrand.inputs.map((input: FormInput, key: number) => (
 							<Input
 								required

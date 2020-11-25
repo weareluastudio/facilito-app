@@ -1,4 +1,5 @@
 interface User {
+	business: string
 	role?: 'admin' | 'user'
 	uid: string
 	email: string

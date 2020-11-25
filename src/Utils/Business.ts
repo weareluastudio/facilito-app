@@ -26,10 +26,22 @@ export const getBusiness = async () => {
 	return businessDocs
 }
 
-export const setUserRole = async (email: string, role: 'admin' | 'user') => {
+// OBTENER EMPRESA
+export const getCompany = async (url: string) => {
+	if (url) {
+		// COLECCIÓN DE EMPRESA
+		const businessCol = await getCollection('business')
+		const businessDoc = businessCol.doc(url)
+		const businessData = (await businessDoc.get()).data() as Business
+		return businessData
+	} else return null
+}
+
+export const setUserRole = async (business: string, email: string, role: 'admin' | 'user') => {
 	// ASIGNAR ROLE
 	setUserFirestore(
 		{
+			business,
 			email,
 			role,
 		},
