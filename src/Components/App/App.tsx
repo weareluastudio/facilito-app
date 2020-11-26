@@ -27,6 +27,8 @@ import { ThemeProvider } from '@material-ui/core'
 import withAlerts from '@weareluastudio/lualert'
 import AuthProvider from 'Providers/Auth'
 import { theme } from 'Providers/Theme'
+
+// RUTAS
 import ROUTES from 'Env/Routes'
 
 // ESTADO
@@ -61,6 +63,8 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.company} component={Company} />
 							<Route exact path={ROUTES.newForm} component={NewForm} />
 							<Route exact path={ROUTES.forms} component={Forms} />
+							<Route exact path={ROUTES.answers} component={Forms} />
+							<Route exact path={ROUTES.visitor} component={Forms} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>

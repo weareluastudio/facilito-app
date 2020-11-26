@@ -11,6 +11,9 @@ import { useStrings } from 'Hooks/Context'
 import { Chat, CloudOutlined, MailOutline, MoreVert } from '@material-ui/icons'
 import { useHistory } from 'react-router-dom'
 
+// RUTAS
+import ROUTES from 'Env/Routes'
+
 // PROPS
 interface FormViewResultProps {
 	title: string
@@ -28,7 +31,7 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 
 	// REDIRECCIONAR A ANSWERS
 	const redirectRuter = () => {
-		history.push('/forms/answers')
+		history.push(ROUTES.answers)
 	}
 
 	return (

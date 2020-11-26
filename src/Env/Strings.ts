@@ -10,6 +10,16 @@ export interface Es {
     login:      Login;
     forms:      Forms;
     summary:    Summary;
+    answers:    Answers;
+    visitor:    Visitor;
+}
+
+export interface Answers {
+    list:    string;
+    name:    string;
+    send:    string;
+    state:   string;
+    actions: string;
 }
 
 export interface Business {
@@ -60,19 +70,6 @@ export interface Components {
 export interface Stepper {
     next: string;
     back: string;
-    signing: Signing;
-    login:   Login;
-    forms:   Forms;
-    summary: Summary;
-    answers: Answers;
-}
-
-export interface Answers {
-    list:    string;
-    name:    string;
-    send:    string;
-    state:   string;
-    actions: string;
 }
 
 export interface Forms {
@@ -110,4 +107,8 @@ export interface Signing {
 export interface Summary {
     title: string;
     desc:  string;
+}
+
+export interface Visitor {
+    edit: string;
 }

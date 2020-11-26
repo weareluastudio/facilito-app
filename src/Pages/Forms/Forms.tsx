@@ -1,21 +1,28 @@
 // REACT
 import React from 'react'
+import { useHistory } from 'react-router-dom'
 
 // VISTAS
 import Index from 'Views/Forms/Index'
-import { useHistory } from 'react-router-dom'
 import Answers from 'Views/Forms/Answers'
+import Visitor from 'Views/Forms/Visitor'
+
+// RUTAS
+import ROUTES from 'Env/Routes'
 
 const Forms: React.FC = () => {
 	const history = useHistory()
 
 	const path = history.location.pathname
-	if (path === '/forms') {
-		return <Index />
-	} else if (path === '/forms/answers') {
-		return <Answers />
-	} else {
-		return <Index />
+	switch (path) {
+		case ROUTES.forms:
+			return <Index />
+		case ROUTES.answers:
+			return <Answers />
+		case ROUTES.visitor:
+			return <Visitor />
+		default:
+			return <Index />
 	}
 }
 

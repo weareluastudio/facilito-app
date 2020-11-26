@@ -7,19 +7,37 @@ import Summary from 'Components/Summary/Summary'
 import CreateForm from 'Components/CreateForm/CreateForm'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import FormViewResults from 'Components/CreateForm/FormViewResult'
+import SelectFA from 'Components/ButtonFacilito/SelectFacilito'
+
+// LENGUAJE
+import { useCompany, useStrings, useUser } from 'Hooks/Context'
+
+// HISTORY
+import { useHistory } from 'react-router-dom'
+
+// RUTAS
+import ROUTES from 'Env/Routes'
 
 // ESTILOS
 import Styles from './Forms.module.scss'
-import { Visibility } from '@material-ui/icons'
 
-// LENGUAJE
-import { useStrings } from 'Hooks/Context'
-import SelectFA from 'Components/ButtonFacilito/SelectFacilito'
+// MATERIAL UI
+import { Visibility } from '@material-ui/icons'
 
 // COMPONENTE
 const Index = () => {
 	// LENGUAJE
 	const lang = useStrings()
+
+	// HISTORY
+	const history = useHistory()
+
+	// COMPANIA
+	const company = useCompany()
+
+	// USUARIO
+	const user = useUser()
+	console.log('Company', company, '\nUser', user)
 
 	const dataTmp = {
 		img: 'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg',
@@ -42,24 +60,30 @@ const Index = () => {
 	}
 
 	const optionsSelect = [
-		{name: 'Fecha de creacion', value: 0},
-		{name: 'Fecha de inicio', value: 0},
-		{name: 'Fecha de publicado', value: 0},
+		{ name: 'Fecha de creacion', value: 0 },
+		{ name: 'Fecha de inicio', value: 0 },
+		{ name: 'Fecha de publicado', value: 0 },
 	]
+
+	// ENVIAR A VISITOR
+	const sendVisitor = () => {
+		history.push(ROUTES.visitor)
+	}
 
 	return (
 		<div className={Styles.container}>
 			<Topbar search={true} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
-					<img src={dataTmp.img} alt={dataTmp.name} />
+					<img src={dataTmp.img} alt={company?.name} />
 					<div className={Styles.header_info_text}>
-						<h1>{dataTmp.name}</h1>
-						<p>{dataTmp.desc}</p>
+						<h1>{company?.name}</h1>
+						<p>{company?.category}</p>
 					</div>
 					<ButtonFA
 						name='Ver como visitantes'
 						icon={<Visibility />}
+						onClick={sendVisitor}
 						color='#FFFFFF'
 						background='#F0F0F01a'></ButtonFA>
 				</div>
@@ -68,9 +92,9 @@ const Index = () => {
 			<div className={Styles.div_center}>
 				<div className={Styles.center_info}>
 					<h1>{lang.forms.forms}</h1>
-					<p>{`${dataTmp.forms.length} ${lang.forms['forms-desc']} ${dataTmp.name}`}</p>
+					<p>{`${dataTmp.forms.length} ${lang.forms['forms-desc']} ${company?.name}`}</p>
 				</div>
-				<SelectFA options={optionsSelect} width='355px' background='#F0F0F0'/>
+				<SelectFA options={optionsSelect} width='355px' background='#F0F0F0' />
 			</div>
 			<section className={Styles.make_forms}>
 				<div className={Styles.make_forms_titles}>

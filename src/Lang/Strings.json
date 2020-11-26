@@ -196,6 +196,9 @@
 			"send": "Enviando",
 			"state": "Estado",
 			"actions": "Acciones"
+		},
+		"visitor": {
+			"edit": "Editar perfil"
 		}
 	}
 }
