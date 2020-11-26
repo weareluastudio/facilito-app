@@ -182,11 +182,20 @@
 			"forms": "Formularios",
 			"forms-desc": "formulario(s) en",
 			"filter": "Filtrar por fechas de creacion",
-			"create-form": "Crear un formulario"
+			"create-form": "Crear un formulario",
+			"public": "PUBLICADO",
+			"answers": "Respuestas"
 		},
 		"summary": {
 			"title": "Resumen de respuestas",
 			"desc": "Periodo"
+		},
+		"answers": {
+			"list": "Listado de respuestas",
+			"name": "Nombre",
+			"send": "Enviando",
+			"state": "Estado",
+			"actions": "Acciones"
 		}
 	}
 }
