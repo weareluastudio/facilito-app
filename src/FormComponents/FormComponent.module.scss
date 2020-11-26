@@ -1,70 +1,74 @@
 .container {
-	box-shadow: 4px 4px 20px #0000001a;
-	border-radius: 15px;
-	background-color: #fff;
-	width: 100%;
-	height: 230px !important;
-	margin-bottom: 30px;
-	border-left: 10px solid var(--purple);
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	padding: 10px 20px 0 20px;
+	padding-bottom: 25px;
+	transition: transform 0.5s var(--transition), opacity 0.5s var(--transition);
 
-	& > svg {
-		width: 35px;
-		height: 35px;
-		color: #000;
-		opacity: 0.25;
-		transform: rotate(90deg) !important;
-		margin-bottom: 7px;
-	}
-
-	.label {
-		background-color: #f0f0f0;
-		width: 100%;
-		padding: 0 20px;
-		border-radius: 10px 10px 0px 0px;
-		max-height: 50px;
-	}
-
-	.helper {
+	.content {
+		box-shadow: 4px 4px 20px #0000001a;
+		border-radius: 15px;
 		background-color: #fff;
-		font-size: 0.9em;
-		height: 40px;
-		padding: 10px 20px;
-		border: none;
-	}
-
-	.actions {
-		border-top: 2px solid rgba(0, 0, 0, 0.25);
 		width: 100%;
-		margin-top: 30px;
+		height: 230px !important;
+		border-left: 10px solid var(--purple);
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		justify-content: flex-end;
+		padding: 10px 20px 0 20px;
 
-		button {
-			color: #666;
+		& > svg {
+			width: 35px;
+			height: 35px;
+			color: #000;
+			opacity: 0.25;
+			transform: rotate(90deg) !important;
+			margin-bottom: 7px;
 		}
 
-		button:nth-child(2) {
-			svg {
+		.label {
+			background-color: #f0f0f0;
+			width: 100%;
+			padding: 0 20px;
+			border-radius: 10px 10px 0px 0px;
+			max-height: 50px;
+		}
+
+		.helper {
+			background-color: #fff;
+			font-size: 0.9em;
+			height: 40px;
+			padding: 10px 20px;
+			border: none;
+		}
+
+		.actions {
+			border-top: 2px solid rgba(0, 0, 0, 0.25);
+			width: 100%;
+			margin-top: 30px;
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+
+			button {
 				color: #666;
-				width: 30px;
-				height: 30px;
 			}
-		}
 
-		label {
-			color: #666;
-			height: 25px;
-			margin-left: 0px;
-			padding-left: 20px;
-			border-left: 2px solid rgba(0, 0, 0, 0.25);
+			button:nth-child(2) {
+				svg {
+					color: #666;
+					width: 30px;
+					height: 30px;
+				}
+			}
 
-			span {
-				font-weight: lighter;
+			label {
+				color: #666;
+				height: 25px;
+				margin-left: 0px;
+				padding-left: 20px;
+				border-left: 2px solid rgba(0, 0, 0, 0.25);
+
+				span {
+					font-weight: lighter;
+				}
 			}
 		}
 	}

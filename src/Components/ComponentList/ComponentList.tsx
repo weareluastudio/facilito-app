@@ -79,16 +79,16 @@ const ComponentList = () => {
 							{componentsItems.map((item: FormComponentItemProps, key: number) => (
 								<Draggable index={key} key={`cItem_${key}`} draggableId={`cItem_${key}`}>
 									{(provided) => (
-										<>
-											<div
-												className={Styles.item}
-												{...provided.draggableProps}
-												{...provided.dragHandleProps}
-												ref={provided.innerRef}>
+										<div
+											className={Styles.itemDrag}
+											{...provided.draggableProps}
+											{...provided.dragHandleProps}
+											ref={provided.innerRef}>
+											<div className={Styles.item}>
 												{item.icon}
 												<p>{item.text}</p>
 											</div>
-										</>
+										</div>
 									)}
 								</Draggable>
 							))}

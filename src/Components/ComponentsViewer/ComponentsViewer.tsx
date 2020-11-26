@@ -13,9 +13,13 @@ import FormComponent from 'FormComponents/FormComponent'
 // PROPIEDADES
 interface ComponentsViewerProps {
 	components: (BlockComponent | MediaComponent)[]
+	onDelete: (index: number) => any
 }
 
 const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsViewerProps) => {
+	// BORRAR
+	const deleteComponent = (index: number) => () => props.onDelete(index)
+
 	return (
 		<div className={Styles.container}>
 			<Droppable droppableId='viewer'>
@@ -23,18 +27,26 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 					<ul className={Styles.componentList} {...provided.droppableProps} ref={provided.innerRef}>
 						{props.components.map(
 							(componentProps: BlockComponent | MediaComponent, key: number) => (
-								<Draggable index={key} draggableId={`component_${key}`} key={`component_${key}`}>
+								<Draggable
+									index={key}
+									draggableId={`component_${componentProps.id}`}
+									key={`component_${componentProps.id}`}>
 									{(provided) => (
 										<div
 											{...provided.draggableProps}
 											{...provided.dragHandleProps}
 											ref={provided.innerRef}>
-											<FormComponent {...componentProps} id={key} />
+											<FormComponent
+												{...componentProps}
+												id={componentProps.id}
+												onDelete={deleteComponent(key)}
+											/>
 										</div>
 									)}
 								</Draggable>
 							)
 						)}
+						{provided.placeholder}
 					</ul>
 				)}
 			</Droppable>

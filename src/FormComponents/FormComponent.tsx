@@ -5,8 +5,16 @@ import React from 'react'
 import ShortAnswer from 'FormComponents/ShortAnswer'
 import LongAnswer from 'FormComponents/LongAnswer'
 
-const FormComponent: React.FC<BlockComponent | MediaComponent> = (
-	props: BlockComponent | MediaComponent
+interface FormContainerProps extends BlockComponent {
+	onDelete: () => any
+}
+
+interface FormContainerMediaProps extends MediaComponent {
+	onDelete: () => any
+}
+
+const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
+	props: FormContainerProps | FormContainerMediaProps
 ) => {
 	switch (props.name) {
 		case 'short':

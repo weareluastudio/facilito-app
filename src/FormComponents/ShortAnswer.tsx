@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { RefObject, MutableRefObject, TransitionEvent, useRef } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -18,38 +18,65 @@ import Input from '@material-ui/core/Input'
 // CONTEXTO
 import { useStrings } from 'Hooks/Context'
 
-const ShortAnswer: React.FC<BlockComponent> = (props: BlockComponent) => {
+// PROPIEDADES
+interface FormComponentProps extends BlockComponent {
+	onDelete: () => any
+}
+
+const ShortAnswer: React.FC<FormComponentProps> = (props: FormComponentProps) => {
 	// STRINGS
 	const lang = useStrings()
 
+	// REFERENCIAS
+	const inputRef: RefObject<HTMLInputElement> = useRef(null)
+	const enableUnMount: MutableRefObject<boolean> = useRef(false)
+
+	// ANIMAR COMPONENTE
+	const animateDelete = () => {
+		if (inputRef.current) {
+			// ANIMAR
+			inputRef.current.style.transform = 'translateX(-50px)'
+			inputRef.current.style.opacity = '0'
+			enableUnMount.current = true
+		}
+	}
+
+	// BORRAR
+	const deleteComponent = (ev: TransitionEvent) => {
+		ev.persist()
+		if (enableUnMount.current) props.onDelete()
+	}
+
 	return (
-		<div className={Styles.container}>
-			<DragIndicator />
-			<Input
-				placeholder={props.label}
-				className={Styles.label}
-				id={`short_${props.id}`}
-				inputProps={{ 'aria-label': 'Answer' }}
-			/>
-			<input
-				aria-label='Helper'
-				className={`${Styles.label} ${Styles.helper}`}
-				placeholder={props.helper}
-				id={`short_helper_${props.id}`}
-			/>
-			<div className={Styles.actions}>
-				<IconButton>
-					<FilterNoneRounded />
-				</IconButton>
-				<IconButton>
-					<DeleteOutlineRounded />
-				</IconButton>
-				<FormControlLabel
-					value='start'
-					control={<Switch color='primary' />}
-					label={lang.components.formInput.required}
-					labelPlacement='start'
+		<div className={Styles.container} ref={inputRef} onTransitionEnd={deleteComponent}>
+			<div className={Styles.content}>
+				<DragIndicator />
+				<Input
+					placeholder={props.label}
+					className={Styles.label}
+					id={`short_${props.id}`}
+					inputProps={{ 'aria-label': 'Answer' }}
 				/>
+				<input
+					aria-label='Helper'
+					className={`${Styles.label} ${Styles.helper}`}
+					placeholder={props.helper}
+					id={`short_helper_${props.id}`}
+				/>
+				<div className={Styles.actions}>
+					<IconButton>
+						<FilterNoneRounded />
+					</IconButton>
+					<IconButton onClick={animateDelete}>
+						<DeleteOutlineRounded />
+					</IconButton>
+					<FormControlLabel
+						value='start'
+						control={<Switch color='primary' />}
+						label={lang.components.formInput.required}
+						labelPlacement='start'
+					/>
+				</div>
 			</div>
 		</div>
 	)

@@ -47,35 +47,40 @@
 
 	.componentList {
 		position: relative;
-		display: grid;
-		grid-template-columns: auto;
-		grid-template-rows: repeat(6, 55px);
-		row-gap: 15px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: center;
 
-		.item {
-			display: flex;
-			user-select: none;
-			align-items: center;
-			justify-content: flex-start;
-			background: #fff;
-			height: 100%;
-			padding: 0 15px;
-			width: 210px;
-			border-radius: 10px;
-			border: 2px solid var(--purple);
-			color: #333;
-			font-size: 1.06em;
-			box-shadow: 4px 4px 20px #0000001a;
+		.itemDrag {
+			height: 65px;
+			padding-bottom: 15px;
 
-			svg {
-				width: 25px;
-				height: 25px;
-				margin-right: 10px;
-				color: var(--purple);
-			}
+			.item {
+				display: flex;
+				user-select: none;
+				align-items: center;
+				justify-content: flex-start;
+				background: #fff;
+				padding: 0 15px;
+				width: 210px;
+				height: 100%;
+				border-radius: 10px;
+				border: 2px solid var(--purple);
+				color: #333;
+				font-size: 1.06em;
+				box-shadow: 4px 4px 20px #0000001a;
 
-			p {
-				margin-top: 3px;
+				svg {
+					width: 25px;
+					height: 25px;
+					margin-right: 10px;
+					color: var(--purple);
+				}
+
+				p {
+					margin-top: 3px;
+				}
 			}
 		}
 	}

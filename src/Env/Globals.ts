@@ -52,7 +52,7 @@ const defFormComponent: BlockComponent | MediaComponent = {
 	color: '#333',
 	required: false,
 	text: '',
-	label: 'Describe tu pregunta aquí',
+	label: 'Describe tu pregunta aquí, (Respuesta con máximo de 60 caracteres)',
 	helper: 'Agrega un texto de ayuda',
 }
 export const formComponentsList: (BlockComponent | MediaComponent)[] = [
@@ -66,6 +66,7 @@ export const formComponentsList: (BlockComponent | MediaComponent)[] = [
 	{
 		...defFormComponent,
 		name: 'long',
+		label: 'Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)',
 	},
 
 	// VARIAS OPCIONES

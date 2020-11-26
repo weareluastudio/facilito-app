@@ -27,11 +27,16 @@ const NewFormView = () => {
 	const onDragEnd = (res: DropResult) => {
 		// COPIA
 		const listCopy = components
+		const tmpComponentsList = [...formComponentsList]
 
 		// SPLICE
 		if (res.destination?.index || res.destination?.index === 0) {
-			if (res.source.droppableId === 'components')
-				listCopy.splice(res.destination?.index, 0, formComponentsList[res.source.index])
+			if (res.source.droppableId === 'components') {
+				const tmpComponent = { ...tmpComponentsList[res.source.index] }
+				tmpComponent.id = Math.round(Math.random() * 100000)
+				listCopy.splice(res.destination?.index, 0, tmpComponent)
+			}
+
 			// MOVER
 			else if (res.source.droppableId === 'viewer') {
 				// SPLICE
@@ -40,10 +45,19 @@ const NewFormView = () => {
 			}
 
 			// ACTUALIZAR
-			setComponents(listCopy)
+			setTimeout(() => setComponents(listCopy), 50)
 			return
 		}
 		return
+	}
+
+	// BORRAR COMPONENTE
+	const deleteComponent = (index: number) => {
+		// COPIA
+		const listCopy = components.filter((_item, key) => key !== index)
+
+		// ACTUALIZAR
+		setComponents(listCopy)
 	}
 
 	return (
@@ -57,7 +71,7 @@ const NewFormView = () => {
 					<div className={Styles.viewer}>
 						<div className={Styles.viewContent}>
 							<FormHeader formTitle={title} />
-							<ComponentsViewer components={components} />
+							<ComponentsViewer components={components} onDelete={deleteComponent} />
 						</div>
 					</div>
 				</div>
