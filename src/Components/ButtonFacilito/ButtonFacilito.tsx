@@ -6,15 +6,28 @@ import Styles from './ButtonFacilito.module.scss'
 
 // ICONOS
 
+// COMPONENTES
+import { Button } from '@material-ui/core'
+
 // INTERFACE PROPS
 interface ButtonFAProps {
 	name: string
+	background?: string
+	color?: string
+	icon?: any
+	onClick?: any
 }
 
 const ButtonFA: React.FC<ButtonFAProps> = (props: ButtonFAProps) => {
 	return (
 		<div className={Styles.container}>
-			<h1>{props.name}</h1>
+			<Button
+				onClick={props.onClick}
+				style={{ color: props.color, background: props.background }}
+				className={Styles.button}>
+				{props.icon ? props.icon : ''}
+				<p style={{ marginLeft: props.icon ? '8px' : '0px' }}>{props.name}</p>
+			</Button>
 		</div>
 	)
 }

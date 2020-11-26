@@ -3,15 +3,18 @@ import React from 'react'
 
 // COMPONENTES
 import Topbar from 'Components/Topbar/Topbar'
-import { Button } from '@material-ui/core'
 import Summary from 'Components/Summary/Summary'
+import CreateForm from 'Components/CreateForm/CreateForm'
+import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+import FormViewResults from 'Components/CreateForm/FormViewResult'
 
 // ESTILOS
-import Styles from './Index.module.scss'
+import Styles from './Forms.module.scss'
+import { Visibility } from '@material-ui/icons'
 
 // LENGUAJE
 import { useStrings } from 'Hooks/Context'
-import CreateForm from 'Components/CreateForm/CreateForm'
+import SelectFA from 'Components/ButtonFacilito/SelectFacilito'
 
 // COMPONENTE
 const Index = () => {
@@ -38,6 +41,12 @@ const Index = () => {
 		qualification: [5, 10],
 	}
 
+	const optionsSelect = [
+		{name: 'Fecha de creacion', value: 0},
+		{name: 'Fecha de inicio', value: 0},
+		{name: 'Fecha de publicado', value: 0},
+	]
+
 	return (
 		<div className={Styles.container}>
 			<Topbar search={true} />
@@ -48,7 +57,11 @@ const Index = () => {
 						<h1>{dataTmp.name}</h1>
 						<p>{dataTmp.desc}</p>
 					</div>
-					<Button>Ver como visitante</Button>
+					<ButtonFA
+						name='Ver como visitantes'
+						icon={<Visibility />}
+						color='#FFFFFF'
+						background='#F0F0F01a'></ButtonFA>
 				</div>
 				<Summary period={dataTmp.period} qualification={dataTmp.qualification} />
 			</section>
@@ -57,10 +70,27 @@ const Index = () => {
 					<h1>{lang.forms.forms}</h1>
 					<p>{`${dataTmp.forms.length} ${lang.forms['forms-desc']} ${dataTmp.name}`}</p>
 				</div>
-				<Button>Filtrar por fecha de creacion</Button>
+				<SelectFA options={optionsSelect} width='355px' background='#F0F0F0'/>
 			</div>
 			<section className={Styles.make_forms}>
-				<CreateForm />
+				<div className={Styles.make_forms_titles}>
+					<h1 style={{ fontWeight: 'normal' }}>{lang.forms['create-form']}</h1>
+					<h1>Formularios recientes</h1>
+				</div>
+				<div className={Styles.make_forms_view}>
+					<CreateForm />
+					<div style={{ width: '60px' }} />
+					{dataTmp.forms.map((res: any, key: number) => {
+						return (
+							<FormViewResults
+								key={key}
+								respuestas={res.responses}
+								state={res.state ? 'PUBLICADO' : 'RESERVA'}
+								title={res.title}
+							/>
+						)
+					})}
+				</div>
 			</section>
 		</div>
 	)

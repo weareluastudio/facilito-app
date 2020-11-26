@@ -5,11 +5,11 @@ import React from 'react'
 import Styles from './Topbar.module.scss'
 
 // ICONOS
-import { NotificationsOutlined } from '@material-ui/icons'
-import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+import { NotificationsOutlined, Search } from '@material-ui/icons'
 
 // IMAGENES
 import logo from 'Assets/brand/logo.png'
+import InputFA from './../ButtonFacilito/InputFacilito'
 
 // INTERFACE PROPS
 interface TopbarProps {
@@ -27,7 +27,7 @@ const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
 				</div>
 				<img src={logo} alt='Facilito App' />
 			</div>
-			{props.search ? <ButtonFA name='Facilito' /> : <div />}
+			{props.search ? <InputFA placeholder='Busqueda' width='569px' icon={<Search />} /> : <div />}
 			<div className={Styles.cont_2}>
 				<NotificationsOutlined style={{ width: '35px', height: '35px', marginRight: '25px' }} />
 				<img src='https://i.ytimg.com/vi/OogZfDEnhr4/maxresdefault.jpg' alt='cliente' />

@@ -7,12 +7,9 @@
 
 .container {
 	width: 214px;
-	height: 254px;
-    @include flexPosition(column, space-between, center);
-    
-    h1{
-        font-weight: 500;
-    }
+	height: 215px;
+	margin-right: 30px;
+	@include flexPosition(column, space-between, center);
 }
 
 .create {
@@ -22,5 +19,63 @@
 	border-radius: 30px;
 	background: #fff;
 	box-shadow: 4px 4px 20px #0000001a;
-	border: 2px solid #346898;
+	border: 3px solid #346898;
+}
+
+.container_view {
+	width: 214px;
+	height: 213px;
+	@include flexPosition(column, space-between, center);
+	border-radius: 30px;
+	background: #fff;
+	box-shadow: 4px 4px 20px #0000001a;
+	border: 3px solid#511F73;
+	padding: 15px;
+
+	h1 {
+		margin-top: 15px;
+	}
+
+	.state_form {
+		@include flexPosition(row, center, center);
+		padding: 8px 15px;
+		border-radius: 10px;
+		background-color: #1aa5bb1a;
+		color: #1aa5bb;
+		font-size: 0.9em;
+	}
+
+	.redes {
+		@include flexPosition(row, center, center);
+
+		div {
+			width: 34px;
+			height: 34px;
+			@include flexPosition(row, center, center);
+			color: #fff;
+			background: #1aa5bb;
+			border-radius: 17px;
+
+			& > * {
+				width: 15px;
+				height: 15px;
+			}
+		}
+	}
+
+	.answers {
+		width: 100%;
+		@include flexPosition(row, space-between, center);
+		font-size: 0.8em;
+		font-weight: 600;
+
+		.ans {
+			width: 143px;
+			@include flexPosition(row, flex-start, center);
+			padding: 8px 14px;
+			background: #511f731a;
+			color: #511f73;
+			border-radius: 10px;
+		}
+	}
 }
