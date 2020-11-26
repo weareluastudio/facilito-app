@@ -1,18 +1,19 @@
 // REACT
-import React, { FormEvent, MutableRefObject, useRef } from 'react'
+import React, { FormEvent, MutableRefObject, RefObject, MouseEvent, useRef } from 'react'
 
 // ESTILOS
 import Styles from './Signing.module.scss'
 
 // COMPONENTES
 import SocialLogin from 'Components/Forms/SocialLogin/SocialLogin'
+import { startSigning } from '../Login/LoginVerification'
 import Input from 'Components/Inputs/Text'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
 // ICONOS
-import AlternateEmail from '@material-ui/icons/AlternateEmail'
+import Email from '@material-ui/icons/Email'
 import Person from '@material-ui/icons/Person'
 import Lock from '@material-ui/icons/Lock'
 
@@ -20,16 +21,18 @@ import Lock from '@material-ui/icons/Lock'
 import Logo from 'Assets/brand/logo.png'
 
 // MATERIAL
+import LinearProgress from '@material-ui/core/LinearProgress'
 import CTAButton from 'Components/Button/Cta'
 import Button from '@material-ui/core/Button'
 
 // ICONOS
-const inputIcons: JSX.Element[] = [<AlternateEmail />, <Lock />]
+const inputIcons: JSX.Element[] = [<Email />, <Lock />]
 
 // INICIALES
-const defLoginData: LoginData = {
-	email: '',
-	password: '',
+const defLoginData: SigningData = {
+	semail: '',
+	spass: '',
+	name: '',
 }
 
 // PROPIEDADES
@@ -42,15 +45,16 @@ const SigningForm: React.FC<FormProps> = (props: FormProps) => {
 	const lang = useStrings()
 
 	// REFERENCIAS
-	const loginDataRef: MutableRefObject<LoginData> = useRef({ ...defLoginData })
+	const loginDataRef: MutableRefObject<SigningData> = useRef({ ...defLoginData })
+	const progressRef: RefObject<HTMLDivElement> = useRef(null)
 
 	// ENVIAR FORMULARIO
 	const handleSubmit = (event: MouseEvent | FormEvent, _unlock?: () => any) => {
 		// EVITAR RELOAD
 		event.preventDefault()
 
-		// DESBLOQUEAR BOTÓN
-		console.log(loginDataRef.current)
+		// CREAR USUARIO
+		startSigning(event, loginDataRef, progressRef, true)
 	}
 
 	// GUARDAR DATOS
@@ -59,6 +63,11 @@ const SigningForm: React.FC<FormProps> = (props: FormProps) => {
 
 	return (
 		<div className={Styles.container}>
+			{/* BLOQUEAR PANTALLA CON PROGRESSBAR */}
+			<div className={Styles.lockScreen} ref={progressRef}>
+				<LinearProgress className={Styles.progress} />
+			</div>
+
 			<div className={Styles.content}>
 				{/* TITULO */}
 				<div className={Styles.title}>

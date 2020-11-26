@@ -2,11 +2,32 @@
 	position: relative;
 	width: 50%;
 	height: 100%;
+	padding: 0 30px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 
+	.lockScreen {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		display: none;
+		z-index: 2;
+
+		.progress {
+			background: transparent !important;
+
+			div {
+				background: var(--purple) !important;
+			}
+		}
+	}
+
 	.content {
+		width: 100%;
+		max-width: 350px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -30,13 +51,16 @@
 		}
 
 		.form {
+			width: 100%;
+			max-width: 350px;
 			display: grid;
 			grid-template-columns: auto;
 			grid-template-rows: auto auto auto auto;
 			row-gap: 15px;
 
 			& > div {
-				width: 350px;
+				width: 100%;
+				max-width: 350px;
 			}
 
 			& > label {
@@ -69,6 +93,7 @@
 			button:last-child {
 				span {
 					color: var(--lightblue);
+					font-weight: 500;
 				}
 			}
 		}

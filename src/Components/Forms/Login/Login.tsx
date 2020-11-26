@@ -1,18 +1,28 @@
 // REACT
-import React, { ChangeEvent, FormEvent, MutableRefObject, useState, useRef } from 'react'
+import React, {
+	ChangeEvent,
+	FormEvent,
+	MouseEvent,
+	MutableRefObject,
+	useState,
+	useRef,
+	RefObject,
+} from 'react'
 
 // ESTILOS
 import Styles from './Login.module.scss'
 
 // COMPONENTES
 import SocialLogin from 'Components/Forms/SocialLogin/SocialLogin'
+import resetPass from 'Components/ForgotPass/ForgotPass'
+import { startSigning } from './LoginVerification'
 import Input from 'Components/Inputs/Text'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
 // ICONOS
-import AlternateEmail from '@material-ui/icons/AlternateEmail'
+import Email from '@material-ui/icons/Email'
 import Lock from '@material-ui/icons/Lock'
 
 // ASSETS
@@ -20,17 +30,18 @@ import Logo from 'Assets/brand/logo.png'
 
 // MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
+import LinearProgress from '@material-ui/core/LinearProgress'
 import Checkbox from '@material-ui/core/Checkbox'
 import CTAButton from 'Components/Button/Cta'
 import Button from '@material-ui/core/Button'
 
 // ICONOS
-const inputIcons: JSX.Element[] = [<AlternateEmail />, <Lock />]
+const inputIcons: JSX.Element[] = [<Email />, <Lock />]
 
 // INICIALES
 const defLoginData: LoginData = {
 	email: '',
-	password: '',
+	pass: '',
 }
 
 // PROPIEDADES
@@ -43,10 +54,11 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 	const lang = useStrings()
 
 	// ESTADO
-	const [remember, setRemember] = useState<boolean>(false)
+	const [remember, setRemember] = useState<boolean>(true)
 
 	// REFERENCIAS
 	const loginDataRef: MutableRefObject<LoginData> = useRef({ ...defLoginData })
+	const progressRef: RefObject<HTMLDivElement> = useRef(null)
 
 	// ASIGNAR RECORDAR
 	const handleRememberChange = (event: ChangeEvent) => {
@@ -55,12 +67,12 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 	}
 
 	// ENVIAR FORMULARIO
-	const handleSubmit = (event: MouseEvent | FormEvent, _unlock?: () => any) => {
+	const handleSubmit = (event: FormEvent | MouseEvent) => {
 		// EVITAR RELOAD
 		event.preventDefault()
 
-		// DESBLOQUEAR BOTÓN
-		console.log(loginDataRef.current)
+		// INICIAR SESIÓN
+		startSigning(event, loginDataRef, progressRef)
 	}
 
 	// GUARDAR DATOS
@@ -69,6 +81,11 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 
 	return (
 		<div className={Styles.container}>
+			{/* BLOQUEAR PANTALLA CON PROGRESS BAR */}
+			<div className={Styles.lockScreen} ref={progressRef}>
+				<LinearProgress className={Styles.progress} />
+			</div>
+
 			<div className={Styles.content}>
 				{/* TITULO */}
 				<div className={Styles.title}>
@@ -100,7 +117,7 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 						}
 						label={lang.login.remember}
 					/>
-					<CTAButton text={lang.login.cta} onClick={handleSubmit} />
+					<CTAButton text={lang.login.cta} onClick={handleSubmit} prevent />
 				</form>
 
 				{/* SOCIAL */}
@@ -108,7 +125,7 @@ const LoginForm: React.FC<FormProps> = (props: FormProps) => {
 
 				{/* ACCIONES */}
 				<div className={Styles.actions}>
-					<Button>{lang.login.forgot}</Button>
+					<Button onClick={resetPass}>{lang.login.forgot}</Button>
 					<Button onClick={props.onSigning}>{lang.login.signing}</Button>
 				</div>
 			</div>

@@ -1,5 +1,5 @@
 // REACT
-import React, { ComponentProps, useState } from 'react'
+import React, { ComponentProps, useCallback, useState } from 'react'
 
 // CONTEXTO
 import AuthContext from 'Context/AuthContext'
@@ -8,11 +8,29 @@ import AuthContext from 'Context/AuthContext'
 import { useHistory } from 'react-router-dom'
 import { useAuth } from 'Hooks/Auth'
 
-let tmpPath: string = '/enviar'
+// UTILS
+import { getUser } from 'Utils/User'
+import { getCompany } from 'Utils/Business'
+import ROUTES from 'Env/Routes'
+
+let tmpPath: string = ROUTES.forms
 let count: number = 0
+
+// ESTADO
+interface ProviderState {
+	user: User | null
+	business: Business | null
+}
+
+// INICIAR
+const defState: ProviderState = {
+	user: null,
+	business: null,
+}
+
 const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	// ESTADO
-	const [user, setUser] = useState<firebase.default.User | null>(null)
+	const [userData, setUserData] = useState<ProviderState>({ ...defState })
 
 	// HISTORY
 	const history = useHistory()
@@ -21,20 +39,41 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	count++
 
 	// VALIDAR RUTA
-	// const order = /orden\/.+/.test(path)
-	// const validate = user === null && path !== '/' && !order
+	const form = /form\/.+/.test(path)
+	const validate = userData.user === null && path !== '/' && !form
 
-	// if (validate) history.replace('/')
+	if (validate) history.replace('/')
 
 	// LISTENER
-	useAuth((cUser: firebase.default.User | null) => {
-		// ACTUALIZAR ESTADO Y RUTA
-		setUser(cUser)
-		// if (cUser && !order) history.push(tmpPath)
-		if (cUser && tmpPath === '/') history.push('/enviar')
-	})
+	useAuth(
+		useCallback(
+			(cUser: firebase.default.User | null) => {
+				if (cUser && cUser.email) {
+					// LEER DE FIRESTORE
+					getUser(cUser.email).then((user: User | null) => {
+						// OBTENER EMPRESA
+						if (user)
+							getCompany(user.business).then((business: Business | null) => {
+								// ACTUALIZAR ESTADO
+								setUserData({ user, business })
 
-	return <AuthContext.Provider value={{ user }}>{props.children}</AuthContext.Provider>
+								// VERIFICAR ESTADO DE RUTA
+								if (cUser) {
+									if (user.role) {
+										if (!form && tmpPath !== '/' && tmpPath !== ROUTES.company)
+											history.push(tmpPath)
+										else history.push(ROUTES.forms)
+									} else history.push(ROUTES.company)
+								}
+							})
+					})
+				} else setUserData({ ...defState })
+			},
+			[history, form]
+		)
+	)
+
+	return <AuthContext.Provider value={userData}>{props.children}</AuthContext.Provider>
 }
 
 export default AuthProvider

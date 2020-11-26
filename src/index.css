@@ -33,6 +33,8 @@
 
 body {
 	--radius: 13px;
+	--transition: cubic-bezier(0.67, -0.48, 0.27, 0.92);
+	--margin: 30px;
 	font-size: 15px;
 	overflow-x: hidden;
 }

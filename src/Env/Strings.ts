@@ -3,6 +3,63 @@ export interface Strings {
 }
 
 export interface Es {
+    components: Components;
+    newForm:    NewForm;
+    signing:    Signing;
+    business:   Business;
+    login:      Login;
+    forms:      Forms;
+    summary:    Summary;
+}
+
+export interface Business {
+    wait:     Wait;
+    errors:   string;
+    steps:    string[];
+    next:     string;
+    yetBrand: YetBrand;
+    newBrand: NewBrand;
+}
+
+export interface NewBrand {
+    altBtn:   string;
+    title:    string;
+    info:     string;
+    inputs:   Category[];
+    category: Category;
+}
+
+export interface Category {
+    label:         string;
+    name:          string;
+    type:          string;
+    data?:         string[];
+    field:         string;
+    autocomplete?: string;
+}
+
+export interface Wait {
+    title: string;
+    body:  string;
+}
+
+export interface YetBrand {
+    onSend:   Wait;
+    emailMsg: string[];
+    altBtn:   string;
+    title:    string;
+    info:     string;
+    inputs:   Category[];
+    category: Category;
+}
+
+export interface Components {
+    stepper: Stepper;
+}
+
+export interface Stepper {
+    next: string;
+    back: string;
     signing: Signing;
     login:   Login;
     forms:   Forms;
@@ -35,15 +92,14 @@ export interface Login {
     signing:    string;
     remember:   string;
     cta:        string;
-    formInputs: FormInput[];
+    formInputs: Category[];
 }
 
-export interface FormInput {
-    label:        string;
-    name:         string;
-    type:         string;
-    field:        string;
-    autocomplete: string;
+export interface NewForm {
+    cloud:      string;
+    title:      string;
+    topbarBtns: string[];
+    publish:    string;
 }
 
 export interface Signing {

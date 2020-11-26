@@ -2,8 +2,8 @@
 import { useEffect } from 'react'
 
 // TOOLS
-import { isDark } from 'Env/Globals'
 import { toggleDarkMode } from 'Utils/Tools'
+import { isDark } from 'Env/Globals'
 
 // DARK MODE
 export const useDarkmode = (setState: (darkMode: boolean) => any) =>
@@ -20,3 +20,10 @@ export const useDarkmode = (setState: (darkMode: boolean) => any) =>
 		// ACTUALIZAR ESTADO
 		setState(currentDark)
 	}, [setState])
+
+// HOOK DE ACTUALIZACIONES
+export const useUpdate = () => {
+	useEffect(() => {
+		import('Utils/Tools').then(({ updateApp }) => updateApp())
+	}, [])
+}

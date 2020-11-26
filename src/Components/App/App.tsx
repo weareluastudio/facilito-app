@@ -11,20 +11,23 @@ import Strings from 'Lang/Strings.json'
 import MainContext from 'Context/MainContext'
 
 // PAGINAS
+import Company from 'Pages/Company/Company'
+import NewForm from 'Pages/NewForm/NewForm'
 import Index from 'Pages/Index/Index'
-import Forms from './../../Pages/Forms/Forms';
+import Forms from 'Pages/Forms/Forms'
 
 // INTERFACE
 import { Es } from 'Env/Strings'
 
 // HOOKS
-import { useDarkmode } from 'Hooks/Fx'
+import { useDarkmode, useUpdate } from 'Hooks/Fx'
 
 // PROVIDERS
 import { ThemeProvider } from '@material-ui/core'
 import withAlerts from '@weareluastudio/lualert'
 import AuthProvider from 'Providers/Auth'
 import { theme } from 'Providers/Theme'
+import ROUTES from 'Env/Routes'
 
 // ESTADO
 interface AppState {
@@ -46,6 +49,7 @@ const App: React.FC = () => {
 
 	// HOOKS
 	useDarkmode(setDarkmode)
+	useUpdate()
 
 	return (
 		<MainContext.Provider value={{ ...DefState, darkMode }}>
@@ -54,8 +58,9 @@ const App: React.FC = () => {
 					<AuthProvider>
 						<Switch>
 							<Route exact path='/' component={Index} />
-							<Route exact path='/forms' component={Forms} />
-							<Route exact path='/forms/answers' component={Forms} />
+							<Route exact path={ROUTES.company} component={Company} />
+							<Route exact path={ROUTES.newForm} component={NewForm} />
+							<Route exact path={ROUTES.forms} component={Forms} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>
@@ -68,4 +73,5 @@ export default withAlerts(App, {
 	confirmText: 'Aceptar',
 	cancelText: 'Cancelar',
 	confirmColor: '#511F73',
+	blurred: true,
 })

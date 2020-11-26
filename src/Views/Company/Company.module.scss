@@ -1,0 +1,147 @@
+.container {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	background: transparent linear-gradient(42deg, var(--blue) 0%, var(--purple) 100%) 0% 0% no-repeat
+		padding-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: var(--margin);
+
+	.stepper {
+		position: relative;
+		width: 100%;
+		max-width: 1250px;
+		background-color: transparent;
+		margin-bottom: var(--margin);
+	}
+
+	.altBtn {
+		background-color: var(--blue) !important;
+		border-radius: 5px;
+		align-self: flex-end;
+		margin-top: -20px;
+
+		span {
+			color: #fff;
+			text-transform: none;
+			font-size: 1.1em;
+		}
+	}
+
+	.content {
+		position: relative;
+		background-color: #fff;
+		border-radius: 20px;
+		overflow: hidden;
+		box-shadow: 4px 4px 20px #0000001a;
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		width: 100%;
+		max-width: 900px;
+		min-height: 455px;
+		transition: transform 0.5s ease;
+		transition-timing-function: var(--transition);
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			border-radius: 5px;
+			left: calc(50% - 1px);
+			height: 85%;
+			width: 2px;
+			background: #ddd;
+		}
+
+		.newBrand {
+			padding: 50px;
+			color: #333;
+			width: 50%;
+			transition: opacity 0.3s ease;
+
+			h2,
+			p {
+				display: block;
+			}
+
+			p {
+				margin: 10px 0;
+			}
+
+			.emailMsg {
+				margin-top: 0px;
+			}
+
+			form {
+				display: grid;
+				grid-template-columns: auto;
+				grid-template-rows: repeat(4, auto);
+				row-gap: 15px;
+			}
+		}
+	}
+
+	.continue {
+		margin-top: 20px;
+		border: 2px solid var(--lightblue);
+		cursor: pointer;
+		width: 150px;
+		align-self: center;
+		transform: translateX(376px);
+		border-radius: 10px;
+		background-color: var(--lightblue) !important;
+
+		svg {
+			margin-left: 5px;
+			margin-right: -5px;
+		}
+
+		span {
+			font-size: 1.2em;
+			color: #fff;
+			text-transform: none;
+		}
+	}
+
+	.continue:disabled {
+		border-color: #fff;
+		opacity: 0.3;
+		background: transparent !important;
+
+		span {
+			color: #fff;
+		}
+	}
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		overflow: hidden;
+		align-items: flex-start;
+
+		.content {
+			width: 200%;
+			min-height: 415px;
+
+			.newBrand {
+				padding: var(--margin);
+				padding-bottom: calc(var(--margin) + 10px);
+				width: 100%;
+
+				h1 {
+					font-size: 1.8em;
+				}
+			}
+		}
+
+		.continue {
+			transform: none;
+			align-self: flex-end;
+		}
+	}
+}

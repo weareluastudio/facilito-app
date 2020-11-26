@@ -1,8 +1,157 @@
 {
 	"es": {
+		"components": {
+			"stepper": {
+				"next": "Siguiente",
+				"back": "Atrás"
+			}
+		},
+		"newForm": {
+			"cloud": "Se han guardado tus cambios correctamente",
+			"title": "Titulo del formulario",
+			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
+			"publish": "Publicar"
+		},
 		"signing": {
 			"nameInput": "Nombre de usuario",
 			"create": "Crea una cuenta"
+		},
+		"business": {
+			"wait": {
+				"title": "Espera...",
+				"body": "Se esta esta registrando tu empresa, esto no suele tardar demasiado."
+			},
+			"errors": "Ocurrió un error",
+			"steps": ["Usuario", "Empresa", "My Forms"],
+			"next": "Continuar",
+			"yetBrand": {
+				"onSend": {
+					"title": "Solicitud enviada",
+					"body": "Ya se envió tu solicitud a la empresa, de momento no podrás acceder hasta que se conceda tu acceso por el administrador."
+				},
+				"emailMsg": [
+					"Ahora presiona el botón de ",
+					" y enviaremos un correo a ",
+					"con tus datos, cuando acepten tu solicitud podrás continuar."
+				],
+				"altBtn": "Pertenezco a una empresa",
+				"title": "Busca tu empresa",
+				"info": "Si ya perteneces a una empresa registrada en Facilito, puedes buscarla y solicitar tu admisión al administrador.",
+				"inputs": [
+					{
+						"label": "Nombre de la empresa",
+						"name": "business",
+						"type": "search",
+						"field": "business"
+					}
+				],
+				"category": {
+					"label": "",
+					"name": "",
+					"type": "",
+					"data": [""],
+					"field": ""
+				}
+			},
+			"newBrand": {
+				"altBtn": "Registrar nueva empresa",
+				"title": "Registra tu empresa",
+				"info": "Si eres nuevo en Facilito crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información: ",
+				"inputs": [
+					{
+						"label": "Nombre de tu empresa",
+						"name": "name",
+						"type": "text",
+						"field": "name"
+					},
+					{
+						"label": "Nombre de usuario",
+						"name": "url",
+						"type": "text",
+						"field": "url"
+					},
+					{
+						"label": "Numero de teléfono",
+						"name": "phone",
+						"type": "number",
+						"field": "phone"
+					}
+				],
+				"category": {
+					"label": "Categoría",
+					"name": "category",
+					"type": "text",
+					"data": [
+						"Seleccionar categoría",
+						"Alimentos y Bebidas",
+						"Animales y Mascotas",
+						"Arte",
+						"Aseguradoras",
+						"Automotor",
+						"Bar",
+						"Bebés y Maternidad",
+						"Belleza y Cuidado Personal",
+						"Cafetería",
+						"Carnicería y Pescadería",
+						"Carpintería",
+						"Celulares y Telefonía",
+						"Cerrajería y Ferretería",
+						"Cine",
+						"Coaching",
+						"Computación e Informática",
+						"Concesionario",
+						"Delivery",
+						"Dentista",
+						"Deportes y Fitness",
+						"Diseño gráfico",
+						"Educación",
+						"Electrodomésticos",
+						"Electrónica, Audio y Video",
+						"Entretenimiento",
+						"Eventos",
+						"Farmacia",
+						"Finanzas",
+						"Flete y Mudanzas",
+						"Fotografía y Video",
+						"Gimnasio",
+						"Herramientas y Construcción",
+						"Hogar y Muebles",
+						"Hospedajes",
+						"Hostelería",
+						"Imprenta",
+						"Inmobiliaria",
+						"Juegos y Juguetes",
+						"Kiosco",
+						"Lavandería",
+						"Libros, Revistas y Comics",
+						"Marca personal",
+						"Médico",
+						"Música",
+						"Óptica",
+						"Otros",
+						"Panadería y Repostería",
+						"Películas",
+						"Redes sociales",
+						"Relojes y Joyas",
+						"Restaurante",
+						"Ropa Interior y Accesorios",
+						"Ropa de mujer, hombre y niño",
+						"Salud y Equipamiento Médico",
+						"Servicio de mensajería",
+						"Servicio Técnico",
+						"Servicios Profesionales",
+						"Supermercado",
+						"Taxi",
+						"Tecnología",
+						"Tienda Online",
+						"Transporte",
+						"Vestuario y Calzado",
+						"Veterinaria",
+						"Viajes y Turismo"
+					],
+					"field": "category"
+				}
+			}
 		},
 		"login": {
 			"facebook": "Iniciar con Facebook",
@@ -18,13 +167,13 @@
 					"name": "email",
 					"type": "email",
 					"field": "email",
-					"autocomplete": "username"
+					"autocomplete": "email"
 				},
 				{
 					"label": "Contraseña",
 					"name": "password",
 					"type": "password",
-					"field": "password",
+					"field": "pass",
 					"autocomplete": "new-password"
 				}
 			]

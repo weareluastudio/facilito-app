@@ -17,8 +17,14 @@ export const useDarkValue = () => {
 	return darkMode
 }
 
-// AUTh
-export const useAuth = () => {
+// AUTH
+export const useUser = () => {
 	const { user } = useContext(AuthContext)
 	return user
+}
+
+// EMPRESA
+export const useCompany = () => {
+	const { business } = useContext(AuthContext)
+	return business
 }

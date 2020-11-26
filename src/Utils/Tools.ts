@@ -18,3 +18,64 @@ export const toggleDarkMode = () => {
 	// RECORRER CAMBIOS
 	colors.forEach((color: IColor) => changeColor(color, darkValue))
 }
+
+// ALERTA DE ACTUALIZACIONES
+export const updateApp = () => {
+	import('react').then(({ createElement }) => {
+		import('Assets/general/update.svg').then((UpdateSVG) => {
+			// IMAGEN
+			const image = createElement('img', {
+				alt: 'Update',
+				src: UpdateSVG.default,
+				style: {
+					width: '100%',
+					marginTop: '20px',
+				},
+			})
+
+			// ACTUALIZAR APP
+			try {
+				window.navigator.serviceWorker
+					.getRegistration()
+					.then((reg: ServiceWorkerRegistration | undefined) => {
+						reg?.addEventListener('updatefound', () => {
+							const worker = reg.installing
+							worker?.addEventListener('statechange', () => {
+								if (worker.state === 'installed') {
+									window.Alert({
+										type: 'confirm',
+										fixed: true,
+										body: 'Hay una nueva actualización disponible, ¿deseas actualizar?',
+										title: 'Actualización',
+										confirmText: 'Recargar',
+										customElements: image,
+										onConfirm: () => window.location.reload(),
+									})
+									worker.postMessage({ type: 'SKIP_WAITING' })
+								}
+							})
+						})
+					})
+			} catch (error) {
+				console.log(error)
+			}
+		})
+	})
+}
+
+// ALERTA DE ERROR
+export const onError = (body: string) =>
+	window.Alert({
+		type: 'error',
+		title: 'Ocurrió un error',
+		body,
+	})
+
+// STRINGS
+// eslint-disable-next-line no-extend-native
+String.prototype.reset = function () {
+	return this.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.trim()
+}
