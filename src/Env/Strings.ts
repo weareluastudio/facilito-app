@@ -54,7 +54,12 @@ export interface YetBrand {
 }
 
 export interface Components {
-    stepper: Stepper;
+    stepper:   Stepper;
+    formInput: FormInput;
+}
+
+export interface FormInput {
+    required: string;
 }
 
 export interface Stepper {
@@ -81,10 +86,12 @@ export interface Login {
 }
 
 export interface NewForm {
-    cloud:      string;
-    title:      string;
-    topbarBtns: string[];
-    publish:    string;
+    cloud:       string;
+    title:       string;
+    topbarBtns:  string[];
+    publish:     string;
+    dnd:         string;
+    description: string;
 }
 
 export interface Signing {

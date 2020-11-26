@@ -1,0 +1,104 @@
+// REACT
+import React from 'react'
+
+// ESTILOS
+import Styles from './ComponentList.module.scss'
+
+// MATERIAL
+import IconButton from '@material-ui/core/IconButton'
+
+// ICONOS
+import ArrowDropDownCircle from '@material-ui/icons/ArrowDropDownCircle'
+import RadioButtonChecked from '@material-ui/icons/RadioButtonChecked'
+import AddCircleOutline from '@material-ui/icons/AddCircleOutline'
+import SlideshowRounded from '@material-ui/icons/SlideshowRounded'
+import ImageOutlined from '@material-ui/icons/ImageOutlined'
+import TextFields from '@material-ui/icons/TextFields'
+import ShortText from '@material-ui/icons/ShortText'
+import CheckBox from '@material-ui/icons/CheckBox'
+import Subject from '@material-ui/icons/Subject'
+
+// DND
+import { Droppable, Draggable, DroppableProvided } from 'react-beautiful-dnd'
+
+// HOOKS
+import { useStrings } from 'Hooks/Context'
+
+// LISTA DE COMPONENTES
+const componentsItems: FormComponentItemProps[] = [
+	{
+		icon: <ShortText />,
+		text: 'Respuesta corta',
+	},
+	{
+		icon: <Subject />,
+		text: 'Párrafo',
+	},
+	{
+		icon: <RadioButtonChecked />,
+		text: 'Varias opciones',
+	},
+	{
+		icon: <CheckBox />,
+		text: 'Casillas',
+	},
+	{
+		icon: <ArrowDropDownCircle />,
+		text: 'Desplegable',
+	},
+]
+
+// COMPONENTES ÚNICOS
+const selfComponentsIcons: JSX.Element[] = [
+	<AddCircleOutline />,
+	<TextFields />,
+	<ImageOutlined />,
+	<SlideshowRounded />,
+]
+
+const ComponentList = () => {
+	// STRINGS
+	const lang = useStrings()
+
+	// RESTO DE COMPONENTES
+	const selfComponents: JSX.Element[] = selfComponentsIcons.map(
+		(icon: JSX.Element, key: number) => <IconButton key={key}>{icon}</IconButton>
+	)
+
+	return (
+		<div className={Styles.container}>
+			<h2>{lang.newForm.dnd}</h2>
+			<div className={Styles.sidebar}>
+				<ul className={Styles.selfComps}>{selfComponents}</ul>
+				<Droppable droppableId='components' isDropDisabled>
+					{(provided: DroppableProvided) => (
+						<ul
+							className={Styles.componentList}
+							{...provided.droppableProps}
+							ref={provided.innerRef}>
+							{componentsItems.map((item: FormComponentItemProps, key: number) => (
+								<Draggable index={key} key={`cItem_${key}`} draggableId={`cItem_${key}`}>
+									{(provided) => (
+										<>
+											<div
+												className={Styles.item}
+												{...provided.draggableProps}
+												{...provided.dragHandleProps}
+												ref={provided.innerRef}>
+												{item.icon}
+												<p>{item.text}</p>
+											</div>
+										</>
+									)}
+								</Draggable>
+							))}
+							{provided.placeholder}
+						</ul>
+					)}
+				</Droppable>
+			</div>
+		</div>
+	)
+}
+
+export default ComponentList

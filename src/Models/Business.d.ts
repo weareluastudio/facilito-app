@@ -8,4 +8,5 @@ interface Business {
 	// DATOS AGREGADOS
 	description?: string
 	users?: string[] // lista de emails de usuarios
+	picture?: string
 }

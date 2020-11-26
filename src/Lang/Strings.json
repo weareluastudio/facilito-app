@@ -4,13 +4,18 @@
 			"stepper": {
 				"next": "Siguiente",
 				"back": "Atrás"
+			},
+			"formInput": {
+				"required": "Obligatorio"
 			}
 		},
 		"newForm": {
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
-			"publish": "Publicar"
+			"publish": "Publicar",
+			"dnd": "Arrastra y suelta bloques a tu formulario",
+			"description": "Descripción del formulario"
 		},
 		"signing": {
 			"nameInput": "Nombre de usuario",

@@ -43,3 +43,52 @@ export const isDark: boolean =
 
 // EXPORTACIONES
 export { colors }
+
+// LISTA DE COMPONENTES ORDENADAS
+const defFormComponent: BlockComponent | MediaComponent = {
+	id: 0,
+	name: 'short',
+	background: '#ffff',
+	color: '#333',
+	required: false,
+	text: '',
+	label: 'Describe tu pregunta aquí',
+	helper: 'Agrega un texto de ayuda',
+}
+export const formComponentsList: (BlockComponent | MediaComponent)[] = [
+	// RESPUESTA CORTA
+	{
+		...defFormComponent,
+		name: 'short',
+	},
+
+	// PÁRRAFO
+	{
+		...defFormComponent,
+		name: 'long',
+	},
+
+	// VARIAS OPCIONES
+	{
+		...defFormComponent,
+		name: 'options',
+	},
+
+	// CASILLAS
+	{
+		...defFormComponent,
+		name: 'checkbox',
+	},
+
+	// DESPLEGABLE
+	{
+		...defFormComponent,
+		name: 'select',
+	},
+
+	// FECHA Y HORA
+	{
+		...defFormComponent,
+		name: 'date',
+	},
+]

@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { ChangeEvent } from 'react'
 
 // ASSETS
 import Icon from 'Assets/brand/icon-alt.png'
@@ -19,20 +19,39 @@ import Button from '@material-ui/core/Button'
 import Styles from './FormTopbar.module.scss'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useStrings, useUser } from 'Hooks/Context'
 
 // ICONOS
 const icons = [<Palette />, <Visibility />, <Send />]
 
-const FormTopbar = () => {
-	// STRINGS
+// PROPIEDADES
+interface FormTopbarProps {
+	onTitle: (title: string) => any
+}
+
+const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
+	// STRINGS Y USER
 	const lang = useStrings()
+	const user = useUser()
+
+	// ENVIAR INPUT
+	const sendTitle = (ev: ChangeEvent) => {
+		const inp = ev.target as HTMLInputElement
+		const val: string = inp.value
+		props.onTitle(val)
+	}
 
 	return (
 		<div className={Styles.container}>
 			<div className={Styles.title}>
 				<img src={Icon} alt='Logo' />
-				<input type='text' id='title' placeholder={lang.newForm.title} autoComplete='off' />
+				<input
+					onChange={sendTitle}
+					type='text'
+					id='title'
+					placeholder={lang.newForm.title}
+					autoComplete='off'
+				/>
 				<div className={Styles.save}>
 					<CloudOutlined />
 					<p>{lang.newForm.cloud}</p>
@@ -51,6 +70,7 @@ const FormTopbar = () => {
 				<IconButton>
 					<MoreVert />
 				</IconButton>
+				{user?.picture && <img src={user.picture} alt='User Pic' />}
 			</div>
 		</div>
 	)
