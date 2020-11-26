@@ -6,6 +6,12 @@
 				"back": "Atrás"
 			}
 		},
+		"newForm": {
+			"cloud": "Se han guardado tus cambios correctamente",
+			"title": "Titulo del formulario",
+			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
+			"publish": "Publicar"
+		},
 		"signing": {
 			"nameInput": "Nombre de usuario",
 			"create": "Crea una cuenta"
@@ -154,7 +160,7 @@
 			"forgot": "¿Olvidaste tu contraseña?",
 			"signing": "Registrarme",
 			"remember": "Recuérdame",
-			"cta": "Iniciar sesión",
+			"cta": "Iniciar sesión ",
 			"formInputs": [
 				{
 					"label": "Correo electrónico",
@@ -171,6 +177,16 @@
 					"autocomplete": "new-password"
 				}
 			]
+		},
+		"forms": {
+			"forms": "Formularios",
+			"forms-desc": "formulario(s) en",
+			"filter": "Filtrar por fechas de creacion",
+			"create-form": "Crear un formulario"
+		},
+		"summary": {
+			"title": "Resumen de respuestas",
+			"desc": "Periodo"
 		}
 	}
 }

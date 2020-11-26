@@ -4,9 +4,12 @@ export interface Strings {
 
 export interface Es {
     components: Components;
+    newForm:    NewForm;
     signing:    Signing;
     business:   Business;
     login:      Login;
+    forms:      Forms;
+    summary:    Summary;
 }
 
 export interface Business {
@@ -59,6 +62,13 @@ export interface Stepper {
     back: string;
 }
 
+export interface Forms {
+    forms:         string;
+    "forms-desc":  string;
+    filter:        string;
+    "create-form": string;
+}
+
 export interface Login {
     facebook:   string;
     google:     string;
@@ -70,7 +80,19 @@ export interface Login {
     formInputs: Category[];
 }
 
+export interface NewForm {
+    cloud:      string;
+    title:      string;
+    topbarBtns: string[];
+    publish:    string;
+}
+
 export interface Signing {
     nameInput: string;
     create:    string;
+}
+
+export interface Summary {
+    title: string;
+    desc:  string;
 }

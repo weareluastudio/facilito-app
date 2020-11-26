@@ -14,6 +14,7 @@ import MainContext from 'Context/MainContext'
 import Company from 'Pages/Company/Company'
 import NewForm from 'Pages/NewForm/NewForm'
 import Index from 'Pages/Index/Index'
+import Forms from 'Pages/Forms/Forms'
 
 // INTERFACE
 import { Es } from 'Env/Strings'
@@ -59,6 +60,7 @@ const App: React.FC = () => {
 							<Route exact path='/' component={Index} />
 							<Route exact path={ROUTES.company} component={Company} />
 							<Route exact path={ROUTES.newForm} component={NewForm} />
+							<Route exact path={ROUTES.forms} component={Forms} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>
