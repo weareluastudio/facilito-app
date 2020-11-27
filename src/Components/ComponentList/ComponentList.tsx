@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { CSSProperties } from 'react'
 
 // ESTILOS
 import Styles from './ComponentList.module.scss'
@@ -20,6 +20,8 @@ import Subject from '@material-ui/icons/Subject'
 
 // DND
 import { Droppable, Draggable, DroppableProvided } from 'react-beautiful-dnd'
+// @ts-ignore
+import NaturalDragAnimation from 'natural-drag-animation-rbdnd'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
@@ -78,17 +80,22 @@ const ComponentList = () => {
 							ref={provided.innerRef}>
 							{componentsItems.map((item: FormComponentItemProps, key: number) => (
 								<Draggable index={key} key={`cItem_${key}`} draggableId={`cItem_${key}`}>
-									{(provided) => (
-										<div
-											className={Styles.itemDrag}
-											{...provided.draggableProps}
-											{...provided.dragHandleProps}
-											ref={provided.innerRef}>
-											<div className={Styles.item}>
-												{item.icon}
-												<p>{item.text}</p>
-											</div>
-										</div>
+									{(provided, snapshot) => (
+										<NaturalDragAnimation style={provided.draggableProps.style} snapshot={snapshot}>
+											{(style: CSSProperties) => (
+												<div
+													ref={provided.innerRef}
+													{...provided.draggableProps}
+													{...provided.dragHandleProps}
+													className={Styles.itemDrag}
+													style={style}>
+													<div className={Styles.item}>
+														{item.icon}
+														<p>{item.text}</p>
+													</div>
+												</div>
+											)}
+										</NaturalDragAnimation>
 									)}
 								</Draggable>
 							))}

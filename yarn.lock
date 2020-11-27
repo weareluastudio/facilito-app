@@ -8514,6 +8514,13 @@ natural-compare@^1.4.0:
   resolved "https://registry.yarnpkg.com/natural-compare/-/natural-compare-1.4.0.tgz#4abebfeed7541f2c27acfb29bdbbd15c8d5ba4f7"
   integrity sha1-Sr6/7tdUHywnrPspvbvRXI1bpPc=
 
+natural-drag-animation-rbdnd@^2.0.2:
+  version "2.0.2"
+  resolved "https://registry.yarnpkg.com/natural-drag-animation-rbdnd/-/natural-drag-animation-rbdnd-2.0.2.tgz#8961e3d47cb6430eca404c0c8846db792e1a1297"
+  integrity sha512-OJfIjoX3SCXnpTgXSqVNpRzm66w5LPg2TanK6qk54L06GRV20xpImzpSNmdNvcltcQCzp1C/IQ96F3gn4MxQaQ==
+  dependencies:
+    prop-types "^15.7.2"
+
 negotiator@0.6.2:
   version "0.6.2"
   resolved "https://registry.yarnpkg.com/negotiator/-/negotiator-0.6.2.tgz#feacf7ccf525a77ae9634436a64883ffeca346fb"

@@ -60,6 +60,20 @@ const NewFormView = () => {
 		setComponents(listCopy)
 	}
 
+	// COPIAR COMPONENTE
+	const copyComponent = (index: number) => {
+		// COPIA
+		const listCopy = [...components]
+
+		// SPLICE
+		const reorderedItem = { ...listCopy[index] }
+		reorderedItem.id = Math.round(Math.random() * 100000)
+		listCopy.splice(index + 1, 0, reorderedItem)
+
+		// ACTUALIZAR
+		setComponents(listCopy)
+	}
+
 	return (
 		<div className={Styles.container}>
 			<FormTopbar onTitle={setTitle} />
@@ -71,7 +85,11 @@ const NewFormView = () => {
 					<div className={Styles.viewer}>
 						<div className={Styles.viewContent}>
 							<FormHeader formTitle={title} />
-							<ComponentsViewer components={components} onDelete={deleteComponent} />
+							<ComponentsViewer
+								components={components}
+								onDelete={deleteComponent}
+								onCopy={copyComponent}
+							/>
 						</div>
 					</div>
 				</div>

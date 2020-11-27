@@ -1,11 +1,13 @@
 // REACT
-import React from 'react'
+import React, { CSSProperties } from 'react'
 
 // ESTILOS
 import Styles from './ComponentsViewer.module.scss'
 
 // DND
 import { Droppable, Draggable, DroppableProvided } from 'react-beautiful-dnd'
+// @ts-ignore
+import NaturalDragAnimation from 'natural-drag-animation-rbdnd'
 
 // COMPONENTES
 import FormComponent from 'FormComponents/FormComponent'
@@ -14,11 +16,13 @@ import FormComponent from 'FormComponents/FormComponent'
 interface ComponentsViewerProps {
 	components: (BlockComponent | MediaComponent)[]
 	onDelete: (index: number) => any
+	onCopy: (index: number) => any
 }
 
 const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsViewerProps) => {
-	// BORRAR
+	// BORRAR Y COPIAR
 	const deleteComponent = (index: number) => () => props.onDelete(index)
+	const copyComponent = (index: number) => () => props.onCopy(index)
 
 	return (
 		<div className={Styles.container}>
@@ -31,17 +35,24 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 									index={key}
 									draggableId={`component_${componentProps.id}`}
 									key={`component_${componentProps.id}`}>
-									{(provided) => (
-										<div
-											{...provided.draggableProps}
-											{...provided.dragHandleProps}
-											ref={provided.innerRef}>
-											<FormComponent
-												{...componentProps}
-												id={componentProps.id}
-												onDelete={deleteComponent(key)}
-											/>
-										</div>
+									{(provided, snapshot) => (
+										<NaturalDragAnimation style={provided.draggableProps.style} snapshot={snapshot}>
+											{(style: CSSProperties) => (
+												<div
+													ref={provided.innerRef}
+													{...provided.draggableProps}
+													{...provided.dragHandleProps}
+													className={Styles.itemDrag}
+													style={style}>
+													<FormComponent
+														{...componentProps}
+														id={componentProps.id}
+														onCopy={copyComponent(key)}
+														onDelete={deleteComponent(key)}
+													/>
+												</div>
+											)}
+										</NaturalDragAnimation>
 									)}
 								</Draggable>
 							)

@@ -73,3 +73,25 @@
 		}
 	}
 }
+
+@keyframes copyFrames {
+	0% {
+		opacity: 1;
+	}
+	25% {
+		opacity: 0.5;
+	}
+	50% {
+		opacity: 1;
+	}
+	75% {
+		opacity: 0.5;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+.copyAnim {
+	animation: copyFrames 0.5s ease 1;
+}

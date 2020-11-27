@@ -1,29 +1,112 @@
 // REACT
-import React from 'react'
+import React, { RefObject, MutableRefObject, TransitionEvent, useRef, AnimationEvent } from 'react'
 
-// COMPONENTES
-import ShortAnswer from 'FormComponents/ShortAnswer'
-import LongAnswer from 'FormComponents/LongAnswer'
+// ESTILOS
+import Styles from './FormComponent.module.scss'
+
+// ICONOS
+import DeleteOutlineRounded from '@material-ui/icons/DeleteOutlineRounded'
+import FilterNoneRounded from '@material-ui/icons/FilterNoneRounded'
+import DragIndicator from '@material-ui/icons/DragIndicator'
+
+// MATERIAL
+import FormControlLabel from '@material-ui/core/FormControlLabel'
+import IconButton from '@material-ui/core/IconButton'
+import Switch from '@material-ui/core/Switch'
+
+// CONTEXTO
+import { useStrings } from 'Hooks/Context'
+
+// COMPONENTS
+import ShortAnswer from './ShortAnswer'
+import LongAnswer from './LongAnswer'
 
 interface FormContainerProps extends BlockComponent {
 	onDelete: () => any
+	onCopy: () => any
 }
 
 interface FormContainerMediaProps extends MediaComponent {
 	onDelete: () => any
+	onCopy: () => any
 }
 
 const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 	props: FormContainerProps | FormContainerMediaProps
 ) => {
-	switch (props.name) {
-		case 'short':
-			return <ShortAnswer {...props} />
-		case 'long':
-			return <LongAnswer {...props} />
-		default:
-			return <ShortAnswer {...props} />
+	// STRINGS
+	const lang = useStrings()
+
+	// REFERENCIAS
+	const inputRef: RefObject<HTMLInputElement> = useRef(null)
+	const enableUnMount: MutableRefObject<boolean> = useRef(false)
+	const enableCopy: MutableRefObject<boolean> = useRef(false)
+
+	// ANIMAR COMPONENTE
+	const animateDelete = () => {
+		if (inputRef.current) {
+			// ANIMAR
+			inputRef.current.style.transform = 'translateX(-50px)'
+			inputRef.current.style.opacity = '0'
+			enableUnMount.current = true
+		}
 	}
+	const animateCopy = () => {
+		// ANIMAR
+		if (inputRef.current) {
+			inputRef.current.className = Styles.container + ' ' + Styles.copyAnim
+			enableCopy.current = true
+		}
+	}
+
+	// BORRAR
+	const deleteComponent = (ev: TransitionEvent) => {
+		ev.persist()
+		if (enableUnMount.current) props.onDelete()
+	}
+
+	// COPY
+	const copyComponent = (ev: AnimationEvent) => {
+		ev.persist()
+		if (inputRef.current && enableCopy.current) {
+			enableCopy.current = false
+			inputRef.current.classList.remove(Styles.copyAnim)
+			props.onCopy()
+		}
+	}
+
+	return (
+		<div
+			className={Styles.container}
+			ref={inputRef}
+			onTransitionEnd={deleteComponent}
+			onAnimationEnd={copyComponent}>
+			<div className={Styles.content}>
+				<DragIndicator />
+				{props.name === 'short' ? (
+					<ShortAnswer {...props} />
+				) : props.name === 'long' ? (
+					<LongAnswer {...props} />
+				) : (
+					<ShortAnswer {...props} />
+				)}
+				<div className={Styles.actions}>
+					<IconButton onClick={animateCopy}>
+						<FilterNoneRounded />
+					</IconButton>
+					<IconButton onClick={animateDelete}>
+						<DeleteOutlineRounded />
+					</IconButton>
+					<FormControlLabel
+						value='start'
+						control={<Switch color='primary' />}
+						label={lang.components.formInput.required}
+						labelPlacement='start'
+					/>
+				</div>
+			</div>
+		</div>
+	)
 }
 
 export default FormComponent
