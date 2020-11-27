@@ -1,0 +1,38 @@
+@mixin flexPosition($dir, $pos, $alg) {
+	display: flex;
+	flex-direction: $dir;
+	justify-content: $pos;
+	align-items: $alg;
+}
+
+.container {
+    @include flexPosition(column, flex-start , flex-start );
+    
+    p {
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    input {
+        width: 100%;
+        border: 2px solid #346898;
+        padding: 10px 12px;
+        border-radius: 10px;
+    }
+
+    select {
+        width: 100%;
+        border: 2px solid #346898;
+        padding: 10px 12px;
+        border-radius: 10px;
+    }
+
+    textarea {
+        min-width: 100%;
+        max-width: 100%;
+        border: 2px solid #346898;
+        padding: 10px 12px;
+        border-radius: 10px;
+        width: 71px;
+    }
+}

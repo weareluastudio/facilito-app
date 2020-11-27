@@ -4,6 +4,7 @@ interface RoutesProps {
 	company: string
 	answers: string
 	visitor: string
+	edit: string
 }
 
 const ROUTES: RoutesProps = {
@@ -12,6 +13,7 @@ const ROUTES: RoutesProps = {
 	forms: '/formularios',
 	answers: '/f/respuestas',
 	visitor: '/f/visitante',
+	edit: '/f/editar'
 }
 
 export default ROUTES

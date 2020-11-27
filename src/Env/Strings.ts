@@ -12,6 +12,7 @@ export interface Es {
     summary:    Summary;
     answers:    Answers;
     visitor:    Visitor;
+    form_edit:  FormEdit;
 }
 
 export interface Answers {
@@ -70,6 +71,19 @@ export interface Components {
 export interface Stepper {
     next: string;
     back: string;
+}
+
+export interface FormEdit {
+    view_visitor:      string;
+    change_perfil:     string;
+    select_tema:       string;
+    edit_info:         string;
+    name_business:     string;
+    descript_business: string;
+    cat_business:      string;
+    url_business1:     string;
+    url_business2:     string;
+    saving_business:   string;
 }
 
 export interface Forms {

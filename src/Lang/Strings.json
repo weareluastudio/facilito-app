@@ -199,6 +199,18 @@
 		},
 		"visitor": {
 			"edit": "Editar perfil"
+		},
+		"form_edit": {
+			"view_visitor": "Ver como visitante",
+			"change_perfil": "Cambiar foto de perfil",
+			"select_tema": "Seleccionar tema",
+			"edit_info": "Editar informacion",
+			"name_business": "Nombre del negocio o marca",
+			"descript_business": "Descripción de la empresa (100 caracteres max.)",
+			"cat_business": "Categoría del negocio (*)",
+			"url_business1": "URL personalizada",
+			"url_business2": "no se permiten espacios vacíos",
+			"saving_business": "Aplicar y guardar cambios"
 		}
 	}
 }

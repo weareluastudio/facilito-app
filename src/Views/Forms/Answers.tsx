@@ -85,15 +85,17 @@ const Answers = () => {
 						{lang.answers.list} ({dataTmp.answers.length})
 					</h1>
 				</div>
-				<table>
-					<tr className={Styles.table_header}>
-						<th>#</th>
-						<th>ID</th>
-						<th>{lang.answers.name}</th>
-						<th>{lang.answers.send}</th>
-						<th>{lang.answers.state}</th>
-						<th>{lang.answers.actions}</th>
-					</tr>
+				<table cellSpacing='0'>
+					<thead>
+						<tr>
+							<th style={{borderTopLeftRadius: '5px', borderBottomLeftRadius: '5px'}} >#</th>
+							<th>ID</th>
+							<th>{lang.answers.name}</th>
+							<th>{lang.answers.send}</th>
+							<th>{lang.answers.state}</th>
+							<th style={{borderTopRightRadius: '5px', borderBottomRightRadius: '5px'}} >{lang.answers.actions}</th>
+						</tr>
+					</thead>
 					{dataTmp.answers.map((answer: any, index: number) => {
 						return (
 							<tr>
@@ -103,8 +105,8 @@ const Answers = () => {
 								<td>{answer.send}</td>
 								<td>{answer.state}</td>
 								<td>
-									<Visibility />
-									<Delete />
+									<Visibility style={{height: '20px', width: '20px', marginRight:'5px', color: '#3C3C3C'}} />
+									<Delete style={{height: '20px', width: '20px', color: '#3C3C3C'}} />
 								</td>
 							</tr>
 						)

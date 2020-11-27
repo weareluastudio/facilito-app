@@ -11,15 +11,29 @@ import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import { useCompany } from 'Hooks/Context'
 
 // LENGUAJE
-// import { useStrings } from 'Hooks/Context'
+import { useStrings } from 'Hooks/Context'
+
+// MATERIAL UI
 import { Create } from '@material-ui/icons'
+
+// HISTORY
+import { useHistory } from 'react-router-dom'
+import ROUTES from 'Env/Routes';
+
 
 // COMPONENTE
 const Visitor = () => {
 	// LENGUAJE
-	// const lang = useStrings()
-
+	const lang = useStrings()
+	// COMPANIA
 	const company = useCompany()
+	// HISTORIAL
+	const history = useHistory()
+
+	// REDIRECCIONAR A EDITAR EMPRESA
+	const redirectEdit = () => {
+		history.push(ROUTES.edit)
+	}
 
 	return (
 		<div
@@ -32,8 +46,14 @@ const Visitor = () => {
 				/>
 				<h1>{company?.name}</h1>
 				<p>{company?.category}</p>
-				<p style={{fontSize: '1.5em'}}>{company?.description || ''}</p>
-				<ButtonFA name='Editar perfil' background='#1AA5BB2b' color='#346898' icon={<Create />} />
+				<p style={{ fontSize: '1.5em' }}>{company?.description || ''}</p>
+				<ButtonFA
+					name={lang.visitor.edit}
+					background='#1AA5BB2b'
+					color='#346898'
+					onClick={redirectEdit}
+					icon={<Create />}
+				/>
 			</div>
 			<div className={Styles.facilito_app}>Facilito app ©</div>
 		</div>

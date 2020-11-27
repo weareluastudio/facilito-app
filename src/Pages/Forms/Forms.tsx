@@ -6,6 +6,7 @@ import { useHistory } from 'react-router-dom'
 import Index from 'Views/Forms/Index'
 import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
+import Edit from 'Views/Forms/Edit';
 
 // RUTAS
 import ROUTES from 'Env/Routes'
@@ -21,6 +22,8 @@ const Forms: React.FC = () => {
 			return <Answers />
 		case ROUTES.visitor:
 			return <Visitor />
+		case ROUTES.edit:
+			return <Edit />
 		default:
 			return <Index />
 	}
