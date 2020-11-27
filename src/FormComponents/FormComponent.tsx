@@ -1,5 +1,12 @@
 // REACT
-import React, { RefObject, MutableRefObject, TransitionEvent, useRef, AnimationEvent } from 'react'
+import React, {
+	RefObject,
+	MutableRefObject,
+	TransitionEvent,
+	useRef,
+	AnimationEvent,
+	useEffect,
+} from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -41,6 +48,8 @@ const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 	const animateDelete = () => {
 		if (inputRef.current) {
 			// ANIMAR
+			inputRef.current.style.transitionTimingFunction = 'var(--transition)'
+			inputRef.current.style.transitionDuration = '0.5s'
 			inputRef.current.style.transform = 'translateX(-50px)'
 			inputRef.current.style.opacity = '0'
 			enableUnMount.current = true
@@ -69,6 +78,15 @@ const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 			props.onCopy()
 		}
 	}
+
+	// INICIAL
+	useEffect(() => {
+		if (inputRef.current) {
+			inputRef.current.style.transitionTimingFunction = 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+			inputRef.current.style.transitionDuration = '0.3s'
+			inputRef.current.style.transform = 'scale(1)'
+		}
+	}, [])
 
 	return (
 		<div

@@ -31,7 +31,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				id={`media_${props.id}`}
 				type='file'
 				multiple={false}
-				accept='image/*'
+				accept={props.isVideo ? 'video/mp4,video/x-m4v,video/*' : 'image/*'}
 			/>
 			<input
 				aria-label='Helper'

@@ -22,7 +22,8 @@
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
 			"publish": "Publicar",
 			"dnd": "Arrastra y suelta bloques a tu formulario",
-			"description": "Descripción del formulario"
+			"description": "Descripción del formulario",
+			"emptyList": "Suelta tu primer bloque aquí"
 		},
 		"signing": {
 			"nameInput": "Nombre de usuario",

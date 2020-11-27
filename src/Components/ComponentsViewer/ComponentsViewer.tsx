@@ -12,6 +12,12 @@ import NaturalDragAnimation from 'natural-drag-animation-rbdnd'
 // COMPONENTES
 import FormComponent from 'FormComponents/FormComponent'
 
+// ICONOS
+import AddToPhotos from '@material-ui/icons/AddToPhotos'
+
+// TEXTOS
+import { useStrings } from 'Hooks/Context'
+
 // PROPIEDADES
 interface ComponentsViewerProps {
 	components: (FormContainerProps | FormContainerMediaProps)[]
@@ -20,6 +26,9 @@ interface ComponentsViewerProps {
 }
 
 const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsViewerProps) => {
+	// STRINGS
+	const lang = useStrings()
+
 	// BORRAR Y COPIAR
 	const deleteComponent = (index: number) => () => props.onDelete(index)
 	const copyComponent = (index: number) => () => props.onCopy(index)
@@ -29,33 +38,42 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 			<Droppable droppableId='viewer'>
 				{(provided: DroppableProvided) => (
 					<ul className={Styles.componentList} {...provided.droppableProps} ref={provided.innerRef}>
-						{props.components.map(
-							(componentProps: FormContainerProps | FormContainerMediaProps, key: number) => (
-								<Draggable
-									index={key}
-									draggableId={`component_${componentProps.id}`}
-									key={`component_${componentProps.id}`}>
-									{(provided, snapshot) => (
-										<NaturalDragAnimation style={provided.draggableProps.style} snapshot={snapshot}>
-											{(style: CSSProperties) => (
-												<div
-													ref={provided.innerRef}
-													{...provided.draggableProps}
-													{...provided.dragHandleProps}
-													className={Styles.itemDrag}
-													style={style}>
-													<FormComponent
-														{...componentProps}
-														id={componentProps.id}
-														onCopy={copyComponent(key)}
-														onDelete={deleteComponent(key)}
-													/>
-												</div>
-											)}
-										</NaturalDragAnimation>
-									)}
-								</Draggable>
+						{props.components.length ? (
+							props.components.map(
+								(componentProps: FormContainerProps | FormContainerMediaProps, key: number) => (
+									<Draggable
+										index={key}
+										draggableId={`component_${componentProps.id}`}
+										key={`component_${componentProps.id}`}>
+										{(provided, snapshot) => (
+											<NaturalDragAnimation
+												style={provided.draggableProps.style}
+												snapshot={snapshot}>
+												{(style: CSSProperties) => (
+													<div
+														ref={provided.innerRef}
+														{...provided.draggableProps}
+														{...provided.dragHandleProps}
+														className={Styles.itemDrag}
+														style={style}>
+														<FormComponent
+															{...componentProps}
+															id={componentProps.id}
+															onCopy={copyComponent(key)}
+															onDelete={deleteComponent(key)}
+														/>
+													</div>
+												)}
+											</NaturalDragAnimation>
+										)}
+									</Draggable>
+								)
 							)
+						) : (
+							<div className={Styles.emptyList}>
+								<AddToPhotos />
+								<h2>{lang.newForm.emptyList}</h2>
+							</div>
 						)}
 						{provided.placeholder}
 					</ul>

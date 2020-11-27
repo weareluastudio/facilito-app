@@ -114,6 +114,7 @@ export interface NewForm {
     publish:     string;
     dnd:         string;
     description: string;
+    emptyList:   string;
 }
 
 export interface Signing {
