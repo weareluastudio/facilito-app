@@ -65,14 +65,14 @@ export interface YetBrand {
 export interface Components {
     stepper:   Stepper;
     formInput: FormInput;
-    radio:     Radio;
+    option:    Option;
 }
 
 export interface FormInput {
     required: string;
 }
 
-export interface Radio {
+export interface Option {
     label: string;
     btn:   string;
 }

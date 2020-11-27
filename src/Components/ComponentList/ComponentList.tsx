@@ -26,6 +26,14 @@ import NaturalDragAnimation from 'natural-drag-animation-rbdnd'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
+// GLOBALS
+import { formComponentsList } from 'Env/Globals'
+
+// PROPIEDADES
+interface ComponentListProps {
+	onSelfComponent: (component: FormContainerMediaProps | FormContainerProps) => any
+}
+
 // LISTA DE COMPONENTES
 const componentsItems: FormComponentItemProps[] = [
 	{
@@ -57,21 +65,32 @@ const selfComponentsIcons: JSX.Element[] = [
 	<ImageOutlined />,
 	<SlideshowRounded />,
 ]
+const selfComponents: (FormContainerMediaProps | FormContainerProps)[] = [
+	formComponentsList[0],
+	formComponentsList[6],
+]
 
-const ComponentList = () => {
+const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) => {
 	// STRINGS
 	const lang = useStrings()
 
+	// ENVIAR COMPONENT
+	const sendComponent = (index: number) => () => props.onSelfComponent(selfComponents[index])
+
 	// RESTO DE COMPONENTES
-	const selfComponents: JSX.Element[] = selfComponentsIcons.map(
-		(icon: JSX.Element, key: number) => <IconButton key={key}>{icon}</IconButton>
+	const selfComponentButtons: JSX.Element[] = selfComponentsIcons.map(
+		(icon: JSX.Element, key: number) => (
+			<IconButton key={key} onClick={sendComponent(key)}>
+				{icon}
+			</IconButton>
+		)
 	)
 
 	return (
 		<div className={Styles.container}>
 			<h2>{lang.newForm.dnd}</h2>
 			<div className={Styles.sidebar}>
-				<ul className={Styles.selfComps}>{selfComponents}</ul>
+				<ul className={Styles.selfComps}>{selfComponentButtons}</ul>
 				<Droppable droppableId='components' isDropDisabled>
 					{(provided: DroppableProvided) => (
 						<ul

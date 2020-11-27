@@ -8,7 +8,7 @@
 			"formInput": {
 				"required": "Obligatorio"
 			},
-			"radio": {
+			"option": {
 				"label": "Texto de la opción",
 				"btn": "Agregar opción"
 			}

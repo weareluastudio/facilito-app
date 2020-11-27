@@ -18,7 +18,7 @@ import { formComponentsList } from 'Env/Globals'
 
 const NewFormView = () => {
 	// ESTADOS
-	const [components, setComponents] = useState<(BlockComponent | MediaComponent)[]>([
+	const [components, setComponents] = useState<(FormContainerMediaProps | FormContainerProps)[]>([
 		formComponentsList[0],
 	])
 	const [title, setTitle] = useState<string>('')
@@ -74,13 +74,29 @@ const NewFormView = () => {
 		setComponents(listCopy)
 	}
 
+	// AGREGAR COMPONENTES ESPACIALES
+	const addSelfComponent = (component: FormContainerMediaProps | FormContainerProps) => {
+		// COPIA
+		const listCopy = [...components]
+		const tmpComponent = { ...component }
+
+		// ASIGNAR ID
+		tmpComponent.id = Math.round(Math.random() * 100_000)
+
+		// AGREGAR
+		listCopy.push(tmpComponent)
+
+		// ACTUALIZAR
+		setComponents(listCopy)
+	}
+
 	return (
 		<div className={Styles.container}>
 			<FormTopbar onTitle={setTitle} />
 			<DragDropContext onDragEnd={onDragEnd}>
 				<div className={Styles.editor}>
 					<div className={Styles.components}>
-						<ComponentList />
+						<ComponentList onSelfComponent={addSelfComponent} />
 					</div>
 					<div className={Styles.viewer}>
 						<div className={Styles.viewContent}>

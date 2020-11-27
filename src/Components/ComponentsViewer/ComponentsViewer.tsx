@@ -14,7 +14,7 @@ import FormComponent from 'FormComponents/FormComponent'
 
 // PROPIEDADES
 interface ComponentsViewerProps {
-	components: (BlockComponent | MediaComponent)[]
+	components: (FormContainerProps | FormContainerMediaProps)[]
 	onDelete: (index: number) => any
 	onCopy: (index: number) => any
 }
@@ -30,7 +30,7 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 				{(provided: DroppableProvided) => (
 					<ul className={Styles.componentList} {...provided.droppableProps} ref={provided.innerRef}>
 						{props.components.map(
-							(componentProps: BlockComponent | MediaComponent, key: number) => (
+							(componentProps: FormContainerProps | FormContainerMediaProps, key: number) => (
 								<Draggable
 									index={key}
 									draggableId={`component_${componentProps.id}`}

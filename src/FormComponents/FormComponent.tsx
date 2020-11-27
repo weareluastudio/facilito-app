@@ -13,24 +13,17 @@ import DragIndicator from '@material-ui/icons/DragIndicator'
 import FormControlLabel from '@material-ui/core/FormControlLabel'
 import IconButton from '@material-ui/core/IconButton'
 import Switch from '@material-ui/core/Switch'
+import Checkbox from '@material-ui/core/Checkbox'
+import Radio from '@material-ui/core/Radio'
 
 // CONTEXTO
 import { useStrings } from 'Hooks/Context'
 
 // COMPONENTS
+import FormMultipleOptions from './MultipleOption'
+import SectionTitle from './SectionTitle'
 import ShortAnswer from './ShortAnswer'
 import LongAnswer from './LongAnswer'
-import FormOptions from './Options'
-
-interface FormContainerProps extends BlockComponent {
-	onDelete: () => any
-	onCopy: () => any
-}
-
-interface FormContainerMediaProps extends MediaComponent {
-	onDelete: () => any
-	onCopy: () => any
-}
 
 const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 	props: FormContainerProps | FormContainerMediaProps
@@ -88,8 +81,14 @@ const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 					<ShortAnswer {...props} />
 				) : props.name === 'long' ? (
 					<LongAnswer {...props} />
-				) : props.name === 'options' ? (
-					<FormOptions {...props} />
+				) : props.name === 'radios' ? (
+					<FormMultipleOptions {...props} InputElement={Radio} />
+				) : props.name === 'checkbox' ? (
+					<FormMultipleOptions {...props} InputElement={Checkbox} />
+				) : props.name === 'select' ? (
+					<FormMultipleOptions {...props} />
+				) : props.name === 'title' ? (
+					<SectionTitle {...props} />
 				) : (
 					<ShortAnswer {...props} />
 				)}
@@ -100,12 +99,14 @@ const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 					<IconButton onClick={animateDelete}>
 						<DeleteOutlineRounded />
 					</IconButton>
-					<FormControlLabel
-						value='start'
-						control={<Switch color='primary' />}
-						label={lang.components.formInput.required}
-						labelPlacement='start'
-					/>
+					{!props.hideRequired && (
+						<FormControlLabel
+							value='start'
+							control={<Switch color='primary' />}
+							label={lang.components.formInput.required}
+							labelPlacement='start'
+						/>
+					)}
 				</div>
 			</div>
 		</div>

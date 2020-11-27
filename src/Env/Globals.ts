@@ -45,7 +45,7 @@ export const isDark: boolean =
 export { colors }
 
 // LISTA DE COMPONENTES ORDENADAS
-const defFormComponent: BlockComponent | MediaComponent = {
+const defFormComponent: FormContainerMediaProps | FormContainerProps = {
 	id: 0,
 	name: 'short',
 	background: '#ffff',
@@ -54,8 +54,10 @@ const defFormComponent: BlockComponent | MediaComponent = {
 	text: '',
 	label: 'Describe tu pregunta aquí, (Respuesta con máximo de 60 caracteres)',
 	helper: 'Agrega un texto de ayuda',
+	onCopy: () => {},
+	onDelete: () => {},
 }
-export const formComponentsList: (BlockComponent | MediaComponent)[] = [
+export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[] = [
 	// RESPUESTA CORTA
 	{
 		...defFormComponent,
@@ -72,7 +74,7 @@ export const formComponentsList: (BlockComponent | MediaComponent)[] = [
 	// VARIAS OPCIONES
 	{
 		...defFormComponent,
-		name: 'options',
+		name: 'radios',
 		label: 'Describe el titulo o pregunta para las opciones',
 	},
 
@@ -80,17 +82,28 @@ export const formComponentsList: (BlockComponent | MediaComponent)[] = [
 	{
 		...defFormComponent,
 		name: 'checkbox',
+		label: 'Describe el titulo o pregunta para las casillas',
 	},
 
 	// DESPLEGABLE
 	{
 		...defFormComponent,
 		name: 'select',
+		label: 'Describe el titulo o pregunta para las opciones',
 	},
 
 	// FECHA Y HORA
 	{
 		...defFormComponent,
 		name: 'date',
+	},
+
+	// TITULO
+	{
+		...defFormComponent,
+		name: 'title',
+		label: 'Describe el titulo de esta sección.',
+		helper: 'Agregar una descripción',
+		hideRequired: true,
 	},
 ]

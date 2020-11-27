@@ -12,3 +12,15 @@ interface FormComponentItemProps {
 	text: string
 	ref?: any
 }
+
+interface FormContainerProps extends BlockComponent {
+	hideRequired?: boolean
+	onDelete: () => any
+	onCopy: () => any
+}
+
+interface FormContainerMediaProps extends MediaComponent {
+	hideRequired?: boolean
+	onDelete: () => any
+	onCopy: () => any
+}

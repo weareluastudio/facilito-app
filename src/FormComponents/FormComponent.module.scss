@@ -38,7 +38,7 @@
 			border: none;
 		}
 
-		.radios {
+		.options {
 			margin-top: 20px;
 			width: 100%;
 			display: grid;
@@ -46,7 +46,7 @@
 			row-gap: 10px;
 		}
 
-		.radios + button {
+		.options + button {
 			width: 155px;
 			background-color: var(--blue);
 			align-self: flex-end;
