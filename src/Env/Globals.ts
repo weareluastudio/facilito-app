@@ -73,6 +73,7 @@ export const formComponentsList: (BlockComponent | MediaComponent)[] = [
 	{
 		...defFormComponent,
 		name: 'options',
+		label: 'Describe el titulo o pregunta para las opciones',
 	},
 
 	// CASILLAS

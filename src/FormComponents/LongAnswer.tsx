@@ -13,14 +13,14 @@ const LongAnswer: React.FC<BlockComponent> = (props: BlockComponent) => {
 			<Input
 				placeholder={props.label}
 				className={Styles.label}
-				id={`short_${props.id}`}
+				id={`long_${props.id}`}
 				inputProps={{ 'aria-label': 'Answer' }}
 			/>
 			<input
 				aria-label='Helper'
 				className={`${Styles.label} ${Styles.helper}`}
 				placeholder={props.helper}
-				id={`short_helper_${props.id}`}
+				id={`long_helper_${props.id}`}
 			/>
 		</>
 	)

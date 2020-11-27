@@ -67,7 +67,7 @@ const NewFormView = () => {
 
 		// SPLICE
 		const reorderedItem = { ...listCopy[index] }
-		reorderedItem.id = Math.round(Math.random() * 100000)
+		reorderedItem.id = Math.round(Math.random() * 100_000)
 		listCopy.splice(index + 1, 0, reorderedItem)
 
 		// ACTUALIZAR

@@ -20,6 +20,7 @@ import { useStrings } from 'Hooks/Context'
 // COMPONENTS
 import ShortAnswer from './ShortAnswer'
 import LongAnswer from './LongAnswer'
+import FormOptions from './Options'
 
 interface FormContainerProps extends BlockComponent {
 	onDelete: () => any
@@ -87,6 +88,8 @@ const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 					<ShortAnswer {...props} />
 				) : props.name === 'long' ? (
 					<LongAnswer {...props} />
+				) : props.name === 'options' ? (
+					<FormOptions {...props} />
 				) : (
 					<ShortAnswer {...props} />
 				)}

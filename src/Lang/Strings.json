@@ -7,6 +7,10 @@
 			},
 			"formInput": {
 				"required": "Obligatorio"
+			},
+			"radio": {
+				"label": "Texto de la opción",
+				"btn": "Agregar opción"
 			}
 		},
 		"newForm": {
