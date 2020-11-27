@@ -66,10 +66,15 @@ export interface Components {
     stepper:   Stepper;
     formInput: FormInput;
     option:    Option;
+    media:     Media;
 }
 
 export interface FormInput {
     required: string;
+}
+
+export interface Media {
+    label: string;
 }
 
 export interface Option {

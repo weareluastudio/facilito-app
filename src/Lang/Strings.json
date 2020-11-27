@@ -11,6 +11,9 @@
 			"option": {
 				"label": "Texto de la opción",
 				"btn": "Agregar opción"
+			},
+			"media": {
+				"label": "Selecciona un archivo, o arrastralo hasta aquí"
 			}
 		},
 		"newForm": {

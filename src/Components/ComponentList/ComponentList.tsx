@@ -68,6 +68,8 @@ const selfComponentsIcons: JSX.Element[] = [
 const selfComponents: (FormContainerMediaProps | FormContainerProps)[] = [
 	formComponentsList[0],
 	formComponentsList[6],
+	formComponentsList[7],
+	formComponentsList[8],
 ]
 
 const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) => {

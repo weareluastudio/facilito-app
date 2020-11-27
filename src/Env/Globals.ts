@@ -106,4 +106,22 @@ export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[
 		helper: 'Agregar una descripción',
 		hideRequired: true,
 	},
+
+	// IMAGE
+	{
+		...defFormComponent,
+		name: 'image',
+		src: '',
+		alt: 'Agrega una descripción a la imagen',
+		hideRequired: true,
+	},
+
+	// VIDEO
+	{
+		...defFormComponent,
+		name: 'video',
+		src: '',
+		alt: 'Agrega una descripción al video',
+		hideRequired: true,
+	},
 ]

@@ -15,6 +15,6 @@ interface BlockComponent extends FormComponent {
 }
 
 interface MediaComponent extends BlockComponent {
-	src: string
-	alt: string
+	src?: string
+	alt?: string
 }

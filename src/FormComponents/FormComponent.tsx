@@ -24,6 +24,7 @@ import FormMultipleOptions from './MultipleOption'
 import SectionTitle from './SectionTitle'
 import ShortAnswer from './ShortAnswer'
 import LongAnswer from './LongAnswer'
+import FormMedia from './Media'
 
 const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 	props: FormContainerProps | FormContainerMediaProps
@@ -89,6 +90,10 @@ const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 					<FormMultipleOptions {...props} />
 				) : props.name === 'title' ? (
 					<SectionTitle {...props} />
+				) : props.name === 'image' ? (
+					<FormMedia {...props} />
+				) : props.name === 'video' ? (
+					<FormMedia isVideo {...props} />
 				) : (
 					<ShortAnswer {...props} />
 				)}
