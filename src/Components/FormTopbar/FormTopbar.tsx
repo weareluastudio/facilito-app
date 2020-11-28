@@ -27,6 +27,7 @@ const icons = [<Palette />, <Visibility />, <Send />]
 // PROPIEDADES
 interface FormTopbarProps {
 	onTitle: (title: string) => any
+	defValue?: string
 }
 
 const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
@@ -37,7 +38,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// ENVIAR INPUT
 	const sendTitle = (ev: ChangeEvent) => {
 		const inp = ev.target as HTMLInputElement
-		const val: string = inp.value
+		const val: string = inp.value.trim()
 		props.onTitle(val)
 	}
 
@@ -46,6 +47,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 			<div className={Styles.title}>
 				<img src={Icon} alt='Logo' />
 				<input
+					defaultValue={props.defValue}
 					onChange={sendTitle}
 					type='text'
 					id='title'

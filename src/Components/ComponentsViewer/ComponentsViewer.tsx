@@ -21,8 +21,10 @@ import { useStrings } from 'Hooks/Context'
 // PROPIEDADES
 interface ComponentsViewerProps {
 	onChange: (index: number, component: keyof BlockComponent, val: string | string[]) => any
-	components: FormContainerProps[]
+	onRequired: (index: number, required: boolean) => any
+	onFile: (index: number, file: File) => any
 	onDelete: (index: number) => any
+	components: FormContainerProps[]
 	onCopy: (index: number) => any
 }
 
@@ -30,16 +32,28 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 	// STRINGS
 	const lang = useStrings()
 
-	// BORRAR, COPIAR Y GUARDAR
+	// GUARDAR
 	const saveComponent = (index: number) => (
 		component: keyof BlockComponent,
 		val: string | string[]
 	) => props.onChange(index, component, val)
+
+	// BORRAR
 	const deleteComponent = (index: number) => () => props.onDelete(index)
+
+	// COPIAR
 	const copyComponent = (index: number) => () => props.onCopy(index)
 
+	// CAMBIAR OBLIGATORIO
+	const changeRequired = (index: number) => (required: boolean) => props.onRequired(index, required)
+
+	// SUBIR ARCHIVO
+	const sendFile = (index: number) => (file: File) => props.onFile(index, file)
+
 	return (
-		<div className={Styles.container}>
+		<div
+			className={Styles.container}
+			style={{ height: props.components.length > 0 ? 'auto' : '175px' }}>
 			<Droppable droppableId='viewer'>
 				{(provided: DroppableProvided) => (
 					<ul className={Styles.componentList} {...provided.droppableProps} ref={provided.innerRef}>
@@ -61,6 +75,8 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 													<FormComponent
 														{...componentProps}
 														id={componentProps.id}
+														onFile={sendFile(key)}
+														onRequired={changeRequired(key)}
 														onChange={saveComponent(key)}
 														onCopy={copyComponent(key)}
 														onDelete={deleteComponent(key)}

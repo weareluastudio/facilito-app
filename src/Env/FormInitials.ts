@@ -1,0 +1,93 @@
+// FORMULARIO POR DEFECTO
+export const initialFormData: Form = {
+	company: {
+		name: '',
+		picture: null,
+		user: '',
+	},
+	title: 'Formulario sin titulo',
+	description: '',
+	public: false,
+	background: '#511F73',
+	id: '',
+	components: [],
+}
+
+// LISTA DE COMPONENTES ORDENADAS
+const defFormComponent: FormContainerProps = {
+	id: Math.round(Math.random() * 100000),
+	name: 'short',
+	background: '#ffff',
+	color: '#333',
+	required: false,
+	text: '',
+	label: '',
+	helper: '',
+}
+export const formComponentsList: FormContainerProps[] = [
+	// RESPUESTA CORTA
+	{
+		...defFormComponent,
+		name: 'short',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// PÁRRAFO
+	{
+		...defFormComponent,
+		name: 'long',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// VARIAS OPCIONES
+	{
+		...defFormComponent,
+		name: 'radios',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// CASILLAS
+	{
+		...defFormComponent,
+		name: 'checkbox',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// DESPLEGABLE
+	{
+		...defFormComponent,
+		name: 'select',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// FECHA Y HORA
+	{
+		...defFormComponent,
+		name: 'date',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// TITULO
+	{
+		...defFormComponent,
+		name: 'title',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// IMAGE
+	{
+		...defFormComponent,
+		name: 'image',
+		src: '',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// VIDEO
+	{
+		...defFormComponent,
+		name: 'video',
+		src: '',
+		alt: '',
+		id: Math.round(Math.random() * 100000),
+	},
+]

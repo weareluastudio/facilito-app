@@ -63,10 +63,13 @@ export interface YetBrand {
 }
 
 export interface Components {
-    stepper:   Stepper;
-    formInput: FormInput;
-    option:    Option;
-    media:     Media;
+    stepper:     Stepper;
+    formInput:   FormInput;
+    option:      Option;
+    media:       Media;
+    placeholder: Placeholder;
+    titleHelper: string;
+    helper:      string;
 }
 
 export interface FormInput {
@@ -80,6 +83,16 @@ export interface Media {
 export interface Option {
     label: string;
     btn:   string;
+}
+
+export interface Placeholder {
+    short:    string;
+    long:     string;
+    options:  string;
+    checkbox: string;
+    title:    string;
+    image:    string;
+    video:    string;
 }
 
 export interface Stepper {

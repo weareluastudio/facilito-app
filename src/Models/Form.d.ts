@@ -1,10 +1,16 @@
 interface Form {
+	company: {
+		picture: string | null
+		name: string
+		user: string
+	}
 	title: string
 	description: string
 	background: string
 	id: string
-	components: FormComponent[]
-	payMethod: 'cash' | 'card'
+	public: boolean
+	components: BlockComponent[]
+	payMethod?: 'cash' | 'card'
 }
 
 interface FormComponentItemProps {
@@ -16,7 +22,8 @@ interface FormComponentItemProps {
 interface FormContainerProps extends BlockComponent {
 	[index: string]: any
 	onChange?: (component: keyof BlockComponent, value: string | string[]) => any
-	hideRequired?: boolean
+	onRequired?: (required: boolean) => any
+	onFile?: (file: File) => any
 	onDelete?: () => any
 	onCopy?: () => any
 }

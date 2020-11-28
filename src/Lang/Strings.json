@@ -14,7 +14,18 @@
 			},
 			"media": {
 				"label": "Selecciona un archivo, o arrastralo hasta aquí"
-			}
+			},
+			"placeholder": {
+				"short": "Describe tu pregunta aquí, (Respuesta con máximo de 60 caracteres)",
+				"long": "Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)",
+				"options": "Describe el titulo o pregunta para las opciones",
+				"checkbox": "Describe el titulo o pregunta para las casillas",
+				"title": "Describe el titulo de esta sección.",
+				"image": "Agrega una descripción a la imagen",
+				"video": "Agrega una descripción al video"
+			},
+			"titleHelper": "Agrega una descripción",
+			"helper": "Agrega un texto de ayuda"
 		},
 		"newForm": {
 			"cloud": "Se han guardado tus cambios correctamente",

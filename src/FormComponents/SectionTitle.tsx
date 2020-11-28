@@ -7,22 +7,30 @@ import Styles from './FormComponent.module.scss'
 // MATERIAL
 import Input from '@material-ui/core/Input'
 
+// STRINGS
+import { useStrings } from 'Hooks/Context'
+
 const SectionTitle: React.FC<FormInputProps> = (props: FormInputProps) => {
+	// STRINGS
+	const lang = useStrings()
+
 	return (
 		<>
 			<Input
-				placeholder={props.label}
+				placeholder={lang.components.placeholder.title}
+				defaultValue={props.label}
 				className={Styles.label}
 				id={`title_${props.id}`}
-				onChange={props.onWrite ? props.onWrite('label') : undefined}
+				onChange={props.onWrite && props.onWrite('label')}
 				inputProps={{ 'aria-label': 'Answer' }}
 			/>
 			<input
 				aria-label='Helper'
 				className={`${Styles.label} ${Styles.helper}`}
-				placeholder={props.helper}
+				placeholder={lang.components.titleHelper}
+				defaultValue={props.helper}
 				id={`title_helper_${props.id}`}
-				onChange={props.onWrite ? props.onWrite('helper') : undefined}
+				onChange={props.onWrite && props.onWrite('helper')}
 			/>
 		</>
 	)

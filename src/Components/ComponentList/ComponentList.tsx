@@ -27,7 +27,7 @@ import NaturalDragAnimation from 'natural-drag-animation-rbdnd'
 import { useStrings } from 'Hooks/Context'
 
 // GLOBALS
-import { formComponentsList } from 'Env/Globals'
+import { formComponentsList } from 'Env/FormInitials'
 
 // PROPIEDADES
 interface ComponentListProps {

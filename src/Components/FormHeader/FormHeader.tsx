@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { ChangeEvent } from 'react'
 
 // ESTILOS
 import Styles from './FormHeader.module.scss'
@@ -12,7 +12,9 @@ import { useCompany, useStrings } from 'Hooks/Context'
 
 // PROPS
 interface FormHeaderProps {
-	formTitle: string
+	onChangeDescription: (text: string) => any
+	formDescription?: string
+	formTitle?: string
 }
 
 const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
@@ -22,12 +24,28 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 	// STRINGS
 	const lang = useStrings()
 
+	// ENVIAR DESCRIPCIÓN
+	const sendDescription = (ev: ChangeEvent) => {
+		// INPUT
+		const inp = ev.target as HTMLInputElement
+		const val: string = inp.value.trim()
+
+		// ENVIAR
+		props.onChangeDescription(val)
+	}
+
 	return (
 		<div className={Styles.container}>
 			{company?.picture ? <img src={company?.picture} alt='Company Pic' /> : <Business />}
 			<h1>{company?.name}</h1>
 			<h2>{props.formTitle || lang.newForm.title}</h2>
-			<textarea rows={3} id='description' placeholder={lang.newForm.description} />
+			<textarea
+				defaultValue={props.formDescription}
+				rows={3}
+				id='description'
+				placeholder={lang.newForm.description}
+				onChange={sendDescription}
+			/>
 		</div>
 	)
 }

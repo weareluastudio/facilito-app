@@ -78,13 +78,17 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		}
 	}
 
+	// CAMBIAR OBLIGATORIO
+	const onRequired = (_ev: ChangeEvent<any>, checked: boolean) =>
+		props.onRequired && props.onRequired(checked)
+
 	// ENVIAR DATOS
 	const sendComponent = (prop: keyof BlockComponent) => (value: ChangeEvent | string[]) => {
 		// INPUT
 		let val: string | string[] = ''
 		if ('target' in value) {
 			const inp: HTMLInputElement = value.target as HTMLInputElement
-			val = inp.value
+			val = inp.value.trim()
 		} else val = value
 
 		// ENVIAR
@@ -99,6 +103,10 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 			inputRef.current.style.transform = 'scale(1)'
 		}
 	}, [])
+
+	// OCULTAR OBLIGATORIO
+	const hideRequired: boolean =
+		props.name === 'title' || props.name === 'video' || props.name === 'image'
 
 	return (
 		<div
@@ -131,9 +139,9 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 				) : props.name === 'title' ? (
 					<SectionTitle {...props} onWrite={sendComponent} />
 				) : props.name === 'image' ? (
-					<FormMedia {...props} />
+					<FormMedia {...props} onWrite={sendComponent} />
 				) : props.name === 'video' ? (
-					<FormMedia isVideo {...props} />
+					<FormMedia isVideo {...props} onWrite={sendComponent} />
 				) : (
 					<ShortAnswer {...props} onWrite={sendComponent} />
 				)}
@@ -144,10 +152,11 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 					<IconButton onClick={animateDelete}>
 						<DeleteOutlineRounded />
 					</IconButton>
-					{!props.hideRequired && (
+					{!hideRequired && (
 						<FormControlLabel
 							value='start'
-							control={<Switch color='primary' />}
+							onChange={onRequired}
+							control={<Switch defaultChecked={props.required} color='primary' />}
 							label={lang.components.formInput.required}
 							labelPlacement='start'
 						/>

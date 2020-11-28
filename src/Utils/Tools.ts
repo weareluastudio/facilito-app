@@ -81,13 +81,31 @@ String.prototype.reset = function () {
 }
 
 // CORTAR DE INTERFAZ
-export function excludeFromType<T>(original: T, props: Array<keyof T>) {
+export function extractFormComponent(original: FormContainerProps) {
 	// COPIAR
 	const copy = { ...original }
+	const keys: Array<keyof FormContainerProps> = ['onChange', 'onCopy', 'onDelete', 'onRequired']
 
 	// BORRAR
-	props.forEach((prop: keyof T) => delete copy[prop])
+	keys.forEach((prop: keyof FormContainerProps) => delete copy[prop])
 
 	// RETORNAR
 	return copy
 }
+
+// LEER IMAGEN
+export const readMedia: (file: File) => Promise<string> = (file: File) =>
+	new Promise((resolve, reject) => {
+		// FILE READER
+		let reader = new FileReader()
+
+		// CARGAR
+		reader.onload = function (ev: ProgressEvent<FileReader>) {
+			const src: string | ArrayBuffer | null | undefined = ev.target?.result
+			if (src && typeof src === 'string') resolve(src)
+			else reject()
+		}
+
+		// LEER
+		reader.readAsDataURL(file)
+	})

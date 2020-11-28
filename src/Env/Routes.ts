@@ -6,7 +6,7 @@ interface RoutesProps {
 
 const ROUTES: RoutesProps = {
 	company: '/company',
-	newForm: '/f/nuevo',
+	newForm: '/f/:formID',
 	forms: '/formularios',
 }
 

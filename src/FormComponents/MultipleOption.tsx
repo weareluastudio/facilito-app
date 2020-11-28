@@ -31,20 +31,28 @@ const getFilteredValues = (
 		.map((refValue: EditableOptionProps) => valuesRef.current[refValue.id])
 		.filter((value: string) => value !== undefined)
 
+// OPTION INITIAL
+const initialOption: EditableOptionProps = {
+	onChange: () => {},
+	onClose: () => {},
+	onEnter: () => {},
+	placeholder: '',
+	id: 0,
+}
+
 const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOptionsProps) => {
 	// STRINGS
 	const lang = useStrings()
 
 	// ESTADO
-	const [optionsList, setOptionsList] = useState<EditableOptionProps[]>([
-		{
-			onChange: () => {},
-			onClose: () => {},
-			onEnter: () => {},
-			label: '',
-			id: 0,
-		},
-	])
+	const [optionsList, setOptionsList] = useState<EditableOptionProps[]>(
+		props.values
+			? props.values?.map((_val: string, id: number) => ({
+					...initialOption,
+					id,
+			  }))
+			: [{ ...initialOption }]
+	)
 
 	// REFERENCIAS
 	const valuesRef: MutableRefObject<string[]> = useRef([''])
@@ -70,7 +78,7 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 
 		// AGREGAR ID
 		optionsCopy.push({
-			label: '',
+			placeholder: '',
 			onChange: () => {},
 			onClose: () => {},
 			onEnter: () => {},
@@ -99,10 +107,15 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 	return (
 		<>
 			<Input
-				placeholder={props.label}
+				defaultValue={props.label}
+				placeholder={
+					props.name === 'checkbox'
+						? lang.components.placeholder.checkbox
+						: lang.components.placeholder.options
+				}
 				className={Styles.label}
 				id={`options_label_${props.id}`}
-				onChange={props.onWrite ? props.onWrite('label') : undefined}
+				onChange={props.onWrite && props.onWrite('label')}
 				inputProps={{ 'aria-label': 'Answer' }}
 			/>
 
@@ -112,8 +125,9 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 						{...selectProps}
 						InputElement={props.InputElement}
 						key={`option_item_${props.id}_${selectProps.id}`}
-						label={lang.components.option.label + ' ' + (key + 1)}
+						placeholder={lang.components.option.label + ' ' + (key + 1)}
 						onEnter={addOption}
+						defaultValue={props.values && props.values[key]}
 						onClose={removeOption(selectProps.id)}
 						onChange={sendValues(key)}
 					/>

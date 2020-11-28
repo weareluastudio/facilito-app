@@ -16,7 +16,8 @@ export interface EditableOptionProps {
 	onChange: (value: string) => any
 	onClose: () => any
 	onEnter: () => any
-	label: string
+	placeholder: string
+	defaultValue?: string
 	id: number
 }
 
@@ -33,7 +34,7 @@ const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProp
 	const sendOptionText = (ev: ChangeEvent) => {
 		// INPUT
 		const inp = ev.target as HTMLInputElement
-		const val: string = inp.value
+		const val: string = inp.value.trim()
 
 		// ENVIAR
 		props.onChange(val)
@@ -46,7 +47,8 @@ const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProp
 				autoFocus
 				onKeyDown={onEnter}
 				onChange={sendOptionText}
-				placeholder={props.label}
+				defaultValue={props.defaultValue}
+				placeholder={props.placeholder}
 				className={Styles.label}
 				id={`option_label_${props.id}`}
 				inputProps={{ 'aria-label': 'Option' }}
