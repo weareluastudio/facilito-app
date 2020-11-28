@@ -79,3 +79,15 @@ String.prototype.reset = function () {
 		.toLowerCase()
 		.trim()
 }
+
+// CORTAR DE INTERFAZ
+export function excludeFromType<T>(original: T, props: Array<keyof T>) {
+	// COPIAR
+	const copy = { ...original }
+
+	// BORRAR
+	props.forEach((prop: keyof T) => delete copy[prop])
+
+	// RETORNAR
+	return copy
+}

@@ -31,7 +31,7 @@ import { formComponentsList } from 'Env/Globals'
 
 // PROPIEDADES
 interface ComponentListProps {
-	onSelfComponent: (component: FormContainerMediaProps | FormContainerProps) => any
+	onSelfComponent: (component: FormContainerProps) => any
 }
 
 // LISTA DE COMPONENTES
@@ -65,7 +65,7 @@ const selfComponentsIcons: JSX.Element[] = [
 	<ImageOutlined />,
 	<SlideshowRounded />,
 ]
-const selfComponents: (FormContainerMediaProps | FormContainerProps)[] = [
+const selfComponents: FormContainerProps[] = [
 	formComponentsList[0],
 	formComponentsList[6],
 	formComponentsList[7],

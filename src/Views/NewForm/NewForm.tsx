@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { MutableRefObject, useEffect, useRef, useState } from 'react'
 
 // ESTILOS
 import Styles from './NewForm.module.scss'
@@ -15,13 +15,17 @@ import { DragDropContext, DropResult } from 'react-beautiful-dnd'
 
 // LISTA DE COMPONENTES POR DEFECTO
 import { formComponentsList } from 'Env/Globals'
+import { excludeFromType } from 'Utils/Tools'
 
 const NewFormView = () => {
 	// ESTADOS
-	const [components, setComponents] = useState<(FormContainerMediaProps | FormContainerProps)[]>([
-		formComponentsList[0],
-	])
+	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[0]])
 	const [title, setTitle] = useState<string>('')
+
+	// REFERENCIAS
+	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
+		excludeFromType(formComponentsList[0], ['hideRequired', 'onChange', 'onCopy', 'onDelete']),
+	])
 
 	// ON DRAG
 	const onDragEnd = (res: DropResult) => {
@@ -75,7 +79,7 @@ const NewFormView = () => {
 	}
 
 	// AGREGAR COMPONENTES ESPACIALES
-	const addSelfComponent = (component: FormContainerMediaProps | FormContainerProps) => {
+	const addSelfComponent = (component: FormContainerProps) => {
 		// COPIA
 		const listCopy = [...components]
 		const tmpComponent = { ...component }
@@ -90,6 +94,50 @@ const NewFormView = () => {
 		setComponents(listCopy)
 	}
 
+	// GUARDAR DATOS DE COMPONENTES
+	const saveComponentProps = (
+		index: number,
+		component: keyof BlockComponent,
+		val: string | string[]
+	) => {
+		// REMOVER FUNCIONES
+		const listCopy: BlockComponent[] = [...components]
+
+		// REMPLAZAR
+		listCopy[index] =
+			components[index].id === componentsList.current[index].id
+				? componentsList.current[index]
+				: components[index]
+		const tmpComponent: BlockComponent = { ...listCopy[index] }
+
+		//@ts-ignore
+		tmpComponent[component] = val
+
+		// ASIGNAR
+		listCopy[index] = tmpComponent
+
+		// FILTRAR
+		const listFiltered = listCopy.map((containerProps: FormContainerProps) =>
+			excludeFromType(containerProps, ['hideRequired', 'onChange', 'onCopy', 'onDelete'])
+		)
+
+		/// GUARDAR
+		componentsList.current = listFiltered
+	}
+
+	// GUARDAR EN CLOUD
+	useEffect(() => {
+		// INTERVALO
+		const interval = setInterval(() => {
+			if (componentsList.current.length) console.log(componentsList.current)
+		}, 5000)
+
+		// LIMPIAR
+		return () => {
+			clearInterval(interval)
+		}
+	}, [])
+
 	return (
 		<div className={Styles.container}>
 			<FormTopbar onTitle={setTitle} />
@@ -102,8 +150,9 @@ const NewFormView = () => {
 						<div className={Styles.viewContent}>
 							<FormHeader formTitle={title} />
 							<ComponentsViewer
-								components={components}
+								onChange={saveComponentProps}
 								onDelete={deleteComponent}
+								components={components}
 								onCopy={copyComponent}
 							/>
 						</div>

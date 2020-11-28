@@ -12,7 +12,7 @@ import ImageOutlined from '@material-ui/icons/ImageOutlined'
 import { useStrings } from 'Hooks/Context'
 
 // PROPIEDADES
-interface FormMediaProps extends MediaComponent {
+interface FormMediaProps extends BlockComponent {
 	isVideo?: boolean
 }
 

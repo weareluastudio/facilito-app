@@ -7,14 +7,11 @@ interface FormComponent {
 }
 
 interface BlockComponent extends FormComponent {
+	[index: keyof BlockComponent]: any
 	text: string
 	label: string
 	helper: string
-	inlines?: InlineComponent[]
 	values?: string[]
-}
-
-interface MediaComponent extends BlockComponent {
 	src?: string
 	alt?: string
 }

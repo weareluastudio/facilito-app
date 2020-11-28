@@ -14,13 +14,14 @@ interface FormComponentItemProps {
 }
 
 interface FormContainerProps extends BlockComponent {
+	[index: string]: any
+	onChange?: (component: keyof BlockComponent, value: string | string[]) => any
 	hideRequired?: boolean
-	onDelete: () => any
-	onCopy: () => any
+	onDelete?: () => any
+	onCopy?: () => any
 }
 
-interface FormContainerMediaProps extends MediaComponent {
-	hideRequired?: boolean
-	onDelete: () => any
-	onCopy: () => any
+interface FormInputProps extends FormContainerProps {
+	onAddValue?: (props: keyof BlockComponent) => (values: string[]) => any
+	onWrite?: (props: keyof BlockComponent) => (ev: any) => any
 }

@@ -45,8 +45,8 @@ export const isDark: boolean =
 export { colors }
 
 // LISTA DE COMPONENTES ORDENADAS
-const defFormComponent: FormContainerMediaProps | FormContainerProps = {
-	id: 0,
+const defFormComponent: FormContainerProps = {
+	id: Math.round(Math.random() * 100000),
 	name: 'short',
 	background: '#ffff',
 	color: '#333',
@@ -56,12 +56,14 @@ const defFormComponent: FormContainerMediaProps | FormContainerProps = {
 	helper: 'Agrega un texto de ayuda',
 	onCopy: () => {},
 	onDelete: () => {},
+	onChange: (_comp) => {},
 }
-export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[] = [
+export const formComponentsList: FormContainerProps[] = [
 	// RESPUESTA CORTA
 	{
 		...defFormComponent,
 		name: 'short',
+		id: Math.round(Math.random() * 100000),
 	},
 
 	// PÁRRAFO
@@ -69,6 +71,7 @@ export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[
 		...defFormComponent,
 		name: 'long',
 		label: 'Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)',
+		id: Math.round(Math.random() * 100000),
 	},
 
 	// VARIAS OPCIONES
@@ -76,6 +79,7 @@ export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[
 		...defFormComponent,
 		name: 'radios',
 		label: 'Describe el titulo o pregunta para las opciones',
+		id: Math.round(Math.random() * 100000),
 	},
 
 	// CASILLAS
@@ -83,6 +87,7 @@ export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[
 		...defFormComponent,
 		name: 'checkbox',
 		label: 'Describe el titulo o pregunta para las casillas',
+		id: Math.round(Math.random() * 100000),
 	},
 
 	// DESPLEGABLE
@@ -90,12 +95,14 @@ export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[
 		...defFormComponent,
 		name: 'select',
 		label: 'Describe el titulo o pregunta para las opciones',
+		id: Math.round(Math.random() * 100000),
 	},
 
 	// FECHA Y HORA
 	{
 		...defFormComponent,
 		name: 'date',
+		id: Math.round(Math.random() * 100000),
 	},
 
 	// TITULO
@@ -105,6 +112,7 @@ export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[
 		label: 'Describe el titulo de esta sección.',
 		helper: 'Agregar una descripción',
 		hideRequired: true,
+		id: Math.round(Math.random() * 100000),
 	},
 
 	// IMAGE
@@ -114,6 +122,7 @@ export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[
 		src: '',
 		alt: 'Agrega una descripción a la imagen',
 		hideRequired: true,
+		id: Math.round(Math.random() * 100000),
 	},
 
 	// VIDEO
@@ -123,5 +132,6 @@ export const formComponentsList: (FormContainerMediaProps | FormContainerProps)[
 		src: '',
 		alt: 'Agrega una descripción al video',
 		hideRequired: true,
+		id: Math.round(Math.random() * 100000),
 	},
 ]

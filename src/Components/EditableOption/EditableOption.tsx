@@ -1,5 +1,5 @@
 // REACT
-import React, { KeyboardEvent } from 'react'
+import React, { ChangeEvent, KeyboardEvent } from 'react'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
@@ -13,6 +13,7 @@ import Close from '@material-ui/icons/Close'
 
 export interface EditableOptionProps {
 	InputElement?: React.FC<any>
+	onChange: (value: string) => any
 	onClose: () => any
 	onEnter: () => any
 	label: string
@@ -28,12 +29,23 @@ const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProp
 		}
 	}
 
+	// ENVIAR TEXTO DE OPCIÓN
+	const sendOptionText = (ev: ChangeEvent) => {
+		// INPUT
+		const inp = ev.target as HTMLInputElement
+		const val: string = inp.value
+
+		// ENVIAR
+		props.onChange(val)
+	}
+
 	return (
 		<div className={Styles.container}>
 			{props.InputElement && <props.InputElement color='primary' checked={false} />}
 			<Input
 				autoFocus
 				onKeyDown={onEnter}
+				onChange={sendOptionText}
 				placeholder={props.label}
 				className={Styles.label}
 				id={`option_label_${props.id}`}

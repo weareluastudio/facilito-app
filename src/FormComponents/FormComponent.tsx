@@ -6,6 +6,7 @@ import React, {
 	useRef,
 	AnimationEvent,
 	useEffect,
+	ChangeEvent,
 } from 'react'
 
 // ESTILOS
@@ -33,16 +34,14 @@ import ShortAnswer from './ShortAnswer'
 import LongAnswer from './LongAnswer'
 import FormMedia from './Media'
 
-const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
-	props: FormContainerProps | FormContainerMediaProps
-) => {
+const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
 	const lang = useStrings()
 
 	// REFERENCIAS
-	const inputRef: RefObject<HTMLInputElement> = useRef(null)
 	const enableUnMount: MutableRefObject<boolean> = useRef(false)
 	const enableCopy: MutableRefObject<boolean> = useRef(false)
+	const inputRef: RefObject<HTMLInputElement> = useRef(null)
 
 	// ANIMAR COMPONENTE
 	const animateDelete = () => {
@@ -66,17 +65,30 @@ const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 	// BORRAR
 	const deleteComponent = (ev: TransitionEvent) => {
 		ev.persist()
-		if (enableUnMount.current) props.onDelete()
+		if (enableUnMount.current && props.onDelete) props.onDelete()
 	}
 
 	// COPY
 	const copyComponent = (ev: AnimationEvent) => {
 		ev.persist()
-		if (inputRef.current && enableCopy.current) {
+		if (inputRef.current && enableCopy.current && props.onCopy) {
 			enableCopy.current = false
 			inputRef.current.classList.remove(Styles.copyAnim)
 			props.onCopy()
 		}
+	}
+
+	// ENVIAR DATOS
+	const sendComponent = (prop: keyof BlockComponent) => (value: ChangeEvent | string[]) => {
+		// INPUT
+		let val: string | string[] = ''
+		if ('target' in value) {
+			const inp: HTMLInputElement = value.target as HTMLInputElement
+			val = inp.value
+		} else val = value
+
+		// ENVIAR
+		if (props.onChange) props.onChange(prop, val)
 	}
 
 	// INICIAL
@@ -97,23 +109,33 @@ const FormComponent: React.FC<FormContainerProps | FormContainerMediaProps> = (
 			<div className={Styles.content}>
 				<DragIndicator />
 				{props.name === 'short' ? (
-					<ShortAnswer {...props} />
+					<ShortAnswer {...props} onWrite={sendComponent} />
 				) : props.name === 'long' ? (
-					<LongAnswer {...props} />
+					<LongAnswer {...props} onWrite={sendComponent} />
 				) : props.name === 'radios' ? (
-					<FormMultipleOptions {...props} InputElement={Radio} />
+					<FormMultipleOptions
+						{...props}
+						InputElement={Radio}
+						onAddValue={sendComponent}
+						onWrite={sendComponent}
+					/>
 				) : props.name === 'checkbox' ? (
-					<FormMultipleOptions {...props} InputElement={Checkbox} />
+					<FormMultipleOptions
+						{...props}
+						InputElement={Checkbox}
+						onAddValue={sendComponent}
+						onWrite={sendComponent}
+					/>
 				) : props.name === 'select' ? (
-					<FormMultipleOptions {...props} />
+					<FormMultipleOptions {...props} onAddValue={sendComponent} onWrite={sendComponent} />
 				) : props.name === 'title' ? (
-					<SectionTitle {...props} />
+					<SectionTitle {...props} onWrite={sendComponent} />
 				) : props.name === 'image' ? (
 					<FormMedia {...props} />
 				) : props.name === 'video' ? (
 					<FormMedia isVideo {...props} />
 				) : (
-					<ShortAnswer {...props} />
+					<ShortAnswer {...props} onWrite={sendComponent} />
 				)}
 				<div className={Styles.actions}>
 					<IconButton onClick={animateCopy}>
