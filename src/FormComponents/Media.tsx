@@ -10,8 +10,8 @@ import ImageOutlined from '@material-ui/icons/ImageOutlined'
 import Close from '@material-ui/icons/Close'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
-import { readMedia } from 'Utils/Tools'
+import { useCompany, useStrings } from 'Hooks/Context'
+import savePicture from 'Utils/Storage'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
@@ -22,7 +22,8 @@ interface FormMediaProps extends FormInputProps {
 }
 
 const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
-	//  STRINGS
+	//  STRINGS, USER Y COMPANY
+	const company = useCompany()
 	const lang = useStrings()
 
 	// ESTADO
@@ -36,11 +37,22 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 
 		// LEER
 		if (files && files[0]) {
-			// ENVIAR
-			props.onFile && props.onFile(files[0])
+			// ALERTA
+			window.Alert({
+				...lang.newForm.loadImage,
+				type: 'window',
+				fixed: true,
+			})
 
-			// ACTUALIZAR
-			readMedia(files[0]).then((src: string) => setCurrentImage(src))
+			// SUBIR A CLOUD
+			if (company?.url)
+				savePicture(files[0], company?.url, props.id).then((src: string) => {
+					if (src) {
+						window.hideAlert()
+						props.onFile && props.onFile(src)
+						setCurrentImage(src)
+					}
+				})
 		}
 		inp.value = ''
 	}
@@ -50,7 +62,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 
 	return (
 		<>
-			{currentImage !== null && (
+			{currentImage !== null && !props.preview && (
 				<IconButton className={Styles.removeImage} onClick={removeImage}>
 					<Close />
 				</IconButton>
@@ -83,7 +95,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				placeholder={
 					props.isVideo ? lang.components.placeholder.video : lang.components.placeholder.image
 				}
-				onChange={props.onWrite && props.onWrite('helper')}
+				onChange={props.onWrite && props.onWrite('alt')}
 				id={`media_helper_${props.id}`}
 			/>
 		</>

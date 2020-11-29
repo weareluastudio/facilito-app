@@ -19,11 +19,13 @@ const LongAnswer: React.FC<FormInputProps> = (props: FormInputProps) => {
 			<Input
 				placeholder={lang.components.placeholder.long}
 				defaultValue={props.label}
-				className={Styles.label}
+				className={`${Styles.label} ${props.preview && Styles.labelPreview}`}
 				id={`long_${props.id}`}
 				inputProps={{ 'aria-label': 'Answer' }}
 				onChange={props.onWrite && props.onWrite('label')}
 			/>
+
+			{props.required && props.preview && <span className={Styles.requiredSpan}>＊</span>}
 			<input
 				aria-label='Helper'
 				className={`${Styles.label} ${Styles.helper}`}

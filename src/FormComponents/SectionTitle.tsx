@@ -19,7 +19,9 @@ const SectionTitle: React.FC<FormInputProps> = (props: FormInputProps) => {
 			<Input
 				placeholder={lang.components.placeholder.title}
 				defaultValue={props.label}
-				className={Styles.label}
+				className={`${Styles.label} ${props.preview && Styles.labelPreview} ${
+					props.preview && Styles.titlePreview
+				}`}
 				id={`title_${props.id}`}
 				onChange={props.onWrite && props.onWrite('label')}
 				inputProps={{ 'aria-label': 'Answer' }}

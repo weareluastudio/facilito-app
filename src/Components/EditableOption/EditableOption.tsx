@@ -3,6 +3,7 @@ import React, { ChangeEvent, KeyboardEvent } from 'react'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
+import Tooltip from '@material-ui/core/Tooltip'
 import Input from '@material-ui/core/Input'
 
 // ESTILOS
@@ -11,6 +12,9 @@ import Styles from './EditableOption.module.scss'
 // ICONOS
 import Close from '@material-ui/icons/Close'
 
+// STRINGS
+import { useStrings } from 'Hooks/Context'
+
 export interface EditableOptionProps {
 	InputElement?: React.FC<any>
 	onChange: (value: string) => any
@@ -18,10 +22,14 @@ export interface EditableOptionProps {
 	onEnter: () => any
 	placeholder: string
 	defaultValue?: string
+	preview?: boolean
 	id: number
 }
 
 const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProps) => {
+	// STRINGS
+	const lang = useStrings()
+
 	// EVENTO DE ENTER
 	const onEnter = (event: KeyboardEvent) => {
 		if (event.key === 'Enter') {
@@ -44,18 +52,23 @@ const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProp
 		<div className={Styles.container}>
 			{props.InputElement && <props.InputElement color='primary' checked={false} />}
 			<Input
-				autoFocus
+				autoFocus={!props.preview}
 				onKeyDown={onEnter}
 				onChange={sendOptionText}
 				defaultValue={props.defaultValue}
 				placeholder={props.placeholder}
-				className={Styles.label}
+				className={`${props.preview && Styles.optionPreview}`}
+				autoComplete='off'
 				id={`option_label_${props.id}`}
 				inputProps={{ 'aria-label': 'Option' }}
 			/>
-			<IconButton onClick={props.onClose}>
-				<Close />
-			</IconButton>
+			{!props.preview && (
+				<Tooltip title={lang.components.tooltips.delete} arrow placement='left'>
+					<IconButton onClick={props.onClose}>
+						<Close />
+					</IconButton>
+				</Tooltip>
+			)}
 		</div>
 	)
 }

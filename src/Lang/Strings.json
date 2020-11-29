@@ -1,6 +1,16 @@
 {
 	"es": {
 		"components": {
+			"tooltips": {
+				"new": "Respuesta",
+				"title": "Titulo",
+				"image": "Imagen",
+				"video": "Video",
+				"drag": "Mover",
+				"delete": "Borrar",
+				"copy": "Duplicar",
+				"required": "Obligatorio"
+			},
 			"stepper": {
 				"next": "Siguiente",
 				"back": "Atrás"
@@ -28,6 +38,11 @@
 			"helper": "Agrega un texto de ayuda"
 		},
 		"newForm": {
+			"cloudLoad": "Guardando cambios...",
+			"loadImage": {
+				"title": "Espera...",
+				"body": "Se esta subiendo tu imagen, no te salgas de la aplicación por favor."
+			},
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],

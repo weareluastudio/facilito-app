@@ -12,23 +12,8 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		padding: 10px 20px 0 30px;
+		padding: 10px 20px 0 20px;
 		overflow: hidden;
-
-		&::before {
-			content: '';
-			position: absolute;
-			left: 0;
-			top: 0;
-			width: 10px;
-			height: 100%;
-			background-color: transparent;
-			transition: background-color 0.2s ease;
-		}
-
-		&:focus-within::before {
-			background-color: var(--purple);
-		}
 
 		& > svg {
 			width: 35px;
@@ -37,6 +22,16 @@
 			opacity: 0.25;
 			transform: rotate(90deg) !important;
 			margin-bottom: 7px;
+			transition: opacity 0.3s ease;
+		}
+
+		.requiredSpan {
+			position: absolute;
+			top: 58px;
+			left: 22px;
+			font-weight: bold;
+			font-size: 1em;
+			color: var(--lightblue);
 		}
 
 		.label {
@@ -47,12 +42,31 @@
 			min-height: 50px;
 		}
 
+		.labelPreview {
+			margin-top: -5px;
+			background-color: #fff;
+			padding: 0;
+			left: 0px;
+			width: calc(100% - 40px);
+			min-height: 35px;
+			font-weight: normal;
+			color: #000;
+		}
+
+		.titlePreview {
+			&::before {
+				display: none;
+			}
+		}
+
 		.helper {
 			background-color: #fff;
 			font-size: 0.9em;
 			height: 40px;
+			margin-top: -8px;
 			padding: 10px 20px;
 			border: none;
+			color: #555;
 		}
 
 		.options {
@@ -61,6 +75,13 @@
 			display: grid;
 			grid-template-columns: 100%;
 			row-gap: 10px;
+		}
+
+		.optionsPreview {
+			margin-top: 5px;
+			margin-bottom: 25px;
+			position: relative;
+			left: 20px;
 		}
 
 		.options + button {
@@ -121,6 +142,10 @@
 			}
 		}
 
+		input[type='file'] + input {
+			font-style: italic;
+		}
+
 		.actions {
 			border-top: 2px solid rgba(0, 0, 0, 0.25);
 			width: 100%;
@@ -156,6 +181,35 @@
 					font-weight: lighter;
 				}
 			}
+		}
+	}
+
+	.active {
+		padding-left: 30px;
+
+		& > svg {
+			opacity: 0.25;
+		}
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 7px;
+			height: 100%;
+			background: var(--purple);
+		}
+	}
+
+	.inactive {
+		padding: 15px 20px;
+		& > svg {
+			opacity: 0;
+		}
+
+		&:hover > svg:first-child {
+			opacity: 0.25;
 		}
 	}
 }

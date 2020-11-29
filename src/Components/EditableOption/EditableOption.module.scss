@@ -16,4 +16,12 @@
 	input {
 		color: #333;
 	}
+
+	.optionPreview {
+		width: calc(100% - 80px);
+
+		&::before {
+			display: none;
+		}
+	}
 }

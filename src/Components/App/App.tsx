@@ -74,4 +74,5 @@ export default withAlerts(App, {
 	cancelText: 'Cancelar',
 	confirmColor: '#511F73',
 	blurred: true,
+	zIndex: 5002,
 })

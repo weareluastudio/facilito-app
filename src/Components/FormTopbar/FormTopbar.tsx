@@ -5,7 +5,6 @@ import React, { ChangeEvent } from 'react'
 import Icon from 'Assets/brand/icon-alt.png'
 
 // ICONOS
-import CloudOutlined from '@material-ui/icons/CloudOutlined'
 import Visibility from '@material-ui/icons/Visibility'
 import MoreVert from '@material-ui/icons/MoreVert'
 import Palette from '@material-ui/icons/Palette'
@@ -21,12 +20,16 @@ import Styles from './FormTopbar.module.scss'
 // HOOKS
 import { useStrings, useUser } from 'Hooks/Context'
 
+// COMPONENTES
+import SaveOnCloud from 'Components/SaveOnCloud/SaveOnCloud'
+
 // ICONOS
 const icons = [<Palette />, <Visibility />, <Send />]
 
 // PROPIEDADES
 interface FormTopbarProps {
 	onTitle: (title: string) => any
+	onSave: () => any
 	defValue?: string
 }
 
@@ -54,10 +57,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 					placeholder={lang.newForm.title}
 					autoComplete='off'
 				/>
-				<div className={Styles.save}>
-					<CloudOutlined />
-					<p>{lang.newForm.cloud}</p>
-				</div>
+				<SaveOnCloud onSave={props.onSave} />
 			</div>
 			<div className={Styles.actions}>
 				<div className={Styles.tools}>

@@ -19,11 +19,12 @@ const ShortAnswer: React.FC<FormInputProps> = (props: FormInputProps) => {
 			<Input
 				placeholder={lang.components.placeholder.short}
 				defaultValue={props.label}
-				className={Styles.label}
+				className={`${Styles.label} ${props.preview && Styles.labelPreview}`}
 				id={`short_${props.id}`}
 				inputProps={{ 'aria-label': 'Answer' }}
 				onChange={props.onWrite && props.onWrite('label')}
 			/>
+			{props.required && props.preview && <span className={Styles.requiredSpan}>＊</span>}
 			<input
 				onChange={props.onWrite && props.onWrite('helper')}
 				aria-label='Helper'

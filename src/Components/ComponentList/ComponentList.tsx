@@ -6,6 +6,7 @@ import Styles from './ComponentList.module.scss'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
+import Tooltip from '@material-ui/core/Tooltip'
 
 // ICONOS
 import ArrowDropDownCircle from '@material-ui/icons/ArrowDropDownCircle'
@@ -76,15 +77,23 @@ const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) 
 	// STRINGS
 	const lang = useStrings()
 
+	// TOOLTIPS
+	const tooltips = [
+		lang.components.tooltips.new,
+		lang.components.tooltips.title,
+		lang.components.tooltips.image,
+		lang.components.tooltips.video,
+	]
+
 	// ENVIAR COMPONENT
 	const sendComponent = (index: number) => () => props.onSelfComponent(selfComponents[index])
 
 	// RESTO DE COMPONENTES
 	const selfComponentButtons: JSX.Element[] = selfComponentsIcons.map(
 		(icon: JSX.Element, key: number) => (
-			<IconButton key={key} onClick={sendComponent(key)}>
-				{icon}
-			</IconButton>
+			<Tooltip placement='left' key={key} title={tooltips[key]} arrow>
+				<IconButton onClick={sendComponent(key)}>{icon}</IconButton>
+			</Tooltip>
 		)
 	)
 
@@ -92,7 +101,7 @@ const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) 
 		<div className={Styles.container}>
 			<h2>{lang.newForm.dnd}</h2>
 			<div className={Styles.sidebar}>
-				<ul className={Styles.selfComps}>{selfComponentButtons}</ul>
+				<div className={Styles.selfComps}>{selfComponentButtons}</div>
 				<Droppable droppableId='components' isDropDisabled>
 					{(provided: DroppableProvided) => (
 						<ul

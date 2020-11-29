@@ -7,7 +7,7 @@ const savePicture = async (file: File, companyUrl: string, id: number) => {
 	const str = frb.default.storage()
 	const ref = str.ref(`/forms/${companyUrl}/${id.toString()}`)
 
-	// REF
+	// REF DE URL DESDE CLOUD
 	await ref.put(file)
 	const url = await ref.getDownloadURL()
 

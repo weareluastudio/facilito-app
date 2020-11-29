@@ -1,0 +1,69 @@
+@keyframes loading {
+	0% {
+		opacity: 0;
+	}
+	30% {
+		opacity: 1;
+	}
+	70% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes saved {
+	0% {
+		opacity: 0;
+	}
+	10% {
+		opacity: 1;
+	}
+	90% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.save {
+	opacity: 0;
+	position: relative;
+	left: -160px;
+	animation: saved 1.5s ease-out 1 0.8s;
+	color: var(--purple);
+	width: 200px;
+	display: flex;
+	align-items: center;
+
+	svg {
+		margin-right: 10px;
+		height: 30px;
+		width: 30px;
+	}
+
+	p {
+		font-size: 0.8em;
+	}
+}
+
+.loading {
+	opacity: 0;
+	animation: loading 0.7s ease-out 1;
+	color: var(--purple);
+	width: 160px;
+	display: flex;
+	align-items: center;
+
+	p {
+		font-size: 0.8em;
+		margin-left: 10px;
+	}
+}
+
+.progress {
+	margin-top: -3px;
+	color: var(--purple);
+}

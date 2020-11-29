@@ -20,8 +20,9 @@ import DragIndicator from '@material-ui/icons/DragIndicator'
 // MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
 import IconButton from '@material-ui/core/IconButton'
-import Switch from '@material-ui/core/Switch'
 import Checkbox from '@material-ui/core/Checkbox'
+import Tooltip from '@material-ui/core/Tooltip'
+import Switch from '@material-ui/core/Switch'
 import Radio from '@material-ui/core/Radio'
 
 // CONTEXTO
@@ -114,18 +115,21 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 			ref={inputRef}
 			onTransitionEnd={deleteComponent}
 			onAnimationEnd={copyComponent}>
-			<div className={Styles.content}>
-				<DragIndicator />
+			<div className={`${Styles.content} ${props.active ? Styles.active : Styles.inactive}`}>
+				<Tooltip title={lang.components.tooltips.drag} placement='right' arrow>
+					<DragIndicator />
+				</Tooltip>
 				{props.name === 'short' ? (
-					<ShortAnswer {...props} onWrite={sendComponent} />
+					<ShortAnswer {...props} onWrite={sendComponent} preview={!props.active} />
 				) : props.name === 'long' ? (
-					<LongAnswer {...props} onWrite={sendComponent} />
+					<LongAnswer {...props} onWrite={sendComponent} preview={!props.active} />
 				) : props.name === 'radios' ? (
 					<FormMultipleOptions
 						{...props}
 						InputElement={Radio}
 						onAddValue={sendComponent}
 						onWrite={sendComponent}
+						preview={!props.active}
 					/>
 				) : props.name === 'checkbox' ? (
 					<FormMultipleOptions
@@ -133,35 +137,50 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						InputElement={Checkbox}
 						onAddValue={sendComponent}
 						onWrite={sendComponent}
+						preview={!props.active}
 					/>
 				) : props.name === 'select' ? (
-					<FormMultipleOptions {...props} onAddValue={sendComponent} onWrite={sendComponent} />
+					<FormMultipleOptions
+						{...props}
+						onAddValue={sendComponent}
+						onWrite={sendComponent}
+						preview={!props.active}
+					/>
 				) : props.name === 'title' ? (
-					<SectionTitle {...props} onWrite={sendComponent} />
+					<SectionTitle {...props} onWrite={sendComponent} preview={!props.active} />
 				) : props.name === 'image' ? (
-					<FormMedia {...props} onWrite={sendComponent} />
+					<FormMedia {...props} onWrite={sendComponent} preview={!props.active} />
 				) : props.name === 'video' ? (
-					<FormMedia isVideo {...props} onWrite={sendComponent} />
+					<FormMedia isVideo {...props} onWrite={sendComponent} preview={!props.active} />
 				) : (
-					<ShortAnswer {...props} onWrite={sendComponent} />
+					<ShortAnswer {...props} onWrite={sendComponent} preview={!props.active} />
 				)}
-				<div className={Styles.actions}>
-					<IconButton onClick={animateCopy}>
-						<FilterNoneRounded />
-					</IconButton>
-					<IconButton onClick={animateDelete}>
-						<DeleteOutlineRounded />
-					</IconButton>
-					{!hideRequired && (
-						<FormControlLabel
-							value='start'
-							onChange={onRequired}
-							control={<Switch defaultChecked={props.required} color='primary' />}
-							label={lang.components.formInput.required}
-							labelPlacement='start'
-						/>
-					)}
-				</div>
+
+				{props.active && (
+					<div className={Styles.actions}>
+						<Tooltip title={lang.components.tooltips.copy} placement='top' arrow>
+							<IconButton onClick={animateCopy}>
+								<FilterNoneRounded />
+							</IconButton>
+						</Tooltip>
+						<Tooltip title={lang.components.tooltips.delete} placement='top' arrow>
+							<IconButton onClick={animateDelete}>
+								<DeleteOutlineRounded />
+							</IconButton>
+						</Tooltip>
+						{!hideRequired && (
+							<Tooltip title={lang.components.tooltips.required} placement='top' arrow>
+								<FormControlLabel
+									value='start'
+									onChange={onRequired}
+									control={<Switch defaultChecked={props.required} color='primary' />}
+									label={lang.components.formInput.required}
+									labelPlacement='start'
+								/>
+							</Tooltip>
+						)}
+					</div>
+				)}
 			</div>
 		</div>
 	)

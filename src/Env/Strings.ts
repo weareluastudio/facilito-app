@@ -63,6 +63,7 @@ export interface YetBrand {
 }
 
 export interface Components {
+    tooltips:    Tooltips;
     stepper:     Stepper;
     formInput:   FormInput;
     option:      Option;
@@ -100,6 +101,17 @@ export interface Stepper {
     back: string;
 }
 
+export interface Tooltips {
+    new:      string;
+    title:    string;
+    image:    string;
+    video:    string;
+    drag:     string;
+    delete:   string;
+    copy:     string;
+    required: string;
+}
+
 export interface Forms {
     forms:         string;
     "forms-desc":  string;
@@ -121,6 +133,8 @@ export interface Login {
 }
 
 export interface NewForm {
+    cloudLoad:   string;
+    loadImage:   Wait;
     cloud:       string;
     title:       string;
     topbarBtns:  string[];

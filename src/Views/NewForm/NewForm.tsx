@@ -20,7 +20,6 @@ import { extractFormComponent } from 'Utils/Tools'
 // HOOKS
 import { useUser, useCompany } from 'Hooks/Context'
 import saveForm, { readForm } from 'Utils/Forms'
-import savePicture from 'Utils/Storage'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -64,17 +63,22 @@ const NewFormView = ({ id }: FormViewProps) => {
 		// SPLICE
 		if (res.destination?.index || res.destination?.index === 0) {
 			if (res.source.droppableId === 'components') {
+				// CREAR COMPONENTE TEMPORAL
 				const tmpComponent = { ...tmpComponentsList[res.source.index] }
 				tmpComponent.id = Math.round(Math.random() * 100000)
+
+				// AGREGAR A ESTADO Y REFERENCIA
 				listCopy.splice(res.destination?.index, 0, tmpComponent)
 				componentsList.current.splice(res.destination?.index, 0, extractFormComponent(tmpComponent))
 			}
 
 			// MOVER
 			else if (res.source.droppableId === 'viewer') {
-				// SPLICE
+				// COMPONENTE TEMPORAL
 				const [reorderedItem] = listCopy.splice(res.source.index, 1)
 				const [reorderedRefItem] = componentsList.current.splice(res.source.index, 1)
+
+				// AGREGAR A ESTADO Y REFERENCIA
 				listCopy.splice(res.destination?.index, 0, reorderedItem)
 				componentsList.current.splice(
 					res.destination?.index,
@@ -84,7 +88,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 			}
 
 			// ACTUALIZAR
-			setTimeout(() => setComponents(listCopy), 50)
+			setComponents(listCopy)
 		}
 	}
 
@@ -103,9 +107,11 @@ const NewFormView = ({ id }: FormViewProps) => {
 		// COPIA
 		const listCopy = [...components]
 
-		// SPLICE
+		// COMPONENTE TEMPORAL
 		const reorderedItem = { ...listCopy[index] }
 		reorderedItem.id = Math.round(Math.random() * 100_000)
+
+		// AGREGAR A ESTADO Y REFERENCIA
 		listCopy.splice(index + 1, 0, reorderedItem)
 		componentsList.current.splice(index + 1, 0, extractFormComponent(reorderedItem))
 
@@ -113,17 +119,12 @@ const NewFormView = ({ id }: FormViewProps) => {
 		setComponents(listCopy)
 	}
 
-	// GUARDAR ARCHIVO
-	const saveFile = (index: number, file: File) => {
-		if (company?.url)
-			savePicture(file, company?.url, componentsList.current[index].id).then(
-				(url: string) => (componentsList.current[index].src = url)
-			)
-	}
-
 	// CAMBIAR OBLIGATORIO
 	const changeRequiredComponent = (index: number, required: boolean) =>
 		(componentsList.current[index].required = required)
+
+	// EVENTO AL SUBIR ARCHIVO
+	const saveSrcComponent = (index: number, src: string) => (componentsList.current[index].src = src)
 
 	// AGREGAR COMPONENTES ESPACIALES
 	const addSelfComponent = (component: FormContainerProps) => {
@@ -175,16 +176,15 @@ const NewFormView = ({ id }: FormViewProps) => {
 	// GUARDAR DESCRIPCIÓN
 	const saveDescription = (description: string) => (formData.current.description = description)
 
+	// GUARDAR FORMULARIO EN CLOUD
+	const saveFormOnCloud = () => {
+		// GUARDAR
+		formData.current.components = componentsList.current
+		if (company) saveForm(company?.url, id, formData.current)
+	}
+
 	// GUARDAR EN CLOUD
 	useEffect(() => {
-		// INTERVALO
-		const interval = setInterval(() => {
-			// GUARDAR
-			formData.current.components = componentsList.current
-			console.log(formData.current)
-			if (company) saveForm(company?.url, id, formData.current)
-		}, 60_000)
-
 		// ASIGNAR DATOS NORMALES
 		formData.current.id = id
 		formData.current.company = {
@@ -210,11 +210,6 @@ const NewFormView = ({ id }: FormViewProps) => {
 					})
 				}
 			})
-
-		// LIMPIAR
-		return () => {
-			clearInterval(interval)
-		}
 	}, [company, id, user])
 
 	// GUARDA TITULO
@@ -229,6 +224,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 		<div className={Styles.container}>
 			<FormTopbar
 				onTitle={setTitle}
+				onSave={saveFormOnCloud}
 				defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
 			/>
 			<DragDropContext onDragEnd={onDragEnd}>
@@ -244,12 +240,12 @@ const NewFormView = ({ id }: FormViewProps) => {
 								onChangeDescription={saveDescription}
 							/>
 							<ComponentsViewer
+								onFile={saveSrcComponent}
 								onRequired={changeRequiredComponent}
 								onChange={saveComponentProps}
 								onDelete={deleteComponent}
 								components={components}
 								onCopy={copyComponent}
-								onFile={saveFile}
 							/>
 						</div>
 					</div>

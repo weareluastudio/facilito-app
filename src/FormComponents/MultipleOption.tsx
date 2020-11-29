@@ -55,7 +55,7 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 	)
 
 	// REFERENCIAS
-	const valuesRef: MutableRefObject<string[]> = useRef([''])
+	const valuesRef: MutableRefObject<string[]> = useRef(props.values || [''])
 
 	// ELIMINAR
 	const removeOption = (index: number) => () => {
@@ -113,13 +113,17 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 						? lang.components.placeholder.checkbox
 						: lang.components.placeholder.options
 				}
-				className={Styles.label}
+				className={`${Styles.label} ${props.preview && Styles.labelPreview} ${
+					props.preview && Styles.titlePreview
+				}`}
 				id={`options_label_${props.id}`}
 				onChange={props.onWrite && props.onWrite('label')}
 				inputProps={{ 'aria-label': 'Answer' }}
 			/>
 
-			<div className={Styles.options}>
+			{props.required && props.preview && <span className={Styles.requiredSpan}>＊</span>}
+
+			<div className={`${Styles.options} ${props.preview && Styles.optionsPreview}`}>
 				{optionsList.map((selectProps: EditableOptionProps, key: number) => (
 					<EditableOption
 						{...selectProps}
@@ -130,12 +134,15 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 						defaultValue={props.values && props.values[key]}
 						onClose={removeOption(selectProps.id)}
 						onChange={sendValues(key)}
+						preview={props.preview}
 					/>
 				))}
 			</div>
-			<Button onClick={addOption}>
-				<Add /> {lang.components.option.btn}
-			</Button>
+			{!props.preview && (
+				<Button onClick={addOption}>
+					<Add /> {lang.components.option.btn}
+				</Button>
+			)}
 		</>
 	)
 }

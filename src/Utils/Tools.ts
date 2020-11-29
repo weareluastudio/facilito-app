@@ -84,7 +84,14 @@ String.prototype.reset = function () {
 export function extractFormComponent(original: FormContainerProps) {
 	// COPIAR
 	const copy = { ...original }
-	const keys: Array<keyof FormContainerProps> = ['onChange', 'onCopy', 'onDelete', 'onRequired']
+	const keys: Array<keyof FormContainerProps> = [
+		'onChange',
+		'onCopy',
+		'onFile',
+		'onDelete',
+		'onRequired',
+		'active',
+	]
 
 	// BORRAR
 	keys.forEach((prop: keyof FormContainerProps) => delete copy[prop])

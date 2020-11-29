@@ -23,12 +23,14 @@ interface FormContainerProps extends BlockComponent {
 	[index: string]: any
 	onChange?: (component: keyof BlockComponent, value: string | string[]) => any
 	onRequired?: (required: boolean) => any
-	onFile?: (file: File) => any
+	onFile?: (url: string) => any
 	onDelete?: () => any
 	onCopy?: () => any
+	active?: boolean
 }
 
 interface FormInputProps extends FormContainerProps {
 	onAddValue?: (props: keyof BlockComponent) => (values: string[]) => any
 	onWrite?: (props: keyof BlockComponent) => (ev: any) => any
+	preview?: boolean
 }

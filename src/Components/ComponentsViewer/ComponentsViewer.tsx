@@ -1,5 +1,5 @@
 // REACT
-import React, { CSSProperties } from 'react'
+import React, { CSSProperties, useState } from 'react'
 
 // ESTILOS
 import Styles from './ComponentsViewer.module.scss'
@@ -22,7 +22,7 @@ import { useStrings } from 'Hooks/Context'
 interface ComponentsViewerProps {
 	onChange: (index: number, component: keyof BlockComponent, val: string | string[]) => any
 	onRequired: (index: number, required: boolean) => any
-	onFile: (index: number, file: File) => any
+	onFile: (index: number, src: string) => any
 	onDelete: (index: number) => any
 	components: FormContainerProps[]
 	onCopy: (index: number) => any
@@ -31,6 +31,9 @@ interface ComponentsViewerProps {
 const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsViewerProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// ESTADO
+	const [activeComponent, setActiveComponent] = useState<number>(0)
 
 	// GUARDAR
 	const saveComponent = (index: number) => (
@@ -48,7 +51,12 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 	const changeRequired = (index: number) => (required: boolean) => props.onRequired(index, required)
 
 	// SUBIR ARCHIVO
-	const sendFile = (index: number) => (file: File) => props.onFile(index, file)
+	const uploadFile = (index: number) => (src: string) => props.onFile(index, src)
+
+	// ACTIVAR COMPONENTE
+	const setActiveFromIndex = (index: number) => () => {
+		if (activeComponent !== index) setActiveComponent(index)
+	}
 
 	return (
 		<div
@@ -71,12 +79,14 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 													{...provided.draggableProps}
 													{...provided.dragHandleProps}
 													className={Styles.itemDrag}
+													onClick={setActiveFromIndex(componentProps.id)}
 													style={style}>
 													<FormComponent
 														{...componentProps}
 														id={componentProps.id}
-														onFile={sendFile(key)}
+														active={componentProps.id === activeComponent}
 														onRequired={changeRequired(key)}
+														onFile={uploadFile(key)}
 														onChange={saveComponent(key)}
 														onCopy={copyComponent(key)}
 														onDelete={deleteComponent(key)}
