@@ -12,8 +12,9 @@ import { useCompany, useStrings } from 'Hooks/Context'
 
 // PROPS
 interface FormHeaderProps {
-	onChangeDescription: (text: string) => any
+	onChangeDescription?: (text: string) => any
 	formDescription?: string
+	previewMode?: boolean
 	formTitle?: string
 }
 
@@ -31,7 +32,7 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 		const val: string = inp.value.trim()
 
 		// ENVIAR
-		props.onChangeDescription(val)
+		props.onChangeDescription && props.onChangeDescription(val)
 	}
 
 	return (
@@ -40,11 +41,13 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 			<h1>{company?.name}</h1>
 			<h2>{props.formTitle || lang.newForm.title}</h2>
 			<textarea
+				readOnly={props.previewMode}
 				defaultValue={props.formDescription}
 				rows={3}
 				id='description'
 				placeholder={lang.newForm.description}
 				onChange={sendDescription}
+				className={props.previewMode ? Styles.previewDescription : undefined}
 			/>
 		</div>
 	)

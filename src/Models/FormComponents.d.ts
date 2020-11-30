@@ -8,10 +8,10 @@ interface FormComponent {
 
 interface BlockComponent extends FormComponent {
 	[index: keyof BlockComponent]: any
-	text: string
-	label: string
-	helper: string
 	values?: string[]
+	helper: string
+	label: string
+	text: string
 	src?: string
 	alt?: string
 }

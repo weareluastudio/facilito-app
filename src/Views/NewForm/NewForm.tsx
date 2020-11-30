@@ -18,7 +18,7 @@ import { formComponentsList, initialFormData } from 'Env/FormInitials'
 import { extractFormComponent } from 'Utils/Tools'
 
 // HOOKS
-import { useUser, useCompany } from 'Hooks/Context'
+import { useUser, useCompany, useStrings } from 'Hooks/Context'
 import saveForm, { readForm } from 'Utils/Forms'
 
 // PROPIEDADES
@@ -40,6 +40,7 @@ const initialCustomFormState: CustomFormState = {
 
 const NewFormView = ({ id }: FormViewProps) => {
 	// COMPANY USER
+	const lang = useStrings()
 	const company = useCompany()
 	const user = useUser()
 
@@ -120,11 +121,32 @@ const NewFormView = ({ id }: FormViewProps) => {
 	}
 
 	// CAMBIAR OBLIGATORIO
-	const changeRequiredComponent = (index: number, required: boolean) =>
-		(componentsList.current[index].required = required)
+	const changeRequiredComponent = (index: number, required: boolean) => {
+		// COPIA
+		const listCopy = [...components]
+
+		// ASIGNAR
+		const tmpComponent = { ...listCopy[index] }
+		tmpComponent.required = required
+		listCopy[index] = tmpComponent
+
+		// ACTUALIZAR
+		componentsList.current[index] = extractFormComponent(tmpComponent)
+	}
 
 	// EVENTO AL SUBIR ARCHIVO
-	const saveSrcComponent = (index: number, src: string) => (componentsList.current[index].src = src)
+	const saveSrcComponent = (index: number, src: string) => {
+		// COPIA
+		const listCopy = [...components]
+
+		// ASIGNAR
+		const tmpComponent = { ...listCopy[index] }
+		tmpComponent.src = src
+		listCopy[index] = tmpComponent
+
+		// ACTUALIZAR
+		componentsList.current[index] = extractFormComponent(tmpComponent)
+	}
 
 	// AGREGAR COMPONENTES ESPACIALES
 	const addSelfComponent = (component: FormContainerProps) => {
@@ -178,6 +200,22 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 	// GUARDAR FORMULARIO EN CLOUD
 	const saveFormOnCloud = () => {
+		// ERROR
+		let emptyError: boolean = false
+
+		// BUSCAR ERRORES
+		const componentsCopy = [...componentsList.current]
+		componentsCopy.forEach((component: BlockComponent) => {
+			if (component.name !== 'image' && component.name !== 'video') {
+				if (component.label.length === 0 || component.helper.length === 0)
+					// ERROR
+					emptyError = true
+			} else if (!component.alt || component.alt?.length === 0) emptyError = true
+		})
+
+		// ALERTA DE ERROR
+		if (emptyError) window.Alert({ ...lang.newForm.emptyAlert, type: 'error' })
+
 		// GUARDAR
 		formData.current.components = componentsList.current
 		if (company) saveForm(company?.url, id, formData.current)
@@ -223,6 +261,8 @@ const NewFormView = ({ id }: FormViewProps) => {
 	return (
 		<div className={Styles.container}>
 			<FormTopbar
+				id={id}
+				public={formData.current.public}
 				onTitle={setTitle}
 				onSave={saveFormOnCloud}
 				defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}

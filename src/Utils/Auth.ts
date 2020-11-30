@@ -141,6 +141,12 @@ export const logout = async () => {
 	return auth().signOut()
 }
 
+// INICIAR ANÓNIMO
+export const signingAnonymously = async () => {
+	const auth = await getAuth()
+	return auth().signInAnonymously()
+}
+
 // RECUPERAR PASSWORD
 export const forgotPass = async (
 	email: string,

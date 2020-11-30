@@ -23,6 +23,12 @@ export const useUser = () => {
 	return user
 }
 
+// ANONYMOUS
+export const useAnonymous = () => {
+	const { isAnonymous } = useContext(AuthContext)
+	return isAnonymous
+}
+
 // EMPRESA
 export const useCompany = () => {
 	const { business } = useContext(AuthContext)

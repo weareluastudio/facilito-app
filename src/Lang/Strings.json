@@ -39,14 +39,41 @@
 		},
 		"newForm": {
 			"cloudLoad": "Guardando cambios...",
+			"publishAlert": {
+				"title": "Espera un momento",
+				"body": "Se esta publicando tu formulario, esto no suele tardar mucho, no te salgas de la aplicación por favor."
+			},
+			"publishSuccess": {
+				"title": "Formulario publicado",
+				"body": "Ahora tu formulario sera visible para todos, puedes compartirles el siguiente link para que respondan",
+				"see": "¿Te gustaría ver tu formulario ahora?",
+				"seeBtn": "Ver ahora"
+			},
+			"publishMsg": "Publicando",
 			"loadImage": {
 				"title": "Espera...",
-				"body": "Se esta subiendo tu imagen, no te salgas de la aplicación por favor."
+				"body": "Se esta subiendo tu imagen, esto dependerá de tu velocidad, no te salgas de la aplicación por favor."
 			},
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
 			"publish": "Publicar",
+			"unPublish": "Retirar",
+			"emptyAlert": {
+				"title": "Campos vacíos",
+				"body": "Algunos bloques tienen campos vacíos, es probable que algunos bloques no se muestren como deseas."
+			},
+			"defValues": {
+				"short": "Pregunta corta",
+				"long": "Pregunta larga",
+				"helper": "Texto de ayuda",
+				"title": "Titulo de sección",
+				"description": "Description"
+			},
+			"unPublishAlert": {
+				"title": "Anular publicación",
+				"body": "Si anulas la publicación este formulario solo sera visible para tu empresa y no podrás recibir respuestas hasta que lo vuelvas a publicar."
+			},
 			"dnd": "Arrastra y suelta bloques a tu formulario",
 			"description": "Descripción del formulario",
 			"emptyList": "Suelta tu primer bloque aquí"

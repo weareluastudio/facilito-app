@@ -2,11 +2,11 @@
 import React, {
 	RefObject,
 	MutableRefObject,
-	TransitionEvent,
 	useRef,
 	AnimationEvent,
 	useEffect,
 	ChangeEvent,
+	useState,
 } from 'react'
 
 // ESTILOS
@@ -31,13 +31,15 @@ import { useStrings } from 'Hooks/Context'
 // COMPONENTS
 import FormMultipleOptions from './MultipleOption'
 import SectionTitle from './SectionTitle'
-import ShortAnswer from './ShortAnswer'
-import LongAnswer from './LongAnswer'
+import TextInput from './TextInput'
 import FormMedia from './Media'
 
 const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// ESTADO
+	const [required, setRequired] = useState<boolean>(props.required)
 
 	// REFERENCIAS
 	const enableUnMount: MutableRefObject<boolean> = useRef(false)
@@ -46,12 +48,9 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 
 	// ANIMAR COMPONENTE
 	const animateDelete = () => {
+		// ANIMAR
 		if (inputRef.current) {
-			// ANIMAR
-			inputRef.current.style.transitionTimingFunction = 'var(--transition)'
-			inputRef.current.style.transitionDuration = '0.5s'
-			inputRef.current.style.transform = 'translateX(-50px)'
-			inputRef.current.style.opacity = '0'
+			inputRef.current.className = Styles.container + ' ' + Styles.deleteAnim
 			enableUnMount.current = true
 		}
 	}
@@ -63,25 +62,27 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		}
 	}
 
-	// BORRAR
-	const deleteComponent = (ev: TransitionEvent) => {
-		ev.persist()
-		if (enableUnMount.current && props.onDelete) props.onDelete()
-	}
-
 	// COPY
-	const copyComponent = (ev: AnimationEvent) => {
+	const handleComponent = (ev: AnimationEvent) => {
 		ev.persist()
-		if (inputRef.current && enableCopy.current && props.onCopy) {
-			enableCopy.current = false
-			inputRef.current.classList.remove(Styles.copyAnim)
-			props.onCopy()
+		if (inputRef.current && props.onCopy && props.onDelete) {
+			if (enableCopy.current) {
+				enableCopy.current = false
+				inputRef.current.classList.remove(Styles.copyAnim)
+				props.onCopy()
+			} else if (enableUnMount.current) {
+				enableUnMount.current = false
+				inputRef.current.classList.remove(Styles.deleteAnim)
+				props.onDelete()
+			}
 		}
 	}
 
 	// CAMBIAR OBLIGATORIO
-	const onRequired = (_ev: ChangeEvent<any>, checked: boolean) =>
+	const onRequired = (_ev: ChangeEvent<any>, checked: boolean) => {
 		props.onRequired && props.onRequired(checked)
+		setRequired(checked)
+	}
 
 	// ENVIAR DATOS
 	const sendComponent = (prop: keyof BlockComponent) => (value: ChangeEvent | string[]) => {
@@ -110,19 +111,26 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		props.name === 'title' || props.name === 'video' || props.name === 'image'
 
 	return (
-		<div
-			className={Styles.container}
-			ref={inputRef}
-			onTransitionEnd={deleteComponent}
-			onAnimationEnd={copyComponent}>
+		<div className={Styles.container} ref={inputRef} onAnimationEnd={handleComponent}>
 			<div className={`${Styles.content} ${props.active ? Styles.active : Styles.inactive}`}>
 				<Tooltip title={lang.components.tooltips.drag} placement='right' arrow>
 					<DragIndicator />
 				</Tooltip>
 				{props.name === 'short' ? (
-					<ShortAnswer {...props} onWrite={sendComponent} preview={!props.active} />
+					<TextInput
+						{...props}
+						onWrite={sendComponent}
+						preview={!props.active}
+						required={required}
+					/>
 				) : props.name === 'long' ? (
-					<LongAnswer {...props} onWrite={sendComponent} preview={!props.active} />
+					<TextInput
+						{...props}
+						onWrite={sendComponent}
+						preview={!props.active}
+						isLong
+						required={required}
+					/>
 				) : props.name === 'radios' ? (
 					<FormMultipleOptions
 						{...props}
@@ -130,6 +138,7 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						onAddValue={sendComponent}
 						onWrite={sendComponent}
 						preview={!props.active}
+						required={required}
 					/>
 				) : props.name === 'checkbox' ? (
 					<FormMultipleOptions
@@ -138,6 +147,7 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						onAddValue={sendComponent}
 						onWrite={sendComponent}
 						preview={!props.active}
+						required={required}
 					/>
 				) : props.name === 'select' ? (
 					<FormMultipleOptions
@@ -145,15 +155,37 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						onAddValue={sendComponent}
 						onWrite={sendComponent}
 						preview={!props.active}
+						required={required}
 					/>
 				) : props.name === 'title' ? (
-					<SectionTitle {...props} onWrite={sendComponent} preview={!props.active} />
+					<SectionTitle
+						{...props}
+						onWrite={sendComponent}
+						preview={!props.active}
+						required={required}
+					/>
 				) : props.name === 'image' ? (
-					<FormMedia {...props} onWrite={sendComponent} preview={!props.active} />
+					<FormMedia
+						{...props}
+						onWrite={sendComponent}
+						preview={!props.active}
+						required={required}
+					/>
 				) : props.name === 'video' ? (
-					<FormMedia isVideo {...props} onWrite={sendComponent} preview={!props.active} />
+					<FormMedia
+						isVideo
+						{...props}
+						onWrite={sendComponent}
+						preview={!props.active}
+						required={required}
+					/>
 				) : (
-					<ShortAnswer {...props} onWrite={sendComponent} preview={!props.active} />
+					<TextInput
+						{...props}
+						onWrite={sendComponent}
+						preview={!props.active}
+						required={required}
+					/>
 				)}
 
 				{props.active && (
@@ -173,7 +205,7 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 								<FormControlLabel
 									value='start'
 									onChange={onRequired}
-									control={<Switch defaultChecked={props.required} color='primary' />}
+									control={<Switch checked={required} color='primary' />}
 									label={lang.components.formInput.required}
 									labelPlacement='start'
 								/>

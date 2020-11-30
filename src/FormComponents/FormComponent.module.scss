@@ -214,6 +214,7 @@
 	}
 }
 
+// ANIMACIÓN DE COPIAR
 @keyframes copyFrames {
 	0% {
 		transform: translateY(0);
@@ -234,4 +235,21 @@
 
 .copyAnim {
 	animation: copyFrames 0.5s ease 1;
+}
+
+// ANIMACIÓN DE BORRAR
+@keyframes deleteFrames {
+	from {
+		transform: translateX(0);
+		opacity: 1;
+	}
+
+	to {
+		transform: translateX(-20px);
+		opacity: 0;
+	}
+}
+
+.deleteAnim {
+	animation: deleteFrames 0.5s var(--transition) 1;
 }

@@ -107,6 +107,7 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 	return (
 		<>
 			<Input
+				required
 				defaultValue={props.label}
 				placeholder={
 					props.name === 'checkbox'

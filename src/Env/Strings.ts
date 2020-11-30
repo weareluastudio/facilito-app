@@ -133,15 +133,37 @@ export interface Login {
 }
 
 export interface NewForm {
-    cloudLoad:   string;
-    loadImage:   Wait;
-    cloud:       string;
+    cloudLoad:      string;
+    publishAlert:   Wait;
+    publishSuccess: PublishSuccess;
+    publishMsg:     string;
+    loadImage:      Wait;
+    cloud:          string;
+    title:          string;
+    topbarBtns:     string[];
+    publish:        string;
+    unPublish:      string;
+    emptyAlert:     Wait;
+    defValues:      DefValues;
+    unPublishAlert: Wait;
+    dnd:            string;
+    description:    string;
+    emptyList:      string;
+}
+
+export interface DefValues {
+    short:       string;
+    long:        string;
+    helper:      string;
     title:       string;
-    topbarBtns:  string[];
-    publish:     string;
-    dnd:         string;
     description: string;
-    emptyList:   string;
+}
+
+export interface PublishSuccess {
+    title:  string;
+    body:   string;
+    see:    string;
+    seeBtn: string;
 }
 
 export interface Signing {

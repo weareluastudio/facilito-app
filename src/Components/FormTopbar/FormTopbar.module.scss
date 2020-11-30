@@ -17,6 +17,8 @@
 		justify-content: flex-end;
 
 		.tools {
+			position: relative;
+
 			button {
 				color: #3c3c3c;
 				font-size: 0.8em;
@@ -33,6 +35,18 @@
 
 		.publish {
 			background-color: var(--lightblue) !important;
+			width: 100px;
+			margin: 0 15px;
+
+			span {
+				font-size: 1.1em;
+				color: #fff;
+				text-transform: none;
+			}
+		}
+
+		.unPublish {
+			background-color: #ff5252 !important;
 			width: 100px;
 			margin: 0 15px;
 
@@ -83,5 +97,26 @@
 				border-color: #333;
 			}
 		}
+	}
+}
+
+.publishAnimation {
+	display: flex;
+	align-items: center;
+	width: 125px;
+	margin: 0 auto;
+	margin-top: 20px;
+
+	div:first-child {
+		width: 30px !important;
+		height: 30px !important;
+		color: var(--purple);
+	}
+
+	p {
+		color: var(--purple);
+		position: relative;
+		top: 3px;
+		margin-left: 10px;
 	}
 }

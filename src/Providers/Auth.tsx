@@ -9,8 +9,11 @@ import { useHistory } from 'react-router-dom'
 import { useAuth } from 'Hooks/Auth'
 
 // UTILS
+import { signingAnonymously } from 'Utils/Auth'
 import { getUser } from 'Utils/User'
 import { getCompany } from 'Utils/Business'
+
+// RUTAS
 import ROUTES from 'Env/Routes'
 
 let tmpPath: string = ROUTES.forms
@@ -20,12 +23,14 @@ let count: number = 0
 interface ProviderState {
 	user: User | null
 	business: Business | null
+	isAnonymous: boolean
 }
 
 // INICIAR
 const defState: ProviderState = {
 	user: null,
 	business: null,
+	isAnonymous: false,
 }
 
 const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
@@ -39,7 +44,7 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	count++
 
 	// VALIDAR RUTA
-	const form = /form\/.+/.test(path)
+	const form = /f\/.+\/.+/.test(path)
 	const validate = userData.user === null && path !== '/' && !form
 
 	if (validate) history.replace('/')
@@ -55,16 +60,25 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 						if (user)
 							getCompany(user.business).then((business: Business | null) => {
 								// ACTUALIZAR ESTADO
-								setUserData({ user, business })
+								setUserData({ user, business, isAnonymous: false })
 
 								// VERIFICAR ESTADO DE RUTA
 								if (cUser) {
 									if (user.role) {
+										// REGRESAR A PATH ORIGINAL
 										if (!form && tmpPath !== '/' && tmpPath !== ROUTES.company)
 											history.push(tmpPath)
-										else history.push(ROUTES.forms)
+										// REDIRECT A FORMULARIOS
+										else if (!form) history.push(ROUTES.forms)
 									} else history.push(ROUTES.company)
 								}
+
+								// INICIAR ANÓNIMO
+								if (form && !cUser) signingAnonymously()
+
+								// ACTUALIZAR ESTADO
+								if (cUser?.isAnonymous)
+									setUserData({ user: null, business: null, isAnonymous: true })
 							})
 					})
 				} else setUserData({ ...defState })

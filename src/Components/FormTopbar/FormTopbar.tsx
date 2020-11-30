@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent } from 'react'
+import React, { ChangeEvent, useState, useEffect } from 'react'
 
 // ASSETS
 import Icon from 'Assets/brand/icon-alt.png'
@@ -11,6 +11,7 @@ import Palette from '@material-ui/icons/Palette'
 import Send from '@material-ui/icons/Send'
 
 // MATERIAL
+import CircularProgress from '@material-ui/core/CircularProgress'
 import IconButton from '@material-ui/core/IconButton'
 import Button from '@material-ui/core/Button'
 
@@ -18,10 +19,13 @@ import Button from '@material-ui/core/Button'
 import Styles from './FormTopbar.module.scss'
 
 // HOOKS
-import { useStrings, useUser } from 'Hooks/Context'
+import { useCompany, useStrings, useUser } from 'Hooks/Context'
 
 // COMPONENTES
 import SaveOnCloud from 'Components/SaveOnCloud/SaveOnCloud'
+
+// UTILS
+import { publishForm, unPublishForm } from 'Utils/Forms'
 
 // ICONOS
 const icons = [<Palette />, <Visibility />, <Send />]
@@ -31,12 +35,18 @@ interface FormTopbarProps {
 	onTitle: (title: string) => any
 	onSave: () => any
 	defValue?: string
+	public: boolean
+	id: string
 }
 
 const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// STRINGS Y USER
 	const lang = useStrings()
 	const user = useUser()
+	const company = useCompany()
+
+	// ESTADO
+	const [published, setPublished] = useState<boolean>(props.public)
 
 	// ENVIAR INPUT
 	const sendTitle = (ev: ChangeEvent) => {
@@ -44,6 +54,77 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 		const val: string = inp.value.trim()
 		props.onTitle(val)
 	}
+
+	// PUBLICAR FORMULARIO
+	const publishFormEvent = () => {
+		// GUARDAR
+		props.onSave()
+
+		// ANIMACIÓN
+		const loadingIcon = (
+			<div className={Styles.publishAnimation}>
+				<CircularProgress />
+				<p>{lang.newForm.publishMsg}</p>
+			</div>
+		)
+
+		// ALERT
+		window.Alert({
+			...lang.newForm.publishAlert,
+			type: 'window',
+			customElements: loadingIcon,
+			fixed: true,
+		})
+
+		// PUBLICAR
+		if (company?.url) {
+			if (!published)
+				publishForm(company?.url, props.id).then(() =>
+					window.Alert({
+						title: lang.newForm.publishSuccess.title,
+						body: '',
+						type: 'confirm',
+						confirmText: lang.newForm.publishSuccess.seeBtn,
+						onHide: () => setPublished(true),
+						onConfirm: () => window.open(`${window.location.origin}/f/${company?.url}/${props.id}`),
+						customElements: (
+							<p>
+								{lang.newForm.publishSuccess.body}
+								{': '}
+								<br />
+								<br />
+								<a
+									style={{ color: 'var(--lightblue)' }}
+									rel='noopener noreferrer'
+									href={`${window.location.origin}/f/${company?.url}/${props.id}`}
+									target='_blank'>{`${window.location.origin}/f/${company?.url}/${props.id}`}</a>{' '}
+								<br />
+								<br />
+								{lang.newForm.publishSuccess.see}
+							</p>
+						),
+					})
+				)
+			else {
+				window.Alert({
+					...lang.newForm.unPublishAlert,
+					type: 'confirm',
+					onConfirm: () => unPublishForm(company?.url, props.id).then(() => setPublished(false)),
+				})
+			}
+		}
+	}
+
+	// ACTUALIZAR ESTADO DE PUBLICACIÓN
+	useEffect(() => {
+		setPublished(props.public)
+	}, [props])
+
+	// PREVIEW
+	const openPreview = () => window.open(`${window.location.origin}/f/${company?.url}/${props.id}`)
+
+	// BOTONES DE ACCIÓN
+	const actionsList = [undefined, openPreview, undefined]
 
 	return (
 		<div className={Styles.container}>
@@ -62,13 +143,17 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 			<div className={Styles.actions}>
 				<div className={Styles.tools}>
 					{lang.newForm.topbarBtns.map((btn: string, key: number) => (
-						<Button key={key}>
+						<Button key={key} onClick={actionsList[key]}>
 							{icons[key]}
 							{btn}
 						</Button>
 					))}
 				</div>
-				<Button className={Styles.publish}>{lang.newForm.publish}</Button>
+				<Button
+					className={published ? Styles.unPublish : Styles.publish}
+					onClick={publishFormEvent}>
+					{published ? lang.newForm.unPublish : lang.newForm.publish}
+				</Button>
 				<IconButton>
 					<MoreVert />
 				</IconButton>
