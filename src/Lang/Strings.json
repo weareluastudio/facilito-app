@@ -58,7 +58,7 @@
 			"title": "Titulo del formulario",
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
 			"publish": "Publicar",
-			"unPublish": "Retirar",
+			"unPublish": "Ocultar",
 			"emptyAlert": {
 				"title": "Campos vacíos",
 				"body": "Algunos bloques tienen campos vacíos, es probable que algunos bloques no se muestren como deseas."
@@ -69,7 +69,8 @@
 				"long": "Pregunta larga",
 				"helper": "Texto de ayuda",
 				"title": "Titulo de sección",
-				"description": "Description"
+				"description": "Description",
+				"select": "Selecciona una opción"
 			},
 			"unPublishAlert": {
 				"title": "Anular publicación",

@@ -4,6 +4,9 @@ import React, { ChangeEvent, FocusEvent } from 'react'
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
 
+// ICONOS
+import InfoOutlined from '@material-ui/icons/InfoOutlined'
+
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
@@ -14,15 +17,16 @@ import FormControl from '@material-ui/core/FormControl'
 import RadioGroup from '@material-ui/core/RadioGroup'
 import FormGroup from '@material-ui/core/FormGroup'
 import FormLabel from '@material-ui/core/FormLabel'
+import MenuItem from '@material-ui/core/MenuItem'
+import Select from '@material-ui/core/Select'
 
 // FORMIK
 import { Field, FieldArray, FieldArrayRenderProps, FieldProps } from 'formik'
 
 // PROPIEDADES
 interface OptionsComponent extends WriteFormComponent {
-	onChange?: (ev: ChangeEvent) => any
+	onChange?: (ev: ChangeEvent<any>) => any
 	onBlur?: (ev: FocusEvent) => any
-	error?: boolean
 	value?: string[]
 }
 
@@ -46,14 +50,14 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 		}
 
 		// GUARDAR
-		arrayHelpers.form.setFieldValue(id, values)
+		arrayHelpers.form.setFieldValue(id, values.length === 0 ? undefined : values)
 	}
 
 	return (
 		<>
-			<FormControl required={props.required}>
+			<FormControl variant={!props.InputElement ? 'outlined' : undefined}>
 				<h2 className={Styles.optionsLabel}>{props.label || lang.newForm.defValues.multiple}</h2>
-				<FormLabel component='legend'>{props.helper}</FormLabel>
+				{props.InputElement && <FormLabel>{props.constHelper}</FormLabel>}
 				{props.isRadio ? (
 					<Field name={id} value={props.value}>
 						{({ form }: FieldProps) => (
@@ -76,11 +80,13 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 											)
 									)}
 								</RadioGroup>
-								<FormHelperText error={props.error}>{form.errors[id]}</FormHelperText>
+								<FormHelperText error={props.error} className={Styles.helperOrError}>
+									{props.error && <InfoOutlined />} {form.errors[id]}
+								</FormHelperText>
 							</>
 						)}
 					</Field>
-				) : (
+				) : props.InputElement ? (
 					<FieldArray
 						name={id}
 						render={(arrayHelpers: FieldArrayRenderProps) => (
@@ -105,10 +111,31 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 											)
 									)}
 								</FormGroup>
-								<FormHelperText error={props.error}>{arrayHelpers.form.errors[id]}</FormHelperText>
+								<FormHelperText error={props.error} className={Styles.helperOrError}>
+									{props.error && <InfoOutlined />} {arrayHelpers.form.errors[id]}
+								</FormHelperText>
 							</>
 						)}
 					/>
+				) : (
+					<>
+						<Select
+							name={id}
+							id={id}
+							error={props.error}
+							value={props.value}
+							onChange={props.onChange}
+							className={Styles.selectBox}>
+							{props.values?.map((option: string, key: number) => (
+								<MenuItem key={`${id}_option_${key}`} value={option}>
+									{option}
+								</MenuItem>
+							))}
+						</Select>
+						<FormHelperText error={props.error} className={Styles.helperOrError}>
+							{props.error && <InfoOutlined />} {props.helper}
+						</FormHelperText>
+					</>
 				)}
 			</FormControl>
 		</>

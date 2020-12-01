@@ -23,7 +23,12 @@ export const getValidation = (components: BlockComponent[]) => {
 			let yupCondition
 
 			// CONDICIONES
-			if (component.name === 'short' || component.name === 'long' || component.name === 'radios')
+			if (
+				component.name === 'short' ||
+				component.name === 'long' ||
+				component.name === 'radios' ||
+				component.name === 'select'
+			)
 				yupCondition = Yup.string()
 			else if (component.name === 'checkboxes') yupCondition = Yup.array()
 

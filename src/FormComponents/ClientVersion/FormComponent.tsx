@@ -18,7 +18,6 @@ import FormMedia from './Media'
 interface FormWriteComponentProps extends WriteFormComponent {
 	onChange?: (ev: ChangeEvent) => any
 	onBlur?: (ev: FocusEvent) => any
-	value?: any
 }
 
 const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteComponentProps) => {

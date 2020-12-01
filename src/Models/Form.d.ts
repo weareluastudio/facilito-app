@@ -37,6 +37,10 @@ interface FormInputProps extends FormContainerProps {
 
 interface WriteFormComponent extends BlockComponent {
 	InputElement?: React.FC<any>
+	constHelper?: string
 	isRadio?: boolean
 	isVideo?: boolean
+	isLong?: boolean
+	error?: boolean
+	value?: any
 }

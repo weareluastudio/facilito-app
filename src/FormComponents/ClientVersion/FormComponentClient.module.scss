@@ -16,6 +16,20 @@
 			margin-top: 10px;
 		}
 
+		.helperOrError {
+			display: flex;
+			align-items: center;
+
+			svg {
+				margin-right: 10px;
+				margin-left: -2px;
+			}
+		}
+
+		.selectBox {
+			margin-top: 20px;
+		}
+
 		.textField {
 			width: 100%;
 

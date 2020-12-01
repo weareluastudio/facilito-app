@@ -158,6 +158,7 @@ export interface DefValues {
     helper:      string;
     title:       string;
     description: string;
+    select:      string;
 }
 
 export interface PublishSuccess {

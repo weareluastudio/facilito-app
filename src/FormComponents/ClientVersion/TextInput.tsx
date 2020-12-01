@@ -14,9 +14,6 @@ import { useStrings } from 'Hooks/Context'
 interface TextComponent extends WriteFormComponent {
 	onChange?: (ev: ChangeEvent) => any
 	onBlur?: (ev: FocusEvent) => any
-	isLong?: boolean
-	error?: boolean
-	value?: string
 }
 const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 	// STRINGS

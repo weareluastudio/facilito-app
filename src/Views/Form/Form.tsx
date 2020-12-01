@@ -70,6 +70,7 @@ const FormView = (props: FormProps) => {
 										// @ts-ignore
 										helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
 										error={errors[id] && touched[id] ? true : false}
+										constHelper={cProps.helper}
 										onChange={handleChange}
 										onBlur={handleBlur}
 										value={values[id]}
