@@ -13,7 +13,7 @@ import FormHeader from 'Components/FormHeader/FormHeader'
 import Button from '@material-ui/core/Button'
 
 // HOOKS
-import { useAnonymous, useStrings, useUser } from 'Hooks/Context'
+import { useAnonymous, useCompany, useStrings, useUser } from 'Hooks/Context'
 
 // FORMIK
 import { Formik, FormikProps, Form } from 'formik'
@@ -33,6 +33,7 @@ interface FormProps {
 const FormView = (props: FormProps) => {
 	// USER
 	const isAnonymous = useAnonymous()
+	const company = useCompany()
 	const lang = useStrings()
 	const user = useUser()
 
@@ -54,13 +55,16 @@ const FormView = (props: FormProps) => {
 		saveFormAnswer(props.companyURL, props.id, data).then(() => window.location.reload())
 	}
 
-	if (formData)
+	console.log(isAnonymous)
+
+	if (formData && (formData.public || company?.url === props.companyURL))
 		return (
 			<div className={Styles.container}>
 				<div className={Styles.viewContent}>
 					<FormHeader
 						formTitle={formData.title}
 						formDescription={formData.description}
+						company={formData.company}
 						previewMode
 					/>
 

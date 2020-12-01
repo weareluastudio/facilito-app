@@ -30,6 +30,9 @@ import AuthProvider from 'Providers/Auth'
 import { theme } from 'Providers/Theme'
 import ROUTES from 'Env/Routes'
 
+// COMPONENTES
+import { ToastTemplate } from 'Components/Toast/Toast'
+
 // ESTADO
 interface AppState {
 	darkMode: boolean
@@ -43,6 +46,8 @@ const DefState: AppState = {
 	darkMode: false,
 	lang: Strings.es,
 }
+
+const emptyAlert = () => null
 
 const App: React.FC = () => {
 	// ESTADO
@@ -66,6 +71,7 @@ const App: React.FC = () => {
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>
+				<ToastTemplate ref={(ToastRef) => (window.Toast = ToastRef?.show || emptyAlert)} />
 			</ThemeProvider>
 		</MainContext.Provider>
 	)

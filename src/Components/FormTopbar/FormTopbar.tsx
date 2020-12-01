@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, useState, useEffect } from 'react'
+import React, { ChangeEvent, useState, useEffect, MouseEvent } from 'react'
 
 // ASSETS
 import Icon from 'Assets/brand/icon-alt.png'
@@ -26,6 +26,7 @@ import SaveOnCloud from 'Components/SaveOnCloud/SaveOnCloud'
 
 // UTILS
 import { publishForm, unPublishForm } from 'Utils/Forms'
+import { copyToClipboard, shareLink } from 'Utils/Tools'
 
 // ICONOS
 const icons = [<Palette />, <Visibility />, <Send />]
@@ -53,6 +54,24 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 		const inp = ev.target as HTMLInputElement
 		const val: string = inp.value.trim()
 		props.onTitle(val)
+	}
+
+	// COPIAR LINK
+	const shareForm = (ev: MouseEvent) => {
+		// @ts-ignore
+		if (navigator.share) {
+			window.Alert({
+				...lang.newForm.share,
+				type: 'window',
+				fixed: false,
+			})
+			shareLink(ev, 'Facilito APP', 'Responde este formulario en Facilito-APP')
+		} else
+			copyToClipboard(
+				ev,
+				'Tu link del formulario se a copiado correctamente a tu portapapeles.',
+				`${window.location.origin}/f/${company?.url}/${props.id}`
+			)
 	}
 
 	// PUBLICAR FORMULARIO
@@ -124,7 +143,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const openPreview = () => window.open(`${window.location.origin}/f/${company?.url}/${props.id}`)
 
 	// BOTONES DE ACCIÓN
-	const actionsList = [undefined, openPreview, undefined]
+	const actionsList = [undefined, openPreview, shareForm]
 
 	return (
 		<div className={Styles.container}>

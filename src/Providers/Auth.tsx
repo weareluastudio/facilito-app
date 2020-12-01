@@ -72,16 +72,15 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 										else if (!form) history.push(ROUTES.forms)
 									} else history.push(ROUTES.company)
 								}
-
-								// INICIAR ANÓNIMO
-								if (form && !cUser) signingAnonymously()
-
-								// ACTUALIZAR ESTADO
-								if (cUser?.isAnonymous)
-									setUserData({ user: null, business: null, isAnonymous: true })
 							})
 					})
-				} else setUserData({ ...defState })
+				} else {
+					// INICIAR ANÓNIMO
+					if (form && !cUser) signingAnonymously()
+
+					// ACTUALIZAR ESTADO
+					if (cUser?.isAnonymous) setUserData({ user: null, business: null, isAnonymous: true })
+				}
 			},
 			[history, form]
 		)

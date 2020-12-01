@@ -49,6 +49,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				savePicture(files[0], company?.url, props.id).then((src: string) => {
 					if (src) {
 						window.hideAlert()
+						window.Toast(lang.newForm.loadedImage)
 						props.onFile && props.onFile(src)
 						setCurrentImage(src)
 					}

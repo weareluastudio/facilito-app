@@ -50,6 +50,10 @@
 				"title": "Espera un momento",
 				"body": "Se esta publicando tu formulario, esto no suele tardar mucho, no te salgas de la aplicación por favor."
 			},
+			"share": {
+				"title": "Compartir formulario",
+				"body": "Espera un momento, se esta cargando el link de tu formulario..."
+			},
 			"publishSuccess": {
 				"title": "Formulario publicado",
 				"body": "Ahora tu formulario sera visible para todos, puedes compartirles el siguiente link para que respondan",
@@ -61,6 +65,7 @@
 				"title": "Espera...",
 				"body": "Se esta subiendo tu imagen, esto dependerá de tu velocidad, no te salgas de la aplicación por favor."
 			},
+			"loadedImage": "Archivo subido correctamente",
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],

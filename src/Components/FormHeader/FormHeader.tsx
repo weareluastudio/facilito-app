@@ -16,6 +16,10 @@ interface FormHeaderProps {
 	formDescription?: string
 	previewMode?: boolean
 	formTitle?: string
+	company?: {
+		picture: string | null
+		name: string
+	}
 }
 
 const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
@@ -37,8 +41,12 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 
 	return (
 		<div className={Styles.container}>
-			{company?.picture ? <img src={company?.picture} alt='Company Pic' /> : <Business />}
-			<h1>{company?.name}</h1>
+			{props.company?.picture || company?.picture ? (
+				<img src={props.company?.picture || company?.picture} alt='Company Pic' />
+			) : (
+				<Business />
+			)}
+			<h1>{props.company?.name || company?.name}</h1>
 			<h2>{props.formTitle || lang.newForm.title}</h2>
 			<textarea
 				readOnly={props.previewMode}

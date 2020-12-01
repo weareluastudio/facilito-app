@@ -141,9 +141,11 @@ export interface Login {
 export interface NewForm {
     cloudLoad:      string;
     publishAlert:   Wait;
+    share:          Wait;
     publishSuccess: PublishSuccess;
     publishMsg:     string;
     loadImage:      Wait;
+    loadedImage:    string;
     cloud:          string;
     title:          string;
     topbarBtns:     string[];
