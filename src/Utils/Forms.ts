@@ -1,12 +1,12 @@
 import { getCollection } from './DB'
 
 // LEER FORMULARIO
-const getFormDoc = async (companyUrl: string, id: string) => {
+const getFormDoc = async (companyUrl: string, id: string, doc?: string) => {
 	// LEER
 	const formsCol = await getCollection('forms')
 	const companyDoc = formsCol.doc(companyUrl)
 	const formCol = companyDoc.collection(id)
-	const formDoc = formCol.doc('schema')
+	const formDoc = formCol.doc(doc || 'schema')
 	return formDoc
 }
 
@@ -20,6 +20,19 @@ const saveForm = async (companyUrl: string, id: string, form: Form) => {
 }
 
 export default saveForm
+
+// GUARDAR FORMULARIO
+export const saveFormAnswer = async (companyUrl: string, id: string, form: any) => {
+	// LEER
+	const formDoc = await getFormDoc(companyUrl, id, 'answers')
+	const formData = (await formDoc.get()).data() || ({ data: [] } as FormAnswer)
+
+	// AGREGAR
+	formData.data.push(form)
+
+	// GUARDAR
+	await formDoc.set(formData)
+}
 
 // LEER FORMULARIO
 export const readForm = async (companyUrl: string, id: string) => {

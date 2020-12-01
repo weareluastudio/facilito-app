@@ -4,6 +4,7 @@ export interface Strings {
 
 export interface Es {
     components: Components;
+    form:       Form;
     newForm:    NewForm;
     signing:    Signing;
     business:   Business;
@@ -110,6 +111,11 @@ export interface Tooltips {
     delete:   string;
     copy:     string;
     required: string;
+}
+
+export interface Form {
+    submit:    string;
+    sendAlert: Wait;
 }
 
 export interface Forms {

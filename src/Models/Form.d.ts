@@ -44,3 +44,7 @@ interface WriteFormComponent extends BlockComponent {
 	error?: boolean
 	value?: any
 }
+
+interface FormAnswer {
+	data: any[]
+}

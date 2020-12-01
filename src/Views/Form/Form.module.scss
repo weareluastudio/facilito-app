@@ -14,5 +14,16 @@
 		max-width: 650px;
 		margin: 0 auto;
 		margin-bottom: 30px;
+
+		.form {
+			.submit {
+				float: right;
+				margin-bottom: 30px;
+
+				span {
+					text-transform: none;
+				}
+			}
+		}
 	}
 }

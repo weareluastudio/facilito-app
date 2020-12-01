@@ -37,6 +37,13 @@
 			"titleHelper": "Agrega una descripción",
 			"helper": "Agrega un texto de ayuda"
 		},
+		"form": {
+			"submit": "Enviar todo",
+			"sendAlert": {
+				"title": "Enviando respuestas...",
+				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
+			}
+		},
 		"newForm": {
 			"cloudLoad": "Guardando cambios...",
 			"publishAlert": {

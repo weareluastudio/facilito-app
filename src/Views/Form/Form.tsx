@@ -8,18 +8,21 @@ import useFormSchema from 'Hooks/Form'
 import Styles from './Form.module.scss'
 
 // COMPONENTES
-import FormHeader from 'Components/FormHeader/FormHeader'
 import FormComponent from 'FormComponents/ClientVersion/FormComponent'
+import FormHeader from 'Components/FormHeader/FormHeader'
 import Button from '@material-ui/core/Button'
 
 // HOOKS
-import { useAnonymous, useUser } from 'Hooks/Context'
+import { useAnonymous, useStrings, useUser } from 'Hooks/Context'
 
 // FORMIK
 import { Formik, FormikProps, Form } from 'formik'
 
 // YUP
 import { getInitialValues, getValidation } from './ValidationSchema'
+
+// UTILS
+import { saveFormAnswer } from 'Utils/Forms'
 
 // PROPIEDADES
 interface FormProps {
@@ -29,8 +32,9 @@ interface FormProps {
 
 const FormView = (props: FormProps) => {
 	// USER
-	const user = useUser()
 	const isAnonymous = useAnonymous()
+	const lang = useStrings()
+	const user = useUser()
 
 	// ESTADO
 	const [formData, setFormData] = useState<Form | undefined>()
@@ -40,7 +44,14 @@ const FormView = (props: FormProps) => {
 
 	// ENVIAR
 	const sendForm = (data: any) => {
-		console.log(data)
+		// ALERTA DE INICIO
+		window.Alert({
+			...lang.form.sendAlert,
+			type: 'window',
+		})
+
+		// ENVIAR
+		saveFormAnswer(props.companyURL, props.id, data).then(() => window.location.reload())
 	}
 
 	if (formData)
@@ -85,9 +96,10 @@ const FormView = (props: FormProps) => {
 									<Button
 										type='submit'
 										variant='contained'
-										color='secondary'
-										disabled={isSubmitting}>
-										Submit
+										color='primary'
+										disabled={isSubmitting}
+										className={Styles.submit}>
+										{lang.form.submit}
 									</Button>
 								</Form>
 							)

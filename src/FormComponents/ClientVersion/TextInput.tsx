@@ -25,7 +25,7 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 				label={
 					(props.label ||
 						(props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
-					(props.required && '*')
+					(props.required ? '*' : '')
 				}
 				error={props.error}
 				value={props.value}
@@ -39,7 +39,9 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 				inputProps={props.isLong ? undefined : { maxLength: 60 }}
 			/>
 			{!props.isLong && (
-				<span className={Styles.textFieldCount}>{`${(props.value || '').length}/60`}</span>
+				<span
+					style={props.error ? { color: '#f44336' } : undefined}
+					className={Styles.textFieldCount}>{`${(props.value || '').length}/60`}</span>
 			)}
 		</>
 	)
