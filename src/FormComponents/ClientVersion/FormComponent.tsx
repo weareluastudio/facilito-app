@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { ChangeEvent, FocusEvent } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -14,7 +14,14 @@ import SectionTitle from './SectionTitle'
 import TextInput from './TextInput'
 import FormMedia from './Media'
 
-const FormComponent: React.FC<WriteFormComponent> = (props: WriteFormComponent) => {
+// INTERFAZ
+interface FormWriteComponentProps extends WriteFormComponent {
+	onChange?: (ev: ChangeEvent) => any
+	onBlur?: (ev: FocusEvent) => any
+	value?: any
+}
+
+const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteComponentProps) => {
 	return (
 		<div className={Styles.container}>
 			<div className={Styles.content}>
@@ -23,8 +30,8 @@ const FormComponent: React.FC<WriteFormComponent> = (props: WriteFormComponent) 
 				) : props.name === 'long' ? (
 					<TextInput {...props} isLong />
 				) : props.name === 'radios' ? (
-					<FormMultipleOptions {...props} InputElement={Radio} />
-				) : props.name === 'checkbox' ? (
+					<FormMultipleOptions {...props} InputElement={Radio} isRadio />
+				) : props.name === 'checkboxes' ? (
 					<FormMultipleOptions {...props} InputElement={Checkbox} />
 				) : props.name === 'select' ? (
 					<FormMultipleOptions {...props} />

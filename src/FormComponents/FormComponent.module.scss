@@ -1,7 +1,23 @@
+// @keyframes entryAnimation {
+// 	0% {
+// 		transform: scale(0.8);
+// 	}
+
+// 	50% {
+// 		transform: scale(1.1);
+// 	}
+
+// 	100% {
+// 		transform: scale(1);
+// 	}
+// }
+
+// .entryAnimation {
+// 	animation: entryAnimation 0.3s linear 1;
+// }
+
 .container {
 	padding-bottom: 25px;
-	transform: scale(0.5);
-	transition: transform 0.5s var(--transition), opacity 0.5s var(--transition);
 
 	.content {
 		position: relative;
@@ -234,7 +250,7 @@
 }
 
 .copyAnim {
-	animation: copyFrames 0.5s ease 1;
+	animation: copyFrames 0.5s linear 1;
 }
 
 // ANIMACIÓN DE BORRAR

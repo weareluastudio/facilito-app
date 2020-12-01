@@ -153,6 +153,7 @@ export interface NewForm {
 
 export interface DefValues {
     short:       string;
+    multiple:    string;
     long:        string;
     helper:      string;
     title:       string;

@@ -121,32 +121,11 @@ const NewFormView = ({ id }: FormViewProps) => {
 	}
 
 	// CAMBIAR OBLIGATORIO
-	const changeRequiredComponent = (index: number, required: boolean) => {
-		// COPIA
-		const listCopy = [...components]
-
-		// ASIGNAR
-		const tmpComponent = { ...listCopy[index] }
-		tmpComponent.required = required
-		listCopy[index] = tmpComponent
-
-		// ACTUALIZAR
-		componentsList.current[index] = extractFormComponent(tmpComponent)
-	}
+	const changeRequiredComponent = (index: number, required: boolean) =>
+		(componentsList.current[index].required = required)
 
 	// EVENTO AL SUBIR ARCHIVO
-	const saveSrcComponent = (index: number, src: string) => {
-		// COPIA
-		const listCopy = [...components]
-
-		// ASIGNAR
-		const tmpComponent = { ...listCopy[index] }
-		tmpComponent.src = src
-		listCopy[index] = tmpComponent
-
-		// ACTUALIZAR
-		componentsList.current[index] = extractFormComponent(tmpComponent)
-	}
+	const saveSrcComponent = (index: number, src: string) => (componentsList.current[index].src = src)
 
 	// AGREGAR COMPONENTES ESPACIALES
 	const addSelfComponent = (component: FormContainerProps) => {
@@ -199,22 +178,27 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const saveDescription = (description: string) => (formData.current.description = description)
 
 	// GUARDAR FORMULARIO EN CLOUD
-	const saveFormOnCloud = () => {
-		// ERROR
-		let emptyError: boolean = false
-
+	const saveFormOnCloud = (ctrl: boolean) => {
 		// BUSCAR ERRORES
-		const componentsCopy = [...componentsList.current]
-		componentsCopy.forEach((component: BlockComponent) => {
-			if (component.name !== 'image' && component.name !== 'video') {
-				if (component.label.length === 0 || component.helper.length === 0)
-					// ERROR
-					emptyError = true
-			} else if (!component.alt || component.alt?.length === 0) emptyError = true
-		})
+		if (ctrl) {
+			// ERROR
+			let emptyError: boolean = false
 
-		// ALERTA DE ERROR
-		if (emptyError) window.Alert({ ...lang.newForm.emptyAlert, type: 'error' })
+			// RECORRER
+			const componentsCopy = [...componentsList.current]
+			componentsCopy.forEach((component: BlockComponent) => {
+				if (component.name !== 'image' && component.name !== 'video') {
+					if (component.label.length === 0)
+						// ERROR
+						emptyError = true
+					if (component.helper.length === 0 && !component.values) emptyError = true
+					if (component.values && component.values[0] === '') emptyError = true
+				} else if (!component.alt || component.alt?.length === 0) emptyError = true
+			})
+
+			// ALERTA DE ERROR
+			if (emptyError) window.Alert({ ...lang.newForm.emptyAlert, type: 'error' })
+		}
 
 		// GUARDAR
 		formData.current.components = componentsList.current

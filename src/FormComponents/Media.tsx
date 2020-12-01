@@ -69,7 +69,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 			)}
 			<label
 				className={Styles.mediaLabel}
-				htmlFor={`media_${props.id}`}
+				htmlFor={`${props.name}_${props.id}`}
 				style={{ border: currentImage !== null ? 'none' : '4px dashed #999' }}>
 				{currentImage !== null ? (
 					<img src={currentImage} alt='Uploaded' />
@@ -83,7 +83,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 			<input
 				onChange={readFile}
 				style={{ display: 'none' }}
-				id={`media_${props.id}`}
+				id={`${props.name}_${props.id}`}
 				type='file'
 				multiple={false}
 				accept={props.isVideo ? 'video/mp4,video/x-m4v,video/*' : 'image/*'}
@@ -96,7 +96,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 					props.isVideo ? lang.components.placeholder.video : lang.components.placeholder.image
 				}
 				onChange={props.onWrite && props.onWrite('alt')}
-				id={`media_helper_${props.id}`}
+				id={`${props.name}_helper_${props.id}`}
 			/>
 		</>
 	)

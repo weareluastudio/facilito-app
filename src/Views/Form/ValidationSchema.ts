@@ -1,0 +1,45 @@
+import * as Yup from 'yup'
+
+export const getInitialValues = (components: BlockComponent[]) => {
+	// MAPA DE IDS
+	const ids = components
+		.map((component: BlockComponent) => {
+			if (component.name !== 'video' && component.name !== 'image' && component.name !== 'title')
+				return [component.name + '_' + component.id, '']
+			else return undefined
+		})
+		.filter((cp: string[] | undefined) => cp !== undefined) as [string, string][]
+
+	// PAIR
+	const entries = new Map(ids)
+	const initialVals: any = Object.fromEntries(entries)
+	return initialVals
+}
+
+export const getValidation = (components: BlockComponent[]) => {
+	// MAPA DE IDS
+	const ids = components
+		.map((component: BlockComponent) => {
+			let yupCondition
+
+			// CONDICIONES
+			if (component.name === 'short' || component.name === 'long' || component.name === 'radios')
+				yupCondition = Yup.string()
+			else if (component.name === 'checkboxes') yupCondition = Yup.array()
+
+			// OBLIGATORIO
+			if (component.required) yupCondition = yupCondition?.required('Este campo es obligatorio')
+
+			// KEYS
+			if (component.name !== 'video' && component.name !== 'image' && component.name !== 'title')
+				return [component.name + '_' + component.id, yupCondition]
+			else return undefined
+		})
+		.filter((cp: any) => cp !== undefined) as [string, any][]
+
+	// VALIDACIÓN
+	const entries = new Map(ids)
+	const validation: any = Object.fromEntries(entries)
+
+	return Yup.object().shape(validation)
+}

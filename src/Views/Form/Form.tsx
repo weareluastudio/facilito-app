@@ -10,9 +10,16 @@ import Styles from './Form.module.scss'
 // COMPONENTES
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormComponent from 'FormComponents/ClientVersion/FormComponent'
+import Button from '@material-ui/core/Button'
 
 // HOOKS
 import { useAnonymous, useUser } from 'Hooks/Context'
+
+// FORMIK
+import { Formik, FormikProps, Form } from 'formik'
+
+// YUP
+import { getInitialValues, getValidation } from './ValidationSchema'
 
 // PROPIEDADES
 interface FormProps {
@@ -31,6 +38,11 @@ const FormView = (props: FormProps) => {
 	// FETCH
 	useFormSchema(props.id, props.companyURL, setFormData, user !== null || isAnonymous)
 
+	// ENVIAR
+	const sendForm = (data: any) => {
+		console.log(data)
+	}
+
 	if (formData)
 		return (
 			<div className={Styles.container}>
@@ -40,11 +52,46 @@ const FormView = (props: FormProps) => {
 						formDescription={formData.description}
 						previewMode
 					/>
-					<form className={Styles.form}>
-						{formData.components.map((formProps: BlockComponent, key: number) => (
-							<FormComponent {...formProps} key={key} />
-						))}
-					</form>
+
+					{/* FORMULARIO */}
+					<Formik
+						initialValues={getInitialValues(formData.components)}
+						validationSchema={getValidation(formData.components)}
+						onSubmit={sendForm}>
+						{(props: FormikProps<any>) => {
+							// FORM PROPS
+							const { values, touched, errors, handleBlur, handleChange, isSubmitting } = props
+
+							const componentsList = formData.components.map((cProps: BlockComponent) => {
+								const id = `${cProps.name}_${cProps.id}`
+								return (
+									<FormComponent
+										{...cProps}
+										// @ts-ignore
+										helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
+										error={errors[id] && touched[id] ? true : false}
+										onChange={handleChange}
+										onBlur={handleBlur}
+										value={values[id]}
+										key={id}
+									/>
+								)
+							})
+
+							return (
+								<Form className={Styles.form}>
+									{componentsList}
+									<Button
+										type='submit'
+										variant='contained'
+										color='secondary'
+										disabled={isSubmitting}>
+										Submit
+									</Button>
+								</Form>
+							)
+						}}
+					</Formik>
 				</div>
 			</div>
 		)

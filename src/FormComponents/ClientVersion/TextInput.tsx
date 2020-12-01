@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, useState } from 'react'
+import React, { ChangeEvent, FocusEvent } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -12,35 +12,38 @@ import { useStrings } from 'Hooks/Context'
 
 // PROPIEDADES DE TEXTO
 interface TextComponent extends WriteFormComponent {
+	onChange?: (ev: ChangeEvent) => any
+	onBlur?: (ev: FocusEvent) => any
 	isLong?: boolean
+	error?: boolean
+	value?: string
 }
 const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 	// STRINGS
 	const lang = useStrings()
 
-	// ESTADO
-	const [value, setValue] = useState('')
-
-	// CAMBIAR VALOR
-	const changeValue = (ev: ChangeEvent) => {
-		const inp = ev.target as HTMLInputElement
-		setValue(inp.value)
-	}
-
 	return (
 		<>
 			<TextField
 				label={
-					props.label || (props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)
+					(props.label ||
+						(props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
+					(props.required && '*')
 				}
+				error={props.error}
+				value={props.value}
 				helperText={props.helper || lang.newForm.defValues.helper}
 				className={Styles.textField}
-				required={props.required}
-				onChange={changeValue}
+				onChange={props.onChange}
+				onBlur={props.onBlur}
+				id={props.name + '_' + props.id}
+				name={props.name + '_' + props.id}
 				multiline={props.isLong}
 				inputProps={props.isLong ? undefined : { maxLength: 60 }}
 			/>
-			{!props.isLong && <span className={Styles.textFieldCount}>{`${value.length}/60`}</span>}
+			{!props.isLong && (
+				<span className={Styles.textFieldCount}>{`${(props.value || '').length}/60`}</span>
+			)}
 		</>
 	)
 }

@@ -9,9 +9,12 @@
 		width: 100%;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
 		padding: 40px;
 		overflow: hidden;
+
+		.formGroup {
+			margin-top: 10px;
+		}
 
 		.textField {
 			width: 100%;
@@ -29,6 +32,13 @@
 			bottom: 42px;
 			color: rgba(0, 0, 0, 0.54);
 			font-size: 0.75rem;
+		}
+
+		.optionsLabel {
+			width: 100%;
+			text-align: left;
+			font-size: 1.2em;
+			color: #333;
 		}
 
 		.requiredSpan {

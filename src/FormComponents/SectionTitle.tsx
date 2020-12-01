@@ -23,7 +23,7 @@ const SectionTitle: React.FC<FormInputProps> = (props: FormInputProps) => {
 				className={`${Styles.label} ${props.preview && Styles.labelPreview} ${
 					props.preview && Styles.titlePreview
 				}`}
-				id={`title_${props.id}`}
+				id={`${props.name}_${props.id}`}
 				onChange={props.onWrite && props.onWrite('label')}
 				inputProps={{ 'aria-label': 'Answer' }}
 			/>
@@ -33,7 +33,7 @@ const SectionTitle: React.FC<FormInputProps> = (props: FormInputProps) => {
 				className={`${Styles.label} ${Styles.helper}`}
 				placeholder={lang.components.titleHelper}
 				defaultValue={props.helper}
-				id={`title_helper_${props.id}`}
+				id={`${props.name}_helper_${props.id}`}
 				onChange={props.onWrite && props.onWrite('helper')}
 			/>
 		</>

@@ -36,7 +36,7 @@ interface FormInputProps extends FormContainerProps {
 }
 
 interface WriteFormComponent extends BlockComponent {
-	onChange?: (id: string, value: string[] | boolean[]) => any
 	InputElement?: React.FC<any>
+	isRadio?: boolean
 	isVideo?: boolean
 }

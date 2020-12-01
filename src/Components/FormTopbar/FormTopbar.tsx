@@ -33,7 +33,7 @@ const icons = [<Palette />, <Visibility />, <Send />]
 // PROPIEDADES
 interface FormTopbarProps {
 	onTitle: (title: string) => any
-	onSave: () => any
+	onSave: (ctrl: boolean) => any
 	defValue?: string
 	public: boolean
 	id: string
@@ -58,7 +58,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// PUBLICAR FORMULARIO
 	const publishFormEvent = () => {
 		// GUARDAR
-		props.onSave()
+		props.onSave(false)
 
 		// ANIMACIÓN
 		const loadingIcon = (

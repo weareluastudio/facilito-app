@@ -65,6 +65,7 @@
 			},
 			"defValues": {
 				"short": "Pregunta corta",
+				"multiple": "Opción multiple",
 				"long": "Pregunta larga",
 				"helper": "Texto de ayuda",
 				"title": "Titulo de sección",

@@ -49,7 +49,7 @@ export const formComponentsList: FormContainerProps[] = [
 	// CASILLAS
 	{
 		...defFormComponent,
-		name: 'checkbox',
+		name: 'checkboxes',
 		id: Math.round(Math.random() * 100000),
 	},
 

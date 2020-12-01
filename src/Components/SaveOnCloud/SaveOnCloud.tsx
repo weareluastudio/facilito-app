@@ -15,7 +15,7 @@ import CircularProgress from '@material-ui/core/CircularProgress'
 
 // PROPIEDADES
 interface SaveProps {
-	onSave: () => any
+	onSave: (ctrl: boolean) => any
 }
 
 const SaveOnCloud = (props: SaveProps) => {
@@ -30,7 +30,7 @@ const SaveOnCloud = (props: SaveProps) => {
 		// INTERVALO
 		const interval = setTimeout(() => {
 			if (!loading) {
-				props.onSave()
+				props.onSave(false)
 				setLoading(true)
 			}
 		}, 60_000)
@@ -41,7 +41,7 @@ const SaveOnCloud = (props: SaveProps) => {
 				if (ev.key === 's') {
 					ev.preventDefault()
 					if (!loading) {
-						props.onSave()
+						props.onSave(true)
 						setLoading(true)
 					}
 				}

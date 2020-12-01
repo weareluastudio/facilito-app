@@ -78,6 +78,7 @@ const CompanyView = () => {
 
 				// NUEVA EMPRESA
 				if (isNewCompany && user) {
+					businessData.phone = '+502' + businessData.phone
 					newBusiness(businessData, user.email)
 						.then(() => {
 							setUserRole(businessData.url, user?.email, 'admin').then(() => {

@@ -4,7 +4,6 @@ import React, {
 	MutableRefObject,
 	useRef,
 	AnimationEvent,
-	useEffect,
 	ChangeEvent,
 	useState,
 } from 'react'
@@ -50,19 +49,19 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 	const animateDelete = () => {
 		// ANIMAR
 		if (inputRef.current) {
-			inputRef.current.className = Styles.container + ' ' + Styles.deleteAnim
+			inputRef.current.classList.add(Styles.deleteAnim)
 			enableUnMount.current = true
 		}
 	}
 	const animateCopy = () => {
 		// ANIMAR
 		if (inputRef.current) {
-			inputRef.current.className = Styles.container + ' ' + Styles.copyAnim
+			inputRef.current.classList.add(Styles.copyAnim)
 			enableCopy.current = true
 		}
 	}
 
-	// COPY
+	// ELIMINAR ANIMACIÓN
 	const handleComponent = (ev: AnimationEvent) => {
 		ev.persist()
 		if (inputRef.current && props.onCopy && props.onDelete) {
@@ -96,15 +95,6 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		// ENVIAR
 		if (props.onChange) props.onChange(prop, val)
 	}
-
-	// INICIAL
-	useEffect(() => {
-		if (inputRef.current) {
-			inputRef.current.style.transitionTimingFunction = 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
-			inputRef.current.style.transitionDuration = '0.3s'
-			inputRef.current.style.transform = 'scale(1)'
-		}
-	}, [])
 
 	// OCULTAR OBLIGATORIO
 	const hideRequired: boolean =
@@ -140,7 +130,7 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						preview={!props.active}
 						required={required}
 					/>
-				) : props.name === 'checkbox' ? (
+				) : props.name === 'checkboxes' ? (
 					<FormMultipleOptions
 						{...props}
 						InputElement={Checkbox}

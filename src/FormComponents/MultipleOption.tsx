@@ -37,6 +37,7 @@ const initialOption: EditableOptionProps = {
 	onClose: () => {},
 	onEnter: () => {},
 	placeholder: '',
+	name: '',
 	id: 0,
 }
 
@@ -82,6 +83,7 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 			onChange: () => {},
 			onClose: () => {},
 			onEnter: () => {},
+			name: '',
 			id: last,
 		})
 
@@ -117,25 +119,37 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 				className={`${Styles.label} ${props.preview && Styles.labelPreview} ${
 					props.preview && Styles.titlePreview
 				}`}
-				id={`options_label_${props.id}`}
+				id={`${props.name}_label_${props.id}`}
 				onChange={props.onWrite && props.onWrite('label')}
 				inputProps={{ 'aria-label': 'Answer' }}
 			/>
 
 			{props.required && props.preview && <span className={Styles.requiredSpan}>＊</span>}
 
+			<input
+				required
+				onChange={props.onWrite && props.onWrite('helper')}
+				aria-label='Helper'
+				className={`${Styles.label} ${Styles.helper}`}
+				placeholder={lang.components.helper}
+				defaultValue={props.helper}
+				id={`${props.name}_helper_${props.id}`}
+			/>
+
 			<div className={`${Styles.options} ${props.preview && Styles.optionsPreview}`}>
 				{optionsList.map((selectProps: EditableOptionProps, key: number) => (
 					<EditableOption
 						{...selectProps}
 						InputElement={props.InputElement}
-						key={`option_item_${props.id}_${selectProps.id}`}
+						id={key}
+						key={`${props.name}_item_${props.id}_${selectProps.id}_${key}`}
 						placeholder={lang.components.option.label + ' ' + (key + 1)}
 						onEnter={addOption}
 						defaultValue={props.values && props.values[key]}
 						onClose={removeOption(selectProps.id)}
 						onChange={sendValues(key)}
 						preview={props.preview}
+						name={props.name}
 					/>
 				))}
 			</div>

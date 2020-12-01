@@ -10,8 +10,10 @@
 		"@types/react-beautiful-dnd": "^13.0.0",
 		"@types/react-dom": "^16.9.0",
 		"@types/react-router-dom": "^5.1.5",
+		"@types/yup": "^0.29.9",
 		"@weareluastudio/lualert": "1.4.1",
 		"firebase": "^8.0.2",
+		"formik": "^2.2.5",
 		"natural-drag-animation-rbdnd": "^2.0.2",
 		"node-sass": "4.14.1",
 		"react": "^16.13.1",
@@ -19,7 +21,8 @@
 		"react-dom": "^16.13.1",
 		"react-router-dom": "^5.2.0",
 		"react-scripts": "3.4.1",
-		"typescript": "~3.9.7"
+		"typescript": "~3.9.7",
+		"yup": "^0.31.0"
 	},
 	"scripts": {
 		"start": "onchange './src/Lang/Strings.json' -- quicktype ./src/Lang/Strings.json -o ./src/Env/Strings.ts --just-types & yarn dev",

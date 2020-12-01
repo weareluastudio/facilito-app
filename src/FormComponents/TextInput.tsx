@@ -28,7 +28,7 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 				required
 				defaultValue={props.label}
 				className={`${Styles.label} ${props.preview && Styles.labelPreview}`}
-				id={`${props.isLong ? 'long' : 'short'}_${props.id}`}
+				id={`${props.name}_${props.id}`}
 				inputProps={{ 'aria-label': 'Answer' }}
 				onChange={props.onWrite && props.onWrite('label')}
 			/>
@@ -40,7 +40,7 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 				className={`${Styles.label} ${Styles.helper}`}
 				placeholder={lang.components.helper}
 				defaultValue={props.helper}
-				id={`${props.isLong ? 'long' : 'short'}_helper_${props.id}`}
+				id={`${props.name}_helper_${props.id}`}
 			/>
 		</>
 	)

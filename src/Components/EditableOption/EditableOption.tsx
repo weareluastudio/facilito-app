@@ -23,6 +23,7 @@ export interface EditableOptionProps {
 	placeholder: string
 	defaultValue?: string
 	preview?: boolean
+	name: string
 	id: number
 }
 
@@ -59,7 +60,7 @@ const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProp
 				placeholder={props.placeholder}
 				className={`${props.preview && Styles.optionPreview}`}
 				autoComplete='off'
-				id={`option_label_${props.id}`}
+				id={`${props.name}_option_${props.id}`}
 				inputProps={{ 'aria-label': 'Option' }}
 			/>
 			{!props.preview && (
