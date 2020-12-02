@@ -79,3 +79,69 @@ String.prototype.reset = function () {
 		.toLowerCase()
 		.trim()
 }
+
+// CORTAR DE INTERFAZ
+export function extractFormComponent(original: FormContainerProps) {
+	// COPIAR
+	const copy = { ...original }
+	const keys: Array<keyof FormContainerProps> = [
+		'onChange',
+		'onCopy',
+		'onFile',
+		'onDelete',
+		'onRequired',
+		'active',
+	]
+
+	// BORRAR
+	keys.forEach((prop: keyof FormContainerProps) => delete copy[prop])
+
+	// RETORNAR
+	return copy
+}
+
+// SHARE
+export const shareLink = (ev: any, title: string, text: string) => {
+	// VERIFICAR SI ESTA DISPONIBLE LA API
+	if (navigator.share) {
+		// EVITAR LINK
+		ev.preventDefault()
+
+		// COMPARTIR
+		navigator
+			.share({
+				title,
+				text,
+				url: window.location.href,
+			})
+			.then(() => window.hideAlert())
+			.catch(() => window.hideAlert())
+	}
+}
+
+// COPIAR AL PORTAPAPELES
+export const copyToClipboard = (e: any, text: string, str?: string) => {
+	// EVITAR LINK
+	if (e.preventDefault) e.preventDefault()
+
+	// COPIAR
+	if (navigator.clipboard && navigator.clipboard.writeText)
+		navigator.clipboard.writeText(str || window.location.href).then(() => window.Alert(text))
+}
+
+// LEER IMAGEN
+export const readMedia: (file: File) => Promise<string> = (file: File) =>
+	new Promise((resolve, reject) => {
+		// FILE READER
+		let reader = new FileReader()
+
+		// CARGAR
+		reader.onload = function (ev: ProgressEvent<FileReader>) {
+			const src: string | ArrayBuffer | null | undefined = ev.target?.result
+			if (src && typeof src === 'string') resolve(src)
+			else reject()
+		}
+
+		// LEER
+		reader.readAsDataURL(file)
+	})

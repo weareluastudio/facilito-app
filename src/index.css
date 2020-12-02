@@ -25,6 +25,15 @@
 	box-sizing: border-box;
 	outline: none;
 	font-family: 'Orkney';
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+input,
+textarea,
+select {
+	user-select: initial;
+	-webkit-user-drag: initial;
 }
 
 *:focus {

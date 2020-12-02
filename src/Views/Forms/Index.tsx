@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 
 // COMPONENTES
 import Topbar from 'Components/Topbar/Topbar'
@@ -23,9 +23,21 @@ import Styles from './Forms.module.scss'
 
 // MATERIAL UI
 import { Visibility } from '@material-ui/icons'
+import { readForm } from 'Utils/Forms'
+import { readFormAnswer } from './../../Utils/Forms'
+
+interface FormInterface {
+	forms: Form[]
+	answers: FormAnswer[]
+}
 
 // COMPONENTE
 const Index = () => {
+	const [listForms, setListForms] = useState<FormInterface>({
+		forms: [],
+		answers: [],
+	})
+
 	// LENGUAJE
 	const lang = useStrings()
 
@@ -38,6 +50,27 @@ const Index = () => {
 	// USUARIO
 	const user = useUser()
 	console.log('Company', company, '\nUser', user)
+
+	// OBTENER EL LISTADO DE FORMULARIOS
+	useEffect(() => {
+		// LISTADO DE PROMESAS
+		if (company && company.forms) {
+			const listPromises = company.forms.map((id: string) => {
+				return readForm(company.url, id)
+			})
+
+			Promise.all(listPromises).then((res: (Form | undefined)[]) => {
+				const newList = res.filter((form: Form | undefined) => form !== undefined) as Form[]
+				const answersPromises = newList.map((form2: Form) => {
+					return readFormAnswer(company.url, form2.id)
+				})
+
+				Promise.all(answersPromises).then((response: FormAnswer[]) => {
+					setListForms({ forms: newList, answers: response })
+				})
+			})
+		}
+	}, [company])
 
 	const dataTmp = {
 		img: 'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg',
@@ -67,7 +100,7 @@ const Index = () => {
 
 	// ENVIAR A VISITOR
 	const sendVisitor = () => {
-		history.push(ROUTES.visitor)
+		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 	}
 
 	return (
@@ -92,7 +125,7 @@ const Index = () => {
 			<div className={Styles.div_center}>
 				<div className={Styles.center_info}>
 					<h1>{lang.forms.forms}</h1>
-					<p>{`${dataTmp.forms.length} ${lang.forms['forms-desc']} ${company?.name}`}</p>
+					<p>{`${listForms.forms.length} ${lang.forms['forms-desc']} ${company?.name}`}</p>
 				</div>
 				<SelectFA options={optionsSelect} width='355px' background='#F0F0F0' />
 			</div>
@@ -104,13 +137,15 @@ const Index = () => {
 				<div className={Styles.make_forms_view}>
 					<CreateForm />
 					<div style={{ width: '60px' }} />
-					{dataTmp.forms.map((res: any, key: number) => {
+					{listForms.forms.map((form: Form, key: number) => {
 						return (
 							<FormViewResults
 								key={key}
-								respuestas={res.responses}
-								state={res.state ? 'PUBLICADO' : 'RESERVA'}
-								title={res.title}
+								id={form.id}
+								respuestas={listForms.answers[key].data.length}
+								state={form.public ? 'PUBLICADO' : 'RESERVA'}
+								title={form.title}
+								metodos={form.answersConnection?.methods}
 							/>
 						)
 					})}

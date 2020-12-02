@@ -35,7 +35,7 @@ const Input: React.FC<InputProps> = (props: InputProps) => {
 	// ENVIAR DATOS
 	const sendData = (ev: ChangeEvent<HTMLInputElement>) => {
 		const value: string | number =
-			props.type === 'phone' ? parseInt(ev.target.value, 10) : ev.target.value
+			props.type === 'phone' ? parseInt(ev.target.value, 10) : ev.target.value.trim()
 
 		if (props.onWrite)
 			props.onWrite({

@@ -1,13 +1,16 @@
 .container {
-	position: relative;
+	position: sticky;
 	top: 0;
 	width: 100%;
-	height: 100px;
-	background: #f5f5f5;
+	height: 80px;
+	background: #fff;
 	display: flex;
 	padding: 20px 25px;
+	padding-right: 40px;
 	align-items: center;
 	justify-content: space-between;
+	z-index: 5001;
+	box-shadow: 4px 4px 20px #0000001a;
 
 	.actions {
 		display: flex;
@@ -15,6 +18,8 @@
 		justify-content: flex-end;
 
 		.tools {
+			position: relative;
+
 			button {
 				color: #3c3c3c;
 				font-size: 0.8em;
@@ -29,19 +34,60 @@
 			}
 		}
 
-		.publish {
-			background-color: var(--lightblue) !important;
-			width: 100px;
+		.publishBtn {
+			position: relative;
+			margin: 0 15px;
+			border-radius: 5px;
+			overflow: hidden;
+			height: 45px;
+			display: flex;
+			align-items: center;
 
-			span {
-				font-size: 1.1em;
-				color: #fff;
-				text-transform: none;
+			&::before {
+				content: '';
+				position: absolute;
+				left: 45px;
+				width: 2px;
+				height: 60%;
+				background: rgba(255, 255, 255, 0.2);
+			}
+
+			button:last-child {
+				padding: 0 20px;
+				border-radius: 0 !important;
+				height: 45px;
+			}
+
+			button {
+				background-color: transparent !important;
+				margin: 0;
+
+				span,
+				svg {
+					font-size: 1.1em;
+					color: #fff;
+					text-transform: none;
+				}
+
+				svg {
+					height: 25px;
+					width: 25px;
+				}
+			}
+
+			button:first-child {
+				height: 45px;
+				width: 45px;
 			}
 		}
 
 		button {
 			color: #3c3c3c;
+		}
+
+		img {
+			border-radius: 100%;
+			height: 45px;
 		}
 	}
 
@@ -52,20 +98,9 @@
 		justify-content: flex-start;
 
 		img {
-			height: 100%;
+			height: 115%;
 			object-fit: cover;
 			margin-right: 10px;
-		}
-
-		.save {
-			color: var(--purple);
-			display: flex;
-			align-items: center;
-			width: 200px;
-
-			svg {
-				margin-right: 10px;
-			}
 		}
 
 		input {
@@ -74,16 +109,53 @@
 			border: none;
 			outline: none;
 			font-size: 1.6em;
-			padding: 10px 15px;
+			padding: 10px 0px;
+			width: 240px;
 			padding-bottom: 8px;
 			border-bottom: 2px solid #333;
 			border-color: transparent;
 			transition: border-color 0.2s ease-in;
-			margin-right: 20px;
+			margin-right: 25px;
 
 			&:focus {
 				border-color: #333;
 			}
 		}
+	}
+}
+
+.publishAnimation {
+	display: flex;
+	align-items: center;
+	width: 125px;
+	margin: 0 auto;
+	margin-top: 20px;
+
+	div:first-child {
+		width: 30px !important;
+		height: 30px !important;
+		color: var(--purple);
+	}
+
+	p {
+		color: var(--purple);
+		position: relative;
+		top: 3px;
+		margin-left: 10px;
+	}
+}
+
+.sendSettings {
+	z-index: 5002 !important;
+}
+
+.settingOption {
+	display: flex;
+	align-items: center;
+	font-weight: 500;
+
+	svg {
+		margin-right: 10px;
+		margin-top: -3px;
 	}
 }

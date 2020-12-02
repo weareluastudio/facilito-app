@@ -1,16 +1,109 @@
 {
 	"es": {
 		"components": {
+			"tooltips": {
+				"new": "Respuesta",
+				"title": "Titulo",
+				"image": "Imagen",
+				"video": "Video",
+				"drag": "Mover",
+				"delete": "Borrar",
+				"copy": "Duplicar",
+				"required": "Obligatorio"
+			},
 			"stepper": {
 				"next": "Siguiente",
 				"back": "Atrás"
+			},
+			"formInput": {
+				"required": "Obligatorio"
+			},
+			"option": {
+				"label": "Texto de la opción",
+				"btn": "Agregar opción"
+			},
+			"media": {
+				"label": "Selecciona un archivo, o arrastralo hasta aquí"
+			},
+			"placeholder": {
+				"short": "Describe tu pregunta aquí, (Respuesta con máximo de 60 caracteres)",
+				"long": "Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)",
+				"options": "Describe el titulo o pregunta para las opciones",
+				"checkbox": "Describe el titulo o pregunta para las casillas",
+				"title": "Describe el titulo de esta sección.",
+				"image": "Agrega una descripción a la imagen",
+				"video": "Agrega una descripción al video"
+			},
+			"titleHelper": "Agrega una descripción",
+			"helper": "Agrega un texto de ayuda"
+		},
+		"form": {
+			"submit": "Enviar respuestas",
+			"sendAlert": {
+				"title": "Enviando respuestas...",
+				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
 			}
 		},
+		"sendMethods": {
+			"whts": "Numero de WhatsApp",
+			"wError": "Numero de teléfono no valido",
+			"wEmail": "Correo electrónico no valido",
+			"email": "Correo electrónico",
+			"btn": "Conectar",
+			"cancel": "Cancelar"
+		},
 		"newForm": {
+			"cloudLoad": "Guardando cambios...",
+			"options": ["Conectado a WhatsApp", "Conectado a Email", "Conectado a Cloud"],
+			"optionsAlert": {
+				"title": "Conectar formulario",
+				"body": "Antes de publicar conecta tu formulario para que recibas tus respuestas por WhatsApp ó Email:"
+			},
+			"publishAlert": {
+				"title": "Espera un momento",
+				"body": "Se esta publicando tu formulario, esto no suele tardar mucho, no te salgas de la aplicación por favor."
+			},
+			"share": {
+				"title": "Compartir formulario",
+				"body": "Espera un momento, se esta cargando el link de tu formulario..."
+			},
+			"publishSuccess": {
+				"title": "Formulario publicado",
+				"body": "Ahora tu formulario sera visible para todos, puedes compartirles el siguiente link para que respondan",
+				"see": "¿Te gustaría ver tu formulario ahora?",
+				"seeBtn": "Ver ahora"
+			},
+			"publishMsg": "Publicando",
+			"loadImage": {
+				"title": "Espera...",
+				"body": "Se esta subiendo tu imagen, esto dependerá de tu velocidad, no te salgas de la aplicación por favor."
+			},
+			"loadedImage": "Archivo subido correctamente",
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
-			"publish": "Publicar"
+			"publish": "Publicar",
+			"unPublish": "Ocultar",
+			"emptyAlert": {
+				"title": "Campos vacíos",
+				"body": "Algunos bloques tienen campos vacíos, es probable que algunos bloques no se muestren como deseas."
+			},
+			"defValues": {
+				"short": "Pregunta corta",
+				"multiple": "Opción multiple",
+				"long": "Pregunta larga",
+				"helper": "Texto de ayuda",
+				"title": "Titulo de sección",
+				"description": "Description",
+				"select": "Selecciona una opción"
+			},
+			"unPublishAlert": {
+				"title": "Anular publicación",
+				"body": "Si anulas la publicación este formulario solo sera visible para tu empresa y no podrás recibir respuestas hasta que lo vuelvas a publicar."
+			},
+			"dnd": "Arrastra y suelta bloques a tu formulario",
+			"description": "Descripción del formulario",
+			"emptyList": "Suelta tu primer bloque aquí"
 		},
 		"signing": {
 			"nameInput": "Nombre de usuario",

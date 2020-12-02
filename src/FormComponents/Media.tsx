@@ -1,0 +1,106 @@
+// REACT
+import React, { ChangeEvent, useState } from 'react'
+
+// ESTILOS
+import Styles from './FormComponent.module.scss'
+
+// ICONOS
+import SlideshowRounded from '@material-ui/icons/SlideshowRounded'
+import ImageOutlined from '@material-ui/icons/ImageOutlined'
+import Close from '@material-ui/icons/Close'
+
+// HOOKS
+import { useCompany, useStrings } from 'Hooks/Context'
+import savePicture from 'Utils/Storage'
+
+// MATERIAL
+import IconButton from '@material-ui/core/IconButton'
+
+// PROPIEDADES
+interface FormMediaProps extends FormInputProps {
+	isVideo?: boolean
+}
+
+const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
+	//  STRINGS, USER Y COMPANY
+	const company = useCompany()
+	const lang = useStrings()
+
+	// ESTADO
+	const [currentImage, setCurrentImage] = useState<string | null>(props.src || null)
+
+	// LEER ARCHIVO
+	const readFile = (ev: ChangeEvent) => {
+		// ARCHIVOS
+		const inp = ev.target as HTMLInputElement
+		const files = inp.files
+
+		// LEER
+		if (files && files[0]) {
+			// ALERTA
+			window.Alert({
+				...lang.newForm.loadImage,
+				type: 'window',
+				fixed: true,
+			})
+
+			// SUBIR A CLOUD
+			if (company?.url)
+				savePicture(files[0], company?.url, props.id).then((src: string) => {
+					if (src) {
+						window.hideAlert()
+						window.Toast(lang.newForm.loadedImage)
+						props.onFile && props.onFile(src)
+						setCurrentImage(src)
+					}
+				})
+		}
+		inp.value = ''
+	}
+
+	// ELIMINAR
+	const removeImage = () => setCurrentImage(null)
+
+	return (
+		<>
+			{currentImage !== null && !props.preview && (
+				<IconButton className={Styles.removeImage} onClick={removeImage}>
+					<Close />
+				</IconButton>
+			)}
+			<label
+				className={Styles.mediaLabel}
+				htmlFor={`${props.name}_${props.id}`}
+				style={{ border: currentImage !== null ? 'none' : '4px dashed #999' }}>
+				{currentImage !== null ? (
+					<img src={currentImage} alt='Uploaded' />
+				) : (
+					<>
+						{props.isVideo ? <SlideshowRounded /> : <ImageOutlined />}
+						<p>{lang.components.media.label}</p>
+					</>
+				)}
+			</label>
+			<input
+				onChange={readFile}
+				style={{ display: 'none' }}
+				id={`${props.name}_${props.id}`}
+				type='file'
+				multiple={false}
+				accept={props.isVideo ? 'video/mp4,video/x-m4v,video/*' : 'image/*'}
+			/>
+			<input
+				aria-label='Helper'
+				className={`${Styles.label} ${Styles.helper}`}
+				defaultValue={props.alt}
+				placeholder={
+					props.isVideo ? lang.components.placeholder.video : lang.components.placeholder.image
+				}
+				onChange={props.onWrite && props.onWrite('alt')}
+				id={`${props.name}_helper_${props.id}`}
+			/>
+		</>
+	)
+}
+
+export default FormMedia

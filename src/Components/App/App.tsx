@@ -15,6 +15,7 @@ import Company from 'Pages/Company/Company'
 import NewForm from 'Pages/NewForm/NewForm'
 import Index from 'Pages/Index/Index'
 import Forms from 'Pages/Forms/Forms'
+import Form from 'Pages/Form/Form'
 
 // INTERFACE
 import { Es } from 'Env/Strings'
@@ -31,6 +32,14 @@ import { theme } from 'Providers/Theme'
 // RUTAS
 import ROUTES from 'Env/Routes'
 
+// COMPONENTES
+import { ToastTemplate } from 'Components/Toast/Toast'
+
+// PAGINAS FORMULARIOS
+import Answers from 'Views/Forms/Answers'
+import Visitor from 'Views/Forms/Visitor'
+import Edit from 'Views/Forms/Edit'
+
 // ESTADO
 interface AppState {
 	darkMode: boolean
@@ -44,6 +53,8 @@ const DefState: AppState = {
 	darkMode: false,
 	lang: Strings.es,
 }
+
+const emptyAlert = () => null
 
 const App: React.FC = () => {
 	// ESTADO
@@ -63,12 +74,14 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.company} component={Company} />
 							<Route exact path={ROUTES.newForm} component={NewForm} />
 							<Route exact path={ROUTES.forms} component={Forms} />
-							<Route exact path={ROUTES.answers} component={Forms} />
-							<Route exact path={ROUTES.visitor} component={Forms} />
-							<Route exact path={ROUTES.edit} component={Forms} />
+							<Route exact path={ROUTES.answers} component={Answers} />
+							<Route exact path={ROUTES.visitor} component={Visitor} />
+							<Route exact path={ROUTES.edit} component={Edit} />
+							<Route exact path={ROUTES.form} component={Form} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>
+				<ToastTemplate ref={(ToastRef) => (window.Toast = ToastRef?.show || emptyAlert)} />
 			</ThemeProvider>
 		</MainContext.Provider>
 	)
@@ -79,4 +92,5 @@ export default withAlerts(App, {
 	cancelText: 'Cancelar',
 	confirmColor: '#511F73',
 	blurred: true,
+	zIndex: 5002,
 })

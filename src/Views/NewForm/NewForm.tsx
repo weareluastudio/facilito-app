@@ -1,16 +1,286 @@
 // REACT
-import React from 'react'
+import React, { MutableRefObject, RefObject, useEffect, useRef, useState } from 'react'
 
 // ESTILOS
 import Styles from './NewForm.module.scss'
 
 // COMPONENTES
+import ComponentsViewer from 'Components/ComponentsViewer/ComponentsViewer'
+import ComponentList from 'Components/ComponentList/ComponentList'
 import FormTopbar from 'Components/FormTopbar/FormTopbar'
+import FormHeader from 'Components/FormHeader/FormHeader'
 
-const NewFormView = () => {
+// DND
+import { DragDropContext, DropResult } from 'react-beautiful-dnd'
+
+// LISTA DE COMPONENTES POR DEFECTO
+import { formComponentsList, initialFormData } from 'Env/FormInitials'
+import { extractFormComponent } from 'Utils/Tools'
+
+// HOOKS
+import { useUser, useCompany, useStrings } from 'Hooks/Context'
+import saveForm, { readForm } from 'Utils/Forms'
+
+// PROPIEDADES
+interface FormViewProps {
+	id: string
+}
+
+// ESTADO
+interface CustomFormState {
+	title: string
+	description: string
+	background: string
+}
+const initialCustomFormState: CustomFormState = {
+	title: initialFormData.title,
+	description: '',
+	background: '#511F73',
+}
+
+const NewFormView = ({ id }: FormViewProps) => {
+	// COMPANY USER
+	const lang = useStrings()
+	const company = useCompany()
+	const user = useUser()
+
+	// ESTADOS
+	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[0]])
+	const [formProps, setFormProps] = useState<CustomFormState>(initialCustomFormState)
+
+	// REFERENCIAS
+	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
+		extractFormComponent(formComponentsList[0]),
+	])
+	const viewerRef: RefObject<HTMLDivElement> = useRef(null)
+	const formData: MutableRefObject<Form> = useRef({ ...initialFormData })
+
+	// ON DRAG
+	const onDragEnd = (res: DropResult) => {
+		// COPIA
+		const listCopy = [...components]
+		const tmpComponentsList = [...formComponentsList]
+
+		// SPLICE
+		if (res.destination?.index || res.destination?.index === 0) {
+			if (res.source.droppableId === 'components') {
+				// CREAR COMPONENTE TEMPORAL
+				const tmpComponent = { ...tmpComponentsList[res.source.index] }
+				tmpComponent.id = Math.round(Math.random() * 100000)
+
+				// AGREGAR A ESTADO Y REFERENCIA
+				listCopy.splice(res.destination?.index, 0, tmpComponent)
+				componentsList.current.splice(res.destination?.index, 0, extractFormComponent(tmpComponent))
+			}
+
+			// MOVER
+			else if (res.source.droppableId === 'viewer') {
+				// COMPONENTE TEMPORAL
+				const [reorderedItem] = listCopy.splice(res.source.index, 1)
+				const [reorderedRefItem] = componentsList.current.splice(res.source.index, 1)
+
+				// AGREGAR A ESTADO Y REFERENCIA
+				listCopy.splice(res.destination?.index, 0, reorderedItem)
+				componentsList.current.splice(
+					res.destination?.index,
+					0,
+					extractFormComponent(reorderedRefItem)
+				)
+			}
+
+			// ACTUALIZAR
+			setComponents(listCopy)
+		}
+	}
+
+	// BORRAR COMPONENTE
+	const deleteComponent = (index: number) => {
+		// COPIA
+		const listCopy = [...components].filter((_item, key) => key !== index)
+		componentsList.current = componentsList.current.filter((_item, key) => key !== index)
+
+		// ACTUALIZAR
+		setComponents(listCopy)
+	}
+
+	// COPIAR COMPONENTE
+	const copyComponent = (index: number) => {
+		// COPIA
+		const listCopy = [...components]
+
+		// COMPONENTE TEMPORAL
+		const reorderedItem = { ...listCopy[index] }
+		reorderedItem.id = Math.round(Math.random() * 100_000)
+
+		// AGREGAR A ESTADO Y REFERENCIA
+		listCopy.splice(index + 1, 0, reorderedItem)
+		componentsList.current.splice(index + 1, 0, extractFormComponent(reorderedItem))
+
+		// ACTUALIZAR
+		setComponents(listCopy)
+	}
+
+	// CAMBIAR OBLIGATORIO
+	const changeRequiredComponent = (index: number, required: boolean) =>
+		(componentsList.current[index].required = required)
+
+	// EVENTO AL SUBIR ARCHIVO
+	const saveSrcComponent = (index: number, src: string) => (componentsList.current[index].src = src)
+
+	// AGREGAR COMPONENTES ESPACIALES
+	const addSelfComponent = (component: FormContainerProps) => {
+		// COPIA
+		const listCopy = [...components]
+		const tmpComponent = { ...component }
+
+		// ASIGNAR ID
+		tmpComponent.id = Math.round(Math.random() * 100_000)
+
+		// AGREGAR
+		listCopy.push(tmpComponent)
+		setTimeout(() => {
+			if (viewerRef.current) viewerRef.current.scrollTo({ top: 100000, behavior: 'smooth' })
+		}, 100)
+
+		// ACTUALIZAR Y GUARDAR
+		componentsList.current.push(extractFormComponent(tmpComponent))
+		setComponents(listCopy)
+	}
+
+	// GUARDAR DATOS DE COMPONENTES
+	const saveComponentProps = (
+		index: number,
+		component: keyof BlockComponent,
+		val: string | string[]
+	) => {
+		// BUSCAR REFERENCIAS EN ESTADO
+		const listCopy: BlockComponent[] = [...components].map((component: FormContainerProps) => {
+			const original: BlockComponent | undefined = componentsList.current.find(
+				(refComponent: BlockComponent) => refComponent.id === component.id
+			)
+			return original || component
+		})
+
+		// REMPLAZAR
+		//@ts-ignore
+		listCopy[index][component] = val
+
+		// FILTRAR
+		const listFiltered = listCopy.map((containerProps: FormContainerProps) =>
+			extractFormComponent(containerProps)
+		)
+
+		/// GUARDAR
+		componentsList.current = listFiltered
+	}
+
+	// GUARDAR DESCRIPCIÓN
+	const saveDescription = (description: string) => (formData.current.description = description)
+
+	// GUARDAR FORMULARIO EN CLOUD
+	const saveFormOnCloud = async (ctrl: boolean) => {
+		// BUSCAR ERRORES
+		if (ctrl) {
+			// ERROR
+			let emptyError: boolean = false
+
+			// RECORRER
+			const componentsCopy = [...componentsList.current]
+			componentsCopy.forEach((component: BlockComponent) => {
+				if (component.name !== 'image' && component.name !== 'video') {
+					if (component.label.length === 0)
+						// ERROR
+						emptyError = true
+					if (component.helper.length === 0 && !component.values) emptyError = true
+					if (component.values && component.values[0] === '') emptyError = true
+				} else if (!component.alt || component.alt?.length === 0) emptyError = true
+			})
+
+			// ALERTA DE ERROR
+			if (emptyError) window.Alert({ ...lang.newForm.emptyAlert, type: 'error' })
+		}
+
+		// GUARDAR
+		formData.current.components = componentsList.current
+		if (company) await saveForm(company?.url, id, formData.current)
+	}
+
+	// GUARDAR EN CLOUD
+	useEffect(() => {
+		// ASIGNAR DATOS NORMALES
+		formData.current.id = id
+		formData.current.company = {
+			name: company?.name || '',
+			picture: company?.picture || null,
+			user: user?.email || '',
+		}
+
+		// LEER FORMULARIO
+		if (company?.url)
+			readForm(company?.url, id).then((form: Form | undefined) => {
+				if (form) {
+					// GUARDAR EN REFERENCIAS
+					formData.current = form
+					componentsList.current = form.components
+
+					// ACTUALIZAR ESTADOS
+					setComponents(form.components)
+					setFormProps({
+						title: form.title,
+						description: form.description,
+						background: form.background,
+					})
+				}
+			})
+	}, [company, id, user])
+
+	// GUARDA TITULO
+	const setTitle = (title: string) =>
+		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, title }))
+
+	// GUARDAR MÉTODOS DE ENVIÓ
+	const saveSendMethods = (answersConnection: ConnectionMethods) =>
+		(formData.current.answersConnection = answersConnection)
+
+	useEffect(() => {
+		formData.current.title = formProps.title
+	}, [formProps])
+
 	return (
 		<div className={Styles.container}>
-			<FormTopbar />
+			<FormTopbar
+				id={id}
+				onAnswersConnection={saveSendMethods}
+				answersConnection={formData.current.answersConnection}
+				public={formData.current.public}
+				onTitle={setTitle}
+				onSave={saveFormOnCloud}
+				defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
+			/>
+			<DragDropContext onDragEnd={onDragEnd}>
+				<div className={Styles.editor}>
+					<div className={Styles.components}>
+						<ComponentList onSelfComponent={addSelfComponent} />
+					</div>
+					<div className={Styles.viewer} ref={viewerRef}>
+						<div className={Styles.viewContent}>
+							<FormHeader
+								formTitle={formProps.title}
+								formDescription={formProps.description}
+								onChangeDescription={saveDescription}
+							/>
+							<ComponentsViewer
+								onFile={saveSrcComponent}
+								onRequired={changeRequiredComponent}
+								onChange={saveComponentProps}
+								onDelete={deleteComponent}
+								components={components}
+								onCopy={copyComponent}
+							/>
+						</div>
+					</div>
+				</div>
+			</DragDropContext>
 		</div>
 	)
 }

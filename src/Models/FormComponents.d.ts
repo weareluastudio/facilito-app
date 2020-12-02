@@ -1,0 +1,17 @@
+interface FormComponent {
+	id: number
+	name: string
+	background: string
+	color: string
+	required: boolean
+}
+
+interface BlockComponent extends FormComponent {
+	[index: keyof BlockComponent]: any
+	values?: string[]
+	helper: string
+	label: string
+	text: string
+	src?: string
+	alt?: string
+}

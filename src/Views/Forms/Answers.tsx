@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { useState } from 'react'
 
 // COMPONENTES
 import Topbar from 'Components/Topbar/Topbar'
@@ -10,16 +10,25 @@ import Styles from './Forms.module.scss'
 import { Delete, KeyboardBackspace, SaveAlt, ViewList, Visibility } from '@material-ui/icons'
 
 // LENGUAJE
-import { useStrings } from 'Hooks/Context'
 import { useHistory } from 'react-router-dom'
 
+import { useAnswers } from 'Hooks/Form'
+import { useCompany, useStrings } from 'Hooks/Context'
+import { RouteComponentProps } from 'react-router-dom'
+
 // COMPONENTE
-const Answers = () => {
+const Answers = (props: RouteComponentProps) => {
+	const [answers, setAnswers] = useState<FormAnswer | null>(null)
+
 	// LENGUAJE
 	const lang = useStrings()
 
 	// HISTORY
 	const history = useHistory()
+
+	// ID
+	// @ts-ignore
+	const id = props.match.params.formID
 
 	const dataTmp = {
 		img: 'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg',
@@ -51,6 +60,12 @@ const Answers = () => {
 	const backRuta = () => {
 		history.goBack()
 	}
+
+	// COMPANY
+	const company = useCompany()
+
+	// SETEAR LAS RESPUESTAS
+	useAnswers(id, setAnswers, company?.url)
 
 	return (
 		<div className={Styles.container}>
@@ -88,29 +103,44 @@ const Answers = () => {
 				<table cellSpacing='0'>
 					<thead>
 						<tr>
-							<th style={{borderTopLeftRadius: '5px', borderBottomLeftRadius: '5px'}} >#</th>
-							<th>ID</th>
-							<th>{lang.answers.name}</th>
+							<th style={{ borderTopLeftRadius: '5px', borderBottomLeftRadius: '5px' }}>#</th>
 							<th>{lang.answers.send}</th>
 							<th>{lang.answers.state}</th>
-							<th style={{borderTopRightRadius: '5px', borderBottomRightRadius: '5px'}} >{lang.answers.actions}</th>
+							<th style={{ borderTopRightRadius: '5px', borderBottomRightRadius: '5px' }}>
+								{lang.answers.actions}
+							</th>
 						</tr>
 					</thead>
-					{dataTmp.answers.map((answer: any, index: number) => {
-						return (
-							<tr>
-								<td>{index + 1}</td>
-								<td>{answer.id}</td>
-								<td>{answer.name}</td>
-								<td>{answer.send}</td>
-								<td>{answer.state}</td>
-								<td>
-									<Visibility style={{height: '20px', width: '20px', marginRight:'5px', color: '#3C3C3C'}} />
-									<Delete style={{height: '20px', width: '20px', color: '#3C3C3C'}} />
-								</td>
-							</tr>
-						)
-					})}
+					{answers
+						? answers.data.map((_answer: any, index: number) => {
+								return (
+									<tr key={index}>
+										<td>{index + 1}</td>
+										{/*
+										//@ts-ignore */}
+										<td>{answers.dates.length > 0 ? answers.dates[index].toDate().toLocaleString('en-GB') : ''}</td>
+										<td>
+											{answers.confirmeds
+												? answers.confirmeds[index]
+													? 'Confirmado'
+													: 'Cancelado'
+												: 'No leido'}
+										</td>
+										<td>
+											<Visibility
+												style={{
+													height: '20px',
+													width: '20px',
+													marginRight: '5px',
+													color: '#3C3C3C',
+												}}
+											/>
+											<Delete style={{ height: '20px', width: '20px', color: '#3C3C3C' }} />
+										</td>
+									</tr>
+								)
+						  })
+						: ''}
 				</table>
 			</div>
 		</div>

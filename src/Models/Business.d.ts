@@ -7,5 +7,7 @@ interface Business {
 
 	// DATOS AGREGADOS
 	description?: string
+	forms?: string[] // lista de IDs de formularios
 	users?: string[] // lista de emails de usuarios
+	picture?: string
 }

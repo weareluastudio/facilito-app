@@ -32,7 +32,7 @@ const Visitor = () => {
 
 	// REDIRECCIONAR A EDITAR EMPRESA
 	const redirectEdit = () => {
-		history.push(ROUTES.edit)
+		history.push(ROUTES.edit.replace(':companyURL', company?.url || ''))
 	}
 
 	return (

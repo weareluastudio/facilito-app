@@ -81,7 +81,7 @@ export const googleSigning = async (onError?: (error: string) => any) => {
 }
 
 // VERIFICAR CORREO
-const verifyEmail = (email: string) => {
+export const verifyEmail = (email: string) => {
 	// REGEX DE EMAIL
 	const rg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 	return rg.test(String(email).toLowerCase())
@@ -139,6 +139,12 @@ export const signingUser = async (
 export const logout = async () => {
 	const auth = await getAuth()
 	return auth().signOut()
+}
+
+// INICIAR ANÓNIMO
+export const signingAnonymously = async () => {
+	const auth = await getAuth()
+	return auth().signInAnonymously()
 }
 
 // RECUPERAR PASSWORD

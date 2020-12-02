@@ -3,16 +3,18 @@ export interface Strings {
 }
 
 export interface Es {
-    components: Components;
-    newForm:    NewForm;
-    signing:    Signing;
-    business:   Business;
-    login:      Login;
-    forms:      Forms;
-    summary:    Summary;
-    answers:    Answers;
-    visitor:    Visitor;
-    form_edit:  FormEdit;
+    components:  Components;
+    form:        Form;
+    sendMethods: SendMethods;
+    newForm:     NewForm;
+    signing:     Signing;
+    business:    Business;
+    login:       Login;
+    forms:       Forms;
+    summary:     Summary;
+    answers:     Answers;
+    visitor:     Visitor;
+    form_edit:   FormEdit;
 }
 
 export interface Answers {
@@ -65,12 +67,58 @@ export interface YetBrand {
 }
 
 export interface Components {
-    stepper: Stepper;
+    tooltips:    Tooltips;
+    stepper:     Stepper;
+    formInput:   FormInput;
+    option:      Option;
+    media:       Media;
+    placeholder: Placeholder;
+    titleHelper: string;
+    helper:      string;
+}
+
+export interface FormInput {
+    required: string;
+}
+
+export interface Media {
+    label: string;
+}
+
+export interface Option {
+    label: string;
+    btn:   string;
+}
+
+export interface Placeholder {
+    short:    string;
+    long:     string;
+    options:  string;
+    checkbox: string;
+    title:    string;
+    image:    string;
+    video:    string;
 }
 
 export interface Stepper {
     next: string;
     back: string;
+}
+
+export interface Tooltips {
+    new:      string;
+    title:    string;
+    image:    string;
+    video:    string;
+    drag:     string;
+    delete:   string;
+    copy:     string;
+    required: string;
+}
+
+export interface Form {
+    submit:    string;
+    sendAlert: Wait;
 }
 
 export interface FormEdit {
@@ -107,10 +155,52 @@ export interface Login {
 }
 
 export interface NewForm {
-    cloud:      string;
-    title:      string;
-    topbarBtns: string[];
-    publish:    string;
+    cloudLoad:      string;
+    options:        string[];
+    optionsAlert:   Wait;
+    publishAlert:   Wait;
+    share:          Wait;
+    publishSuccess: PublishSuccess;
+    publishMsg:     string;
+    loadImage:      Wait;
+    loadedImage:    string;
+    cloud:          string;
+    title:          string;
+    topbarBtns:     string[];
+    publish:        string;
+    unPublish:      string;
+    emptyAlert:     Wait;
+    defValues:      DefValues;
+    unPublishAlert: Wait;
+    dnd:            string;
+    description:    string;
+    emptyList:      string;
+}
+
+export interface DefValues {
+    short:       string;
+    multiple:    string;
+    long:        string;
+    helper:      string;
+    title:       string;
+    description: string;
+    select:      string;
+}
+
+export interface PublishSuccess {
+    title:  string;
+    body:   string;
+    see:    string;
+    seeBtn: string;
+}
+
+export interface SendMethods {
+    whts:   string;
+    wError: string;
+    wEmail: string;
+    email:  string;
+    btn:    string;
+    cancel: string;
 }
 
 export interface Signing {

@@ -1,0 +1,94 @@
+.container {
+	margin-bottom: 20px;
+
+	.content {
+		position: relative;
+		box-shadow: 4px 4px 20px #0000001a;
+		border-radius: 15px;
+		background-color: #fff;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		padding: 40px;
+		overflow: hidden;
+
+		.formGroup {
+			margin-top: 10px;
+		}
+
+		.helperOrError {
+			display: flex;
+			align-items: center;
+
+			svg {
+				margin-right: 10px;
+				margin-left: -2px;
+			}
+		}
+
+		.selectBox {
+			margin-top: 20px;
+		}
+
+		.textField {
+			width: 100%;
+
+			label,
+			input,
+			p {
+				font-family: 'Orkney';
+			}
+		}
+
+		.textField + .textFieldCount {
+			position: absolute;
+			right: 40px;
+			bottom: 42px;
+			color: rgba(0, 0, 0, 0.54);
+			font-size: 0.75rem;
+		}
+
+		.optionsLabel {
+			width: 100%;
+			text-align: left;
+			font-size: 1.2em;
+			color: #333;
+		}
+
+		.requiredSpan {
+			position: absolute;
+			top: 61px;
+			left: 22px;
+			font-weight: bold;
+			font-size: 1em;
+			color: var(--lightblue);
+		}
+
+		.title {
+			width: 100%;
+			text-align: left;
+			color: #333;
+		}
+
+		.title + p {
+			width: 100%;
+			text-align: left;
+			color: #555;
+			margin-top: 5px;
+		}
+
+		.image {
+			width: 100%;
+			height: 200px;
+			object-fit: contain;
+		}
+
+		.image + i {
+			color: #555;
+			display: block;
+			width: 100%;
+			text-align: left;
+			margin-top: 10px;
+		}
+	}
+}
