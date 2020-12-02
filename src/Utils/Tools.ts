@@ -145,3 +145,26 @@ export const readMedia: (file: File) => Promise<string> = (file: File) =>
 		// LEER
 		reader.readAsDataURL(file)
 	})
+
+// GENERAR CÓDIGO QR
+export const getQRCode: (url: string) => Promise<string> = (url: string) =>
+	new Promise((resolve, reject) => {
+		import('qrcode').then((qrCode) => {
+			const qr = qrCode.default
+			qr.toDataURL(url, (err, url: string) => {
+				if (err) reject(err)
+				else resolve(url)
+			})
+		})
+	})
+
+// DESCARGAR QR
+export const downloadQR = (dataURL: string, filename: string) => {
+	// CREAR ANCHOR
+	let a = document.createElement('a')
+	a.href = dataURL
+
+	// ABRIR
+	a.setAttribute('download', filename)
+	a.click()
+}

@@ -5,6 +5,7 @@ export const initialFormData: Form = {
 		picture: null,
 		user: '',
 	},
+	qr: '',
 	title: 'Formulario sin titulo',
 	description: '',
 	public: false,

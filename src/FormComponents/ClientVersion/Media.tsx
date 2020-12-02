@@ -7,7 +7,11 @@ import Styles from './FormComponentClient.module.scss'
 const FormMedia: React.FC<WriteFormComponent> = (props: WriteFormComponent) => {
 	return (
 		<>
-			<img className={Styles.image} src={props.src} alt={props.alt} />
+			{props.isVideo ? (
+				<video className={Styles.image} src={props.src} controls />
+			) : (
+				<img className={Styles.image} src={props.src} alt={props.alt} />
+			)}
 			<i>{props.alt}</i>
 		</>
 	)

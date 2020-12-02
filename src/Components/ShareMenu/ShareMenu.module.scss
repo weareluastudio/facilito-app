@@ -1,0 +1,35 @@
+.shareMenu {
+	z-index: 5001 !important;
+	backdrop-filter: blur(3px);
+
+	.shareItem {
+		padding: 15px 20px 15px 15px;
+		border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+
+		svg {
+			margin-right: 10px;
+		}
+	}
+
+	.shareItem:first-child {
+		margin-top: -10px;
+	}
+
+	.qrItem {
+		padding: 15px 20px 15px 15px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		div {
+			width: 100%;
+			display: flex;
+			align-items: center;
+			margin-bottom: 10px;
+
+			svg {
+				margin-right: 10px;
+			}
+		}
+	}
+}

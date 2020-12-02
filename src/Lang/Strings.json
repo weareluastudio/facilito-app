@@ -54,6 +54,12 @@
 		},
 		"newForm": {
 			"cloudLoad": "Guardando cambios...",
+			"shareMenu": {
+				"link": "Compartir enlace",
+				"insert": "Insertar formulario",
+				"qr": "Descargar código QR"
+			},
+			"idField": "URL del formulario",
 			"options": ["Conectado a WhatsApp", "Conectado a Email", "Conectado a Cloud"],
 			"optionsAlert": {
 				"title": "Conectar formulario",
@@ -76,7 +82,7 @@
 			"publishMsg": "Publicando",
 			"loadImage": {
 				"title": "Espera...",
-				"body": "Se esta subiendo tu imagen, esto dependerá de tu velocidad, no te salgas de la aplicación por favor."
+				"body": "Se esta subiendo tu archivo, esto dependerá de tu velocidad, no te salgas de la aplicación por favor."
 			},
 			"loadedImage": "Archivo subido correctamente",
 			"cloud": "Se han guardado tus cambios correctamente",

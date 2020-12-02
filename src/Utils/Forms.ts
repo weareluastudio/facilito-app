@@ -11,27 +11,51 @@ const getFormDoc = async (companyUrl: string, id: string, doc?: string) => {
 }
 
 // GUARDAR FORMULARIO
-const saveForm = async (companyUrl: string, id: string, form: Form) => {
+const saveForm = async (companyUrl: string, form: Form) => {
 	// LEER
-	const formDoc = await getFormDoc(companyUrl, id)
+	const formDoc = await getFormDoc(companyUrl, form.id)
 
 	// GUARDAR
-	formDoc.set(form)
+	await formDoc.set(form)
 }
 
 export default saveForm
 
 // GUARDAR FORMULARIO
-export const saveFormAnswer = async (companyUrl: string, id: string, form: any) => {
+export const saveFormAnswer = async (companyUrl: string, id: string, questions: any, form: any) => {
 	// LEER
 	const formDoc = await getFormDoc(companyUrl, id, 'answers')
-	const formData = (await formDoc.get()).data() || ({ data: [] } as FormAnswer)
+	const formData =
+		(await formDoc.get()).data() ||
+		({ data: [], dates: [], states: [], questions: [] } as FormAnswer)
 
 	// AGREGAR
 	formData.data.push(form)
+	formData.states.push('new')
+	formData.dates.push(new Date())
+	formData.questions.push(questions)
 
 	// GUARDAR
+	console.log(formData)
 	await formDoc.set(formData)
+}
+
+// REMPLAZAR DOC ID
+export const replaceFormID = async (
+	companyUrl: string,
+	oldID: string,
+	newID: string,
+	form: Form
+) => {
+	// LEER
+	const oldDoc = await getFormDoc(companyUrl, oldID)
+	const newDoc = await getFormDoc(companyUrl, newID)
+
+	// BORRAR ANTIGUO
+	await oldDoc.delete()
+
+	// AGREGAR NUEVO
+	await newDoc.set(form)
 }
 
 // GUARDAR FORMULARIO
@@ -63,7 +87,7 @@ export const publishForm = async (companyUrl: string, id: string) => {
 	const formDoc = await getFormDoc(companyUrl, id)
 
 	// GUARDAR
-	formDoc.set({ public: true }, { merge: true })
+	await formDoc.set({ public: true }, { merge: true })
 }
 
 // ANULAR PUBLICACIÓN FORMULARIO
@@ -72,5 +96,5 @@ export const unPublishForm = async (companyUrl: string, id: string) => {
 	const formDoc = await getFormDoc(companyUrl, id)
 
 	// GUARDAR
-	formDoc.set({ public: false }, { merge: true })
+	await formDoc.set({ public: false }, { merge: true })
 }

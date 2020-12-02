@@ -73,7 +73,11 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				htmlFor={`${props.name}_${props.id}`}
 				style={{ border: currentImage !== null ? 'none' : '4px dashed #999' }}>
 				{currentImage !== null ? (
-					<img src={currentImage} alt='Uploaded' />
+					!props.isVideo ? (
+						<img src={currentImage} alt='Uploaded' />
+					) : (
+						<video src={currentImage} controls />
+					)
 				) : (
 					<>
 						{props.isVideo ? <SlideshowRounded /> : <ImageOutlined />}

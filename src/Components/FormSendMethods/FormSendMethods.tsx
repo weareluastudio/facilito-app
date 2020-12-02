@@ -24,7 +24,7 @@ import { saveFormSendMethods } from 'Utils/Forms'
 
 // PROPIEDADES
 interface FormSendMethodsProps {
-	upDateMethods: (methods: ('whatsapp' | 'email')[]) => any
+	upDateMethods: (methods: ConnectionMethods) => any
 	cb: (answersConnection?: ConnectionMethods) => any
 	companyURL: string
 	id: string
@@ -72,7 +72,7 @@ const FormSendMethods = (props: FormSendMethodsProps) => {
 			if (sendMethods.length) {
 				methodsRef.current.methods = sendMethods
 				saveFormSendMethods(props.companyURL, props.id, methodsRef.current).then(() => {
-					props.upDateMethods(sendMethods)
+					props.upDateMethods(methodsRef.current)
 					props.cb(methodsRef.current)
 				})
 			}

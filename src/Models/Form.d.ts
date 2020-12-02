@@ -5,6 +5,7 @@ interface Form {
 		user: string
 	}
 	title: string
+	qr: string
 	description: string
 	background: string
 	id: string
@@ -46,7 +47,6 @@ interface FormInputProps extends FormContainerProps {
 
 interface WriteFormComponent extends BlockComponent {
 	InputElement?: React.FC<any>
-	constHelper?: string
 	isRadio?: boolean
 	isVideo?: boolean
 	isLong?: boolean
@@ -56,4 +56,9 @@ interface WriteFormComponent extends BlockComponent {
 
 interface FormAnswer {
 	data: any[]
+	dates: Date[]
+	questions: {
+		texts: string[]
+	}[]
+	states: ('confirmed' | 'new' | 'canceled')[]
 }
