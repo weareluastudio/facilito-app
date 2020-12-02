@@ -10,7 +10,7 @@ import FormViewResults from 'Components/CreateForm/FormViewResult'
 import SelectFA from 'Components/ButtonFacilito/SelectFacilito'
 
 // LENGUAJE
-import { useCompany, useStrings, useUser } from 'Hooks/Context'
+import { useCompany, useStrings } from 'Hooks/Context'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -46,10 +46,6 @@ const Index = () => {
 
 	// COMPANIA
 	const company = useCompany()
-
-	// USUARIO
-	const user = useUser()
-	console.log('Company', company, '\nUser', user)
 
 	// OBTENER EL LISTADO DE FORMULARIOS
 	useEffect(() => {

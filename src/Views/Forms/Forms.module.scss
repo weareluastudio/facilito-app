@@ -119,11 +119,10 @@
 		}
 	}
 
-	.cont_button{
+	.cont_button {
 		width: 100%;
 		@include flexPosition(row, flex-end, center);
 		margin-top: 36px;
-
 	}
 }
 
@@ -174,17 +173,31 @@
 	position: relative;
 	padding: 100px 20px 30px 20px;
 	border-radius: 40px;
-	border-bottom: 30px solid #F0F0F0;
+	border-bottom: 30px solid #f0f0f0;
 
 	& > * {
 		margin: 5px 0px;
 	}
 
 	img {
-		width: 142px ;
+		width: 142px;
 		height: 142px;
 		border-radius: 71px;
 		position: absolute;
-		top: -71px
+		top: -71px;
+	}
+}
+
+// SECCION DE FORMULARIOS
+.cont_forms {
+	width: 100%;
+	height: auto;
+	@include flexPosition(column, center, center);
+	margin: 10px 0px;
+
+	.form_data {
+		width: 100%;
+		padding: 16px 30px;
+		margin-top: 5px 0px;
 	}
 }
