@@ -24,7 +24,7 @@ interface FormComponentItemProps {
 interface ConnectionMethods {
 	[index: string]: any
 	methods: ('whatsapp' | 'email')[]
-	whatsapp: string
+	whatsapp: number
 	email: string
 }
 

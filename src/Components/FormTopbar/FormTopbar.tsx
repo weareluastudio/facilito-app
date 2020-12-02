@@ -190,6 +190,12 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// PREVIEW
 	const openPreview = () => window.open(`${window.location.origin}/f/${company?.url}/${props.id}`)
 
+	// ACTUALIZAR MÉTODOS DE ENVÍO
+	const changeSendMethods = (ev: ChangeEvent<HTMLInputElement>) => {
+		const { checked } = ev.target
+		console.log(checked)
+	}
+
 	// BOTONES DE ACCIÓN
 	const actionsList = [undefined, openPreview, shareForm]
 
@@ -245,6 +251,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 								control={
 									<Checkbox
 										color='primary'
+										onChange={changeSendMethods}
 										style={{ color: key === 0 ? '#075e54' : key === 1 ? 'var(--blue)' : '' }}
 										checked={
 											key === 2
