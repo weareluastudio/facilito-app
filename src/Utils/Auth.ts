@@ -81,7 +81,7 @@ export const googleSigning = async (onError?: (error: string) => any) => {
 }
 
 // VERIFICAR CORREO
-const verifyEmail = (email: string) => {
+export const verifyEmail = (email: string) => {
 	// REGEX DE EMAIL
 	const rg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 	return rg.test(String(email).toLowerCase())

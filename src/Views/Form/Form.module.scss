@@ -1,5 +1,5 @@
 .container {
-	position: absolute;
+	position: fixed;
 	top: 0;
 	left: 0;
 	width: 100%;
@@ -17,8 +17,9 @@
 
 		.form {
 			.submit {
-				float: right;
+				display: block;
 				margin-bottom: 30px;
+				margin: 0 auto;
 
 				span {
 					text-transform: none;

@@ -38,14 +38,27 @@
 			"helper": "Agrega un texto de ayuda"
 		},
 		"form": {
-			"submit": "Enviar todo",
+			"submit": "Enviar respuestas",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
 				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
 			}
 		},
+		"sendMethods": {
+			"whts": "Numero de WhatsApp",
+			"wError": "Numero de teléfono no valido",
+			"wEmail": "Correo electrónico no valido",
+			"email": "Correo electrónico",
+			"btn": "Conectar",
+			"cancel": "Cancelar"
+		},
 		"newForm": {
 			"cloudLoad": "Guardando cambios...",
+			"options": ["Conectado a WhatsApp", "Conectado a Email", "Conectado a Cloud"],
+			"optionsAlert": {
+				"title": "Conectar formulario",
+				"body": "Antes de publicar conecta tu formulario para que recibas tus respuestas por WhatsApp ó Email:"
+			},
 			"publishAlert": {
 				"title": "Espera un momento",
 				"body": "Se esta publicando tu formulario, esto no suele tardar mucho, no te salgas de la aplicación por favor."

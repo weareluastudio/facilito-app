@@ -3,15 +3,16 @@ export interface Strings {
 }
 
 export interface Es {
-    components: Components;
-    form:       Form;
-    newForm:    NewForm;
-    signing:    Signing;
-    business:   Business;
-    login:      Login;
-    forms:      Forms;
-    summary:    Summary;
-    answers:    Answers;
+    components:  Components;
+    form:        Form;
+    sendMethods: SendMethods;
+    newForm:     NewForm;
+    signing:     Signing;
+    business:    Business;
+    login:       Login;
+    forms:       Forms;
+    summary:     Summary;
+    answers:     Answers;
 }
 
 export interface Answers {
@@ -140,6 +141,8 @@ export interface Login {
 
 export interface NewForm {
     cloudLoad:      string;
+    options:        string[];
+    optionsAlert:   Wait;
     publishAlert:   Wait;
     share:          Wait;
     publishSuccess: PublishSuccess;
@@ -174,6 +177,15 @@ export interface PublishSuccess {
     body:   string;
     see:    string;
     seeBtn: string;
+}
+
+export interface SendMethods {
+    whts:   string;
+    wError: string;
+    wEmail: string;
+    email:  string;
+    btn:    string;
+    cancel: string;
 }
 
 export interface Signing {

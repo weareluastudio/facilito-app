@@ -55,8 +55,6 @@ const FormView = (props: FormProps) => {
 		saveFormAnswer(props.companyURL, props.id, data).then(() => window.location.reload())
 	}
 
-	console.log(isAnonymous)
-
 	if (formData && (formData.public || company?.url === props.companyURL))
 		return (
 			<div className={Styles.container}>

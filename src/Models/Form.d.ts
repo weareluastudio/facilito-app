@@ -11,12 +11,21 @@ interface Form {
 	public: boolean
 	components: BlockComponent[]
 	payMethod?: 'cash' | 'card'
+	answersConnection?: ConnectionMethods
 }
 
 interface FormComponentItemProps {
 	icon: JSX.Element
 	text: string
 	ref?: any
+}
+
+// DATOS
+interface ConnectionMethods {
+	[index: string]: any
+	methods: ('whatsapp' | 'email')[]
+	whatsapp: string
+	email: string
 }
 
 interface FormContainerProps extends BlockComponent {

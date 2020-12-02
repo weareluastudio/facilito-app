@@ -34,6 +34,19 @@ export const saveFormAnswer = async (companyUrl: string, id: string, form: any) 
 	await formDoc.set(formData)
 }
 
+// GUARDAR FORMULARIO
+export const saveFormSendMethods = async (
+	companyUrl: string,
+	id: string,
+	answersConnection: ConnectionMethods
+) => {
+	// LEER
+	const formDoc = await getFormDoc(companyUrl, id)
+
+	// GUARDAR
+	await formDoc.set({ answersConnection }, { merge: true })
+}
+
 // LEER FORMULARIO
 export const readForm = async (companyUrl: string, id: string) => {
 	// LEER

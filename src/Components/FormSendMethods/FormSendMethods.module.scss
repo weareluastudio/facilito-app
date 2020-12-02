@@ -1,0 +1,36 @@
+.container {
+	margin: 30px 0;
+
+	& > div:nth-child(2) {
+		margin-top: 20px;
+	}
+
+	.actions {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		margin-top: 20px;
+		margin-bottom: -30px;
+
+		button {
+			padding: 7px 20px;
+
+			span {
+				font-size: 1.1em;
+				text-transform: none;
+				color: #fff;
+			}
+		}
+
+		& > button:first-child {
+			span {
+				color: #555;
+			}
+		}
+
+		& > button:last-child {
+			background-color: var(--purple) !important;
+		}
+	}
+}

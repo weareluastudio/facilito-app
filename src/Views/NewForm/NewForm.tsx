@@ -178,7 +178,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const saveDescription = (description: string) => (formData.current.description = description)
 
 	// GUARDAR FORMULARIO EN CLOUD
-	const saveFormOnCloud = (ctrl: boolean) => {
+	const saveFormOnCloud = async (ctrl: boolean) => {
 		// BUSCAR ERRORES
 		if (ctrl) {
 			// ERROR
@@ -202,7 +202,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 		// GUARDAR
 		formData.current.components = componentsList.current
-		if (company) saveForm(company?.url, id, formData.current)
+		if (company) await saveForm(company?.url, id, formData.current)
 	}
 
 	// GUARDAR EN CLOUD
@@ -238,6 +238,10 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const setTitle = (title: string) =>
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, title }))
 
+	// GUARDAR MÉTODOS DE ENVIÓ
+	const saveSendMethods = (answersConnection: ConnectionMethods) =>
+		(formData.current.answersConnection = answersConnection)
+
 	useEffect(() => {
 		formData.current.title = formProps.title
 	}, [formProps])
@@ -246,6 +250,8 @@ const NewFormView = ({ id }: FormViewProps) => {
 		<div className={Styles.container}>
 			<FormTopbar
 				id={id}
+				onAnswersConnection={saveSendMethods}
+				answersConnection={formData.current.answersConnection}
 				public={formData.current.public}
 				onTitle={setTitle}
 				onSave={saveFormOnCloud}
