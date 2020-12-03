@@ -135,12 +135,13 @@ export interface FormEdit {
 }
 
 export interface Forms {
-    forms:         string;
-    "forms-desc":  string;
-    filter:        string;
-    "create-form": string;
-    public:        string;
-    answers:       string;
+    accountMenuOptions: string[];
+    forms:              string;
+    "forms-desc":       string;
+    filter:             string;
+    "create-form":      string;
+    public:             string;
+    answers:            string;
 }
 
 export interface Login {

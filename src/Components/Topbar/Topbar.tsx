@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { MouseEvent, useState } from 'react'
 
 // ESTILOS
 import Styles from './Topbar.module.scss'
@@ -11,6 +11,7 @@ import { NotificationsOutlined, Search } from '@material-ui/icons'
 import logo from 'Assets/brand/logo.png'
 import InputFA from './../ButtonFacilito/InputFacilito'
 import { useUser } from 'Hooks/Context'
+import AccountMenu from 'Components/AccountMenu/AccountMenu'
 
 // INTERFACE PROPS
 interface TopbarProps {
@@ -18,6 +19,16 @@ interface TopbarProps {
 }
 
 const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
+	// ESTADO
+	const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null)
+	const openAccountMenu = Boolean(accountMenu)
+
+	// CERRAR
+	const closeAccountMenu = () => setAccountMenu(null)
+
+	// ABRIR MENU
+	const openAccountMenuEv = (ev: MouseEvent<HTMLImageElement>) => setAccountMenu(ev.currentTarget)
+
 	const user = useUser()
 	return (
 		<div className={Styles.container}>
@@ -32,7 +43,8 @@ const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
 			{props.search ? <InputFA placeholder='Busqueda' width='569px' icon={<Search />} /> : <div />}
 			<div className={Styles.cont_2}>
 				<NotificationsOutlined style={{ width: '35px', height: '35px', marginRight: '25px' }} />
-				<img src={user?.picture || ''} alt='cliente' />
+				<img src={user?.picture || ''} alt='cliente' onClick={openAccountMenuEv} />
+				<AccountMenu onClose={closeAccountMenu} open={openAccountMenu} anchorEl={accountMenu} />
 			</div>
 		</div>
 	)
