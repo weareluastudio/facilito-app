@@ -22,21 +22,18 @@ const saveForm = async (companyUrl: string, form: Form) => {
 export default saveForm
 
 // GUARDAR FORMULARIO
-export const saveFormAnswer = async (companyUrl: string, id: string, questions: any, form: any) => {
+export const saveFormAnswer = async (companyUrl: string, id: string, form: any) => {
 	// LEER
 	const formDoc = await getFormDoc(companyUrl, id, 'answers')
 	const formData =
-		(await formDoc.get()).data() ||
-		({ data: [], dates: [], states: [], questions: [] } as FormAnswer)
+		(await formDoc.get()).data() || ({ data: [], dates: [], states: [] } as FormAnswer)
 
 	// AGREGAR
 	formData.data.push(form)
 	formData.states.push('new')
 	formData.dates.push(new Date())
-	formData.questions.push(questions)
 
 	// GUARDAR
-	console.log(formData)
 	await formDoc.set(formData)
 }
 
@@ -104,7 +101,7 @@ export const readFormAnswer = async (companyUrl: string, id: string) => {
 	// LEER
 	const formDoc = await getFormDoc(companyUrl, id, 'answers')
 	const formData = (await formDoc.get()).data() as FormAnswer
-	const result: FormAnswer = { data: [], dates: [], questions: [], states: [] }
+	const result: FormAnswer = { data: [], dates: [], states: [] }
 
 	return formData || result
 }
@@ -122,5 +119,27 @@ export const listenerFormAnswers = async (
 		console.log("dataTMP", snap.data())
 		data(dataTmp)
 	})
-	
+}
+
+// ENVIAR MENSAJE A WHATSAPP
+export const sendAnswersToWhatsapp = async (data: any, formTitle: string, phone?: number) => {
+	// CREAR TEXTO
+	const dataAnswers = Object.values(data) as FormAnswerItem[]
+
+	const stringAns: string =
+		`*Facilito APP*\nFormulario: ${formTitle}\n--------------------\n` +
+		dataAnswers
+			.map((reqAnswer: FormAnswerItem) => `*${reqAnswer.quest}*:\n${reqAnswer.answer}\n`)
+			.join('\n')
+
+	// QUERY STRING
+	const qsI = await import('query-string')
+	const qs = qsI.default
+	const queryString = qs.stringify({
+		text: stringAns,
+		phone,
+	})
+
+	// RETURN
+	return queryString
 }

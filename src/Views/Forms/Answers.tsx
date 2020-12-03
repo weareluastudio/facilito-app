@@ -15,6 +15,7 @@ import { useHistory } from 'react-router-dom'
 import { useAnswers } from 'Hooks/Form'
 import { useCompany, useStrings } from 'Hooks/Context'
 import { RouteComponentProps } from 'react-router-dom'
+import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 
 // COMPONENTE
 const Answers = (props: RouteComponentProps) => {
@@ -67,6 +68,16 @@ const Answers = (props: RouteComponentProps) => {
 	// SETEAR LAS RESPUESTAS
 	useAnswers(id, setAnswers, company?.url)
 
+	// MOSTRAR RESPUESTAS
+	const showAnswers = (answer: any) => () => {
+		window.Alert({
+			title: 'Respuestas',
+			body: '',
+			type: 'confirm',
+			customElements: <ShowAnswer answer={answer} />,
+		})
+	}
+
 	return (
 		<div className={Styles.container}>
 			<Topbar search={false} />
@@ -112,13 +123,14 @@ const Answers = (props: RouteComponentProps) => {
 						</tr>
 					</thead>
 					{answers
-						? answers.data.map((_answer: any, index: number) => {
+						? answers.data.map((answer: any, index: number) => {
+							console.log('ANSWER', answer)
 								return (
 									<tr key={index}>
 										<td>{index + 1}</td>
 										{/*
 										//@ts-ignore */}
-										<td>{answers.dates.length > 0 ? answers.dates[index].toDate().toLocaleString('en-GB') : ''}</td>
+										<td>{answers.dates.length > 0 ? answers.dates[index].toDate().toLocaleString('en-GB'): ''}</td>
 										<td>
 											{answers.states
 												? answers.states[index]
@@ -134,6 +146,7 @@ const Answers = (props: RouteComponentProps) => {
 													marginRight: '5px',
 													color: '#3C3C3C',
 												}}
+												onClick={showAnswers(answer)}
 											/>
 											<Delete style={{ height: '20px', width: '20px', color: '#3C3C3C' }} />
 										</td>

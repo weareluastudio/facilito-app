@@ -239,7 +239,15 @@ const NewFormView = ({ id }: FormViewProps) => {
 						description: form.description,
 						background: form.background,
 					})
-				} else setQRCode()
+				} else {
+					setQRCode().then(() => {
+						setFormProps({
+							title: formData.current.title,
+							description: formData.current.description,
+							background: formData.current.background,
+						})
+					})
+				}
 			})
 	}, [company, id, user])
 
