@@ -278,9 +278,10 @@
 			]
 		},
 		"forms": {
+			"accountMenuOptions": ["Cerrar sesión"],
 			"forms": "Formularios",
 			"forms-desc": "formulario(s) en",
-			"filter": "Filtrar por fechas de creacion",
+			"filter": "Filtrar por fechas de creación",
 			"create-form": "Crear un formulario",
 			"public": "PUBLICADO",
 			"answers": "Respuestas"
@@ -303,7 +304,7 @@
 			"view_visitor": "Ver como visitante",
 			"change_perfil": "Cambiar foto de perfil",
 			"select_tema": "Seleccionar tema",
-			"edit_info": "Editar informacion",
+			"edit_info": "Editar información",
 			"name_business": "Nombre del negocio o marca",
 			"descript_business": "Descripción de la empresa (100 caracteres max.)",
 			"cat_business": "Categoría del negocio (*)",
