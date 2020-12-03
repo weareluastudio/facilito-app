@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, ChangeEvent } from 'react'
 
 // ESTILOS
 import Styles from './Forms.module.scss'
@@ -22,6 +22,7 @@ import { updateBusiness } from 'Utils/Business'
 // RUTAS
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
+import savePicture from 'Utils/Storage'
 
 // COMPONENTE
 const Edit = () => {
@@ -96,13 +97,36 @@ const Edit = () => {
 		history.push(ROUTES.visitor)
 	}
 
+	// CAMBIAR FOTO DE PERFIL
+	const saveImagePerfil = (e: ChangeEvent<HTMLInputElement>) => {
+		const files = e.target.files
+		if (files && files[0]) {
+			savePicture(files[0], company?.url || '', `${company?.url}_picture`, 'pictures').then(
+				(url: string) => {
+					const tmpBusiness = dataBusiness
+					tmpBusiness.picture = url
+					window.Alert({
+						title: 'Actualizar foto de perfil',
+						body: 'Estas seguro de guardar los cambios?',
+						type: 'confirm',
+						onConfirm: () => {
+							updateBusiness(tmpBusiness, company?.url || '')
+							history.push(ROUTES.visitor)
+						},
+					})
+				}
+			)
+		}
+
+		e.target.value = ''
+	}
 	return (
-		<div className={Styles.container} style={{paddingBottom: '36px', marginBottom: '50px'}}>
+		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
 			<Topbar search={false} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
 					<img
-						src='https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg'
+						src={company?.picture?company.picture:'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg'}
 						alt={dataBusiness.name}
 					/>
 					<div className={Styles.header_info_text}>
@@ -119,11 +143,17 @@ const Edit = () => {
 						background='#f0f0f041'
 						onClick={sendVisitor}
 					/>
-					<ButtonFA
-						name={lang.form_edit.change_perfil}
-						icon={<Image />}
-						color='#FFFFFF'
-						background='#0a3e8180'
+					<label htmlFor='user_image'>
+						<Image />
+						{lang.form_edit.change_perfil}
+					</label>
+					<input
+						type='file'
+						accept='image/*'
+						multiple={false}
+						id='user_image'
+						style={{ display: 'none' }}
+						onChange={saveImagePerfil}
 					/>
 					<ButtonFA
 						name={lang.form_edit.select_tema}
