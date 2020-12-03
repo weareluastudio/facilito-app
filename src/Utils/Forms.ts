@@ -25,8 +25,9 @@ export default saveForm
 export const saveFormAnswer = async (companyUrl: string, id: string, form: any) => {
 	// LEER
 	const formDoc = await getFormDoc(companyUrl, id, 'answers')
-	const formData =
-		(await formDoc.get()).data() || ({ data: [], dates: [], states: [] } as FormAnswer)
+	const defForm: FormAnswer = { data: [], dates: [], states: [] }
+	const formFrb = (await formDoc.get()).data() as FormAnswer
+	const formData = formFrb || defForm
 
 	// AGREGAR
 	formData.data.push(form)

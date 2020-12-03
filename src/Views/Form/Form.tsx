@@ -70,7 +70,7 @@ const FormView = (props: FormProps) => {
 		})
 
 		// ENVIAR
-		saveFormAnswer(props.companyURL, props.id, data).then(() => {
+		saveFormAnswer(props.companyURL, props.id, dataCopy).then(() => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
