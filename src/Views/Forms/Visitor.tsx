@@ -60,7 +60,7 @@ const Visitor = () => {
 			style={{ justifyContent: 'center' }}>
 			<div className={Styles.cont_company}>
 				<img
-					src={'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg'}
+					src={company?.picture?company.picture:'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg'}
 					alt={company?.name}
 				/>
 				<h1>{company?.name}</h1>
