@@ -73,3 +73,16 @@ export const updateBusiness = async (data: Business, url: string) => {
 		)
 	}
 }
+
+// AGREGAR LA URL A LA LISTA DE FORMULARIOS
+export const addBusinessFormURL = async (url: string, companyURL: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessCol = await getCollection('business')
+	const businessDoc = businessCol.doc(companyURL)
+
+	const businessData = (await businessDoc.get()).data() as Business
+	const forms = businessData.forms || []
+	forms.push(url)
+	businessData.forms = forms
+	return businessDoc.set(businessData)
+}
