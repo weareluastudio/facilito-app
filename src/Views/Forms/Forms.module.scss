@@ -25,7 +25,7 @@
 		min-width: 500px;
 		height: auto;
 		height: 106px;
-		@include flexPosition(row, space-between, center);
+		@include flexPosition(row, flex-start, center);
 
 		& > svg,
 		& > img {
@@ -62,6 +62,14 @@
 
 		& > * {
 			margin: 10px 0px;
+		}
+
+		label {
+			padding: 15px;
+			@include flexPosition(row, space-between, center);
+			border-radius: 10px;
+			box-shadow: 4px 4px 20px #0000001a;
+			background: #0a3e8180;
 		}
 	}
 }

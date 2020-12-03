@@ -18,7 +18,7 @@ import ROUTES from 'Env/Routes'
 interface FormViewResultProps {
 	id: string
 	title: string
-	state: string
+	state: boolean
 	respuestas: number
 	metodos?: ('whatsapp' | 'email')[]
 }
@@ -46,8 +46,8 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 		<div className={Styles.container}>
 			<div className={Styles.container_view}>
 				<h1 onClick={openForm}>{props.title}</h1>
-				<div className={Styles.state_form} onClick={openForm}>
-					<p>{props.state}</p>
+				<div className={Styles.state_form} onClick={openForm} style={{color: props.state?'#1aa5bb':'red', backgroundColor: props.state?'#1aa5bb1a':'rgba(255, 0, 0, 0.356)'}}>
+					<p>{props.state ? 'PUBLICADO' : 'OCULTO'}</p>
 				</div>
 				<div className={Styles.redes} onClick={openForm}>
 					<div>

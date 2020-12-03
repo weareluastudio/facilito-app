@@ -32,6 +32,9 @@ const Edit = () => {
 	// HISTORY
 	const history = useHistory()
 
+	// LENGUAJE
+	const lang = useStrings()
+
 	// DATOS DE LA EMPRESA
 	const [dataBusiness, setDataBusiness] = useState<Business>({
 		name: '',
@@ -43,15 +46,9 @@ const Edit = () => {
 	useEffect(() => {
 		if (company) setDataBusiness(company)
 	}, [company, dataBusiness])
-
-	// LENGUAJE
-	const lang = useStrings()
-
+	
 	// FILTRO DE FORMULARIOS
-	const dataFilter = [
-		{ name: 'De mas antiguos a mas reciente', value: 0 },
-		{ name: 'De mas recientes a mas antiguos', value: 1 },
-	]
+	const dataFilter = lang.business.newBrand.category.data!.map((category: string)=>{return{name: category, value: category}})
 
 	// CAMBIAR LOS VALORES DE LA EMPRESA
 	const changeDataCompany = (data: any, name: string) => {
@@ -75,7 +72,10 @@ const Edit = () => {
 				})
 				break
 			case 'filter':
-				break
+				setDataBusiness((state) => {
+					state.category = data.target.value
+					return state
+				})
 		}
 	}
 
@@ -126,7 +126,6 @@ const Edit = () => {
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
 					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
-
 					<div className={Styles.header_info_text}>
 						<h1>{dataBusiness.name}</h1>
 						<p>{dataBusiness.category}</p>
@@ -142,7 +141,7 @@ const Edit = () => {
 						onClick={sendVisitor}
 					/>
 					<label htmlFor='user_image'>
-						<Image />
+						<Image style={{marginRight: '8px'}} />
 						{lang.form_edit.change_perfil}
 					</label>
 					<input
