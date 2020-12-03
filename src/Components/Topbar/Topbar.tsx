@@ -10,6 +10,7 @@ import { NotificationsOutlined, Search } from '@material-ui/icons'
 // IMAGENES
 import logo from 'Assets/brand/logo.png'
 import InputFA from './../ButtonFacilito/InputFacilito'
+import { useUser } from 'Hooks/Context'
 
 // INTERFACE PROPS
 interface TopbarProps {
@@ -17,6 +18,7 @@ interface TopbarProps {
 }
 
 const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
+	const user = useUser()
 	return (
 		<div className={Styles.container}>
 			<div className={Styles.cont_1}>
@@ -30,7 +32,7 @@ const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
 			{props.search ? <InputFA placeholder='Busqueda' width='569px' icon={<Search />} /> : <div />}
 			<div className={Styles.cont_2}>
 				<NotificationsOutlined style={{ width: '35px', height: '35px', marginRight: '25px' }} />
-				<img src='https://i.ytimg.com/vi/OogZfDEnhr4/maxresdefault.jpg' alt='cliente' />
+				<img src={user?.picture || ''} alt='cliente' />
 			</div>
 		</div>
 	)

@@ -193,11 +193,17 @@
 	width: 100%;
 	height: auto;
 	@include flexPosition(column, center, center);
-	margin: 10px 0px;
+	margin-top: 20px;
+	border-radius: 10px;
 
 	.form_data {
 		width: 100%;
 		padding: 16px 30px;
 		margin-top: 5px 0px;
+		text-align: center;
+		background-color: #346898;
+		color: #fff;
+		border-radius: 10px;
+		font-weight: bold;
 	}
 }

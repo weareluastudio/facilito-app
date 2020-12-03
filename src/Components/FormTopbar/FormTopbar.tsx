@@ -8,21 +8,13 @@ import Icon from 'Assets/brand/icon-alt.png'
 import Visibility from '@material-ui/icons/Visibility'
 import MoreVert from '@material-ui/icons/MoreVert'
 import Settings from '@material-ui/icons/Settings'
-import WhatsApp from '@material-ui/icons/WhatsApp'
 import Palette from '@material-ui/icons/Palette'
-import Email from '@material-ui/icons/Email'
-import Cloud from '@material-ui/icons/Cloud'
 import Send from '@material-ui/icons/Send'
 
 // MATERIAL
 import CircularProgress from '@material-ui/core/CircularProgress'
-import FormControlLabel from '@material-ui/core/FormControlLabel'
 import IconButton from '@material-ui/core/IconButton'
-import MenuItem from '@material-ui/core/MenuItem'
-import Checkbox from '@material-ui/core/Checkbox'
 import Button from '@material-ui/core/Button'
-import Fade from '@material-ui/core/Fade'
-import Menu from '@material-ui/core/Menu'
 
 // ESTILOS
 import Styles from './FormTopbar.module.scss'
@@ -33,63 +25,56 @@ import { useCompany, useStrings, useUser } from 'Hooks/Context'
 // COMPONENTES
 import FormSendMethods from 'Components/FormSendMethods/FormSendMethods'
 import SaveOnCloud from 'Components/SaveOnCloud/SaveOnCloud'
+import SettingsMenu from 'Components/SettingsMenu/SettingsMenu'
 
 // UTILS
 import { publishForm, unPublishForm } from 'Utils/Forms'
-import { copyToClipboard, shareLink } from 'Utils/Tools'
+//import { copyToClipboard, shareLink } from 'Utils/Tools'
+import ShareMenu from 'Components/ShareMenu/ShareMenu'
 
 // ICONOS
 const icons = [<Palette />, <Visibility />, <Send />]
-const optionIcons = [<WhatsApp />, <Email />, <Cloud />]
 
 // PROPIEDADES
 interface FormTopbarProps {
-	onAnswersConnection: (answersConnection: ConnectionMethods) => any
+	onAnswersConnection: (answersConnection?: ConnectionMethods) => any
 	answersConnection?: ConnectionMethods
+	onId: (id: string) => Promise<void>
 	onTitle: (title: string) => any
 	onSave: (ctrl: boolean) => any
 	defValue?: string
 	public: boolean
+	formQR: string
 	id: string
 }
 
 const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// STRINGS Y USER
+	const company = useCompany()
 	const lang = useStrings()
 	const user = useUser()
-	const company = useCompany()
 
-	// ESTADO
+	// ESTADOS DE MENU DE CONFIGURACIONES
 	const [publishOptions, setPublishOptions] = useState<null | HTMLElement>(null)
-	const [connectionMethods, setConnectionMethods] = useState<('whatsapp' | 'email')[]>(
-		props.answersConnection?.methods || []
-	)
-	const [published, setPublished] = useState<boolean>(props.public)
 	const openPublishOptions = Boolean(publishOptions)
+
+	// MÉTODOS DE CONEXIÓN
+	const [connectionMethods, setConnectionMethods] = useState<ConnectionMethods | undefined>(
+		props.answersConnection
+	)
+
+	// PUBLICAR
+	const [published, setPublished] = useState<boolean>(props.public)
+
+	// ESTADOS DE MENU DE COMPARTIR
+	const [shareOptions, setShareOptions] = useState<null | HTMLElement>(null)
+	const openShareOptions = Boolean(shareOptions)
 
 	// ENVIAR INPUT
 	const sendTitle = (ev: ChangeEvent) => {
 		const inp = ev.target as HTMLInputElement
 		const val: string = inp.value.trim()
 		props.onTitle(val)
-	}
-
-	// COPIAR LINK
-	const shareForm = (ev: MouseEvent) => {
-		// @ts-ignore
-		if (navigator.share) {
-			window.Alert({
-				...lang.newForm.share,
-				type: 'window',
-				fixed: false,
-			})
-			shareLink(ev, 'Facilito APP', 'Responde este formulario en Facilito-APP')
-		} else
-			copyToClipboard(
-				ev,
-				'Tu link del formulario se a copiado correctamente a tu portapapeles.',
-				`${window.location.origin}/f/${company?.url}/${props.id}`
-			)
 	}
 
 	// PUBLICAR FORMULARIO
@@ -105,19 +90,20 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 			</div>
 		)
 
-		// ALERT
-		window.Alert({
-			...lang.newForm.publishAlert,
-			type: 'window',
-			customElements: loadingIcon,
-			fixed: true,
-		})
-
 		// PUBLICAR
 		if (company?.url) {
 			if (!published) {
 				const publishMethod = (answersConnection?: ConnectionMethods) => {
-					if (answersConnection) props.onAnswersConnection(answersConnection)
+					// ALERT
+					window.Alert({
+						...lang.newForm.publishAlert,
+						type: 'window',
+						customElements: loadingIcon,
+						fixed: true,
+					})
+
+					// PUBLICAR
+					props.onAnswersConnection(answersConnection)
 					publishForm(company?.url, props.id).then(() =>
 						window.Alert({
 							title: lang.newForm.publishSuccess.title,
@@ -179,19 +165,27 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// ACTUALIZAR ESTADO DE PUBLICACIÓN
 	useEffect(() => {
 		setPublished(props.public)
-		setConnectionMethods(props.answersConnection?.methods || [])
+		setConnectionMethods(props.answersConnection)
 	}, [props])
 
-	// CERRAR MENU DE PUBLICACIÓN
+	// ABRIR/CERRAR MENU DE PUBLICACIÓN
 	const handlePublishOptionsClose = () => setPublishOptions(null)
 	const handlePublishOptionsOpen = (event: MouseEvent<HTMLElement>) =>
 		setPublishOptions(event.currentTarget)
 
+	// ABRIR/CERRAR MENU DE COMPARTIR
+	const handleShareOptionsClose = () => setShareOptions(null)
+	const handleShareOptionsOpen = (event: MouseEvent<HTMLElement>) =>
+		setShareOptions(event.currentTarget)
+
 	// PREVIEW
-	const openPreview = () => window.open(`${window.location.origin}/f/${company?.url}/${props.id}`)
+	const openPreview = () => {
+		props.onSave(false)
+		window.open(`${window.location.origin}/f/${company?.url}/${props.id}`)
+	}
 
 	// BOTONES DE ACCIÓN
-	const actionsList = [undefined, openPreview, shareForm]
+	const actionsList = [undefined, openPreview, handleShareOptionsOpen]
 
 	return (
 		<div className={Styles.container}>
@@ -210,9 +204,10 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 			<div className={Styles.actions}>
 				<div className={Styles.tools}>
 					{icons.map((icon: JSX.Element, key: number) => (
-						<IconButton key={key} onClick={actionsList[key]}>
+						<Button key={key} onClick={actionsList[key]}>
 							{icon}
-						</IconButton>
+							{lang.newForm.topbarBtns[key]}
+						</Button>
 					))}
 				</div>
 
@@ -231,42 +226,29 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 						{published ? lang.newForm.unPublish : lang.newForm.publish}
 					</Button>
 				</div>
-				<Menu
-					keepMounted
-					id='fade-menu'
-					anchorEl={publishOptions}
+
+				{/* MENU DE COMPARTIR */}
+				<ShareMenu
+					onClose={handleShareOptionsClose}
+					shareOptions={shareOptions}
+					open={openShareOptions}
+					formQR={props.formQR}
+					url={company?.url}
+					id={props.id}
+				/>
+
+				{/* MENU DE CONFIGURACIÓN */}
+				<SettingsMenu
+					updateConnectionMethods={setConnectionMethods}
+					onAnswersConnection={props.onAnswersConnection}
+					connectionMethods={connectionMethods}
+					onClose={handlePublishOptionsClose}
+					publishOptions={publishOptions}
 					open={openPublishOptions}
-					TransitionComponent={Fade}
-					className={Styles.sendSettings}
-					onClose={handlePublishOptionsClose}>
-					{lang.newForm.options.map((option: string, key: number) => (
-						<MenuItem onClick={handlePublishOptionsClose} key={`checkLabel_${key}`}>
-							<FormControlLabel
-								control={
-									<Checkbox
-										color='primary'
-										style={{ color: key === 0 ? '#075e54' : key === 1 ? 'var(--blue)' : '' }}
-										checked={
-											key === 2
-												? true
-												: key === 0
-												? connectionMethods.includes('whatsapp')
-												: connectionMethods.includes('email')
-										}
-										disabled={key === 2 ? true : undefined}
-									/>
-								}
-								label={
-									<div
-										className={Styles.settingOption}
-										style={{ color: key === 0 ? '#075e54' : key === 1 ? 'var(--blue)' : '' }}>
-										{optionIcons[key]} {option}
-									</div>
-								}
-							/>
-						</MenuItem>
-					))}
-				</Menu>
+					onSave={props.onSave}
+					onId={props.onId}
+					id={props.id}
+				/>
 
 				<IconButton>
 					<MoreVert />

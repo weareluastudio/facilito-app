@@ -89,9 +89,8 @@ const Index = () => {
 	}
 
 	const optionsSelect = [
-		{ name: 'Fecha de creacion', value: 0 },
-		{ name: 'Fecha de inicio', value: 0 },
-		{ name: 'Fecha de publicado', value: 0 },
+		{ name: 'De más antiguos a más recientes', value: 0 },
+		{ name: 'De más recientes a más antiguos', value: 1 },
 	]
 
 	// ENVIAR A VISITOR

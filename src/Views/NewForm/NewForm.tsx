@@ -15,11 +15,11 @@ import { DragDropContext, DropResult } from 'react-beautiful-dnd'
 
 // LISTA DE COMPONENTES POR DEFECTO
 import { formComponentsList, initialFormData } from 'Env/FormInitials'
-import { extractFormComponent } from 'Utils/Tools'
+import { extractFormComponent, getQRCode } from 'Utils/Tools'
 
 // HOOKS
 import { useUser, useCompany, useStrings } from 'Hooks/Context'
-import saveForm, { readForm } from 'Utils/Forms'
+import saveForm, { readForm, replaceFormID } from 'Utils/Forms'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -202,7 +202,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 		// GUARDAR
 		formData.current.components = componentsList.current
-		if (company) await saveForm(company?.url, id, formData.current)
+		if (company) await saveForm(company?.url, formData.current)
 	}
 
 	// GUARDAR EN CLOUD
@@ -215,13 +215,22 @@ const NewFormView = ({ id }: FormViewProps) => {
 			user: user?.email || '',
 		}
 
+		// CREAR
+		const setQRCode = () =>
+			getQRCode(`${window.location.origin}/f/${company?.url}/${formData.current.id}`).then(
+				(url: string) => (formData.current.qr = url)
+			)
+
 		// LEER FORMULARIO
 		if (company?.url)
-			readForm(company?.url, id).then((form: Form | undefined) => {
+			readForm(company?.url, formData.current.id).then((form: Form | undefined) => {
 				if (form) {
 					// GUARDAR EN REFERENCIAS
 					formData.current = form
 					componentsList.current = form.components
+
+					// CREAR CÓDIGO QR
+					if (!form.qr.length) setQRCode()
 
 					// ACTUALIZAR ESTADOS
 					setComponents(form.components)
@@ -230,7 +239,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 						description: form.description,
 						background: form.background,
 					})
-				}
+				} else setQRCode()
 			})
 	}, [company, id, user])
 
@@ -239,9 +248,37 @@ const NewFormView = ({ id }: FormViewProps) => {
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, title }))
 
 	// GUARDAR MÉTODOS DE ENVIÓ
-	const saveSendMethods = (answersConnection: ConnectionMethods) =>
-		(formData.current.answersConnection = answersConnection)
+	const saveSendMethods = (answersConnection?: ConnectionMethods) => {
+		if (!answersConnection) delete formData.current.answersConnection
+		else formData.current.answersConnection = answersConnection
+	}
 
+	// ACTUALIZAR ID DE FORMULARIO
+	const setId = async (id: string) => {
+		// COPIAR Y ASIGNAR
+		const oldId: string = formData.current.id
+		formData.current.id = id
+
+		// REMPLAZARn
+		if (company?.url) {
+			// REMPLAZAR
+			await replaceFormID(company.url, oldId, id, formData.current)
+
+			// CREAR QR NUEVO
+			const url = await getQRCode(
+				`${window.location.origin}/f/${company?.url}/${formData.current.id}`
+			)
+			formData.current.qr = url
+
+			// GUARDAR
+			await saveFormOnCloud(false)
+
+			// ACTUALIZAR
+			setFormProps(formProps)
+		}
+	}
+
+	// ACTUALIZAR TITULO
 	useEffect(() => {
 		formData.current.title = formProps.title
 	}, [formProps])
@@ -250,6 +287,8 @@ const NewFormView = ({ id }: FormViewProps) => {
 		<div className={Styles.container}>
 			<FormTopbar
 				id={id}
+				onId={setId}
+				formQR={formData.current.qr}
 				onAnswersConnection={saveSendMethods}
 				answersConnection={formData.current.answersConnection}
 				public={formData.current.public}

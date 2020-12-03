@@ -16,7 +16,6 @@ import FormHelperText from '@material-ui/core/FormHelperText'
 import FormControl from '@material-ui/core/FormControl'
 import RadioGroup from '@material-ui/core/RadioGroup'
 import FormGroup from '@material-ui/core/FormGroup'
-import FormLabel from '@material-ui/core/FormLabel'
 import MenuItem from '@material-ui/core/MenuItem'
 import Select from '@material-ui/core/Select'
 
@@ -57,7 +56,6 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 		<>
 			<FormControl variant={!props.InputElement ? 'outlined' : undefined}>
 				<h2 className={Styles.optionsLabel}>{props.label || lang.newForm.defValues.multiple}</h2>
-				{props.InputElement && <FormLabel>{props.constHelper}</FormLabel>}
 				{props.isRadio ? (
 					<Field name={id} value={props.value}>
 						{({ form }: FieldProps) => (
@@ -81,7 +79,7 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 									)}
 								</RadioGroup>
 								<FormHelperText error={props.error} className={Styles.helperOrError}>
-									{props.error && <InfoOutlined />} {form.errors[id]}
+									{props.error && <InfoOutlined />} {form.errors[id] || props.helper}
 								</FormHelperText>
 							</>
 						)}
@@ -112,7 +110,7 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 									)}
 								</FormGroup>
 								<FormHelperText error={props.error} className={Styles.helperOrError}>
-									{props.error && <InfoOutlined />} {arrayHelpers.form.errors[id]}
+									{props.error && <InfoOutlined />} {arrayHelpers.form.errors[id] || props.helper}
 								</FormHelperText>
 							</>
 						)}

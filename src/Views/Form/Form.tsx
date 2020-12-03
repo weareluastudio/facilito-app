@@ -51,8 +51,15 @@ const FormView = (props: FormProps) => {
 			type: 'window',
 		})
 
+		// PREGUNTAS
+		const questions = formData?.components.map((comp: BlockComponent) =>
+			comp.label.length ? comp.label : 'Pregunta sin texto'
+		)
+		const qObj = { texts: questions }
+
 		// ENVIAR
-		saveFormAnswer(props.companyURL, props.id, data).then(() => window.location.reload())
+		if (questions)
+			saveFormAnswer(props.companyURL, props.id, qObj, data).then(() => window.location.reload())
 	}
 
 	if (formData && (formData.public || company?.url === props.companyURL))
@@ -83,7 +90,6 @@ const FormView = (props: FormProps) => {
 										// @ts-ignore
 										helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
 										error={errors[id] && touched[id] ? true : false}
-										constHelper={cProps.helper}
 										onChange={handleChange}
 										onBlur={handleBlur}
 										value={values[id]}

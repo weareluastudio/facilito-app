@@ -24,7 +24,7 @@ import { saveFormSendMethods } from 'Utils/Forms'
 
 // PROPIEDADES
 interface FormSendMethodsProps {
-	upDateMethods: (methods: ('whatsapp' | 'email')[]) => any
+	upDateMethods: (methods: ConnectionMethods) => any
 	cb: (answersConnection?: ConnectionMethods) => any
 	companyURL: string
 	id: string
@@ -32,7 +32,7 @@ interface FormSendMethodsProps {
 
 const defConnection: ConnectionMethods = {
 	methods: [],
-	whatsapp: '',
+	whatsapp: 0,
 	email: '',
 }
 
@@ -48,7 +48,7 @@ const FormSendMethods = (props: FormSendMethodsProps) => {
 
 	// GUARDAR EN REFERENCIA
 	const saveOnMethods = (key: keyof ConnectionMethods) => (ev: ChangeEvent<HTMLInputElement>) =>
-		(methodsRef.current[key] = ev.target.value)
+		(methodsRef.current[key] = key === 'whatsapp' ? parseInt(ev.target.value) : ev.target.value)
 
 	// ENVIAR Y VALIDAR
 	const validateFields = () => {
@@ -56,13 +56,9 @@ const FormSendMethods = (props: FormSendMethodsProps) => {
 		let sendMethods: ('whatsapp' | 'email')[] = []
 
 		// VALIDAR
-		if (methodsRef.current.whatsapp) {
-			if (methodsRef.current.whatsapp.length < 8) errVals[0] = true
-			else {
-				sendMethods.push('whatsapp')
-				if (methodsRef.current.whatsapp.startsWith('502'))
-					methodsRef.current.whatsapp = '+' + methodsRef.current.whatsapp
-			}
+		if (methodsRef.current.whatsapp.toString().length) {
+			if (methodsRef.current.whatsapp.toString().length < 8) errVals[0] = true
+			else sendMethods.push('whatsapp')
 		}
 
 		// VERIFICAR CORREOS
@@ -76,7 +72,7 @@ const FormSendMethods = (props: FormSendMethodsProps) => {
 			if (sendMethods.length) {
 				methodsRef.current.methods = sendMethods
 				saveFormSendMethods(props.companyURL, props.id, methodsRef.current).then(() => {
-					props.upDateMethods(sendMethods)
+					props.upDateMethods(methodsRef.current)
 					props.cb(methodsRef.current)
 				})
 			}

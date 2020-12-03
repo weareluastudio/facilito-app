@@ -1,0 +1,22 @@
+.sendSettings {
+	z-index: 5001 !important;
+	backdrop-filter: blur(3px);
+
+	.sendItem {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+	}
+}
+
+.settingOption {
+	display: flex;
+	align-items: center;
+	font-weight: 500;
+
+	svg {
+		margin-right: 10px;
+		margin-top: -3px;
+	}
+}

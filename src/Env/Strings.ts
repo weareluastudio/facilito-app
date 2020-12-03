@@ -156,6 +156,8 @@ export interface Login {
 
 export interface NewForm {
     cloudLoad:      string;
+    shareMenu:      ShareMenu;
+    idField:        string;
     options:        string[];
     optionsAlert:   Wait;
     publishAlert:   Wait;
@@ -192,6 +194,12 @@ export interface PublishSuccess {
     body:   string;
     see:    string;
     seeBtn: string;
+}
+
+export interface ShareMenu {
+    link:   string;
+    insert: string;
+    qr:     string;
 }
 
 export interface SendMethods {

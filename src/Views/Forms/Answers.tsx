@@ -120,8 +120,8 @@ const Answers = (props: RouteComponentProps) => {
 										//@ts-ignore */}
 										<td>{answers.dates.length > 0 ? answers.dates[index].toDate().toLocaleString('en-GB') : ''}</td>
 										<td>
-											{answers.confirmeds
-												? answers.confirmeds[index]
+											{answers.states
+												? answers.states[index]
 													? 'Confirmado'
 													: 'Cancelado'
 												: 'No leido'}
