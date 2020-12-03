@@ -97,6 +97,31 @@ export const unPublishForm = async (companyUrl: string, id: string) => {
 	await formDoc.set({ public: false }, { merge: true })
 }
 
+// LEER RESPUESTAS FORMULARIO
+export const readFormAnswer = async (companyUrl: string, id: string) => {
+	// LEER
+	const formDoc = await getFormDoc(companyUrl, id, 'answers')
+	const formData = (await formDoc.get()).data() as FormAnswer
+	const result: FormAnswer = { data: [], dates: [], states: [] }
+
+	return formData || result
+}
+
+// LEER EL FORMULARIO EN TIEMPO REAL
+export const listenerFormAnswers = async (
+	companyUrl: string,
+	id: string,
+	data: (form: FormAnswer) => any
+) => {
+	// LEER
+	const formDoc = await getFormDoc(companyUrl, id, 'answers')
+	return formDoc.onSnapshot((snap) => {
+		const dataTmp = snap.data() as FormAnswer
+		console.log("dataTMP", snap.data())
+		data(dataTmp)
+	})
+}
+
 // ENVIAR MENSAJE A WHATSAPP
 export const sendAnswersToWhatsapp = async (data: any, formTitle: string, phone?: number) => {
 	// CREAR TEXTO

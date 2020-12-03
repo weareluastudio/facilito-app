@@ -11,24 +11,31 @@ import { useStrings } from 'Hooks/Context'
 import { Chat, CloudOutlined, MailOutline, MoreVert } from '@material-ui/icons'
 import { useHistory } from 'react-router-dom'
 
+// RUTAS
+import ROUTES from 'Env/Routes'
+
 // PROPS
 interface FormViewResultProps {
+	id: string
 	title: string
 	state: string
 	respuestas: number
+	metodos?: ('whatsapp' | 'email')[]
 }
 
 // COMPONENTE
 const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultProps) => {
+	
 	// LENGUAJE
 	const lang = useStrings()
-
+	
 	// HISTORY
 	const history = useHistory()
 
 	// REDIRECCIONAR A ANSWERS
 	const redirectRuter = () => {
-		history.push('/forms/answers')
+		const tmpRuta: string = ROUTES.answers.replace(':formID', props.id)
+		history.push(tmpRuta)
 	}
 
 	return (
@@ -42,10 +49,24 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 					<div>
 						<CloudOutlined />
 					</div>
-					<div>
+					<div
+						style={{
+							background: props.metodos
+								? props.metodos.includes('whatsapp')
+									? '#1aa5bb'
+									: '#0000001A'
+								: '#0000001A',
+						}}>
 						<Chat />
 					</div>
-					<div style={{ background: '#0000001A' }}>
+					<div
+						style={{
+							background: props.metodos
+								? props.metodos.includes('email')
+									? '#1aa5bb'
+									: '#0000001A'
+								: '#0000001A',
+						}}>
 						<MailOutline />
 					</div>
 				</div>

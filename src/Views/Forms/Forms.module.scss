@@ -7,7 +7,7 @@
 
 .container {
 	width: 100%;
-	height: 106px;
+	height: auto;
 	@include flexPosition(column, space-between, center);
 }
 
@@ -52,6 +52,16 @@
 			margin: 100px 0px;
 		}
 	}
+
+	.cont_buttons {
+		width: 480px;
+		@include flexPosition(row, space-between, space-between);
+		flex-wrap: wrap;
+
+		& > * {
+			margin: 10px 0px;
+		}
+	}
 }
 
 .div_center {
@@ -81,20 +91,38 @@
 	table {
 		width: 100%;
 
-		.table_header {
+		thead {
 			background: #511f731a;
 			height: 40px;
 			border: 0px;
 
 			th {
 				width: 16%;
+				height: 40px;
 			}
 		}
 
 		td {
 			flex: 1;
 			text-align: center;
+			height: 40px;
 		}
+	}
+
+	.edit_info {
+		width: 100%;
+		@include flexPosition(row, space-between, flex-start);
+		flex-wrap: wrap;
+
+		& > * {
+			margin-top: 14px;
+		}
+	}
+
+	.cont_button {
+		width: 100%;
+		@include flexPosition(row, flex-end, center);
+		margin-top: 36px;
 	}
 }
 
@@ -118,5 +146,64 @@
 		width: 100%;
 		@include flexPosition(row, flex-start, center);
 		flex-wrap: wrap;
+	}
+}
+
+// VISITOR
+.background {
+	background: transparent linear-gradient(61deg, #346898 0%, #511f73 100%) 0% 0% no-repeat
+		padding-box;
+	width: 100%;
+	height: 100vh;
+
+	.facilito_app {
+		padding: 14px 24px;
+		border-radius: 26px;
+		background: #f0f0f041;
+		color: #fff;
+		margin-top: 25px;
+	}
+}
+
+.cont_company {
+	max-width: 206px;
+	min-width: 50%;
+	@include flexPosition(column, center, center);
+	background: #fff;
+	position: relative;
+	padding: 100px 20px 30px 20px;
+	border-radius: 40px;
+	border-bottom: 30px solid #f0f0f0;
+
+	& > * {
+		margin: 5px 0px;
+	}
+
+	img {
+		width: 142px;
+		height: 142px;
+		border-radius: 71px;
+		position: absolute;
+		top: -71px;
+	}
+}
+
+// SECCION DE FORMULARIOS
+.cont_forms {
+	width: 100%;
+	height: auto;
+	@include flexPosition(column, center, center);
+	margin-top: 20px;
+	border-radius: 10px;
+
+	.form_data {
+		width: 100%;
+		padding: 16px 30px;
+		margin-top: 5px 0px;
+		text-align: center;
+		background-color: #346898;
+		color: #fff;
+		border-radius: 10px;
+		font-weight: bold;
 	}
 }

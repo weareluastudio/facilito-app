@@ -28,10 +28,17 @@ import { ThemeProvider } from '@material-ui/core'
 import withAlerts from '@weareluastudio/lualert'
 import AuthProvider from 'Providers/Auth'
 import { theme } from 'Providers/Theme'
+
+// RUTAS
 import ROUTES from 'Env/Routes'
 
 // COMPONENTES
 import { ToastTemplate } from 'Components/Toast/Toast'
+
+// PAGINAS FORMULARIOS
+import Answers from 'Views/Forms/Answers'
+import Visitor from 'Views/Forms/Visitor'
+import Edit from 'Views/Forms/Edit'
 
 // ESTADO
 interface AppState {
@@ -67,6 +74,9 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.company} component={Company} />
 							<Route exact path={ROUTES.newForm} component={NewForm} />
 							<Route exact path={ROUTES.forms} component={Forms} />
+							<Route exact path={ROUTES.answers} component={Answers} />
+							<Route exact path={ROUTES.visitor} component={Visitor} />
+							<Route exact path={ROUTES.edit} component={Edit} />
 							<Route exact path={ROUTES.form} component={Form} />
 						</Switch>
 					</AuthProvider>

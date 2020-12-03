@@ -1,0 +1,188 @@
+// REACT
+import React, { useState, useEffect } from 'react'
+
+// ESTILOS
+import Styles from './Forms.module.scss'
+
+// COMPONENTES
+import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+
+// HOOKS
+import { useCompany } from 'Hooks/Context'
+import Topbar from 'Components/Topbar/Topbar'
+
+// LENGUAJE
+import { useStrings } from 'Hooks/Context'
+import { Visibility, Image, Palette } from '@material-ui/icons'
+import InputForm from 'Components/InputForm/InputForm'
+import SelectForm from 'Components/InputForm/SelectForm'
+import TextareaForm from 'Components/InputForm/TextareaForm'
+import { updateBusiness } from 'Utils/Business'
+
+// RUTAS
+import { useHistory } from 'react-router-dom'
+import ROUTES from 'Env/Routes'
+
+// COMPONENTE
+const Edit = () => {
+	// COMPANY
+	const company = useCompany()
+
+	// HISTORY
+	const history = useHistory()
+
+	// DATOS DE LA EMPRESA
+	const [dataBusiness, setDataBusiness] = useState<Business>({
+		name: '',
+		category: 'Tecnología',
+		url: '',
+		phone: '',
+	})
+
+	useEffect(() => {
+		if (company) setDataBusiness(company)
+	}, [company, dataBusiness])
+
+	// LENGUAJE
+	const lang = useStrings()
+
+	// FILTRO DE FORMULARIOS
+	const dataFilter = [
+		{ name: 'De mas antiguos a mas reciente', value: 0 },
+		{ name: 'De mas recientes a mas antiguos', value: 1 },
+	]
+
+	// CAMBIAR LOS VALORES DE LA EMPRESA
+	const changeDataCompany = (data: any, name: string) => {
+		switch (name) {
+			case 'name':
+				setDataBusiness((state) => {
+					state.name = data.target.value
+					return state
+				})
+				break
+			case 'url':
+				setDataBusiness((state) => {
+					state.url = data.target.value
+					return state
+				})
+				break
+			case 'description':
+				setDataBusiness((state) => {
+					state.description = data.target.value
+					return state
+				})
+				break
+			case 'filter':
+				break
+		}
+	}
+
+	// ACTUALIZAR LOS DATOS DE LA COMPANIA
+	const sendDataBusiness = () => {
+		window.Alert({
+			title: 'Actualizar información',
+			body: 'Estas seguro de guardar los cambios?',
+			type: 'confirm',
+			onConfirm: () => {
+				updateBusiness(dataBusiness, company?.url || '')
+				history.push(ROUTES.visitor)
+			},
+		})
+	}
+
+	// ENVIAR A "VER COMO VISITANTE"
+	const sendVisitor = () => {
+		history.push(ROUTES.visitor)
+	}
+
+	return (
+		<div className={Styles.container} style={{paddingBottom: '36px', marginBottom: '50px'}}>
+			<Topbar search={false} />
+			<section className={Styles.header}>
+				<div className={Styles.header_info}>
+					<img
+						src='https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg'
+						alt={dataBusiness.name}
+					/>
+					<div className={Styles.header_info_text}>
+						<h1>{dataBusiness.name}</h1>
+						<p>{dataBusiness.category}</p>
+					</div>
+				</div>
+				<div className={Styles.cont_buttons}>
+					<div style={{ width: '200px' }} />
+					<ButtonFA
+						name={lang.form_edit.view_visitor}
+						icon={<Visibility />}
+						color='#FFFFFF'
+						background='#f0f0f041'
+						onClick={sendVisitor}
+					/>
+					<ButtonFA
+						name={lang.form_edit.change_perfil}
+						icon={<Image />}
+						color='#FFFFFF'
+						background='#0a3e8180'
+					/>
+					<ButtonFA
+						name={lang.form_edit.select_tema}
+						icon={<Palette />}
+						color='#FFFFFF'
+						background='#0a3e8180'
+					/>
+				</div>
+			</section>
+			<div
+				className={Styles.div_center}
+				style={{
+					flexDirection: 'column',
+					justifyContent: 'flex-start',
+					alignItems: 'flex-start',
+					marginBottom: '36px',
+				}}>
+				<h1 style={{ marginBottom: '5px' }}>{lang.form_edit.edit_info}</h1>
+				<section className={Styles.edit_info}>
+					<InputForm
+						name={lang.form_edit.name_business}
+						placeholder={dataBusiness.name || ''}
+						defautlValue={dataBusiness.name || ''}
+						onChange={(e: any) => changeDataCompany(e, 'name')}
+						width='47%'
+					/>
+					<InputForm
+						name={`${lang.form_edit.url_business1} (ejemplo: ${dataBusiness.name
+							.replaceAll(' ', '')
+							.toLowerCase()}) ${lang.form_edit.url_business2}`}
+						placeholder={dataBusiness.name.replaceAll(' ', '').toLowerCase() || ''}
+						onChange={(e: any) => changeDataCompany(e, 'url')}
+						width='50%'
+					/>
+					<TextareaForm
+						name={lang.form_edit.descript_business}
+						placeholder={dataBusiness.description || ''}
+						defautlValue={dataBusiness.description}
+						onChange={(e: any) => changeDataCompany(e, 'description')}
+						width='100%'
+					/>
+					<SelectForm
+						name={lang.form_edit.cat_business}
+						onChange={(e: any) => changeDataCompany(e, 'filter')}
+						options={dataFilter}
+						width='25%'
+					/>
+				</section>
+				<div className={Styles.cont_button}>
+					<ButtonFA
+						name={lang.form_edit.saving_business}
+						color='#fff'
+						background='#1AA5BB'
+						onClick={sendDataBusiness}
+					/>
+				</div>
+			</div>
+		</div>
+	)
+}
+
+export default Edit
