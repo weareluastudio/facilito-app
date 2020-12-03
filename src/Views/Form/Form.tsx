@@ -22,7 +22,7 @@ import { Formik, FormikProps, Form } from 'formik'
 import { getInitialValues, getValidation } from './ValidationSchema'
 
 // UTILS
-import { saveFormAnswer } from 'Utils/Forms'
+import { saveFormAnswer, sendAnswersToWhatsapp } from 'Utils/Forms'
 
 // PROPIEDADES
 interface FormProps {
@@ -51,15 +51,46 @@ const FormView = (props: FormProps) => {
 			type: 'window',
 		})
 
-		// PREGUNTAS
-		const questions = formData?.components.map((comp: BlockComponent) =>
-			comp.label.length ? comp.label : 'Pregunta sin texto'
-		)
-		const qObj = { texts: questions }
+		// FILTRAR RESPUESTAS
+		const dataCopy: FormAnswerItem = { ...data }
+		const dataIDS: string[] = Object.keys(data)
+		dataIDS.forEach((id: string) => {
+			// BUSCAR PREGUNTA
+			const compQuest:
+				| BlockComponent
+				| undefined = formData?.components.find((component: BlockComponent) =>
+				id.includes(component.id.toString())
+			)
+
+			// CREAR OBJETO
+			dataCopy[id] = {
+				answer: data[id],
+				quest: compQuest?.label || '',
+			}
+		})
 
 		// ENVIAR
-		if (questions)
-			saveFormAnswer(props.companyURL, props.id, qObj, data).then(() => window.location.reload())
+		saveFormAnswer(props.companyURL, props.id, data).then(() => {
+			// ALERTA DE ENVIADOS
+			const successAlert = () => {
+				window.Alert({
+					title: 'Respuestas enviadas',
+					body:
+						'Gracias por responder, se guardaron tus respuestas correctamente, puedes cerrar este formulario si deseas',
+					type: 'window',
+				})
+			}
+
+			// ENVIAR A WHATSAPP
+			if (formData?.answersConnection?.methods.includes('whatsapp'))
+				sendAnswersToWhatsapp(dataCopy, formData.title, formData.answersConnection.whatsapp).then(
+					(text: string) => {
+						window.open(`https://api.whatsapp.com/send?${text}`)
+						successAlert()
+					}
+				)
+			else successAlert()
+		})
 	}
 
 	if (formData && (formData.public || company?.url === props.companyURL))
