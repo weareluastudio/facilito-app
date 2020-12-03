@@ -1,5 +1,6 @@
 // REACT
 import React, { ChangeEvent, useState, useEffect, MouseEvent } from 'react'
+import { useHistory } from 'react-router-dom'
 
 // ASSETS
 import Icon from 'Assets/brand/icon-alt.png'
@@ -31,6 +32,7 @@ import SettingsMenu from 'Components/SettingsMenu/SettingsMenu'
 import { publishForm, unPublishForm } from 'Utils/Forms'
 //import { copyToClipboard, shareLink } from 'Utils/Tools'
 import ShareMenu from 'Components/ShareMenu/ShareMenu'
+import ROUTES from 'Env/Routes'
 
 // ICONOS
 const icons = [<Palette />, <Visibility />, <Send />]
@@ -39,6 +41,7 @@ const icons = [<Palette />, <Visibility />, <Send />]
 interface FormTopbarProps {
 	onAnswersConnection: (answersConnection?: ConnectionMethods) => any
 	answersConnection?: ConnectionMethods
+	onPublish: (published: boolean) => any
 	onId: (id: string) => Promise<void>
 	onTitle: (title: string) => any
 	onSave: (ctrl: boolean) => any
@@ -53,6 +56,9 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const company = useCompany()
 	const lang = useStrings()
 	const user = useUser()
+
+	// HISTORY
+	const history = useHistory()
 
 	// ESTADOS DE MENU DE CONFIGURACIONES
 	const [publishOptions, setPublishOptions] = useState<null | HTMLElement>(null)
@@ -76,6 +82,9 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 		const val: string = inp.value.trim()
 		props.onTitle(val)
 	}
+
+	// REGRESAR
+	const goBack = () => history.push(ROUTES.forms)
 
 	// PUBLICAR FORMULARIO
 	const publishFormEvent = () => {
@@ -110,7 +119,10 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 							body: '',
 							type: 'confirm',
 							confirmText: lang.newForm.publishSuccess.seeBtn,
-							onHide: () => setPublished(true),
+							onHide: () => {
+								setPublished(true)
+								props.onPublish(true)
+							},
 							onConfirm: () =>
 								window.open(`${window.location.origin}/f/${company?.url}/${props.id}`),
 							customElements: (
@@ -156,7 +168,10 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 				window.Alert({
 					...lang.newForm.unPublishAlert,
 					type: 'confirm',
-					onConfirm: () => unPublishForm(company?.url, props.id).then(() => setPublished(false)),
+					onConfirm: () => {
+						props.onPublish(false)
+						unPublishForm(company?.url, props.id).then(() => setPublished(false))
+					},
 				})
 			}
 		}
@@ -190,7 +205,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	return (
 		<div className={Styles.container}>
 			<div className={Styles.title}>
-				<img src={Icon} alt='Logo' />
+				<img src={Icon} alt='Logo' onClick={goBack} />
 				<input
 					defaultValue={props.defValue}
 					onChange={sendTitle}

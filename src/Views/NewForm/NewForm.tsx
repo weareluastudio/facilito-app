@@ -286,6 +286,9 @@ const NewFormView = ({ id }: FormViewProps) => {
 		}
 	}
 
+	// PUBLICAR
+	const onPublish = (published: boolean) => (formData.current.public = published)
+
 	// ACTUALIZAR TITULO
 	useEffect(() => {
 		formData.current.title = formProps.title
@@ -296,6 +299,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 			<FormTopbar
 				id={id}
 				onId={setId}
+				onPublish={onPublish}
 				formQR={formData.current.qr}
 				onAnswersConnection={saveSendMethods}
 				answersConnection={formData.current.answersConnection}

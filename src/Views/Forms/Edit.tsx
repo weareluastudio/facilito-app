@@ -13,7 +13,7 @@ import Topbar from 'Components/Topbar/Topbar'
 
 // LENGUAJE
 import { useStrings } from 'Hooks/Context'
-import { Visibility, Image, Palette } from '@material-ui/icons'
+import { Visibility, Image, Palette, Business } from '@material-ui/icons'
 import InputForm from 'Components/InputForm/InputForm'
 import SelectForm from 'Components/InputForm/SelectForm'
 import TextareaForm from 'Components/InputForm/TextareaForm'
@@ -125,10 +125,8 @@ const Edit = () => {
 			<Topbar search={false} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
-					<img
-						src={company?.picture?company.picture:'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg'}
-						alt={dataBusiness.name}
-					/>
+					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
+
 					<div className={Styles.header_info_text}>
 						<h1>{dataBusiness.name}</h1>
 						<p>{dataBusiness.category}</p>

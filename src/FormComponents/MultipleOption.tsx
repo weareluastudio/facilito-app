@@ -1,5 +1,5 @@
 // REACT
-import React, { MutableRefObject, useRef, useState } from 'react'
+import React, { useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -22,24 +22,22 @@ interface MultipleOptionsProps extends FormInputProps {
 	InputElement?: React.FC<any>
 }
 
-// FILTRAR
-const getFilteredValues = (
-	optionsList: EditableOptionProps[],
-	valuesRef: MutableRefObject<string[]>
-) =>
-	optionsList
-		.map((refValue: EditableOptionProps) => valuesRef.current[refValue.id])
-		.filter((value: string) => value !== undefined)
-
 // OPTION INITIAL
 const initialOption: EditableOptionProps = {
 	onChange: () => {},
 	onClose: () => {},
 	onEnter: () => {},
 	placeholder: '',
+	value: '',
 	name: '',
 	id: 0,
 }
+
+//	FILTRAR
+const getFilteredValues: (optionsList: EditableOptionProps[]) => string[] = (
+	optionsList: EditableOptionProps[]
+) => [...optionsList].map((option: EditableOptionProps) => (option || { ...initialOption }).value)
+const cleanEmptys = (optionsList: EditableOptionProps[]) => [...optionsList].filter(Boolean)
 
 const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOptionsProps) => {
 	// STRINGS
@@ -48,62 +46,52 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 	// ESTADO
 	const [optionsList, setOptionsList] = useState<EditableOptionProps[]>(
 		props.values
-			? props.values?.map((_val: string, id: number) => ({
+			? props.values?.map((defVal: string, id: number) => ({
 					...initialOption,
+					value: defVal,
 					id,
 			  }))
 			: [{ ...initialOption }]
 	)
 
-	// REFERENCIAS
-	const valuesRef: MutableRefObject<string[]> = useRef(props.values || [''])
-
-	// ELIMINAR
-	const removeOption = (index: number) => () => {
-		// COPIA
+	// AGREGAR OPCIÓN
+	const addOption = (index: number) => () => {
+		// CREAR NUEVO
 		const optionsCopy = [...optionsList]
-		const optionsFilter = optionsCopy.filter((option: EditableOptionProps) => option.id !== index)
+		const last: EditableOptionProps = optionsCopy[index] || { ...initialOption }
+		const newOption: EditableOptionProps = { ...last, id: last.id + 1 }
 
-		// ACTUALIZAR Y ENVIAR
-		if (props.onAddValue) props.onAddValue('values')(getFilteredValues(optionsFilter, valuesRef))
-		setOptionsList(optionsFilter)
+		// AGREGAR
+		optionsCopy.splice(index, 0, newOption)
+
+		// ACTUALIZAR
+		setOptionsList(cleanEmptys(optionsCopy))
+		props.onAddValue && props.onAddValue('values')(getFilteredValues(optionsCopy))
 	}
 
-	// AGREGAR MAS
-	const addOption = () => {
-		// COPIA
-		const optionsCopy = [...optionsList]
-		const last = optionsCopy[optionsCopy.length - 1]
-			? optionsCopy[optionsCopy.length - 1].id + 1
-			: 0
-
-		// AGREGAR ID
-		optionsCopy.push({
-			placeholder: '',
-			onChange: () => {},
-			onClose: () => {},
-			onEnter: () => {},
-			name: '',
-			id: last,
-		})
-
-		// ACTUALIZAR Y ENVIAR
-		if (props.onAddValue) props.onAddValue('values')(getFilteredValues(optionsCopy, valuesRef))
-		setOptionsList(optionsCopy)
-	}
-
-	// ENVIAR DATOS
-	const sendValues = (index: number) => (value: string) => {
+	// ELIMINAR OPCIÓN
+	const removeOption = (key: number) => () => {
 		// ASIGNAR
-		valuesRef.current[index] = value
+		const optionsCopy = [...optionsList].filter(
+			(_option: EditableOptionProps, index: number) => index !== key
+		)
 
-		// ENVIAR
-		if (props.onAddValue)
-			props.onAddValue('values')(
-				valuesRef.current.filter(
-					(refValue: string) => refValue !== undefined && refValue.length > 0
-				)
-			)
+		// ACTUALIZAR
+		setOptionsList(cleanEmptys(optionsCopy))
+		props.onAddValue && props.onAddValue('values')(getFilteredValues(optionsCopy))
+	}
+
+	// ACTUALIZAR
+	const sendValues = (key: number) => (value: string) => {
+		// ASIGNAR
+		const optionsCopy = [...optionsList]
+		const tmpElm = optionsCopy[key] || { ...initialOption }
+		tmpElm.value = value
+		optionsCopy[key] = tmpElm
+
+		// ACTUALIZAR
+		setOptionsList(cleanEmptys(optionsCopy))
+		props.onAddValue && props.onAddValue('values')(getFilteredValues(optionsCopy))
 	}
 
 	return (
@@ -142,11 +130,11 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 						{...selectProps}
 						InputElement={props.InputElement}
 						id={key}
-						key={`${props.name}_item_${props.id}_${selectProps.id}_${key}`}
+						key={`${props.name}_item_${props.id}_${key}`}
 						placeholder={lang.components.option.label + ' ' + (key + 1)}
-						onEnter={addOption}
-						defaultValue={props.values && props.values[key]}
-						onClose={removeOption(selectProps.id)}
+						onEnter={addOption(key)}
+						value={selectProps.value}
+						onClose={removeOption(key)}
 						onChange={sendValues(key)}
 						preview={props.preview}
 						name={props.name}
@@ -154,7 +142,7 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 				))}
 			</div>
 			{!props.preview && (
-				<Button onClick={addOption}>
+				<Button onClick={addOption(optionsList.length - 1)}>
 					<Add /> {lang.components.option.btn}
 				</Button>
 			)}

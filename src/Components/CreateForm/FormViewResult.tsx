@@ -25,10 +25,9 @@ interface FormViewResultProps {
 
 // COMPONENTE
 const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultProps) => {
-	
 	// LENGUAJE
 	const lang = useStrings()
-	
+
 	// HISTORY
 	const history = useHistory()
 
@@ -38,14 +37,19 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 		history.push(tmpRuta)
 	}
 
+	const openForm = () => {
+		const tmpRoute: string = ROUTES.newForm.replace(':formID', props.id)
+		history.push(tmpRoute)
+	}
+
 	return (
 		<div className={Styles.container}>
 			<div className={Styles.container_view}>
-				<h1>{props.title}</h1>
-				<div className={Styles.state_form}>
+				<h1 onClick={openForm}>{props.title}</h1>
+				<div className={Styles.state_form} onClick={openForm}>
 					<p>{props.state}</p>
 				</div>
-				<div className={Styles.redes}>
+				<div className={Styles.redes} onClick={openForm}>
 					<div>
 						<CloudOutlined />
 					</div>

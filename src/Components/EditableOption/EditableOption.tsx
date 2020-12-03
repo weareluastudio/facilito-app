@@ -21,8 +21,8 @@ export interface EditableOptionProps {
 	onClose: () => any
 	onEnter: () => any
 	placeholder: string
-	defaultValue?: string
 	preview?: boolean
+	value: string
 	name: string
 	id: number
 }
@@ -43,10 +43,9 @@ const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProp
 	const sendOptionText = (ev: ChangeEvent) => {
 		// INPUT
 		const inp = ev.target as HTMLInputElement
-		const val: string = inp.value.trim()
 
 		// ENVIAR
-		props.onChange(val)
+		props.onChange(inp.value)
 	}
 
 	return (
@@ -56,7 +55,7 @@ const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProp
 				autoFocus={!props.preview}
 				onKeyDown={onEnter}
 				onChange={sendOptionText}
-				defaultValue={props.defaultValue}
+				value={props.value}
 				placeholder={props.placeholder}
 				className={`${props.preview && Styles.optionPreview}`}
 				autoComplete='off'

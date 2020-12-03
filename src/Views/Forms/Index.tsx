@@ -22,7 +22,7 @@ import ROUTES from 'Env/Routes'
 import Styles from './Forms.module.scss'
 
 // MATERIAL UI
-import { Visibility } from '@material-ui/icons'
+import { Business, Visibility } from '@material-ui/icons'
 import { readForm } from 'Utils/Forms'
 import { readFormAnswer } from './../../Utils/Forms'
 
@@ -103,7 +103,7 @@ const Index = () => {
 			<Topbar search={true} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
-					<img src={dataTmp.img} alt={company?.name} />
+					{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 					<div className={Styles.header_info_text}>
 						<h1>{company?.name}</h1>
 						<p>{company?.category}</p>

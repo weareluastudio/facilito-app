@@ -28,6 +28,7 @@ import Phone from '@material-ui/icons/Phone'
 // UTILS
 import newBusiness, { setUserRole } from 'Utils/Business'
 import { useHistory } from 'react-router-dom'
+import ROUTES from 'Env/Routes'
 
 // INICIALES
 const defBusiness: Business = {
@@ -82,7 +83,7 @@ const CompanyView = () => {
 						.then(() => {
 							setUserRole(businessData.url, user?.email, 'admin').then(() => {
 								window.hideAlert()
-								history.push('/forms')
+								history.push(ROUTES.forms)
 							})
 						})
 						.catch((err: string) =>

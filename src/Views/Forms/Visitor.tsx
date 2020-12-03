@@ -15,7 +15,7 @@ import { useCompany } from 'Hooks/Context'
 import { useStrings } from 'Hooks/Context'
 
 // MATERIAL UI
-import { Create } from '@material-ui/icons'
+import { Business, Create } from '@material-ui/icons'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -52,32 +52,28 @@ const Visitor = () => {
 		}
 	}, [company])
 
-	console.log('Formularios', stateForm)
+	// ABRIR FORMULARIO PUBLICO
+	const openForm = (id: string) => () => {
+		if (company?.url) {
+			const tmpRoute = ROUTES.form.replace(':companyURL', company?.url).replace(':formID', id)
+			history.push(tmpRoute)
+		}
+	}
 
 	return (
 		<div
 			className={`${Styles.container} ${Styles.background}`}
 			style={{ justifyContent: 'center' }}>
 			<div className={Styles.cont_company}>
-				<img
-					src={company?.picture?company.picture:'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg'}
-					alt={company?.name}
-				/>
+				{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 				<h1>{company?.name}</h1>
 				<p>{company?.category}</p>
 				<p style={{ fontSize: '1.5em' }}>{company?.description || ''}</p>
-				<ButtonFA
-					name={lang.visitor.edit}
-					background='#1AA5BB2b'
-					color='#346898'
-					onClick={redirectEdit}
-					icon={<Create />}
-				/>
 				<section className={Styles.cont_forms}>
 					{stateForm.map((form: Form, i: number) => {
 						if (form.public) {
 							return (
-								<div className={Styles.form_data} key={i}>
+								<div className={Styles.form_data} key={i} onClick={openForm(form.id)}>
 									<p>{form.title}</p>
 								</div>
 							)
@@ -86,6 +82,13 @@ const Visitor = () => {
 						}
 					})}
 				</section>
+				<ButtonFA
+					name={lang.visitor.edit}
+					background='#1AA5BB2b'
+					color='#346898'
+					onClick={redirectEdit}
+					icon={<Create />}
+				/>
 			</div>
 			<div className={Styles.facilito_app}>Facilito app ©</div>
 		</div>
