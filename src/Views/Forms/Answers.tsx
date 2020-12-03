@@ -17,6 +17,12 @@ import { useCompany, useStrings } from 'Hooks/Context'
 import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 
+// interface AnswersProps {
+// 	title: string
+// 	index?: string 
+// 	answers?: string
+// }
+
 // COMPONENTE
 const Answers = (props: RouteComponentProps) => {
 	const [answers, setAnswers] = useState<FormAnswer | null>(null)
@@ -83,7 +89,7 @@ const Answers = (props: RouteComponentProps) => {
 			<Topbar search={false} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
-					<img src={dataTmp.img} alt={dataTmp.name} />
+					<img src={company?.picture||''} alt={dataTmp.name} />
 					<div className={Styles.header_info_text}>
 						<h1>{dataTmp.name}</h1>
 						<p>{dataTmp.desc}</p>
@@ -108,11 +114,11 @@ const Answers = (props: RouteComponentProps) => {
 				<div className={Styles.list_header}>
 					<ViewList style={{ marginRight: '12px' }} />
 					<h1>
-						{lang.answers.list} ({dataTmp.answers.length})
+						{lang.answers.list}
 					</h1>
 				</div>
 				<table cellSpacing='0'>
-					<thead>
+					<thead> 
 						<tr>
 							<th style={{ borderTopLeftRadius: '5px', borderBottomLeftRadius: '5px' }}>#</th>
 							<th>{lang.answers.send}</th>

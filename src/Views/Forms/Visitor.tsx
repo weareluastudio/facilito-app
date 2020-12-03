@@ -20,6 +20,7 @@ import { Business, Create } from '@material-ui/icons'
 // HISTORY
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
+import { useUser } from 'Hooks/Context'
 
 // COMPONENTE
 const Visitor = () => {
@@ -31,6 +32,8 @@ const Visitor = () => {
 	const company = useCompany()
 	// HISTORIAL
 	const history = useHistory()
+	// USUARIO
+	const user = useUser()
 
 	// REDIRECCIONAR A EDITAR EMPRESA
 	const redirectEdit = () => {
@@ -50,6 +53,7 @@ const Visitor = () => {
 				setStateForms(newList)
 			})
 		}
+		
 	}, [company])
 
 	// ABRIR FORMULARIO PUBLICO
@@ -82,13 +86,17 @@ const Visitor = () => {
 						}
 					})}
 				</section>
-				<ButtonFA
-					name={lang.visitor.edit}
-					background='#1AA5BB2b'
-					color='#346898'
-					onClick={redirectEdit}
-					icon={<Create />}
-				/>
+				{user ? (
+					<ButtonFA
+						name={lang.visitor.edit}
+						background='#1AA5BB2b'
+						color='#346898'
+						onClick={redirectEdit}
+						icon={<Create />}
+					/>
+				) : (
+					''
+				)}
 			</div>
 			<div className={Styles.facilito_app}>Facilito app ©</div>
 		</div>

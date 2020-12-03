@@ -57,7 +57,7 @@
 
 	.cont_buttons {
 		width: 480px;
-		@include flexPosition(row, space-between, space-between);
+		@include flexPosition(row, flex-end, space-between);
 		flex-wrap: wrap;
 
 		& > * {

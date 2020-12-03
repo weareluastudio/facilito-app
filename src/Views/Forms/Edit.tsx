@@ -46,9 +46,11 @@ const Edit = () => {
 	useEffect(() => {
 		if (company) setDataBusiness(company)
 	}, [company, dataBusiness])
-	
+
 	// FILTRO DE FORMULARIOS
-	const dataFilter = lang.business.newBrand.category.data!.map((category: string)=>{return{name: category, value: category}})
+	const dataFilter = lang.business.newBrand.category.data!.map((category: string) => {
+		return { name: category, value: category }
+	})
 
 	// CAMBIAR LOS VALORES DE LA EMPRESA
 	const changeDataCompany = (data: any, name: string) => {
@@ -83,7 +85,7 @@ const Edit = () => {
 	const sendDataBusiness = () => {
 		window.Alert({
 			title: 'Actualizar información',
-			body: 'Estas seguro de guardar los cambios?',
+			body: '¿Estás seguro qué deseas guardar los cambios?',
 			type: 'confirm',
 			onConfirm: () => {
 				updateBusiness(dataBusiness, company?.url || '')
@@ -107,7 +109,7 @@ const Edit = () => {
 					tmpBusiness.picture = url
 					window.Alert({
 						title: 'Actualizar foto de perfil',
-						body: 'Estas seguro de guardar los cambios?',
+						body: '¿Estás seguro qué deseas guardar los cambios?',
 						type: 'confirm',
 						onConfirm: () => {
 							updateBusiness(tmpBusiness, company?.url || '')
@@ -140,8 +142,8 @@ const Edit = () => {
 						background='#f0f0f041'
 						onClick={sendVisitor}
 					/>
-					<label htmlFor='user_image'>
-						<Image style={{marginRight: '8px'}} />
+					<label htmlFor='user_image' style={{marginRight: '20px'}} >
+						<Image style={{ marginRight: '8px' }} />
 						{lang.form_edit.change_perfil}
 					</label>
 					<input
@@ -192,12 +194,17 @@ const Edit = () => {
 						onChange={(e: any) => changeDataCompany(e, 'description')}
 						width='100%'
 					/>
-					<SelectForm
-						name={lang.form_edit.cat_business}
-						onChange={(e: any) => changeDataCompany(e, 'filter')}
-						options={dataFilter}
-						width='25%'
-					/>
+					{company && company.category ? (
+						<SelectForm
+							name={lang.form_edit.cat_business}
+							onChange={(e: any) => changeDataCompany(e, 'filter')}
+							options={dataFilter}
+							width='25%'
+							defautlValue={company?.category || ''}
+						/>
+					) : (
+						''
+					)}
 				</section>
 				<div className={Styles.cont_button}>
 					<ButtonFA

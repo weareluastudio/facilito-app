@@ -8,7 +8,10 @@ import Styles from './CreateForm.module.scss'
 import { useStrings } from 'Hooks/Context'
 
 // ICONOS
-import { Chat, CloudOutlined, MailOutline, MoreVert } from '@material-ui/icons'
+import { CloudOutlined, MailOutline, MoreVert } from '@material-ui/icons'
+import whats from 'Assets/icons/whatsapp.svg'
+
+// HISTORY
 import { useHistory } from 'react-router-dom'
 
 // RUTAS
@@ -61,7 +64,7 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 									: '#0000001A'
 								: '#0000001A',
 						}}>
-						<Chat />
+						<img src={whats} alt='Whatsapp' />
 					</div>
 					<div
 						style={{
