@@ -19,6 +19,7 @@ import { useStrings } from 'Hooks/Context'
 
 // TOOLS
 import { copyToClipboard, downloadQR, shareLink } from 'Utils/Tools'
+import FormFrame from 'Components/FormFrame/FormFrame'
 
 interface ShareMenuProps {
 	shareOptions: HTMLElement | null
@@ -54,6 +55,32 @@ const ShareMenu = (props: ShareMenuProps) => {
 		props.onClose()
 	}
 
+	// CREAR IFRAME
+	const copyIFrame = (ev: MouseEvent) => {
+		// GUARDAR SIZE
+		const url: string = `${window.location.origin}/f/${props.url}/${props.id}`
+		let iFrameSize: string = "width='300' height='400'"
+		const saveSize = (w: string, h: string) => (iFrameSize = `width='${w}' height='${h}'`)
+
+		// COMPONENTE
+		window.Alert({
+			title: lang.newForm.iFrame.title,
+			body: '',
+			type: 'confirm',
+			confirmText: lang.newForm.iFrame.copy,
+			onHide: props.onClose,
+			onConfirm: () => {
+				const iframeCode: string = `<iframe src='${url}' ${iFrameSize} title='${props.id}'/>`
+				copyToClipboard(
+					ev,
+					'El código de tu formulario para insertar se ha copiado correctamente a tu portapapeles.',
+					iframeCode
+				)
+			},
+			customElements: <FormFrame url={url} onSize={saveSize} />,
+		})
+	}
+
 	// CERRAR
 	const handlePublishOptionsClose = () => props.onClose()
 
@@ -73,7 +100,7 @@ const ShareMenu = (props: ShareMenuProps) => {
 				<Share />
 				{lang.newForm.shareMenu.link}
 			</MenuItem>
-			<MenuItem className={Styles.shareItem} onClick={shareForm}>
+			<MenuItem className={Styles.shareItem} onClick={copyIFrame}>
 				<Code />
 				{lang.newForm.shareMenu.insert}
 			</MenuItem>

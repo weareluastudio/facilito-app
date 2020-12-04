@@ -49,6 +49,14 @@ export const setUserRole = async (business: string, email: string, role: 'admin'
 	)
 }
 
+// nombre
+// telefono
+// mail
+// direccion
+// observaciones
+
+// en tarjeta de producto agregar opciones variables
+
 export default newBusiness
 
 // ACTUALIZAR EMPRESA

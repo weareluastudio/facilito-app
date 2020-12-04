@@ -74,9 +74,8 @@
 		.options {
 			margin-top: 0px;
 			width: 100%;
-			display: grid;
-			grid-template-columns: 100%;
-			row-gap: 10px;
+			display: flex;
+			flex-direction: column;
 		}
 
 		.optionsPreview {
@@ -90,8 +89,8 @@
 			width: 155px;
 			background-color: var(--blue);
 			align-self: flex-end;
-			margin-top: 15px;
 			padding-top: 10px;
+			min-height: 45px;
 
 			svg {
 				margin-right: 5px;
@@ -156,6 +155,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: flex-end;
+			max-height: 70px;
 			padding: 10px 0;
 
 			button {
@@ -165,6 +165,7 @@
 			button:nth-child(2) {
 				width: 49px;
 				height: 49px;
+				padding: 0;
 
 				svg {
 					color: #666;

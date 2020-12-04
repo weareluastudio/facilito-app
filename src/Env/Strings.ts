@@ -156,6 +156,7 @@ export interface Login {
 }
 
 export interface NewForm {
+    iFrame:         IFrame;
     cloudLoad:      string;
     shareMenu:      ShareMenu;
     idField:        string;
@@ -188,6 +189,14 @@ export interface DefValues {
     title:       string;
     description: string;
     select:      string;
+}
+
+export interface IFrame {
+    title:    string;
+    sizesLbl: string;
+    sizes:    string[];
+    preview:  string;
+    copy:     string;
 }
 
 export interface PublishSuccess {
