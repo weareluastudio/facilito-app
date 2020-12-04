@@ -8,7 +8,7 @@ import Styles from './Forms.module.scss'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // HOOKS
-import { useCompany } from 'Hooks/Context'
+import { useCompany, useSetCompanyCtx } from 'Hooks/Context'
 import Topbar from 'Components/Topbar/Topbar'
 
 // LENGUAJE
@@ -35,6 +35,9 @@ const Edit = () => {
 	// LENGUAJE
 	const lang = useStrings()
 
+	// CONTEXT
+	const ctx = useSetCompanyCtx()
+	
 	// DATOS DE LA EMPRESA
 	const [dataBusiness, setDataBusiness] = useState<Business>({
 		name: '',
@@ -88,8 +91,10 @@ const Edit = () => {
 			body: '¿Estás seguro qué deseas guardar los cambios?',
 			type: 'confirm',
 			onConfirm: () => {
-				updateBusiness(dataBusiness, company?.url || '')
-				history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+				updateBusiness(dataBusiness, company?.url || '').then(()=>{
+					ctx(dataBusiness)
+					history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+				})
 			},
 		})
 	}

@@ -44,6 +44,7 @@ interface FormTopbarProps {
 	onId: (id: string) => Promise<void>
 	onTitle: (title: string) => any
 	onSave: (ctrl: boolean) => any
+	onCustomize: () => any
 	defValue?: string
 	public: boolean
 	formQR: string
@@ -199,7 +200,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	}
 
 	// BOTONES DE ACCIÓN
-	const actionsList = [undefined, openPreview, handleShareOptionsOpen]
+	const actionsList = [props.onCustomize, openPreview, handleShareOptionsOpen]
 
 	return (
 		<div className={Styles.container}>
