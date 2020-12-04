@@ -131,7 +131,7 @@ const FormView = (props: FormProps) => {
 
 							return (
 								<Form className={Styles.form}>
-									{componentsList}
+									<div>{componentsList}</div>
 									<Button
 										type='submit'
 										variant='contained'

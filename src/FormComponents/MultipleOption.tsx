@@ -107,6 +107,7 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 				className={`${Styles.label} ${props.preview && Styles.labelPreview} ${
 					props.preview && Styles.titlePreview
 				}`}
+				style={{ height: '35px' }}
 				id={`${props.name}_label_${props.id}`}
 				onChange={props.onWrite && props.onWrite('label')}
 				inputProps={{ 'aria-label': 'Answer' }}

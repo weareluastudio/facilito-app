@@ -30,7 +30,6 @@ import SettingsMenu from 'Components/SettingsMenu/SettingsMenu'
 
 // UTILS
 import { publishForm, unPublishForm } from 'Utils/Forms'
-//import { copyToClipboard, shareLink } from 'Utils/Tools'
 import ShareMenu from 'Components/ShareMenu/ShareMenu'
 import ROUTES from 'Env/Routes'
 

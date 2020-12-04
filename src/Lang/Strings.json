@@ -53,6 +53,13 @@
 			"cancel": "Cancelar"
 		},
 		"newForm": {
+			"iFrame": {
+				"title": "Insertar formulario",
+				"sizesLbl": "Selecciona un tamaño",
+				"sizes": ["Pequeño", "Mediano", "Largo"],
+				"preview": "Previsualizar",
+				"copy": "Copiar código"
+			},
 			"cloudLoad": "Guardando cambios...",
 			"shareMenu": {
 				"link": "Compartir enlace",

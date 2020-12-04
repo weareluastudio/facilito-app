@@ -16,6 +16,12 @@
 		margin-bottom: 30px;
 
 		.form {
+			& > div {
+				box-shadow: 4px 4px 20px #0000001a;
+				border-radius: 15px;
+				overflow: hidden;
+			}
+
 			.submit {
 				display: block;
 				margin: 0 auto;

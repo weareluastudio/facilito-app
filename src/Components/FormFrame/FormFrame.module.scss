@@ -1,0 +1,22 @@
+.container {
+	.sizes {
+		flex-direction: row;
+		display: flex;
+	}
+
+	.frameContainer {
+		width: 100%;
+		height: 300px;
+		overflow: hidden;
+		margin-top: 10px;
+
+		iframe {
+			min-width: 563px;
+			min-height: 427px;
+			transform: scale(0.7);
+			transform-origin: 0 0;
+			border: none;
+			border-radius: 10px;
+		}
+	}
+}
