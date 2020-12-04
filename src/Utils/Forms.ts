@@ -149,5 +149,5 @@ export const sendAnswersToWhatsapp = async (data: any, formTitle: string, phone?
 export const deleteForm = async (companyUrl: string, id: string)=>{
 	// LEER
 	const formDoc = await getFormDoc(companyUrl, id)
-	formDoc.delete()
+	await formDoc.delete()
 }

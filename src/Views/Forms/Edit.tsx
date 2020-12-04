@@ -89,14 +89,14 @@ const Edit = () => {
 			type: 'confirm',
 			onConfirm: () => {
 				updateBusiness(dataBusiness, company?.url || '')
-				history.push(ROUTES.visitor)
+				history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 			},
 		})
 	}
 
 	// ENVIAR A "VER COMO VISITANTE"
 	const sendVisitor = () => {
-		history.push(ROUTES.visitor)
+		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 	}
 
 	// CAMBIAR FOTO DE PERFIL
@@ -113,7 +113,7 @@ const Edit = () => {
 						type: 'confirm',
 						onConfirm: () => {
 							updateBusiness(tmpBusiness, company?.url || '')
-							history.push(ROUTES.visitor)
+							history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 						},
 					})
 				}
@@ -142,7 +142,7 @@ const Edit = () => {
 						background='#f0f0f041'
 						onClick={sendVisitor}
 					/>
-					<label htmlFor='user_image' style={{marginRight: '20px'}} >
+					<label htmlFor='user_image' style={{ marginRight: '20px' }}>
 						<Image style={{ marginRight: '8px' }} />
 						{lang.form_edit.change_perfil}
 					</label>
