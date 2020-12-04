@@ -14,7 +14,7 @@ import Input from 'Components/Inputs/Text'
 import Button from '@material-ui/core/Button'
 
 // HOOKS
-import { useStrings, useUser } from 'Hooks/Context'
+import { useStrings, useUser, useSetCompanyCtx } from 'Hooks/Context'
 
 // ICONOS
 import AlternateEmail from '@material-ui/icons/AlternateEmail'
@@ -50,6 +50,7 @@ const CompanyView = () => {
 	// LENGUAJE Y AUTH
 	const lang = useStrings()
 	const user = useUser()
+	const setCompany = useSetCompanyCtx()
 
 	// HISTORY
 	const history = useHistory()
@@ -83,6 +84,7 @@ const CompanyView = () => {
 						.then(() => {
 							setUserRole(businessData.url, user?.email, 'admin').then(() => {
 								window.hideAlert()
+								setCompany(businessData)
 								history.push(ROUTES.forms)
 							})
 						})
@@ -107,6 +109,7 @@ const CompanyView = () => {
 			lang.business.wait,
 			history,
 			lang.business.yetBrand.onSend,
+			setCompany,
 		]
 	)
 

@@ -49,6 +49,11 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 
 	if (validate) history.replace('/')
 
+	// ACTUALIZAR COMPANY
+	const setCompany = (business: Business | null) => {
+		setUserData((prevUserData: ProviderState) => ({ ...prevUserData, business }))
+	}
+
 	// LISTENER
 	useAuth(
 		useCallback(
@@ -86,7 +91,11 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 		)
 	)
 
-	return <AuthContext.Provider value={userData}>{props.children}</AuthContext.Provider>
+	return (
+		<AuthContext.Provider value={{ ...userData, setCompany }}>
+			{props.children}
+		</AuthContext.Provider>
+	)
 }
 
 export default AuthProvider

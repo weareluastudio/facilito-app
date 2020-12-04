@@ -34,3 +34,8 @@ export const useCompany = () => {
 	const { business } = useContext(AuthContext)
 	return business
 }
+
+export const useSetCompanyCtx = () => {
+	const { setCompany } = useContext(AuthContext)
+	return setCompany
+}
