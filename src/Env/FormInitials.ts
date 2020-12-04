@@ -9,7 +9,8 @@ export const initialFormData: Form = {
 	title: 'Formulario sin titulo',
 	description: '',
 	public: false,
-	background: '#511F73',
+	background:
+		'transparent linear-gradient(042deg, #346898 0%, #511F73 100%) 0% 0% no-repeat padding-box',
 	id: '',
 	components: [],
 }

@@ -52,6 +52,14 @@
 			"btn": "Conectar",
 			"cancel": "Cancelar"
 		},
+		"customize": {
+			"title": "Personalizar formulario",
+			"back": "Cambiar fondo",
+			"imageHelp": "Esta imagen remplazara el fondo degradado.",
+			"gradient": "Selecciona dos colores para el degradado",
+			"degrees": "Grado de inclinación",
+			"image": "Sube una imagen como fondo"
+		},
 		"newForm": {
 			"iFrame": {
 				"title": "Insertar formulario",

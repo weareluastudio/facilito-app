@@ -95,7 +95,13 @@ const FormView = (props: FormProps) => {
 
 	if (formData && (formData.public || company?.url === props.companyURL))
 		return (
-			<div className={Styles.container}>
+			<div
+				className={Styles.container}
+				style={{
+					background: formData.background.startsWith('transparent linear-gradient')
+						? formData.background
+						: `url(${formData.background}) center center/cover no-repeat`,
+				}}>
 				<div className={Styles.viewContent}>
 					<FormHeader
 						formTitle={formData.title}

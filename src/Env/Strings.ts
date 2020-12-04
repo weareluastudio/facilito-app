@@ -6,6 +6,7 @@ export interface Es {
     components:  Components;
     form:        Form;
     sendMethods: SendMethods;
+    customize:   Customize;
     newForm:     NewForm;
     signing:     Signing;
     business:    Business;
@@ -114,6 +115,15 @@ export interface Tooltips {
     delete:   string;
     copy:     string;
     required: string;
+}
+
+export interface Customize {
+    title:     string;
+    back:      string;
+    imageHelp: string;
+    gradient:  string;
+    degrees:   string;
+    image:     string;
 }
 
 export interface Form {

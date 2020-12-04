@@ -7,6 +7,7 @@ import Styles from './NewForm.module.scss'
 // COMPONENTES
 import ComponentsViewer from 'Components/ComponentsViewer/ComponentsViewer'
 import ComponentList from 'Components/ComponentList/ComponentList'
+import CustomizeMenu from 'Components/CustomizeMenu/CustomizeMenu'
 import FormTopbar from 'Components/FormTopbar/FormTopbar'
 import FormHeader from 'Components/FormHeader/FormHeader'
 
@@ -35,7 +36,8 @@ interface CustomFormState {
 const initialCustomFormState: CustomFormState = {
 	title: initialFormData.title,
 	description: '',
-	background: '#511F73',
+	background:
+		'transparent linear-gradient(042deg, #346898 0%, #511F73 100%) 0% 0% no-repeat padding-box',
 }
 
 const NewFormView = ({ id }: FormViewProps) => {
@@ -47,6 +49,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 	// ESTADOS
 	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[0]])
 	const [formProps, setFormProps] = useState<CustomFormState>(initialCustomFormState)
+	const [openCustomized, setOpenCustomized] = useState<boolean>(false)
 
 	// REFERENCIAS
 	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
@@ -252,13 +255,21 @@ const NewFormView = ({ id }: FormViewProps) => {
 	}, [company, id, user])
 
 	// GUARDA TITULO
-	const setTitle = (title: string) =>
+	const setTitle = (title: string) => {
+		formData.current.title = formProps.title
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, title }))
+	}
 
 	// GUARDAR MÉTODOS DE ENVIÓ
 	const saveSendMethods = (answersConnection?: ConnectionMethods) => {
 		if (!answersConnection) delete formData.current.answersConnection
 		else formData.current.answersConnection = answersConnection
+	}
+
+	// CAMBIAR COLOR DE FONDO
+	const changeBackground = (background: string) => {
+		formData.current.background = background
+		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, background }))
 	}
 
 	// ACTUALIZAR ID DE FORMULARIO
@@ -289,31 +300,50 @@ const NewFormView = ({ id }: FormViewProps) => {
 	// PUBLICAR
 	const onPublish = (published: boolean) => (formData.current.public = published)
 
-	// ACTUALIZAR TITULO
-	useEffect(() => {
-		formData.current.title = formProps.title
-	}, [formProps])
+	// ABRIR MENU DE PERSONALIZAR
+	const handleCustomizeMenu = (open: boolean) => () => {
+		setOpenCustomized(open)
+		if (!open) saveFormOnCloud(false)
+	}
 
 	return (
 		<div className={Styles.container}>
 			<FormTopbar
 				id={id}
 				onId={setId}
+				onTitle={setTitle}
 				onPublish={onPublish}
+				onSave={saveFormOnCloud}
 				formQR={formData.current.qr}
+				onCustomize={handleCustomizeMenu(true)}
+				public={formData.current.public}
 				onAnswersConnection={saveSendMethods}
 				answersConnection={formData.current.answersConnection}
-				public={formData.current.public}
-				onTitle={setTitle}
-				onSave={saveFormOnCloud}
 				defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
 			/>
 			<DragDropContext onDragEnd={onDragEnd}>
 				<div className={Styles.editor}>
 					<div className={Styles.components}>
-						<ComponentList onSelfComponent={addSelfComponent} />
+						<div
+							className={Styles.compsContent}
+							style={{ transform: `translateX(-${openCustomized ? '400px' : '0%'})` }}>
+							<ComponentList onSelfComponent={addSelfComponent} />
+							<CustomizeMenu
+								id={id}
+								onBack={handleCustomizeMenu(false)}
+								onColor={changeBackground}
+								defaultBackground={formProps.background}
+							/>
+						</div>
 					</div>
-					<div className={Styles.viewer} ref={viewerRef}>
+					<div
+						className={Styles.viewer}
+						ref={viewerRef}
+						style={{
+							background: formProps.background.startsWith('transparent linear-gradient')
+								? formProps.background
+								: `url(${formProps.background}) center center/cover no-repeat`,
+						}}>
 						<div className={Styles.viewContent}>
 							<FormHeader
 								formTitle={formProps.title}
