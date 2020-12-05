@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { useState, MouseEvent } from 'react'
 
 // ESTILOS
 import Styles from './CreateForm.module.scss'
@@ -7,29 +7,49 @@ import Styles from './CreateForm.module.scss'
 // LENGUAJE
 import { useStrings } from 'Hooks/Context'
 
-// ICONOS
-import { Chat, CloudOutlined, MailOutline, MoreVert } from '@material-ui/icons'
+// HISTORY
 import { useHistory } from 'react-router-dom'
 
 // RUTAS
 import ROUTES from 'Env/Routes'
 
+// COMPONENTES
+import CloseMenu from 'Components/CloseMenu/CloseMenu'
+
+// ICONOS
+import { CloudOutlined, MailOutline, MoreVert } from '@material-ui/icons'
+import whats from 'Assets/icons/whatsapp.svg'
+import { useCompany } from 'Hooks/Context'
+
 // PROPS
 interface FormViewResultProps {
 	id: string
 	title: string
-	state: string
+	state: boolean
 	respuestas: number
 	metodos?: ('whatsapp' | 'email')[]
 }
 
 // COMPONENTE
 const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultProps) => {
+	// ESTADO
+	const [closeMenu, setCloseMenu] = useState<any>(null)
+	const openCloseMenu = Boolean(closeMenu)
+
 	// LENGUAJE
 	const lang = useStrings()
 
 	// HISTORY
 	const history = useHistory()
+
+	// COMPANIA
+	const company = useCompany()
+
+	// CERRAR
+	const closeCloseMenu = () => setCloseMenu(null)
+
+	// ABRIR MENU
+	const openCloseMenuEv = (ev: MouseEvent<HTMLOrSVGElement>) => setCloseMenu(ev.currentTarget)
 
 	// REDIRECCIONAR A ANSWERS
 	const redirectRuter = () => {
@@ -46,8 +66,14 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 		<div className={Styles.container}>
 			<div className={Styles.container_view}>
 				<h1 onClick={openForm}>{props.title}</h1>
-				<div className={Styles.state_form} onClick={openForm}>
-					<p>{props.state}</p>
+				<div
+					className={Styles.state_form}
+					onClick={openForm}
+					style={{
+						color: props.state ? '#1aa5bb' : 'red',
+						backgroundColor: props.state ? '#1aa5bb1a' : 'rgba(255, 0, 0, 0.356)',
+					}}>
+					<p>{props.state ? 'PUBLICADO' : 'OCULTO'}</p>
 				</div>
 				<div className={Styles.redes} onClick={openForm}>
 					<div>
@@ -61,7 +87,7 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 									: '#0000001A'
 								: '#0000001A',
 						}}>
-						<Chat />
+						<img src={whats} alt='Whatsapp' />
 					</div>
 					<div
 						style={{
@@ -78,7 +104,14 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 					<div className={Styles.ans} onClick={redirectRuter}>
 						{props.respuestas} {lang.forms.answers}
 					</div>
-					<MoreVert />
+					<MoreVert onClick={openCloseMenuEv} />
+					<CloseMenu
+						onClose={closeCloseMenu}
+						open={openCloseMenu}
+						anchorEl={closeMenu}
+						urlCompany={company?.url || ''}
+						formID={props.id}
+					/>
 				</div>
 			</div>
 		</div>

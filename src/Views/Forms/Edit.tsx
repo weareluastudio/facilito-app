@@ -8,7 +8,7 @@ import Styles from './Forms.module.scss'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // HOOKS
-import { useCompany } from 'Hooks/Context'
+import { useCompany, useSetCompanyCtx } from 'Hooks/Context'
 import Topbar from 'Components/Topbar/Topbar'
 
 // LENGUAJE
@@ -32,6 +32,12 @@ const Edit = () => {
 	// HISTORY
 	const history = useHistory()
 
+	// LENGUAJE
+	const lang = useStrings()
+
+	// CONTEXT
+	const ctx = useSetCompanyCtx()
+	
 	// DATOS DE LA EMPRESA
 	const [dataBusiness, setDataBusiness] = useState<Business>({
 		name: '',
@@ -44,14 +50,10 @@ const Edit = () => {
 		if (company) setDataBusiness(company)
 	}, [company, dataBusiness])
 
-	// LENGUAJE
-	const lang = useStrings()
-
 	// FILTRO DE FORMULARIOS
-	const dataFilter = [
-		{ name: 'De mas antiguos a mas reciente', value: 0 },
-		{ name: 'De mas recientes a mas antiguos', value: 1 },
-	]
+	const dataFilter = lang.business.newBrand.category.data!.map((category: string) => {
+		return { name: category, value: category }
+	})
 
 	// CAMBIAR LOS VALORES DE LA EMPRESA
 	const changeDataCompany = (data: any, name: string) => {
@@ -75,7 +77,10 @@ const Edit = () => {
 				})
 				break
 			case 'filter':
-				break
+				setDataBusiness((state) => {
+					state.category = data.target.value
+					return state
+				})
 		}
 	}
 
@@ -83,18 +88,20 @@ const Edit = () => {
 	const sendDataBusiness = () => {
 		window.Alert({
 			title: 'Actualizar información',
-			body: 'Estas seguro de guardar los cambios?',
+			body: '¿Estás seguro qué deseas guardar los cambios?',
 			type: 'confirm',
 			onConfirm: () => {
-				updateBusiness(dataBusiness, company?.url || '')
-				history.push(ROUTES.visitor)
+				updateBusiness(dataBusiness, company?.url || '').then(()=>{
+					ctx(dataBusiness)
+					history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+				})
 			},
 		})
 	}
 
 	// ENVIAR A "VER COMO VISITANTE"
 	const sendVisitor = () => {
-		history.push(ROUTES.visitor)
+		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 	}
 
 	// CAMBIAR FOTO DE PERFIL
@@ -107,11 +114,11 @@ const Edit = () => {
 					tmpBusiness.picture = url
 					window.Alert({
 						title: 'Actualizar foto de perfil',
-						body: 'Estas seguro de guardar los cambios?',
+						body: '¿Estás seguro qué deseas guardar los cambios?',
 						type: 'confirm',
 						onConfirm: () => {
 							updateBusiness(tmpBusiness, company?.url || '')
-							history.push(ROUTES.visitor)
+							history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 						},
 					})
 				}
@@ -126,7 +133,6 @@ const Edit = () => {
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
 					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
-
 					<div className={Styles.header_info_text}>
 						<h1>{dataBusiness.name}</h1>
 						<p>{dataBusiness.category}</p>
@@ -141,8 +147,8 @@ const Edit = () => {
 						background='#f0f0f041'
 						onClick={sendVisitor}
 					/>
-					<label htmlFor='user_image'>
-						<Image />
+					<label htmlFor='user_image' style={{ marginRight: '20px' }}>
+						<Image style={{ marginRight: '8px' }} />
 						{lang.form_edit.change_perfil}
 					</label>
 					<input
@@ -193,12 +199,17 @@ const Edit = () => {
 						onChange={(e: any) => changeDataCompany(e, 'description')}
 						width='100%'
 					/>
-					<SelectForm
-						name={lang.form_edit.cat_business}
-						onChange={(e: any) => changeDataCompany(e, 'filter')}
-						options={dataFilter}
-						width='25%'
-					/>
+					{company && company.category ? (
+						<SelectForm
+							name={lang.form_edit.cat_business}
+							onChange={(e: any) => changeDataCompany(e, 'filter')}
+							options={dataFilter}
+							width='25%'
+							defautlValue={company?.category || ''}
+						/>
+					) : (
+						''
+					)}
 				</section>
 				<div className={Styles.cont_button}>
 					<ButtonFA

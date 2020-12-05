@@ -9,7 +9,7 @@ import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import { readForm } from 'Utils/Forms'
 
 // HOOKS
-import { useCompany } from 'Hooks/Context'
+// import { useCompany } from 'Hooks/Context'
 
 // LENGUAJE
 import { useStrings } from 'Hooks/Context'
@@ -20,17 +20,30 @@ import { Business, Create } from '@material-ui/icons'
 // HISTORY
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
+import { useUser } from 'Hooks/Context'
+import { getCompany } from 'Utils/Business';
+import { RouteComponentProps } from 'react-router-dom';
 
 // COMPONENTE
-const Visitor = () => {
+const Visitor = (props: RouteComponentProps) => {
 	const [stateForm, setStateForms] = useState<Form[]>([])
+	const [company, setCompany] = useState<Business | null>(null)
 
 	// LENGUAJE
 	const lang = useStrings()
+
 	// COMPANIA
-	const company = useCompany()
+	// const company = useCompany()
+
 	// HISTORIAL
 	const history = useHistory()
+
+	// USUARIO
+	const user = useUser()
+
+	// COMPANI URL
+	// @ts-ignore
+	const url = props.match.params.companyURL
 
 	// REDIRECCIONAR A EDITAR EMPRESA
 	const redirectEdit = () => {
@@ -38,6 +51,11 @@ const Visitor = () => {
 	}
 
 	// OBTENER LOS FORMULARIOS
+	useEffect(()=>{
+		getCompany(url).then(setCompany)
+	},[url])
+
+
 	useEffect(() => {
 		// LISTADO DE PROMESAS
 		if (company && company.forms) {
@@ -52,6 +70,7 @@ const Visitor = () => {
 		}
 	}, [company])
 
+
 	// ABRIR FORMULARIO PUBLICO
 	const openForm = (id: string) => () => {
 		if (company?.url) {
@@ -59,6 +78,8 @@ const Visitor = () => {
 			history.push(tmpRoute)
 		}
 	}
+
+	console.log('company:', company, url)
 
 	return (
 		<div
@@ -82,13 +103,17 @@ const Visitor = () => {
 						}
 					})}
 				</section>
-				<ButtonFA
-					name={lang.visitor.edit}
-					background='#1AA5BB2b'
-					color='#346898'
-					onClick={redirectEdit}
-					icon={<Create />}
-				/>
+				{user ? (
+					<ButtonFA
+						name={lang.visitor.edit}
+						background='#1AA5BB2b'
+						color='#346898'
+						onClick={redirectEdit}
+						icon={<Create />}
+					/>
+				) : (
+					''
+				)}
 			</div>
 			<div className={Styles.facilito_app}>Facilito app ©</div>
 		</div>

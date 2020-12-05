@@ -44,7 +44,7 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	count++
 
 	// VALIDAR RUTA
-	const form = /f\/.+\/.+/.test(path)
+	const form = /(f|e)\/.+\/.+/.test(path)
 	const validate = userData.user === null && path !== '/' && !form
 
 	if (validate) history.replace('/')

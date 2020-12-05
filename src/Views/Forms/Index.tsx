@@ -138,7 +138,7 @@ const Index = () => {
 								key={key}
 								id={form.id}
 								respuestas={listForms.answers[key].data.length}
-								state={form.public ? 'PUBLICADO' : 'RESERVA'}
+								state={form.public}
 								title={form.title}
 								metodos={form.answersConnection?.methods}
 							/>

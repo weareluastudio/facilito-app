@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 // COMPONENTES
 import Topbar from 'Components/Topbar/Topbar'
@@ -16,20 +16,32 @@ import { useAnswers } from 'Hooks/Form'
 import { useCompany, useStrings } from 'Hooks/Context'
 import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
+import useFormSchema from 'Hooks/Form'
 
 // COMPONENTE
 const Answers = (props: RouteComponentProps) => {
 	const [answers, setAnswers] = useState<FormAnswer | null>(null)
-
+	const [form, setForm] = useState<Form | undefined>()
 	// LENGUAJE
 	const lang = useStrings()
 
 	// HISTORY
 	const history = useHistory()
 
+	// COMAPANY
+	const company = useCompany()
+
 	// ID
 	// @ts-ignore
 	const id = props.match.params.formID
+
+	// FORMULARIO
+	useFormSchema(id, company?.url || '', setForm, true)
+
+	// SETEAR LAS RESPUESTAS
+	useAnswers(id, setAnswers, company?.url)
+
+	useEffect(() => {}, [id])
 
 	const dataTmp = {
 		img: 'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg',
@@ -62,12 +74,6 @@ const Answers = (props: RouteComponentProps) => {
 		history.goBack()
 	}
 
-	// COMPANY
-	const company = useCompany()
-
-	// SETEAR LAS RESPUESTAS
-	useAnswers(id, setAnswers, company?.url)
-
 	// MOSTRAR RESPUESTAS
 	const showAnswers = (answer: any) => () => {
 		window.Alert({
@@ -83,10 +89,10 @@ const Answers = (props: RouteComponentProps) => {
 			<Topbar search={false} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
-					<img src={dataTmp.img} alt={dataTmp.name} />
+					<img src={company?.picture || ''} alt={dataTmp.name} />
 					<div className={Styles.header_info_text}>
-						<h1>{dataTmp.name}</h1>
-						<p>{dataTmp.desc}</p>
+						<h1>{form?.title || ''}</h1>
+						<p>{form?.description || ''}</p>
 					</div>
 					<ButtonFA
 						name='Regresar'
@@ -107,9 +113,7 @@ const Answers = (props: RouteComponentProps) => {
 				style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
 				<div className={Styles.list_header}>
 					<ViewList style={{ marginRight: '12px' }} />
-					<h1>
-						{lang.answers.list} ({dataTmp.answers.length})
-					</h1>
+					<h1>{lang.answers.list}</h1>
 				</div>
 				<table cellSpacing='0'>
 					<thead>
@@ -124,13 +128,13 @@ const Answers = (props: RouteComponentProps) => {
 					</thead>
 					{answers
 						? answers.data.map((answer: any, index: number) => {
-							console.log('ANSWER', answer)
+								console.log('ANSWER', answer)
 								return (
 									<tr key={index}>
 										<td>{index + 1}</td>
 										{/*
 										//@ts-ignore */}
-										<td>{answers.dates.length > 0 ? answers.dates[index].toDate().toLocaleString('en-GB'): ''}</td>
+										<td>{answers.dates.length > 0? answers.dates[index].toDate().toLocaleString('en-GB'): ''}</td>
 										<td>
 											{answers.states
 												? answers.states[index]

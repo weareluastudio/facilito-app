@@ -149,3 +149,10 @@ export const sendAnswersToWhatsapp = async (
 	// RETURN
 	return queryString
 }
+
+// BORRAR FORMULARIO
+export const deleteForm = async (companyUrl: string, id: string)=>{
+	// LEER
+	const formDoc = await getFormDoc(companyUrl, id)
+	await formDoc.delete()
+}
