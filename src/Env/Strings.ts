@@ -171,29 +171,30 @@ export interface Login {
 }
 
 export interface NewForm {
-    iFrame:         IFrame;
-    cloudLoad:      string;
-    shareMenu:      ShareMenu;
-    idField:        string;
-    options:        string[];
-    optionsAlert:   Wait;
-    publishAlert:   Wait;
-    share:          Wait;
-    publishSuccess: PublishSuccess;
-    publishMsg:     string;
-    loadImage:      Wait;
-    loadedImage:    string;
-    cloud:          string;
-    title:          string;
-    topbarBtns:     string[];
-    publish:        string;
-    unPublish:      string;
-    emptyAlert:     Wait;
-    defValues:      DefValues;
-    unPublishAlert: Wait;
-    dnd:            string;
-    description:    string;
-    emptyList:      string;
+    iFrame:          IFrame;
+    personalOptions: PersonalOptions;
+    cloudLoad:       string;
+    shareMenu:       ShareMenu;
+    idField:         string;
+    options:         string[];
+    optionsAlert:    Wait;
+    publishAlert:    Wait;
+    share:           Wait;
+    publishSuccess:  PublishSuccess;
+    publishMsg:      string;
+    loadImage:       Wait;
+    loadedImage:     string;
+    cloud:           string;
+    title:           string;
+    topbarBtns:      string[];
+    publish:         string;
+    unPublish:       string;
+    emptyAlert:      Wait;
+    defValues:       DefValues;
+    unPublishAlert:  Wait;
+    dnd:             string;
+    description:     string;
+    emptyList:       string;
 }
 
 export interface DefValues {
@@ -213,6 +214,13 @@ export interface IFrame {
     sizes:    string[];
     preview:  string;
     copy:     string;
+}
+
+export interface PersonalOptions {
+    name:   string;
+    helper: string;
+    title:  string;
+    fields: string[];
 }
 
 export interface PublishSuccess {

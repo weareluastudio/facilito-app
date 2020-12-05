@@ -29,6 +29,7 @@ import { useStrings } from 'Hooks/Context'
 
 // COMPONENTS
 import FormMultipleOptions from './MultipleOption'
+import MultipleInput from './MultipleInput'
 import SectionText from './SectionText'
 import TextInput from './TextInput'
 import FormMedia from './Media'
@@ -177,6 +178,8 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						preview={!props.active}
 						required={required}
 					/>
+				) : props.name === 'multiple' ? (
+					<MultipleInput {...props} />
 				) : (
 					<TextInput
 						{...props}
@@ -186,7 +189,7 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 					/>
 				)}
 
-				{props.active && (
+				{props.name !== 'multiple' && props.active && (
 					<div className={Styles.actions}>
 						<Tooltip title={lang.components.tooltips.copy} placement='top' arrow>
 							<IconButton onClick={animateCopy}>

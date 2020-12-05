@@ -73,6 +73,12 @@
 				"preview": "Previsualizar",
 				"copy": "Copiar código"
 			},
+			"personalOptions": {
+				"name": "Nombre completo",
+				"helper": "El nombre es obligatorio",
+				"title": "Preguntar datos personales",
+				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección exacta", "Observaciones"]
+			},
 			"cloudLoad": "Guardando cambios...",
 			"shareMenu": {
 				"link": "Compartir enlace",

@@ -47,7 +47,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const user = useUser()
 
 	// ESTADOS
-	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[0]])
+	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[10]])
 	const [formProps, setFormProps] = useState<CustomFormState>(initialCustomFormState)
 	const [openCustomized, setOpenCustomized] = useState<boolean>(false)
 
@@ -190,15 +190,17 @@ const NewFormView = ({ id }: FormViewProps) => {
 			// RECORRER
 			const componentsCopy = [...componentsList.current]
 			componentsCopy.forEach((component: BlockComponent) => {
-				if (component.name !== 'image' && component.name !== 'video') {
-					if (component.label.length === 0)
-						// ERROR
-						emptyError = true
-					if (component.name === 'link') {
-						if (component.href?.length === 0) emptyError = true
-					} else if (component.helper.length === 0 && !component.values) emptyError = true
-					if (component.values && component.values[0] === '') emptyError = true
-				} else if (!component.alt || component.alt?.length === 0) emptyError = true
+				if (component.name !== 'multiple') {
+					if (component.name !== 'image' && component.name !== 'video') {
+						if (component.label.length === 0)
+							// ERROR
+							emptyError = true
+						if (component.name === 'link') {
+							if (component.href?.length === 0) emptyError = true
+						} else if (component.helper.length === 0 && !component.values) emptyError = true
+						if (component.values && component.values[0] === '') emptyError = true
+					} else if (!component.alt || component.alt?.length === 0) emptyError = true
+				}
 			})
 
 			// ALERTA DE ERROR
@@ -273,6 +275,10 @@ const NewFormView = ({ id }: FormViewProps) => {
 		formData.current.background = background
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, background }))
 	}
+
+	// CAMBIAR OPCIONES DE INPUTS CON DATOS PERSONALES
+	const setPersonalInputs = (personalOptions: FormPersonalData) =>
+		(formData.current.includePersonalData = personalOptions)
 
 	// ACTUALIZAR ID DE FORMULARIO
 	const setId = async (id: string) => {
@@ -353,10 +359,12 @@ const NewFormView = ({ id }: FormViewProps) => {
 								onChangeDescription={saveDescription}
 							/>
 							<ComponentsViewer
-								onFile={saveSrcComponent}
+								personalOptions={formData.current.includePersonalData}
+								onChangePersonalOptions={setPersonalInputs}
 								onRequired={changeRequiredComponent}
 								onChange={saveComponentProps}
 								onDelete={deleteComponent}
+								onFile={saveSrcComponent}
 								components={components}
 								onCopy={copyComponent}
 							/>

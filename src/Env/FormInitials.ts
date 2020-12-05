@@ -5,6 +5,12 @@ export const initialFormData: Form = {
 		picture: null,
 		user: '',
 	},
+	includePersonalData: {
+		phone: false,
+		email: false,
+		address: false,
+		instructions: false,
+	},
 	qr: '',
 	title: 'Formulario sin titulo',
 	description: '',
@@ -98,6 +104,13 @@ export const formComponentsList: FormContainerProps[] = [
 		...defFormComponent,
 		name: 'link',
 		href: '',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// MULTIPLE
+	{
+		...defFormComponent,
+		name: 'multiple',
 		id: Math.round(Math.random() * 100000),
 	},
 ]
