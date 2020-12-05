@@ -258,7 +258,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 	// GUARDA TITULO
 	const setTitle = (title: string) => {
-		formData.current.title = formProps.title
+		formData.current.title = title
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, title }))
 	}
 
