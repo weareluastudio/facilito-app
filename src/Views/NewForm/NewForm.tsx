@@ -326,7 +326,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 					<div className={Styles.components}>
 						<div
 							className={Styles.compsContent}
-							style={{ transform: `translateX(-${openCustomized ? '400px' : '0%'})` }}>
+							style={{ left: `${openCustomized ? '-100%' : '0'}` }}>
 							<ComponentList onSelfComponent={addSelfComponent} />
 							<CustomizeMenu
 								id={id}

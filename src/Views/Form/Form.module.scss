@@ -7,7 +7,8 @@
 	background: linear-gradient(262deg, var(--lightblue) 0%, var(--purple) 100%) 0% 0% no-repeat
 		padding-box;
 	overflow-y: auto;
-	padding: 30px;
+	overflow-x: hidden;
+	padding: 20px;
 
 	.viewContent {
 		width: 100%;
@@ -29,6 +30,7 @@
 				margin: 0 auto;
 				margin-bottom: 30px;
 				margin-top: 20px;
+				height: 50px;
 
 				span {
 					text-transform: none;

@@ -59,7 +59,7 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 		// CREAR NUEVO
 		const optionsCopy = [...optionsList]
 		const last: EditableOptionProps = optionsCopy[index] || { ...initialOption }
-		const newOption: EditableOptionProps = { ...last, id: last.id + 1 }
+		const newOption: EditableOptionProps = { ...last, value: '', id: last.id + 1 }
 
 		// AGREGAR
 		optionsCopy.splice(index, 0, newOption)

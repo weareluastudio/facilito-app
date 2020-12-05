@@ -117,18 +117,23 @@ export const listenerFormAnswers = async (
 	const formDoc = await getFormDoc(companyUrl, id, 'answers')
 	return formDoc.onSnapshot((snap) => {
 		const dataTmp = snap.data() as FormAnswer
-		console.log("dataTMP", snap.data())
+		console.log('dataTMP', snap.data())
 		data(dataTmp)
 	})
 }
 
 // ENVIAR MENSAJE A WHATSAPP
-export const sendAnswersToWhatsapp = async (data: any, formTitle: string, phone?: number) => {
+export const sendAnswersToWhatsapp = async (
+	data: any,
+	companyName: string,
+	formTitle: string,
+	phone?: number
+) => {
 	// CREAR TEXTO
 	const dataAnswers = Object.values(data) as FormAnswerItem[]
 
 	const stringAns: string =
-		`*Facilito APP*\nFormulario: ${formTitle}\n--------------------\n` +
+		`*${companyName}*\nFormulario: ${formTitle}\n--------------------\n` +
 		dataAnswers
 			.map((reqAnswer: FormAnswerItem) => `*${reqAnswer.quest}*:\n${reqAnswer.answer}\n`)
 			.join('\n')

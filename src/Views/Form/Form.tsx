@@ -83,12 +83,15 @@ const FormView = (props: FormProps) => {
 
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))
-				sendAnswersToWhatsapp(dataCopy, formData.title, formData.answersConnection.whatsapp).then(
-					(text: string) => {
-						window.open(`https://api.whatsapp.com/send?${text}`)
-						successAlert()
-					}
-				)
+				sendAnswersToWhatsapp(
+					dataCopy,
+					formData.company.name,
+					formData.title,
+					formData.answersConnection.whatsapp
+				).then((text: string) => {
+					window.open(`https://api.whatsapp.com/send?${text}`)
+					successAlert()
+				})
 			else successAlert()
 		})
 	}
