@@ -3,6 +3,7 @@
 		"components": {
 			"tooltips": {
 				"new": "Respuesta",
+				"link": "Enlace",
 				"title": "Titulo",
 				"image": "Imagen",
 				"video": "Video",
@@ -30,10 +31,14 @@
 				"long": "Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)",
 				"options": "Describe el titulo o pregunta para las opciones",
 				"checkbox": "Describe el titulo o pregunta para las casillas",
+				"link": "Describe el titulo del enlace",
 				"title": "Describe el titulo de esta sección.",
 				"image": "Agrega una descripción a la imagen",
-				"video": "Agrega una descripción al video"
+				"imageHref": "Agrega un enlace a la imagen",
+				"video": "Agrega una descripción al video",
+				"videoHref": "Agrega un enlace al video"
 			},
+			"linkHelper": "Escribe tu enlace aquí (ej: https://example.com)",
 			"titleHelper": "Agrega una descripción",
 			"helper": "Agrega un texto de ayuda"
 		},
@@ -114,6 +119,7 @@
 				"multiple": "Opción multiple",
 				"long": "Pregunta larga",
 				"helper": "Texto de ayuda",
+				"link": "Texto de enlace",
 				"title": "Titulo de sección",
 				"description": "Description",
 				"select": "Selecciona una opción"

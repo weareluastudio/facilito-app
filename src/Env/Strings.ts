@@ -74,6 +74,7 @@ export interface Components {
     option:      Option;
     media:       Media;
     placeholder: Placeholder;
+    linkHelper:  string;
     titleHelper: string;
     helper:      string;
 }
@@ -92,13 +93,16 @@ export interface Option {
 }
 
 export interface Placeholder {
-    short:    string;
-    long:     string;
-    options:  string;
-    checkbox: string;
-    title:    string;
-    image:    string;
-    video:    string;
+    short:     string;
+    long:      string;
+    options:   string;
+    checkbox:  string;
+    link:      string;
+    title:     string;
+    image:     string;
+    imageHref: string;
+    video:     string;
+    videoHref: string;
 }
 
 export interface Stepper {
@@ -108,6 +112,7 @@ export interface Stepper {
 
 export interface Tooltips {
     new:      string;
+    link:     string;
     title:    string;
     image:    string;
     video:    string;
@@ -196,6 +201,7 @@ export interface DefValues {
     multiple:    string;
     long:        string;
     helper:      string;
+    link:        string;
     title:       string;
     description: string;
     select:      string;

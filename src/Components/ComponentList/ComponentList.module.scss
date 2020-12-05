@@ -20,10 +20,11 @@
 			flex-direction: column;
 			align-items: center;
 			background: #fff;
-			height: 215px;
+			height: 270px;
 			box-shadow: 4px 4px 20px #0000001a;
 			border-radius: 10px;
 			margin-right: 15px;
+			overflow: hidden;
 
 			button:first-child {
 				background: var(--purple);

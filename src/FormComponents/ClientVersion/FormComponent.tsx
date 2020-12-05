@@ -10,7 +10,7 @@ import Radio from '@material-ui/core/Radio'
 
 // COMPONENTS
 import FormMultipleOptions from './MultipleOption'
-import SectionTitle from './SectionTitle'
+import SectionText from './SectionText'
 import TextInput from './TextInput'
 import FormMedia from './Media'
 
@@ -34,8 +34,10 @@ const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteCompon
 					<FormMultipleOptions {...props} InputElement={Checkbox} />
 				) : props.name === 'select' ? (
 					<FormMultipleOptions {...props} />
+				) : props.name === 'link' ? (
+					<SectionText {...props} isAnchor />
 				) : props.name === 'title' ? (
-					<SectionTitle {...props} />
+					<SectionText {...props} />
 				) : props.name === 'image' ? (
 					<FormMedia {...props} />
 				) : props.name === 'video' ? (

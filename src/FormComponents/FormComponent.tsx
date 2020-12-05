@@ -29,7 +29,7 @@ import { useStrings } from 'Hooks/Context'
 
 // COMPONENTS
 import FormMultipleOptions from './MultipleOption'
-import SectionTitle from './SectionTitle'
+import SectionText from './SectionText'
 import TextInput from './TextInput'
 import FormMedia from './Media'
 
@@ -147,8 +147,16 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						preview={!props.active}
 						required={required}
 					/>
+				) : props.name === 'link' ? (
+					<SectionText
+						{...props}
+						onWrite={sendComponent}
+						preview={!props.active}
+						required={required}
+						isAnchor
+					/>
 				) : props.name === 'title' ? (
-					<SectionTitle
+					<SectionText
 						{...props}
 						onWrite={sendComponent}
 						preview={!props.active}

@@ -92,4 +92,12 @@ export const formComponentsList: FormContainerProps[] = [
 		alt: '',
 		id: Math.round(Math.random() * 100000),
 	},
+
+	// VINCULO
+	{
+		...defFormComponent,
+		name: 'link',
+		href: '',
+		id: Math.round(Math.random() * 100000),
+	},
 ]

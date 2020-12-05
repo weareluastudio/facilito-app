@@ -103,6 +103,19 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				onChange={props.onWrite && props.onWrite('alt')}
 				id={`${props.name}_helper_${props.id}`}
 			/>
+			<input
+				aria-label='Href'
+				className={`${Styles.label} ${Styles.helper}`}
+				defaultValue={props.href}
+				style={{ color: 'var(--blue)' }}
+				placeholder={
+					props.isVideo
+						? lang.components.placeholder.videoHref
+						: lang.components.placeholder.imageHref
+				}
+				onChange={props.onWrite && props.onWrite('href')}
+				id={`${props.name}_href_${props.id}`}
+			/>
 		</>
 	)
 }

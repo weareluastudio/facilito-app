@@ -18,6 +18,7 @@ import TextFields from '@material-ui/icons/TextFields'
 import ShortText from '@material-ui/icons/ShortText'
 import CheckBox from '@material-ui/icons/CheckBox'
 import Subject from '@material-ui/icons/Subject'
+import Link from '@material-ui/icons/Link'
 
 // DND
 import { Droppable, Draggable, DroppableProvided } from 'react-beautiful-dnd'
@@ -62,12 +63,14 @@ const componentsItems: FormComponentItemProps[] = [
 // COMPONENTES ÚNICOS
 const selfComponentsIcons: JSX.Element[] = [
 	<AddCircleOutline />,
+	<Link />,
 	<TextFields />,
 	<ImageOutlined />,
 	<SlideshowRounded />,
 ]
 const selfComponents: FormContainerProps[] = [
 	formComponentsList[0],
+	formComponentsList[9],
 	formComponentsList[6],
 	formComponentsList[7],
 	formComponentsList[8],
@@ -80,6 +83,7 @@ const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) 
 	// TOOLTIPS
 	const tooltips = [
 		lang.components.tooltips.new,
+		lang.components.tooltips.link,
 		lang.components.tooltips.title,
 		lang.components.tooltips.image,
 		lang.components.tooltips.video,
