@@ -342,7 +342,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 						style={{
 							background: formProps.background.startsWith('transparent linear-gradient')
 								? formProps.background
-								: `url(${formProps.background}) center center/cover no-repeat`,
+								: `url(${formProps.background}) center center/cover no-repeat fixed`,
 						}}>
 						<div className={Styles.viewContent}>
 							<FormHeader

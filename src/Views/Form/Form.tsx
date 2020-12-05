@@ -103,7 +103,7 @@ const FormView = (props: FormProps) => {
 				style={{
 					background: formData.background.startsWith('transparent linear-gradient')
 						? formData.background
-						: `url(${formData.background}) center center/cover no-repeat`,
+						: `url(${formData.background}) center center/cover no-repeat fixed`,
 				}}>
 				<div className={Styles.viewContent}>
 					<FormHeader

@@ -38,7 +38,7 @@
 			"helper": "Agrega un texto de ayuda"
 		},
 		"form": {
-			"submit": "Enviar respuestas",
+			"submit": "Enviar información",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
 				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
