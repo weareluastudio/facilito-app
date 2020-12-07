@@ -3,6 +3,8 @@ import { MutableRefObject, useEffect, useRef } from 'react'
 
 // UTILS
 import { getBusiness } from 'Utils/Business'
+import { formsListener } from 'Utils/Forms'
+import { getAnswersDifference, getFormsDifference } from 'Utils/Tools'
 
 const useBusiness = (cb: (business: Business[]) => any) => {
 	// COPIA
@@ -17,6 +19,95 @@ const useBusiness = (cb: (business: Business[]) => any) => {
 			})
 		else cb(listRef.current)
 	}, [cb])
+}
+
+// NOTIFICACIONES
+export const useNotifications = (
+	setNotifications: (list: FormNotification[]) => any,
+	companyURL?: string
+) => {
+	const firstCounter: MutableRefObject<boolean> = useRef(true)
+	const formsCopy: MutableRefObject<FormInterface> = useRef({
+		forms: [],
+		answers: [],
+	})
+
+	useEffect(() => {
+		// LISTENER
+		let listener: any
+
+		// FORMULARIOS
+		const getForms = (formDoc: FormInterface) => {
+			// LISTA DE NOTIFICACIONES
+			const notificationList: FormNotification[] = []
+
+			// ASIGNAR
+			if (firstCounter.current) formsCopy.current = formDoc
+			else {
+				// OBTENER LONGITUDES
+				const ansLength: number = formsCopy.current.forms.length
+				const newAnsLength: number = formDoc.forms.length
+
+				// EXISTE UN CAMBIO EN LOS FORMULARIOS
+				if (ansLength !== newAnsLength) {
+					const formsDifference: Form[] = getFormsDifference(formsCopy.current.forms, formDoc.forms)
+
+					// RECORRER FORMULARIOS NUEVOS/ELIMINADOS
+					formsDifference.forEach((form: Form) => {
+						// CREAR FORMULARIO
+						if (newAnsLength > ansLength)
+							notificationList.push({
+								title: 'Nuevo formulario',
+								body: `Se ha creado el nuevo formulario "${form.title}"`,
+							})
+						// BORRAR FORMULARIO
+						else if (newAnsLength < ansLength) {
+							notificationList.push({
+								title: 'Formulario borrado',
+								body: `Tu formulario "${form.title}" se ha borrado permanentemente`,
+							})
+						}
+					})
+				}
+
+				// EXISTE UN CAMBIO EN LAS RESPUESTAS
+				else {
+					const formChanged: FormInterface = getAnswersDifference(
+						formsCopy.current.answers,
+						formDoc.answers,
+						formDoc.forms
+					)
+					formChanged.forms.forEach((form: Form, index: number) => {
+						// DATOS DE LA RESPUESTA
+						const name: string =
+							formChanged.answers[index].data[formChanged.answers[index].data.length - 1]
+								.personal_name_0.answer || ''
+
+						// AGREGAR A LA LISTA DE NOTIFICACIONES
+						notificationList.push({
+							title: 'Nueva respuesta',
+							body: `${name} ha respondido el formulario "${form.title}"`,
+						})
+					})
+				}
+
+				// ACTUALIZAR FORMULARIOS
+				formsCopy.current = formDoc
+				setNotifications(notificationList)
+			}
+
+			// REINICIAR
+			firstCounter.current = false
+		}
+
+		// VERIFICAR EMPRESA
+		if (companyURL) formsListener(companyURL, getForms).then((listen) => (listener = listen))
+
+		// LIMPIAR LISTENER
+		return () => {
+			if (listener) listener()
+		}
+	}, [companyURL, setNotifications])
 }
 
 export default useBusiness

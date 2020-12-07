@@ -17,6 +17,7 @@ import { useCompany, useStrings } from 'Hooks/Context'
 import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
+import { parseDate } from 'Utils/Tools'
 
 // COMPONENTE
 const Answers = (props: RouteComponentProps) => {
@@ -36,7 +37,7 @@ const Answers = (props: RouteComponentProps) => {
 	const id = props.match.params.formID
 
 	// FORMULARIO
-	useFormSchema(id, company?.url || '', setForm, true)
+	useFormSchema(id, setForm, true, company?.url)
 
 	// SETEAR LAS RESPUESTAS
 	useAnswers(id, setAnswers, company?.url)
@@ -132,9 +133,11 @@ const Answers = (props: RouteComponentProps) => {
 								return (
 									<tr key={index}>
 										<td>{index + 1}</td>
-										{/*
-										//@ts-ignore */}
-										<td>{answers.dates.length > 0? answers.dates[index].toDate().toLocaleString('en-GB'): ''}</td>
+										<td>
+											{answers.dates.length > 0
+												? parseDate(answers.dates[index]).toLocaleString('en-GB')
+												: ''}
+										</td>
 										<td>
 											{answers.states
 												? answers.states[index]

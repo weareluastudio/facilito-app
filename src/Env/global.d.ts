@@ -20,6 +20,12 @@ interface IColor {
 	darkValue: string
 }
 
+// NOTIFICACIONES
+interface FormNotification {
+	title: string
+	body: string
+}
+
 // STRINGS
 interface String {
 	reset: () => any

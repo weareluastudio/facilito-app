@@ -10,7 +10,7 @@ const FormMedia: React.FC<WriteFormComponent> = (props: WriteFormComponent) => {
 			className={Styles.image}
 			href={props.href || '#'}
 			title={props.href || '#'}
-			target='_blank'
+			target={props.href ? '_blank' : '_self'}
 			rel='noopener noreferrer'>
 			{props.isVideo ? <video src={props.src} controls /> : <img src={props.src} alt={props.alt} />}
 			<i>{props.alt}</i>

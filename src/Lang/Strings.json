@@ -49,6 +49,9 @@
 				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
 			}
 		},
+		"appBar": {
+			"search": "Búsqueda"
+		},
 		"sendMethods": {
 			"whts": "Numero de WhatsApp",
 			"wError": "Numero de teléfono no valido",
@@ -75,9 +78,16 @@
 			},
 			"personalOptions": {
 				"name": "Nombre completo",
+				"nameHelper": "Escribe tu nombre completo",
 				"helper": "El nombre es obligatorio",
 				"title": "Preguntar datos personales",
-				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección exacta", "Observaciones"]
+				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección exacta", "Observaciones"],
+				"helpers": [
+					"Recuerda agregar la extension",
+					"Verifica tu email",
+					"La dirección debe incluir el país",
+					"Indica instrucciones, y opiniones"
+				]
 			},
 			"cloudLoad": "Guardando cambios...",
 			"shareMenu": {

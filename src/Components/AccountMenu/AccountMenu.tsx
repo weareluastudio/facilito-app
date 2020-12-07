@@ -35,11 +35,7 @@ const AccountMenu: React.FC<AccountMenuProps> = (props: AccountMenuProps) => {
 	const history = useHistory()
 
 	// CERRAR SESIÓN
-	const logoutEv = () => {
-		logout().then(() => {
-			history.push('/')
-		})
-	}
+	const logoutEv = () => logout().then(() => history.push('/'))
 
 	return (
 		<Menu

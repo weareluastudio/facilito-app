@@ -5,6 +5,7 @@ export interface Strings {
 export interface Es {
     components:  Components;
     form:        Form;
+    appBar:      AppBar;
     sendMethods: SendMethods;
     customize:   Customize;
     newForm:     NewForm;
@@ -24,6 +25,10 @@ export interface Answers {
     send:    string;
     state:   string;
     actions: string;
+}
+
+export interface AppBar {
+    search: string;
 }
 
 export interface Business {
@@ -217,10 +222,12 @@ export interface IFrame {
 }
 
 export interface PersonalOptions {
-    name:   string;
-    helper: string;
-    title:  string;
-    fields: string[];
+    name:       string;
+    nameHelper: string;
+    helper:     string;
+    title:      string;
+    fields:     string[];
+    helpers:    string[];
 }
 
 export interface PublishSuccess {

@@ -16,6 +16,11 @@ interface Form {
 	answersConnection?: ConnectionMethods
 }
 
+interface FormContainer {
+	answers?: FormAnswer
+	schema: Form
+}
+
 interface FormPersonalData {
 	[index: keyof FormPersonalData]: boolean
 	phone: boolean
@@ -75,4 +80,9 @@ interface FormAnswerItem {
 	[index: string]: any
 	answer: any
 	quest: string
+}
+
+interface FormInterface {
+	forms: Form[]
+	answers: FormAnswer[]
 }

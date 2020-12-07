@@ -34,6 +34,7 @@ import ROUTES from 'Env/Routes'
 
 // COMPONENTES
 import { ToastTemplate } from 'Components/Toast/Toast'
+import AppBar from 'Components/AppBar/AppBar'
 
 // PAGINAS FORMULARIOS
 import Answers from 'Views/Forms/Answers'
@@ -69,6 +70,7 @@ const App: React.FC = () => {
 			<ThemeProvider theme={theme}>
 				<BrowserRouter>
 					<AuthProvider>
+						<AppBar />
 						<Switch>
 							<Route exact path='/' component={Index} />
 							<Route exact path={ROUTES.company} component={Company} />

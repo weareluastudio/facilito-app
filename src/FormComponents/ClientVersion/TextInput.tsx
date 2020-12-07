@@ -14,6 +14,7 @@ import { useStrings } from 'Hooks/Context'
 interface TextComponent extends WriteFormComponent {
 	onChange?: (ev: ChangeEvent) => any
 	onBlur?: (ev: FocusEvent) => any
+	type?: 'number' | 'email' | 'text'
 }
 const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 	// STRINGS
@@ -33,6 +34,7 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 				className={Styles.textField}
 				onChange={props.onChange}
 				onBlur={props.onBlur}
+				type={props.type}
 				id={props.name + '_' + props.id}
 				name={props.name + '_' + props.id}
 				multiline={props.isLong}
@@ -41,7 +43,7 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 			{!props.isLong && (
 				<span
 					style={props.error ? { color: '#f44336' } : undefined}
-					className={Styles.textFieldCount}>{`${(props.value || '').length}/60`}</span>
+					className={Styles.textFieldCount}>{`${(props.value.toString() || '').length}/60`}</span>
 			)}
 		</>
 	)

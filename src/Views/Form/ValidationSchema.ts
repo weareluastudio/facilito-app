@@ -1,7 +1,35 @@
 import * as Yup from 'yup'
 
-export const getInitialValues = (components: BlockComponent[]) => {
+export const getPersonalStrings: (personalData: FormPersonalData) => [boolean[], string[]] = (
+	personalData: FormPersonalData
+) => {
+	const personalOptionsList = [
+		personalData.phone,
+		personalData.email,
+		personalData.address,
+		personalData.instructions,
+	]
+	const personalOptionsStr = [
+		'personal_phone_0',
+		'personal_email_0',
+		'personal_address_0',
+		'personal_instructions_0',
+	]
+	return [personalOptionsList, personalOptionsStr]
+}
+
+export const getInitialValues = (components: BlockComponent[], personalData: FormPersonalData) => {
 	// MAPA DE IDS
+	const personalOptionsList = getPersonalStrings(personalData)
+	const personalOptions: [
+		string,
+		string
+	][] = personalOptionsList[0].map((_opt: boolean, key: number) => [
+		personalOptionsList[1][key],
+		'',
+	]) as [string, string][]
+
+	// LISTA DE COMPONENTES
 	const ids = components
 		.map((component: BlockComponent) => {
 			if (component.name !== 'video' && component.name !== 'image' && component.name !== 'title')
@@ -11,13 +39,34 @@ export const getInitialValues = (components: BlockComponent[]) => {
 		.filter((cp: string[] | undefined) => cp !== undefined) as [string, string][]
 
 	// PAIR
-	const entries = new Map(ids)
+	const entries = new Map([...personalOptions, ...ids])
 	const initialVals: any = Object.fromEntries(entries)
-	return initialVals
+	const out = {
+		personal_name_0: '',
+		...initialVals,
+	}
+	return out
 }
 
-export const getValidation = (components: BlockComponent[]) => {
+export const getValidation = (components: BlockComponent[], personalData: FormPersonalData) => {
 	// MAPA DE IDS
+	const personalOptionsList = getPersonalStrings(personalData)
+	const personalOptions: [string, any][] = personalOptionsList[0].map(
+		(option: boolean, key: number) => {
+			// CONDICIONES
+			let yupCondition: any = Yup.string()
+
+			// ELEMENTOS
+			if (key === 0) yupCondition = Yup.number()
+			else if (key === 1) yupCondition = yupCondition.email('Debe ser un email valido')
+
+			// OBLIGATORIO
+			if (option) yupCondition = yupCondition.required('Este campo es obligatorio')
+
+			// VALIDACIÓN
+			return [personalOptionsList[1][key], yupCondition]
+		}
+	)
 	const ids = components
 		.map((component: BlockComponent) => {
 			let yupCondition
@@ -43,8 +92,13 @@ export const getValidation = (components: BlockComponent[]) => {
 		.filter((cp: any) => cp !== undefined) as [string, any][]
 
 	// VALIDACIÓN
-	const entries = new Map(ids)
+	const entries = new Map([...personalOptions, ...ids])
 	const validation: any = Object.fromEntries(entries)
 
-	return Yup.object().shape(validation)
+	const yup = Yup.object().shape({
+		personal_name_0: Yup.string().required('El nombre es obligatorio'),
+		...validation,
+	})
+
+	return yup
 }

@@ -23,6 +23,7 @@ import { getInitialValues, getValidation } from './ValidationSchema'
 
 // UTILS
 import { saveFormAnswer, sendAnswersToWhatsapp } from 'Utils/Forms'
+import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
 
 // PROPIEDADES
 interface FormProps {
@@ -41,7 +42,7 @@ const FormView = (props: FormProps) => {
 	const [formData, setFormData] = useState<Form | undefined>()
 
 	// FETCH
-	useFormSchema(props.id, props.companyURL, setFormData, user !== null || isAnonymous)
+	useFormSchema(props.id, setFormData, user !== null || isAnonymous, props.companyURL)
 
 	// ENVIAR
 	const sendForm = (data: any) => {
@@ -115,8 +116,8 @@ const FormView = (props: FormProps) => {
 
 					{/* FORMULARIO */}
 					<Formik
-						initialValues={getInitialValues(formData.components)}
-						validationSchema={getValidation(formData.components)}
+						initialValues={getInitialValues(formData.components, formData.includePersonalData)}
+						validationSchema={getValidation(formData.components, formData.includePersonalData)}
 						onSubmit={sendForm}>
 						{(props: FormikProps<any>) => {
 							// FORM PROPS
@@ -124,18 +125,32 @@ const FormView = (props: FormProps) => {
 
 							const componentsList = formData.components.map((cProps: BlockComponent) => {
 								const id = `${cProps.name}_${cProps.id}`
-								return (
-									<FormComponent
-										{...cProps}
-										// @ts-ignore
-										helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
-										error={errors[id] && touched[id] ? true : false}
-										onChange={handleChange}
-										onBlur={handleBlur}
-										value={values[id]}
-										key={id}
-									/>
-								)
+
+								if (cProps.name !== 'multiple')
+									return (
+										<FormComponent
+											{...cProps}
+											// @ts-ignore
+											helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
+											error={errors[id] && touched[id] ? true : false}
+											onChange={handleChange}
+											onBlur={handleBlur}
+											value={values[id]}
+											key={id}
+										/>
+									)
+								else
+									return (
+										<MultipleInput
+											personalOptions={formData.includePersonalData}
+											errors={errors}
+											values={values}
+											touches={touched}
+											onChange={handleChange}
+											onBlur={handleBlur}
+											key={id}
+										/>
+									)
 							})
 
 							return (

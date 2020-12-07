@@ -2,6 +2,14 @@
 import { setUserFirestore } from './Auth'
 import { getCollection } from './DB'
 
+// DOCUMENTO DE EMPRES
+const getBusinessDoc = async (url: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessCol = await getCollection('business')
+	const businessDoc = businessCol.doc(url)
+	return businessDoc
+}
+
 // GUARDAR NUEVA EMPRESA
 const newBusiness = async (data: Business, userEmail: string) => {
 	// COLECCIÓN DE EMPRESA
@@ -30,8 +38,7 @@ export const getBusiness = async () => {
 export const getCompany = async (url: string) => {
 	if (url) {
 		// COLECCIÓN DE EMPRESA
-		const businessCol = await getCollection('business')
-		const businessDoc = businessCol.doc(url)
+		const businessDoc = await getBusinessDoc(url)
 		const businessData = (await businessDoc.get()).data() as Business
 		return businessData
 	} else return null
@@ -48,15 +55,6 @@ export const setUserRole = async (business: string, email: string, role: 'admin'
 		true
 	)
 }
-
-// nombre
-// telefono
-// mail
-// direccion
-// observaciones
-
-// en tarjeta de producto agregar opciones variables
-
 export default newBusiness
 
 // ACTUALIZAR EMPRESA
@@ -64,10 +62,6 @@ export const updateBusiness = async (data: Business, url: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessCol = await getCollection('business')
 	const businessDoc = businessCol.doc(url)
-
-	// VALIDAR NOMBRE | Data vieja
-	// const businessData = await businessDoc.get()
-	// const business = businessData.data() as Business
 
 	const newBusiness = businessCol.doc(data.url)
 	const newBusinessData = await newBusiness.get()
@@ -85,12 +79,51 @@ export const updateBusiness = async (data: Business, url: string) => {
 // AGREGAR LA URL A LA LISTA DE FORMULARIOS
 export const addBusinessFormURL = async (url: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA
-	const businessCol = await getCollection('business')
-	const businessDoc = businessCol.doc(companyURL)
-
+	const businessDoc = await getBusinessDoc(companyURL)
 	const businessData = (await businessDoc.get()).data() as Business
 	const forms = businessData.forms || []
+
+	// AGREGAR
 	forms.push(url)
 	businessData.forms = forms
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}
+
+// REMOVER LA URL A LA LISTA DE FORMULARIOS
+export const removeBusinessFormURL = async (url: string, companyURL: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+
+	// LISTA
+	const businessData = (await businessDoc.get()).data() as Business
+	const forms = businessData.forms || []
+
+	// REMOVER
+	const formsFiltered = forms.filter((formId: string) => formId !== url)
+	businessData.forms = formsFiltered
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}
+
+// REMPLAZAR LA URL A LA LISTA DE FORMULARIOS
+export const replaceBusinessFormURL = async (oldID: string, newId: string, companyURL: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+
+	// LISTA
+	const businessData = (await businessDoc.get()).data() as Business
+	const forms = businessData.forms || []
+
+	// REMOVER
+	const formsReplaced: string[] = forms.map((formId: string) => {
+		if (formId === oldID) return newId
+		else return formId
+	})
+	businessData.forms = formsReplaced
+
+	// ACTUALIZAR
 	return businessDoc.set(businessData)
 }

@@ -20,7 +20,10 @@ import { extractFormComponent, getQRCode } from 'Utils/Tools'
 
 // HOOKS
 import { useUser, useCompany, useStrings } from 'Hooks/Context'
-import saveForm, { readForm, replaceFormID } from 'Utils/Forms'
+
+// UTILS
+import saveFormSchema, { readFormSchema, replaceFormID } from 'Utils/Forms'
+import { replaceBusinessFormURL } from 'Utils/Business'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -53,7 +56,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 	// REFERENCIAS
 	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
-		extractFormComponent(formComponentsList[0]),
+		extractFormComponent(formComponentsList[10]),
 	])
 	const viewerRef: RefObject<HTMLDivElement> = useRef(null)
 	const formData: MutableRefObject<Form> = useRef({ ...initialFormData })
@@ -209,7 +212,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 		// GUARDAR
 		formData.current.components = componentsList.current
-		if (company) await saveForm(company?.url, formData.current)
+		if (company) await saveFormSchema(company?.url, formData.current)
 	}
 
 	// GUARDAR EN CLOUD
@@ -230,7 +233,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 		// LEER FORMULARIO
 		if (company?.url)
-			readForm(company?.url, formData.current.id).then((form: Form | undefined) => {
+			readFormSchema(company?.url, formData.current.id).then((form: Form | undefined) => {
 				if (form) {
 					// GUARDAR EN REFERENCIAS
 					formData.current = form
@@ -299,6 +302,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 			// GUARDAR
 			await saveFormOnCloud(false)
+			await replaceBusinessFormURL(oldId, id, company.url)
 
 			// ACTUALIZAR
 			setFormProps(formProps)

@@ -13,7 +13,7 @@ import InputFA from './../ButtonFacilito/InputFacilito'
 import { useUser } from 'Hooks/Context'
 import AccountMenu from 'Components/AccountMenu/AccountMenu'
 import { useHistory } from 'react-router-dom'
-import ROUTES from './../../Env/Routes';
+import ROUTES from './../../Env/Routes'
 
 // INTERFACE PROPS
 interface TopbarProps {
@@ -35,7 +35,7 @@ const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
 	const openAccountMenuEv = (ev: MouseEvent<HTMLImageElement>) => setAccountMenu(ev.currentTarget)
 
 	// ENVIAR A HOME
-	const sendFormularios = ()=>{
+	const sendFormularios = () => {
 		history.push(ROUTES.forms)
 	}
 
