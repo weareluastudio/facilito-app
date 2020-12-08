@@ -139,6 +139,7 @@ export interface Customize {
 export interface Form {
     submit:    string;
     sendAlert: Wait;
+    success:   Wait;
 }
 
 export interface FormEdit {

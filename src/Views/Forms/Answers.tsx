@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react'
 
 // COMPONENTES
-import Topbar from 'Components/Topbar/Topbar'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // ESTILOS
@@ -87,7 +86,6 @@ const Answers = (props: RouteComponentProps) => {
 
 	return (
 		<div className={Styles.container}>
-			<Topbar search={false} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
 					<img src={company?.picture || ''} alt={dataTmp.name} />
