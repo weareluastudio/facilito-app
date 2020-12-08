@@ -38,7 +38,7 @@ export const useNotifications = (
 
 		// FORMULARIOS
 		const getForms = (formDoc: FormInterface) => {
-			// LISTA DE NOTIFICACIONES
+			// LISTA DE CAMBIOS
 			const notificationList: FormNotification[] = []
 
 			// ASIGNAR
@@ -64,7 +64,7 @@ export const useNotifications = (
 						else if (newAnsLength < ansLength) {
 							notificationList.push({
 								title: 'Formulario borrado',
-								body: `Tu formulario "${form.title}" se ha borrado permanentemente`,
+								body: `Tu formulario "${form.title}" se ha eliminado permanentemente`,
 							})
 						}
 					})

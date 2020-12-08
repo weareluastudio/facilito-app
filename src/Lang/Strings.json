@@ -47,6 +47,10 @@
 			"sendAlert": {
 				"title": "Enviando respuestas...",
 				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
+			},
+			"success": {
+				"title": "Respuestas enviadas",
+				"body": "Gracias por responder, se guardaron tus respuestas correctamente, puedes cerrar este formulario si deseas"
 			}
 		},
 		"appBar": {

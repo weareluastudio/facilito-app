@@ -62,11 +62,13 @@ const CustomAppBar = () => {
 		// LISTENER
 		let listener = history.listen((location) => {
 			const path: string = location.pathname
-			const answers = /f\/.+\/respuestas/.test(path)
+			const answers = /\/f\/.+\/respuestas/.test(path)
 
 			// MOSTRAR
 			if (answers) setShowTopbar(true)
 			else if (path === '/formularios') setShowTopbar(true)
+			// OCULTAR
+			else setShowTopbar(false)
 		})
 
 		// LIMPIAR

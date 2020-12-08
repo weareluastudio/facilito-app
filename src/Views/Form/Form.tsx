@@ -52,8 +52,8 @@ const FormView = (props: FormProps) => {
 			type: 'window',
 		})
 
-		// FILTRAR RESPUESTAS
-		const dataCopy: FormAnswerItem = { ...data }
+		// ENVIAR
+		const dataCopy = { ...data }
 		const dataIDS: string[] = Object.keys(data)
 		dataIDS.forEach((id: string) => {
 			// BUSCAR PREGUNTA
@@ -69,15 +69,49 @@ const FormView = (props: FormProps) => {
 				quest: compQuest?.label || '',
 			}
 		})
+		const filterData: any = {
+			...dataCopy,
+			personal_name_0: {
+				quest: 'Nombre completo',
+				answer: data.personal_name_0,
+			},
+			personal_email_0: data.personal_email_0
+				? {
+						quest: 'Correo electrónico',
+						answer: data.personal_email_0,
+				  }
+				: undefined,
+			personal_phone_0: data.personal_email_0
+				? {
+						quest: 'Número de teléfono',
+						answer: data.personal_phone_0,
+				  }
+				: undefined,
+			personal_address_0: data.personal_address_0
+				? {
+						quest: 'Dirección exacta',
+						answer: data.personal_address_0,
+				  }
+				: undefined,
+			personal_instructions_0: data.personal_instructions_0
+				? {
+						quest: 'Observaciones',
+						answer: data.personal_instructions_0,
+				  }
+				: undefined,
+		}
+
+		// ELIMINAR DATOS PERSONALES
+		Object.keys(filterData).forEach(
+			(key) => filterData[key] === undefined && delete filterData[key]
+		)
 
 		// ENVIAR
-		saveFormAnswer(props.companyURL, props.id, dataCopy).then(() => {
+		saveFormAnswer(props.companyURL, props.id, filterData).then(() => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
-					title: 'Respuestas enviadas',
-					body:
-						'Gracias por responder, se guardaron tus respuestas correctamente, puedes cerrar este formulario si deseas',
+					...lang.form.success,
 					type: 'window',
 				})
 			}
