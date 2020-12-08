@@ -5,6 +5,30 @@
 	align-items: $alg;
 }
 
+@mixin mobile {
+	@media only screen and (max-width: 600px) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media only screen and (max-width: 768px) {
+		@content;
+	}
+}
+
+@mixin desktop {
+	@media only screen and (max-width: 992px) {
+		@content;
+	}
+}
+
+@mixin large {
+	@media only screen and (max-width: 1200px) {
+		@content;
+	}
+}
+
 .container {
 	width: 100%;
 	height: auto;
@@ -20,6 +44,14 @@
 	background: transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat
 		padding-box;
 	color: #fff;
+	@include mobile{
+		padding: 0px 30px;
+		// @include flexPosition(column, space-between, center);
+	}
+	@include tablet{
+		padding: 0px 50px;
+	}
+
 
 	.header_info {
 		min-width: 500px;
@@ -222,3 +254,6 @@
 		margin-bottom: 10px;
 	}
 }
+
+
+

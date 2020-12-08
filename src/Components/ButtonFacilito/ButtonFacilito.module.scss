@@ -1,19 +1,55 @@
+@mixin mobile {
+	@media only screen and (max-width: 600px) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media only screen and (max-width: 768px) {
+		@content;
+	}
+}
+
+@mixin desktop {
+	@media only screen and (max-width: 992px) {
+		@content;
+	}
+}
+
+@mixin large {
+	@media only screen and (max-width: 1200px) {
+		@content;
+	}
+}
+
 .container {
 	position: relative;
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
+	@include mobile{
+		font-size: 0.8em;
+	}
 
 	.button {
 		padding: 15px;
 		border-radius: 10px;
 		box-shadow: 4px 4px 20px #0000001a;
+		@include mobile{
+			padding: 10px;
+		}
 	}
 
 	.select {
 		border-radius: 10px;
 		border: 0px;
 		padding: 0px 15px;
+		@include mobile {
+			width: 100% !important;
+		}
+		@include tablet{
+			width: 100% !important;
+		}
 	}
 
 	.icon_input {
@@ -28,6 +64,7 @@
         border-radius: 10px;
         width: 100%;
         border: 0px solid;
-        font-size: 1.1em;
+		font-size: 1.1em;
+		
     }
 }

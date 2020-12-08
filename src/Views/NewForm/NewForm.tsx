@@ -20,7 +20,10 @@ import { extractFormComponent, getQRCode } from 'Utils/Tools'
 
 // HOOKS
 import { useUser, useCompany, useStrings } from 'Hooks/Context'
-import saveForm, { readForm, replaceFormID } from 'Utils/Forms'
+
+// UTILS
+import saveFormSchema, { readFormSchema, replaceFormID } from 'Utils/Forms'
+import { replaceBusinessFormURL } from 'Utils/Business'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -47,13 +50,13 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const user = useUser()
 
 	// ESTADOS
-	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[0]])
+	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[10]])
 	const [formProps, setFormProps] = useState<CustomFormState>(initialCustomFormState)
 	const [openCustomized, setOpenCustomized] = useState<boolean>(false)
 
 	// REFERENCIAS
 	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
-		extractFormComponent(formComponentsList[0]),
+		extractFormComponent(formComponentsList[10]),
 	])
 	const viewerRef: RefObject<HTMLDivElement> = useRef(null)
 	const formData: MutableRefObject<Form> = useRef({ ...initialFormData })
@@ -190,13 +193,17 @@ const NewFormView = ({ id }: FormViewProps) => {
 			// RECORRER
 			const componentsCopy = [...componentsList.current]
 			componentsCopy.forEach((component: BlockComponent) => {
-				if (component.name !== 'image' && component.name !== 'video') {
-					if (component.label.length === 0)
-						// ERROR
-						emptyError = true
-					if (component.helper.length === 0 && !component.values) emptyError = true
-					if (component.values && component.values[0] === '') emptyError = true
-				} else if (!component.alt || component.alt?.length === 0) emptyError = true
+				if (component.name !== 'multiple') {
+					if (component.name !== 'image' && component.name !== 'video') {
+						if (component.label.length === 0)
+							// ERROR
+							emptyError = true
+						if (component.name === 'link') {
+							if (component.href?.length === 0) emptyError = true
+						} else if (component.helper.length === 0 && !component.values) emptyError = true
+						if (component.values && component.values[0] === '') emptyError = true
+					} else if (!component.alt || component.alt?.length === 0) emptyError = true
+				}
 			})
 
 			// ALERTA DE ERROR
@@ -205,7 +212,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 		// GUARDAR
 		formData.current.components = componentsList.current
-		if (company) await saveForm(company?.url, formData.current)
+		if (company) await saveFormSchema(company?.url, formData.current)
 	}
 
 	// GUARDAR EN CLOUD
@@ -226,7 +233,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 		// LEER FORMULARIO
 		if (company?.url)
-			readForm(company?.url, formData.current.id).then((form: Form | undefined) => {
+			readFormSchema(company?.url, formData.current.id).then((form: Form | undefined) => {
 				if (form) {
 					// GUARDAR EN REFERENCIAS
 					formData.current = form
@@ -256,7 +263,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 	// GUARDA TITULO
 	const setTitle = (title: string) => {
-		formData.current.title = formProps.title
+		formData.current.title = title
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, title }))
 	}
 
@@ -271,6 +278,10 @@ const NewFormView = ({ id }: FormViewProps) => {
 		formData.current.background = background
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, background }))
 	}
+
+	// CAMBIAR OPCIONES DE INPUTS CON DATOS PERSONALES
+	const setPersonalInputs = (personalOptions: FormPersonalData) =>
+		(formData.current.includePersonalData = personalOptions)
 
 	// ACTUALIZAR ID DE FORMULARIO
 	const setId = async (id: string) => {
@@ -291,6 +302,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 			// GUARDAR
 			await saveFormOnCloud(false)
+			await replaceBusinessFormURL(oldId, id, company.url)
 
 			// ACTUALIZAR
 			setFormProps(formProps)
@@ -326,7 +338,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 					<div className={Styles.components}>
 						<div
 							className={Styles.compsContent}
-							style={{ transform: `translateX(-${openCustomized ? '400px' : '0%'})` }}>
+							style={{ left: `${openCustomized ? '-100%' : '0'}` }}>
 							<ComponentList onSelfComponent={addSelfComponent} />
 							<CustomizeMenu
 								id={id}
@@ -342,7 +354,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 						style={{
 							background: formProps.background.startsWith('transparent linear-gradient')
 								? formProps.background
-								: `url(${formProps.background}) center center/cover no-repeat`,
+								: `url(${formProps.background}) center center/cover no-repeat fixed`,
 						}}>
 						<div className={Styles.viewContent}>
 							<FormHeader
@@ -351,10 +363,12 @@ const NewFormView = ({ id }: FormViewProps) => {
 								onChangeDescription={saveDescription}
 							/>
 							<ComponentsViewer
-								onFile={saveSrcComponent}
+								personalOptions={formData.current.includePersonalData}
+								onChangePersonalOptions={setPersonalInputs}
 								onRequired={changeRequiredComponent}
 								onChange={saveComponentProps}
 								onDelete={deleteComponent}
+								onFile={saveSrcComponent}
 								components={components}
 								onCopy={copyComponent}
 							/>

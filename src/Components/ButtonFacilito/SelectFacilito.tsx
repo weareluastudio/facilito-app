@@ -24,11 +24,20 @@ const SelectFA: React.FC<SelectFAProps> = (props: SelectFAProps) => {
 		<div className={Styles.container}>
 			<select
 				onChange={props.onChange}
-				style={{ color: props.color, background: props.background, width: props.width, height: '42px' }}
+				style={{
+					color: props.color,
+					background: props.background,
+					width: props.width,
+					height: '42px',
+				}}
 				className={Styles.select}
 				defaultValue={props.defaultValue}>
-				{props.options.map((option: SelectOption) => {
-					return <option value={option.value}>{option.name}</option>
+				{props.options.map((option: SelectOption, key: number) => {
+					return (
+						<option key={`option_filter_${key}`} value={option.value}>
+							{option.name}
+						</option>
+					)
 				})}
 			</select>
 		</div>

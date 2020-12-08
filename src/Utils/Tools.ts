@@ -80,16 +80,24 @@ String.prototype.reset = function () {
 		.trim()
 }
 
+// CONVERTIR FECHAS
+export const parseDate: (date: any) => Date = (date: any) => {
+	if ('toDate' in date) return date.toDate()
+	else return date
+}
+
 // CORTAR DE INTERFAZ
 export function extractFormComponent(original: FormContainerProps) {
 	// COPIAR
 	const copy = { ...original }
 	const keys: Array<keyof FormContainerProps> = [
+		'onChangePersonalOptions',
+		'personalOptions',
+		'onRequired',
 		'onChange',
+		'onDelete',
 		'onCopy',
 		'onFile',
-		'onDelete',
-		'onRequired',
 		'active',
 	]
 
@@ -167,4 +175,51 @@ export const downloadQR = (dataURL: string, filename: string) => {
 	// ABRIR
 	a.setAttribute('download', filename)
 	a.click()
+}
+
+// OBTENER DIFERENCIA EN ARRAY
+export const getFormsDifference = (first: Form[], second: Form[]) => {
+	// OBTENER IDS
+	const firstIds: string[] = first.map((form: Form) => form.id)
+	const secondIds: string[] = second.map((form: Form) => form.id)
+
+	// FILTRAR IDS
+	const formsUnion: Form[] = first.concat(second)
+	const filteredIds: string[] = firstIds
+		.concat(secondIds)
+		.filter((item) => !firstIds.includes(item) || !secondIds.includes(item))
+
+	// DEVOLVER FORMULARIOS
+	return filteredIds
+		.map((id: string) => formsUnion.find((form: Form) => form.id === id))
+		.filter((form: Form | undefined) => form !== undefined) as Form[]
+}
+
+// OBTENER DIFERENCIAS DE RESPUESTAS
+export const getAnswersDifference = (
+	first: (FormAnswer | undefined)[],
+	second: (FormAnswer | undefined)[],
+	forms: Form[]
+) => {
+	// OBTENER IDS
+	const firstLengths: number[] = first.map((answers: FormAnswer | undefined) =>
+		answers ? answers?.data.length : -1
+	)
+	const secondLengths: number[] = second.map((answers: FormAnswer | undefined) =>
+		answers ? answers?.data.length : -1
+	)
+
+	// FILTRAR IDS
+	const formsI: FormInterface = { forms: [], answers: [] }
+	secondLengths
+		.map((item: number, index: number) => firstLengths[index] !== item)
+		.forEach((changedForm: boolean, index: number) => {
+			if (changedForm) {
+				formsI.forms.push(forms[index])
+				if (second[index]) formsI.answers.push(second[index]!)
+			} else return undefined
+		})
+
+	// RETORNAR
+	return formsI
 }

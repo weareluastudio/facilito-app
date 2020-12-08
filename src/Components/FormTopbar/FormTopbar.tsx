@@ -79,7 +79,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// ENVIAR INPUT
 	const sendTitle = (ev: ChangeEvent) => {
 		const inp = ev.target as HTMLInputElement
-		const val: string = inp.value.trim()
+		const val: string = inp.value
 		props.onTitle(val)
 	}
 

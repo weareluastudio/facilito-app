@@ -3,6 +3,7 @@
 		"components": {
 			"tooltips": {
 				"new": "Respuesta",
+				"link": "Enlace",
 				"title": "Titulo",
 				"image": "Imagen",
 				"video": "Video",
@@ -30,19 +31,26 @@
 				"long": "Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)",
 				"options": "Describe el titulo o pregunta para las opciones",
 				"checkbox": "Describe el titulo o pregunta para las casillas",
+				"link": "Describe el titulo del enlace",
 				"title": "Describe el titulo de esta sección.",
 				"image": "Agrega una descripción a la imagen",
-				"video": "Agrega una descripción al video"
+				"imageHref": "Agrega un enlace a la imagen",
+				"video": "Agrega una descripción al video",
+				"videoHref": "Agrega un enlace al video"
 			},
+			"linkHelper": "Escribe tu enlace aquí (ej: https://example.com)",
 			"titleHelper": "Agrega una descripción",
 			"helper": "Agrega un texto de ayuda"
 		},
 		"form": {
-			"submit": "Enviar respuestas",
+			"submit": "Enviar información",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
 				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
 			}
+		},
+		"appBar": {
+			"search": "Búsqueda"
 		},
 		"sendMethods": {
 			"whts": "Numero de WhatsApp",
@@ -67,6 +75,19 @@
 				"sizes": ["Pequeño", "Mediano", "Largo"],
 				"preview": "Previsualizar",
 				"copy": "Copiar código"
+			},
+			"personalOptions": {
+				"name": "Nombre completo",
+				"nameHelper": "Escribe tu nombre completo",
+				"helper": "El nombre es obligatorio",
+				"title": "Preguntar datos personales",
+				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección exacta", "Observaciones"],
+				"helpers": [
+					"Recuerda agregar la extension",
+					"Verifica tu email",
+					"La dirección debe incluir el país",
+					"Indica instrucciones, y opiniones"
+				]
 			},
 			"cloudLoad": "Guardando cambios...",
 			"shareMenu": {
@@ -114,6 +135,7 @@
 				"multiple": "Opción multiple",
 				"long": "Pregunta larga",
 				"helper": "Texto de ayuda",
+				"link": "Texto de enlace",
 				"title": "Titulo de sección",
 				"description": "Description",
 				"select": "Selecciona una opción"
@@ -239,6 +261,7 @@
 						"Lavandería",
 						"Libros, Revistas y Comics",
 						"Marca personal",
+						"Marketing y publicidad",
 						"Médico",
 						"Música",
 						"Óptica",
@@ -259,6 +282,7 @@
 						"Tecnología",
 						"Tienda Online",
 						"Transporte",
+						"Universidades",
 						"Vestuario y Calzado",
 						"Veterinaria",
 						"Viajes y Turismo"

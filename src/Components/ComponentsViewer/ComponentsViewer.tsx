@@ -22,7 +22,9 @@ import { useStrings } from 'Hooks/Context'
 interface ComponentsViewerProps {
 	onChange: (index: number, component: keyof BlockComponent, val: string | string[]) => any
 	onRequired: (index: number, required: boolean) => any
+	onChangePersonalOptions: (options: FormPersonalData) => any
 	onFile: (index: number, src: string) => any
+	personalOptions: FormPersonalData
 	onDelete: (index: number) => any
 	components: FormContainerProps[]
 	onCopy: (index: number) => any
@@ -84,12 +86,14 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 													<FormComponent
 														{...componentProps}
 														id={componentProps.id}
-														active={componentProps.id === activeComponent}
-														onRequired={changeRequired(key)}
 														onFile={uploadFile(key)}
-														onChange={saveComponent(key)}
 														onCopy={copyComponent(key)}
+														onChange={saveComponent(key)}
 														onDelete={deleteComponent(key)}
+														onRequired={changeRequired(key)}
+														personalOptions={props.personalOptions}
+														active={componentProps.id === activeComponent}
+														onChangePersonalOptions={props.onChangePersonalOptions}
 													/>
 												</div>
 											)}

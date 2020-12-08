@@ -11,6 +11,7 @@ interface BlockComponent extends FormComponent {
 	values?: string[]
 	helper: string
 	label: string
+	href?: string
 	text: string
 	src?: string
 	alt?: string

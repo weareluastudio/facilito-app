@@ -1,13 +1,12 @@
 // REACT
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 
 // COMPONENTES
-import Topbar from 'Components/Topbar/Topbar'
-import Summary from 'Components/Summary/Summary'
-import CreateForm from 'Components/CreateForm/CreateForm'
-import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import FormViewResults from 'Components/CreateForm/FormViewResult'
 import SelectFA from 'Components/ButtonFacilito/SelectFacilito'
+import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+import CreateForm from 'Components/CreateForm/CreateForm'
+import Summary from 'Components/Summary/Summary'
 
 // LENGUAJE
 import { useCompany, useStrings } from 'Hooks/Context'
@@ -22,51 +21,29 @@ import ROUTES from 'Env/Routes'
 import Styles from './Forms.module.scss'
 
 // MATERIAL UI
-import { Business, Visibility } from '@material-ui/icons'
-import { readForm } from 'Utils/Forms'
-import { readFormAnswer } from './../../Utils/Forms'
+import Visibility from '@material-ui/icons/Visibility'
+import Business from '@material-ui/icons/Business'
 
-interface FormInterface {
-	forms: Form[]
-	answers: FormAnswer[]
-}
+// HOOKS
+import { useForms } from 'Hooks/Form'
+
+// ESTADO
 
 // COMPONENTE
 const Index = () => {
+	// ESTADO
 	const [listForms, setListForms] = useState<FormInterface>({
 		forms: [],
 		answers: [],
 	})
 
-	// LENGUAJE
+	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
-
-	// HISTORY
 	const history = useHistory()
-
-	// COMPANIA
 	const company = useCompany()
 
 	// OBTENER EL LISTADO DE FORMULARIOS
-	useEffect(() => {
-		// LISTADO DE PROMESAS
-		if (company && company.forms) {
-			const listPromises = company.forms.map((id: string) => {
-				return readForm(company.url, id)
-			})
-
-			Promise.all(listPromises).then((res: (Form | undefined)[]) => {
-				const newList = res.filter((form: Form | undefined) => form !== undefined) as Form[]
-				const answersPromises = newList.map((form2: Form) => {
-					return readFormAnswer(company.url, form2.id)
-				})
-
-				Promise.all(answersPromises).then((response: FormAnswer[]) => {
-					setListForms({ forms: newList, answers: response })
-				})
-			})
-		}
-	}, [company])
+	useForms(setListForms, company?.url)
 
 	const dataTmp = {
 		img: 'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg',
@@ -100,7 +77,6 @@ const Index = () => {
 
 	return (
 		<div className={Styles.container}>
-			<Topbar search={true} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
 					{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
@@ -137,7 +113,7 @@ const Index = () => {
 							<FormViewResults
 								key={key}
 								id={form.id}
-								respuestas={listForms.answers[key].data.length}
+								respuestas={listForms.answers[key] ? listForms.answers[key].data.length : 0}
 								state={form.public}
 								title={form.title}
 								metodos={form.answersConnection?.methods}

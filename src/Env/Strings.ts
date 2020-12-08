@@ -5,6 +5,7 @@ export interface Strings {
 export interface Es {
     components:  Components;
     form:        Form;
+    appBar:      AppBar;
     sendMethods: SendMethods;
     customize:   Customize;
     newForm:     NewForm;
@@ -24,6 +25,10 @@ export interface Answers {
     send:    string;
     state:   string;
     actions: string;
+}
+
+export interface AppBar {
+    search: string;
 }
 
 export interface Business {
@@ -74,6 +79,7 @@ export interface Components {
     option:      Option;
     media:       Media;
     placeholder: Placeholder;
+    linkHelper:  string;
     titleHelper: string;
     helper:      string;
 }
@@ -92,13 +98,16 @@ export interface Option {
 }
 
 export interface Placeholder {
-    short:    string;
-    long:     string;
-    options:  string;
-    checkbox: string;
-    title:    string;
-    image:    string;
-    video:    string;
+    short:     string;
+    long:      string;
+    options:   string;
+    checkbox:  string;
+    link:      string;
+    title:     string;
+    image:     string;
+    imageHref: string;
+    video:     string;
+    videoHref: string;
 }
 
 export interface Stepper {
@@ -108,6 +117,7 @@ export interface Stepper {
 
 export interface Tooltips {
     new:      string;
+    link:     string;
     title:    string;
     image:    string;
     video:    string;
@@ -166,29 +176,30 @@ export interface Login {
 }
 
 export interface NewForm {
-    iFrame:         IFrame;
-    cloudLoad:      string;
-    shareMenu:      ShareMenu;
-    idField:        string;
-    options:        string[];
-    optionsAlert:   Wait;
-    publishAlert:   Wait;
-    share:          Wait;
-    publishSuccess: PublishSuccess;
-    publishMsg:     string;
-    loadImage:      Wait;
-    loadedImage:    string;
-    cloud:          string;
-    title:          string;
-    topbarBtns:     string[];
-    publish:        string;
-    unPublish:      string;
-    emptyAlert:     Wait;
-    defValues:      DefValues;
-    unPublishAlert: Wait;
-    dnd:            string;
-    description:    string;
-    emptyList:      string;
+    iFrame:          IFrame;
+    personalOptions: PersonalOptions;
+    cloudLoad:       string;
+    shareMenu:       ShareMenu;
+    idField:         string;
+    options:         string[];
+    optionsAlert:    Wait;
+    publishAlert:    Wait;
+    share:           Wait;
+    publishSuccess:  PublishSuccess;
+    publishMsg:      string;
+    loadImage:       Wait;
+    loadedImage:     string;
+    cloud:           string;
+    title:           string;
+    topbarBtns:      string[];
+    publish:         string;
+    unPublish:       string;
+    emptyAlert:      Wait;
+    defValues:       DefValues;
+    unPublishAlert:  Wait;
+    dnd:             string;
+    description:     string;
+    emptyList:       string;
 }
 
 export interface DefValues {
@@ -196,6 +207,7 @@ export interface DefValues {
     multiple:    string;
     long:        string;
     helper:      string;
+    link:        string;
     title:       string;
     description: string;
     select:      string;
@@ -207,6 +219,15 @@ export interface IFrame {
     sizes:    string[];
     preview:  string;
     copy:     string;
+}
+
+export interface PersonalOptions {
+    name:       string;
+    nameHelper: string;
+    helper:     string;
+    title:      string;
+    fields:     string[];
+    helpers:    string[];
 }
 
 export interface PublishSuccess {

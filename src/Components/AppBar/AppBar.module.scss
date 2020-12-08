@@ -1,0 +1,73 @@
+.container {
+	background-color: #fff !important;
+	padding: 15px;
+
+	& > div:first-child {
+		background-color: #fff;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+
+		.brand {
+			height: 100%;
+			display: flex;
+			align-items: center;
+
+			img {
+				height: 50px;
+			}
+
+			button {
+				color: #333;
+
+				svg {
+					width: 35px;
+					height: 35px;
+				}
+			}
+		}
+
+		.search {
+			color: #333;
+			display: flex;
+			position: relative;
+			align-items: center;
+
+			svg {
+				position: absolute;
+				top: 50%;
+				left: 15px;
+				transform: translateY(-50%);
+				z-index: 2;
+			}
+
+			input {
+				width: 400px;
+				padding: 15px 20px 15px 50px;
+				font-size: 1.1em;
+				background: #f0f0f0;
+				font-family: 'Orkney';
+				border-radius: 10px;
+			}
+		}
+
+		.actions {
+			color: #333;
+
+			button {
+				svg {
+					width: 35px;
+					height: 35px;
+					color: #333;
+					object-fit: cover;
+				}
+
+				img {
+					border-radius: 100%;
+					width: 34px;
+					height: 34px;
+				}
+			}
+		}
+	}
+}

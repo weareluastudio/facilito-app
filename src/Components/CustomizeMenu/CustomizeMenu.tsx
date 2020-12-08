@@ -56,7 +56,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 
 		// ASIGNAR
 		props.onColor(
-			`transparent linear-gradient(042deg, ${index === 0 ? value : defColors[0]} 0%, ${
+			`transparent linear-gradient(${defColors[2]}deg, ${index === 0 ? value : defColors[0]} 0%, ${
 				index === 1 ? value : defColors[1]
 			} 100%) 0% 0% no-repeat padding-box`
 		)

@@ -6,7 +6,7 @@ import Styles from './Forms.module.scss'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
-import { readForm } from 'Utils/Forms'
+import { readFormSchema } from 'Utils/Forms'
 
 // HOOKS
 // import { useCompany } from 'Hooks/Context'
@@ -21,8 +21,8 @@ import { Business, Create } from '@material-ui/icons'
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
 import { useUser } from 'Hooks/Context'
-import { getCompany } from 'Utils/Business';
-import { RouteComponentProps } from 'react-router-dom';
+import { getCompany } from 'Utils/Business'
+import { RouteComponentProps } from 'react-router-dom'
 
 // COMPONENTE
 const Visitor = (props: RouteComponentProps) => {
@@ -51,16 +51,15 @@ const Visitor = (props: RouteComponentProps) => {
 	}
 
 	// OBTENER LOS FORMULARIOS
-	useEffect(()=>{
+	useEffect(() => {
 		getCompany(url).then(setCompany)
-	},[url])
-
+	}, [url])
 
 	useEffect(() => {
 		// LISTADO DE PROMESAS
-		if (company && company.forms) {
+		if (company && company.forms && company.url) {
 			const listPromises = company.forms.map((id: string) => {
-				return readForm(company.url, id)
+				return readFormSchema(company.url, id)
 			})
 
 			Promise.all(listPromises).then((res: (Form | undefined)[]) => {
@@ -69,7 +68,6 @@ const Visitor = (props: RouteComponentProps) => {
 			})
 		}
 	}, [company])
-
 
 	// ABRIR FORMULARIO PUBLICO
 	const openForm = (id: string) => () => {

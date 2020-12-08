@@ -10,7 +10,11 @@ import Input from '@material-ui/core/Input'
 // STRINGS
 import { useStrings } from 'Hooks/Context'
 
-const SectionTitle: React.FC<FormInputProps> = (props: FormInputProps) => {
+interface SectionTextProps extends FormInputProps {
+	isAnchor?: boolean
+}
+
+const SectionText: React.FC<SectionTextProps> = (props: SectionTextProps) => {
 	// STRINGS
 	const lang = useStrings()
 
@@ -18,7 +22,9 @@ const SectionTitle: React.FC<FormInputProps> = (props: FormInputProps) => {
 		<>
 			<Input
 				required
-				placeholder={lang.components.placeholder.title}
+				placeholder={
+					props.isAnchor ? lang.components.placeholder.link : lang.components.placeholder.title
+				}
 				defaultValue={props.label}
 				className={`${Styles.label} ${props.preview && Styles.labelPreview} ${
 					props.preview && Styles.titlePreview
@@ -31,13 +37,14 @@ const SectionTitle: React.FC<FormInputProps> = (props: FormInputProps) => {
 				required
 				aria-label='Helper'
 				className={`${Styles.label} ${Styles.helper}`}
-				placeholder={lang.components.titleHelper}
-				defaultValue={props.helper}
+				placeholder={props.isAnchor ? lang.components.linkHelper : lang.components.titleHelper}
+				defaultValue={props.href}
+				style={props.isAnchor ? { color: 'var(--blue)' } : undefined}
 				id={`${props.name}_helper_${props.id}`}
-				onChange={props.onWrite && props.onWrite('helper')}
+				onChange={props.onWrite && props.onWrite(props.isAnchor ? 'href' : 'helper')}
 			/>
 		</>
 	)
 }
 
-export default SectionTitle
+export default SectionText

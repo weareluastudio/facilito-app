@@ -4,6 +4,7 @@ interface Form {
 		name: string
 		user: string
 	}
+	includePersonalData: FormPersonalData
 	title: string
 	qr: string
 	description: string
@@ -13,6 +14,19 @@ interface Form {
 	components: BlockComponent[]
 	payMethod?: 'cash' | 'card'
 	answersConnection?: ConnectionMethods
+}
+
+interface FormContainer {
+	answers?: FormAnswer
+	schema: Form
+}
+
+interface FormPersonalData {
+	[index: keyof FormPersonalData]: boolean
+	phone: boolean
+	email: boolean
+	address: boolean
+	instructions: boolean
 }
 
 interface FormComponentItemProps {
@@ -32,6 +46,8 @@ interface ConnectionMethods {
 interface FormContainerProps extends BlockComponent {
 	[index: string]: any
 	onChange?: (component: keyof BlockComponent, value: string | string[]) => any
+	onChangePersonalOptions?: (options: FormPersonalData) => any
+	personalOptions?: FormPersonalData
 	onRequired?: (required: boolean) => any
 	onFile?: (url: string) => any
 	onDelete?: () => any
@@ -64,4 +80,9 @@ interface FormAnswerItem {
 	[index: string]: any
 	answer: any
 	quest: string
+}
+
+interface FormInterface {
+	forms: Form[]
+	answers: FormAnswer[]
 }

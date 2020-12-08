@@ -5,6 +5,12 @@ export const initialFormData: Form = {
 		picture: null,
 		user: '',
 	},
+	includePersonalData: {
+		phone: false,
+		email: false,
+		address: false,
+		instructions: false,
+	},
 	qr: '',
 	title: 'Formulario sin titulo',
 	description: '',
@@ -90,6 +96,21 @@ export const formComponentsList: FormContainerProps[] = [
 		name: 'video',
 		src: '',
 		alt: '',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// VINCULO
+	{
+		...defFormComponent,
+		name: 'link',
+		href: '',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// MULTIPLE
+	{
+		...defFormComponent,
+		name: 'multiple',
 		id: Math.round(Math.random() * 100000),
 	},
 ]

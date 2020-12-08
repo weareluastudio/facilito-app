@@ -13,7 +13,7 @@ import InputFA from './../ButtonFacilito/InputFacilito'
 import { useUser } from 'Hooks/Context'
 import AccountMenu from 'Components/AccountMenu/AccountMenu'
 import { useHistory } from 'react-router-dom'
-import ROUTES from './../../Env/Routes';
+import ROUTES from './../../Env/Routes'
 
 // INTERFACE PROPS
 interface TopbarProps {
@@ -35,7 +35,7 @@ const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
 	const openAccountMenuEv = (ev: MouseEvent<HTMLImageElement>) => setAccountMenu(ev.currentTarget)
 
 	// ENVIAR A HOME
-	const sendFormularios = ()=>{
+	const sendFormularios = () => {
 		history.push(ROUTES.forms)
 	}
 
@@ -50,7 +50,7 @@ const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
 				</div>
 				<img src={logo} alt='Facilito App' onClick={sendFormularios} />
 			</div>
-			{props.search ? <InputFA placeholder='Busqueda' width='569px' icon={<Search />} /> : <div />}
+			{props.search ? <InputFA placeholder='Busqueda' width='100%' icon={<Search />} /> : <div />}
 			<div className={Styles.cont_2}>
 				<NotificationsOutlined style={{ width: '35px', height: '35px', marginRight: '25px' }} />
 				<img src={user?.picture || ''} alt='cliente' onClick={openAccountMenuEv} />

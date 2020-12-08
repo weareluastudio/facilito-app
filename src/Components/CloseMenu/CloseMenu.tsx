@@ -7,15 +7,15 @@ import Menu from '@material-ui/core/Menu'
 
 // ICONOS
 import { HighlightOff } from '@material-ui/icons'
-import { deleteForm } from './../../Utils/Forms';
+import { deleteForm } from './../../Utils/Forms'
 
 // PROPS
 interface CloseMenuProps {
 	anchorEl: HTMLElement | null
 	onClose: () => any
-    open: boolean
-    urlCompany: string
-    formID: string
+	open: boolean
+	urlCompany: string
+	formID: string
 }
 
 const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
@@ -26,12 +26,9 @@ const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 			body: 'El formulario se eliminara de forma permanente ¿Deseas eliminarlo?',
 			type: 'confirm',
 			onConfirm: () => {
-                deleteForm(props.urlCompany, props.formID).then(()=>{
-                    window.location.reload()
-                })
+				deleteForm(props.urlCompany, props.formID)
 			},
-        })
-        
+		})
 	}
 
 	return (
@@ -42,7 +39,7 @@ const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 			onClose={props.onClose}
 			id='account-menu'>
 			<MenuItem onClick={logoutEv}>
-				<HighlightOff style={{ marginRight: '10px', color: 'red', fontWeight: "bold" }} />
+				<HighlightOff style={{ marginRight: '10px', color: 'red', fontWeight: 'bold' }} />
 				Eliminar
 			</MenuItem>
 		</Menu>
