@@ -84,8 +84,8 @@ const Index = () => {
 				responses: 13,
 			},
 		],
-		period: ['21/09/2020', '21/10/2020'],
-		qualification: [5, 10],
+		period: ['04/11/2020', '30/12/2020'],
+		qualification: [0, 10],
 	}
 
 	const optionsSelect = [
