@@ -33,15 +33,28 @@ import { useNotifications } from 'Hooks/Business'
 import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
 import Snackbar from '@material-ui/core/Snackbar'
 
+const evaluatePath = (path: string) => {
+	// MOSTRAR
+	if (/\/f\/.+\/respuestas/.test(path)) return true
+	else if (path === '/formularios') return true
+	else if (/\/f\/.+$/.test(path)) return true
+	else if (/\/e\/.+\/editar/.test(path)) return true
+	// OCULTAR
+	else return false
+}
+
 const CustomAppBar = () => {
 	// STRINGS Y USER
 	const company = useCompany()
 	const lang = useStrings()
 	const user = useUser()
 
+	// HISTORIAL
+	const history = useHistory()
+
 	// ESTADO
 	const [notificationList, setNotificationList] = useState<FormNotification[]>([])
-	const [showTopbar, setShowTopbar] = useState<boolean>(false)
+	const [showTopbar, setShowTopbar] = useState<boolean>(evaluatePath(history.location.pathname))
 
 	// SNACKS
 	const [openSnack, setOpenSnack] = useState<boolean>(false)
@@ -53,9 +66,6 @@ const CustomAppBar = () => {
 	// MENU DE NOTIFICACIÓN
 	const [notificationsMenu, setNotificationsMenu] = useState<HTMLElement | null>(null)
 	const openNotificationsMenu = Boolean(notificationsMenu)
-
-	// HISTORIAL
-	const history = useHistory()
 
 	// CERRAR
 	const closeAccountMenu = () => setAccountMenu(null)
@@ -79,14 +89,7 @@ const CustomAppBar = () => {
 		// LISTENER
 		let listener = history.listen((location) => {
 			const path: string = location.pathname
-			const answers = /\/f\/.+\/respuestas/.test(path)
-
-			// MOSTRAR
-			if (answers) setShowTopbar(true)
-			else if (path === '/formularios') setShowTopbar(true)
-			else if (/\/f\/.+$/.test(path)) setShowTopbar(true)
-			// OCULTAR
-			else setShowTopbar(false)
+			setShowTopbar(evaluatePath(path))
 		})
 
 		// LIMPIAR
@@ -104,10 +107,10 @@ const CustomAppBar = () => {
 	// GUARDAR NOTIFICACIONES
 	const saveNotifications = useCallback((notifications: FormNotification[]) => {
 		// ACTUALIZAR
-		setOpenSnack(true)
 		setNotificationList((prevList: FormNotification[]) => {
 			const notifyListCopy = [...prevList]
 			notifications.forEach((not: FormNotification) => notifyListCopy.unshift(not))
+			if (notifyListCopy[notifyListCopy.length - 1]?.body) setOpenSnack(true)
 			return notifyListCopy
 		})
 	}, [])

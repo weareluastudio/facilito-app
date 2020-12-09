@@ -9,7 +9,6 @@ import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // HOOKS
 import { useCompany, useSetCompanyCtx } from 'Hooks/Context'
-import Topbar from 'Components/Topbar/Topbar'
 
 // LENGUAJE
 import { useStrings } from 'Hooks/Context'
@@ -37,7 +36,7 @@ const Edit = () => {
 
 	// CONTEXT
 	const ctx = useSetCompanyCtx()
-	
+
 	// DATOS DE LA EMPRESA
 	const [dataBusiness, setDataBusiness] = useState<Business>({
 		name: '',
@@ -91,7 +90,7 @@ const Edit = () => {
 			body: '¿Estás seguro qué deseas guardar los cambios?',
 			type: 'confirm',
 			onConfirm: () => {
-				updateBusiness(dataBusiness, company?.url || '').then(()=>{
+				updateBusiness(dataBusiness, company?.url || '').then(() => {
 					ctx(dataBusiness)
 					history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 				})
@@ -129,7 +128,6 @@ const Edit = () => {
 	}
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
-			<Topbar search={false} />
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
 					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
