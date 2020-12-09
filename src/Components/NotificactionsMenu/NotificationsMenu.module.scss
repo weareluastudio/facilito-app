@@ -1,0 +1,21 @@
+.container {
+	border-radius: 10px !important;
+	overflow: hidden;
+	box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.2);
+	.item {
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+		flex-direction: column;
+		border-bottom: 2px solid #bbb;
+
+		strong,
+		p {
+			display: block;
+		}
+	}
+
+	.item:last-child {
+		border-bottom: none;
+	}
+}

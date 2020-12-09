@@ -37,7 +37,7 @@ const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 			anchorEl={props.anchorEl}
 			open={props.open}
 			onClose={props.onClose}
-			id='account-menu'>
+			id='close-menu'>
 			<MenuItem onClick={logoutEv}>
 				<HighlightOff style={{ marginRight: '10px', color: 'red', fontWeight: 'bold' }} />
 				Eliminar

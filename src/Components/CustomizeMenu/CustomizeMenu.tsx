@@ -18,6 +18,7 @@ import { useCompany, useStrings } from 'Hooks/Context'
 
 // UTILS
 import savePicture from 'Utils/Storage'
+import Snackbar from '@material-ui/core/Snackbar'
 
 // PROPIEDADES
 interface CustomizeMenuProps {
@@ -34,6 +35,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 
 	// ESTADO
 	const [currentImage, setCurrentImage] = useState<string>('')
+	const [openSnack, setOpenSnack] = useState<boolean>(false)
 	const splits: string = (props.defaultBackground || '').startsWith('transparent linear-gradient')
 		? ''
 		: props.defaultBackground
@@ -71,6 +73,12 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 		)
 	}
 
+	// CERRAR SNACK
+	const handleClose = (_event: any, reason?: string) => {
+		if (reason === 'clickaway') return
+		setOpenSnack(false)
+	}
+
 	// LEER ARCHIVO
 	const readFile = (ev: ChangeEvent) => {
 		// ARCHIVOS
@@ -92,7 +100,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 					(src: string) => {
 						if (src) {
 							window.hideAlert()
-							window.Toast(lang.newForm.loadedImage)
+							setOpenSnack(true)
 							props.onColor(src)
 							setCurrentImage(src)
 						}
@@ -161,6 +169,16 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 					<span>{lang.customize.imageHelp}</span>
 				</div>
 			</div>
+			<Snackbar
+				anchorOrigin={{
+					vertical: 'bottom',
+					horizontal: 'right',
+				}}
+				open={openSnack}
+				autoHideDuration={6000}
+				onClose={handleClose}
+				message={lang.newForm.loadedImage}
+			/>
 		</div>
 	)
 }

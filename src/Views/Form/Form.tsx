@@ -119,7 +119,7 @@ const FormView = (props: FormProps) => {
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))
 				sendAnswersToWhatsapp(
-					dataCopy,
+					filterData,
 					formData.company.name,
 					formData.title,
 					formData.answersConnection.whatsapp

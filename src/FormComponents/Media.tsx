@@ -15,6 +15,7 @@ import savePicture from 'Utils/Storage'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
+import Snackbar from '@material-ui/core/Snackbar'
 
 // PROPIEDADES
 interface FormMediaProps extends FormInputProps {
@@ -28,6 +29,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 
 	// ESTADO
 	const [currentImage, setCurrentImage] = useState<string | null>(props.src || null)
+	const [openSnack, setOpenSnack] = useState<boolean>(false)
 
 	// LEER ARCHIVO
 	const readFile = (ev: ChangeEvent) => {
@@ -49,13 +51,19 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				savePicture(files[0], company?.url, props.id, 'forms').then((src: string) => {
 					if (src) {
 						window.hideAlert()
-						window.Toast(lang.newForm.loadedImage)
+						setOpenSnack(true)
 						props.onFile && props.onFile(src)
 						setCurrentImage(src)
 					}
 				})
 		}
 		inp.value = ''
+	}
+
+	// CERRAR SNACK
+	const handleClose = (_event: any, reason?: string) => {
+		if (reason === 'clickaway') return
+		setOpenSnack(false)
 	}
 
 	// ELIMINAR
@@ -115,6 +123,17 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				}
 				onChange={props.onWrite && props.onWrite('href')}
 				id={`${props.name}_href_${props.id}`}
+			/>
+
+			<Snackbar
+				anchorOrigin={{
+					vertical: 'bottom',
+					horizontal: 'right',
+				}}
+				open={openSnack}
+				autoHideDuration={6000}
+				onClose={handleClose}
+				message={lang.newForm.loadedImage}
 			/>
 		</>
 	)
