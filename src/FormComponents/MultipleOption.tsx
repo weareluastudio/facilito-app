@@ -5,6 +5,7 @@ import React, { useState } from 'react'
 import Styles from './FormComponent.module.scss'
 
 // MATERIAL
+import { useTheme } from '@material-ui/core/styles'
 import Button from '@material-ui/core/Button'
 import Input from '@material-ui/core/Input'
 
@@ -42,6 +43,9 @@ const cleanEmptys = (optionsList: EditableOptionProps[]) => [...optionsList].fil
 const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOptionsProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// TEMA
+	const theme = useTheme()
 
 	// ESTADO
 	const [optionsList, setOptionsList] = useState<EditableOptionProps[]>(
@@ -143,7 +147,9 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 				))}
 			</div>
 			{!props.preview && (
-				<Button onClick={addOption(optionsList.length - 1)}>
+				<Button
+					style={{ background: theme.palette.info.main }}
+					onClick={addOption(optionsList.length - 1)}>
 					<Add /> {lang.components.option.btn}
 				</Button>
 			)}
