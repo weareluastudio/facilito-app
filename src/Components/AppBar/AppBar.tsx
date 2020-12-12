@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, MouseEvent, useEffect } from 'react'
+import React, { useState, MouseEvent, useEffect, useCallback, SyntheticEvent } from 'react'
 import { useHistory } from 'react-router-dom'
 
 // ESTILOS
@@ -30,6 +30,8 @@ import { useCompany, useStrings, useUser } from 'Hooks/Context'
 // RUTAS
 import ROUTES from 'Env/Routes'
 import { useNotifications } from 'Hooks/Business'
+import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
+import Snackbar from '@material-ui/core/Snackbar'
 
 const CustomAppBar = () => {
 	// STRINGS Y USER
@@ -39,18 +41,33 @@ const CustomAppBar = () => {
 
 	// ESTADO
 	const [notificationList, setNotificationList] = useState<FormNotification[]>([])
-	const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null)
 	const [showTopbar, setShowTopbar] = useState<boolean>(false)
+
+	// SNACKS
+	const [openSnack, setOpenSnack] = useState<boolean>(false)
+
+	// MENU DE CUENTA
+	const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null)
 	const openAccountMenu = Boolean(accountMenu)
+
+	// MENU DE NOTIFICACIÓN
+	const [notificationsMenu, setNotificationsMenu] = useState<HTMLElement | null>(null)
+	const openNotificationsMenu = Boolean(notificationsMenu)
 
 	// HISTORIAL
 	const history = useHistory()
 
 	// CERRAR
 	const closeAccountMenu = () => setAccountMenu(null)
+	const closeNotificationsMenu = () => {
+		setNotificationList([])
+		setNotificationsMenu(null)
+	}
 
 	// ABRIR MENU
 	const openAccountMenuEv = (ev: MouseEvent<HTMLButtonElement>) => setAccountMenu(ev.currentTarget)
+	const openNotificationsMenuEv = (ev: MouseEvent<HTMLButtonElement>) =>
+		setNotificationsMenu(ev.currentTarget)
 
 	// ENVIAR A HOME
 	const goToHome = () => {
@@ -67,6 +84,7 @@ const CustomAppBar = () => {
 			// MOSTRAR
 			if (answers) setShowTopbar(true)
 			else if (path === '/formularios') setShowTopbar(true)
+			else if (/\/f\/.+$/.test(path)) setShowTopbar(true)
 			// OCULTAR
 			else setShowTopbar(false)
 		})
@@ -77,57 +95,94 @@ const CustomAppBar = () => {
 		}
 	}, [history])
 
-	// NOTIFICACIONES
-	useNotifications(setNotificationList, company?.url)
+	// CERRAR SNACK
+	const handleClose = (_event: SyntheticEvent | MouseEvent, reason?: string) => {
+		if (reason === 'clickaway') return
+		setOpenSnack(false)
+	}
 
-	console.log(notificationList)
+	// GUARDAR NOTIFICACIONES
+	const saveNotifications = useCallback((notifications: FormNotification[]) => {
+		// ACTUALIZAR
+		setOpenSnack(true)
+		setNotificationList((prevList: FormNotification[]) => {
+			const notifyListCopy = [...prevList]
+			notifications.forEach((not: FormNotification) => notifyListCopy.unshift(not))
+			return notifyListCopy
+		})
+	}, [])
+
+	// HOOK DE NOTIFICACIONES
+	useNotifications(saveNotifications, company?.url)
 
 	return (
 		<>
 			{showTopbar && (
-				<AppBar position='static' className={Styles.container}>
-					<Toolbar>
-						<div className={Styles.brand}>
-							<IconButton
-								edge='start'
-								className={Styles.menuButton}
-								color='inherit'
-								aria-label='drawer'>
-								<Menu />
-							</IconButton>
-							<img src={Logo} alt='Logo' onClick={goToHome} />
-						</div>
-
-						<div className={Styles.search}>
-							<div className={Styles.searchIcon}>
-								<Search />
+				<>
+					<AppBar position='static' className={Styles.container}>
+						<Toolbar>
+							<div className={Styles.brand}>
+								<IconButton
+									edge='start'
+									className={Styles.menuButton}
+									color='inherit'
+									aria-label='drawer'>
+									<Menu />
+								</IconButton>
+								<img src={Logo} alt='Logo' onClick={goToHome} />
 							</div>
-							<InputBase
-								placeholder={lang.appBar.search}
-								type='search'
-								className={Styles.searchInp}
-								inputProps={{ 'aria-label': 'search' }}
-							/>
-						</div>
 
-						<div className={Styles.actions}>
-							<IconButton aria-label='notifications' color='inherit'>
-								<Badge badgeContent={17} color='secondary'>
-									<NotificationsOutlined />
-								</Badge>
-							</IconButton>
-							<IconButton
-								edge='end'
-								aria-label='account'
-								aria-haspopup='true'
-								onClick={openAccountMenuEv}>
-								{user?.picture ? <img src={user.picture} alt='UserPic' /> : <Person />}
-							</IconButton>
-						</div>
-					</Toolbar>
+							<div className={Styles.search}>
+								<div className={Styles.searchIcon}>
+									<Search />
+								</div>
+								<InputBase
+									placeholder={lang.appBar.search}
+									type='search'
+									className={Styles.searchInp}
+									inputProps={{ 'aria-label': 'search' }}
+								/>
+							</div>
 
-					<AccountMenu onClose={closeAccountMenu} open={openAccountMenu} anchorEl={accountMenu} />
-				</AppBar>
+							<div className={Styles.actions}>
+								<IconButton
+									aria-label='notifications'
+									color='inherit'
+									onClick={openNotificationsMenuEv}>
+									<Badge badgeContent={notificationList.length || 0} color='secondary'>
+										<NotificationsOutlined />
+									</Badge>
+								</IconButton>
+								<IconButton
+									edge='end'
+									aria-label='account'
+									aria-haspopup='true'
+									onClick={openAccountMenuEv}>
+									{user?.picture ? <img src={user.picture} alt='UserPic' /> : <Person />}
+								</IconButton>
+							</div>
+						</Toolbar>
+						<AccountMenu onClose={closeAccountMenu} open={openAccountMenu} anchorEl={accountMenu} />
+						<NotificationsMenu
+							notifications={notificationList}
+							onClose={closeNotificationsMenu}
+							open={openNotificationsMenu}
+							anchorEl={notificationsMenu}
+						/>
+					</AppBar>
+
+					<Snackbar
+						anchorOrigin={{
+							vertical: 'bottom',
+							horizontal: 'right',
+						}}
+						className={Styles.snack}
+						open={openSnack}
+						autoHideDuration={6000}
+						onClose={handleClose}
+						message={notificationList[notificationList.length - 1]?.body}
+					/>
+				</>
 			)}
 		</>
 	)

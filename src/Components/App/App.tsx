@@ -33,7 +33,6 @@ import { theme } from 'Providers/Theme'
 import ROUTES from 'Env/Routes'
 
 // COMPONENTES
-import { ToastTemplate } from 'Components/Toast/Toast'
 import AppBar from 'Components/AppBar/AppBar'
 
 // PAGINAS FORMULARIOS
@@ -54,8 +53,6 @@ const DefState: AppState = {
 	darkMode: false,
 	lang: Strings.es,
 }
-
-const emptyAlert = () => null
 
 const App: React.FC = () => {
 	// ESTADO
@@ -83,7 +80,6 @@ const App: React.FC = () => {
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>
-				<ToastTemplate ref={(ToastRef) => (window.Toast = ToastRef?.show || emptyAlert)} />
 			</ThemeProvider>
 		</MainContext.Provider>
 	)

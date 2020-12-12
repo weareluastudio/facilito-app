@@ -64,7 +64,7 @@ export const useNotifications = (
 						else if (newAnsLength < ansLength) {
 							notificationList.push({
 								title: 'Formulario borrado',
-								body: `Tu formulario "${form.title}" se ha eliminado permanentemente`,
+								body: `Tu formulario "${form.title}" se ha eliminado`,
 							})
 						}
 					})
