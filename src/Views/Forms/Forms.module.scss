@@ -44,20 +44,30 @@
 	background: transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat
 		padding-box;
 	color: #fff;
-	@include mobile{
-		padding: 0px 30px;
-		// @include flexPosition(column, space-between, center);
+	position: relative;
+
+	@include mobile {
+		@include flexPosition(column, flex-start, center);
+		padding: 0px 10px;
+		min-height: 400px;
 	}
-	@include tablet{
+	@include tablet {
 		padding: 0px 50px;
 	}
 
-
 	.header_info {
 		min-width: 500px;
-		height: auto;
 		height: 106px;
 		@include flexPosition(row, flex-start, center);
+		position: relative;
+
+		@include mobile {
+			height: 250px;
+			flex-wrap: wrap;
+			min-width: 100%;
+			width: 100%;
+			font-size: 0.9em;
+		}
 
 		& > svg,
 		& > img {
@@ -66,12 +76,22 @@
 			border-radius: 53px;
 			margin-right: 20px;
 			object-fit: cover;
+
+			@include mobile {
+				width: 80px;
+				height: 80px;
+				margin-right: 15px;
+			}
 		}
 
 		.header_info_text {
 			height: 100%;
 			@include flexPosition(column, space-evenly, flex-start);
 			margin-right: 20px;
+
+			// @include mobile {
+			// 	@include flexPosition(column, center, flex-start);
+			// }
 
 			h1 {
 				font-size: 2em;
@@ -84,24 +104,6 @@
 
 		& > * {
 			margin: 100px 0px;
-		}
-	}
-
-	.cont_buttons {
-		width: 480px;
-		@include flexPosition(row, flex-end, space-between);
-		flex-wrap: wrap;
-
-		& > * {
-			margin: 10px 0px;
-		}
-
-		label {
-			padding: 15px;
-			@include flexPosition(row, space-between, center);
-			border-radius: 10px;
-			box-shadow: 4px 4px 20px #0000001a;
-			background: #0a3e8180;
 		}
 	}
 }
@@ -118,6 +120,7 @@
 	top: 351px;
 	z-index: 2;
 	box-shadow: 4px 4px 20px #0000001a;
+	display: none;
 
 	h1 {
 		color: #511f73;
@@ -254,6 +257,3 @@
 		margin-bottom: 10px;
 	}
 }
-
-
-

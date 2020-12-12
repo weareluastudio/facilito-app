@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useState, useCallback } from 'react'
 
 // COMPONENTES
 import FormViewResults from 'Components/CreateForm/FormViewResult'
@@ -26,8 +26,15 @@ import Business from '@material-ui/icons/Business'
 
 // HOOKS
 import { useForms } from 'Hooks/Form'
+import { parseDate } from './../../Utils/Tools'
 
 // ESTADO
+
+const dateToday = new Date()
+dateToday.setDate(1)
+const localDate = dateToday.toLocaleDateString('en-GB')
+dateToday.setMonth(dateToday.getMonth() + 1)
+const localMonth = dateToday.toLocaleDateString('en-GB')
 
 // COMPONENTE
 const Index = () => {
@@ -45,26 +52,6 @@ const Index = () => {
 	// OBTENER EL LISTADO DE FORMULARIOS
 	useForms(setListForms, company?.url)
 
-	const dataTmp = {
-		img: 'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg',
-		name: 'Lucas Pizza',
-		desc: 'Alimentos y bebidas',
-		forms: [
-			{
-				title: 'Reservaciones',
-				state: true,
-				responses: 7,
-			},
-			{
-				title: 'Menu',
-				state: true,
-				responses: 13,
-			},
-		],
-		period: ['04/11/2020', '30/12/2020'],
-		qualification: [0, 10],
-	}
-
 	const optionsSelect = [
 		{ name: 'De más antiguos a más recientes', value: 0 },
 		{ name: 'De más recientes a más antiguos', value: 1 },
@@ -74,6 +61,23 @@ const Index = () => {
 	const sendVisitor = () => {
 		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 	}
+
+	// OBTENER LAS RESPUESTAS DEL MES
+	const computeAnswers = useCallback(() => {
+		const data = new Date()
+		const mes = data.getMonth()
+
+		const forms: any = listForms.answers.map((form: FormAnswer) => form.dates).flat()
+		let answers: any = []
+		answers = forms.filter((ans: any) => {
+			const date = parseDate(ans)
+			if (date.getMonth() === mes) return ans
+			return null
+		})
+
+		return answers
+	}, [listForms])
+	computeAnswers()
 
 	return (
 		<div className={Styles.container}>
@@ -89,9 +93,12 @@ const Index = () => {
 						icon={<Visibility />}
 						onClick={sendVisitor}
 						color='#FFFFFF'
-						background='#F0F0F01a'></ButtonFA>
+						background='#F0F0F01a'/>
 				</div>
-				<Summary period={dataTmp.period} qualification={dataTmp.qualification} />
+				<Summary
+					period={[localDate, localMonth]}
+					qualification={[computeAnswers().length, computeAnswers().length]}
+				/>
 			</section>
 			<div className={Styles.div_center}>
 				<div className={Styles.center_info}>
