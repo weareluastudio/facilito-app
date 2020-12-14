@@ -43,32 +43,6 @@ const Answers = (props: RouteComponentProps) => {
 
 	useEffect(() => {}, [id])
 
-	const dataTmp = {
-		img: 'https://image.freepik.com/vector-gratis/pizza-logo-vector_25327-119.jpg',
-		name: 'Reservaciones',
-		desc: 'Lucas Pizza',
-		answers: [
-			{
-				id: '0001',
-				name: 'Sergio',
-				send: '21/09/2020 - 18:00:15',
-				state: 'confirmado',
-			},
-			{
-				id: '0002',
-				name: 'Manuel',
-				send: '14/11/2020 - 05:18:32',
-				state: 'confirmado',
-			},
-			{
-				id: '0003',
-				name: 'Daniel',
-				send: '07/10/2020 - 09:56:03',
-				state: 'cancelado',
-			},
-		],
-	}
-
 	// REGRESAR AL INICIO
 	const backRuta = () => {
 		history.goBack()
@@ -88,7 +62,7 @@ const Answers = (props: RouteComponentProps) => {
 		<div className={Styles.container}>
 			<section className={Styles.header}>
 				<div className={Styles.header_info}>
-					<img src={company?.picture || ''} alt={dataTmp.name} />
+					<img src={company?.picture || ''} alt={company?.name || ''} />
 					<div className={Styles.header_info_text}>
 						<h1>{form?.title || ''}</h1>
 						<p>{form?.description || ''}</p>

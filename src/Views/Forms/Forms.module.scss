@@ -48,8 +48,8 @@
 
 	@include mobile {
 		@include flexPosition(column, flex-start, center);
-		padding: 0px 10px;
-		min-height: 400px;
+		padding: 10px;
+		min-height: 320px;
 	}
 	@include tablet {
 		padding: 0px 50px;
@@ -62,11 +62,13 @@
 		position: relative;
 
 		@include mobile {
-			height: 250px;
+			height: auto;
+			@include flexPosition(row, center, center);
 			flex-wrap: wrap;
 			min-width: 100%;
 			width: 100%;
 			font-size: 0.9em;
+			margin: 15px 0px;
 		}
 
 		& > svg,
@@ -81,6 +83,7 @@
 				width: 80px;
 				height: 80px;
 				margin-right: 15px;
+				margin-bottom: 8px;
 			}
 		}
 
@@ -89,9 +92,10 @@
 			@include flexPosition(column, space-evenly, flex-start);
 			margin-right: 20px;
 
-			// @include mobile {
-			// 	@include flexPosition(column, center, flex-start);
-			// }
+			@include mobile {
+				@include flexPosition(column, center, center);
+				margin: 0px;
+			}
 
 			h1 {
 				font-size: 2em;
@@ -101,9 +105,28 @@
 				font-size: 1.5em;
 			}
 		}
+	}
 
-		& > * {
-			margin: 100px 0px;
+	.cont_buttons{
+		@include flexPosition(row, flex-start, center );
+		flex-wrap: wrap;
+		width: 500px;
+		
+		label {
+			@include flexPosition(row , space-between , center );
+			background: rgba(10, 62, 129, 0.5);
+			margin: 8px 0px;
+			padding: 15px;
+			border-radius: 10px;
+		}
+
+		@include mobile{
+			@include flexPosition(column, center, center);
+			width: 90%;
+			label{
+				padding: 10px;
+			}
+			
 		}
 	}
 }
@@ -120,7 +143,12 @@
 	top: 351px;
 	z-index: 2;
 	box-shadow: 4px 4px 20px #0000001a;
-	display: none;
+
+	@include mobile {
+		top: 360px;
+		font-size: 0.8em;
+		padding: 20px 15px;
+	}
 
 	h1 {
 		color: #511f73;
@@ -177,6 +205,10 @@
 	padding: 0px 100px;
 	margin-top: 75px;
 
+	@include mobile {
+		padding: 0px 30px;
+	}
+
 	.make_forms_titles {
 		width: 100%;
 		@include flexPosition(row, flex-start, center);
@@ -184,6 +216,11 @@
 
 		h1 {
 			margin-right: 100px;
+
+			@include mobile {
+				margin-right: 50px;
+				display: none;
+			}
 		}
 	}
 
@@ -192,6 +229,10 @@
 		@include flexPosition(row, flex-start, center);
 		flex-wrap: wrap;
 		margin-bottom: 30px;
+
+		@include mobile {
+			@include flexPosition(column, flex-start, center);
+		}
 	}
 }
 
@@ -220,6 +261,14 @@
 	padding: 100px 20px 30px 20px;
 	border-radius: 40px;
 	border-bottom: 30px solid #f0f0f0;
+
+	@include mobile{
+		min-width: 80%;
+	}
+
+	@include tablet{
+		min-width: 80%;
+	}
 
 	& > * {
 		margin: 5px 0px;
