@@ -1,6 +1,33 @@
+@mixin mobile {
+	@media only screen and (max-width: 600px) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media only screen and (max-width: 768px) {
+		@content;
+	}
+}
+
+@mixin desktop {
+	@media only screen and (max-width: 992px) {
+		@content;
+	}
+}
+
+@mixin large {
+	@media only screen and (max-width: 1200px) {
+		@content;
+	}
+}
+
 .container {
 	background-color: #fff !important;
 	padding: 15px;
+	@include mobile{
+		padding: 10px;
+	}
 
 	& > div:first-child {
 		background-color: #fff;
@@ -15,6 +42,9 @@
 
 			img {
 				height: 50px;
+				@include mobile{
+					display: none;
+				}
 			}
 
 			button {
@@ -32,6 +62,9 @@
 			display: flex;
 			position: relative;
 			align-items: center;
+			@include mobile{
+				width: 50%;
+			}
 
 			svg {
 				position: absolute;
@@ -48,6 +81,10 @@
 				background: #f0f0f0;
 				font-family: 'Orkney';
 				border-radius: 10px;
+				@include mobile {
+					width: 100%;
+					padding: 10px 10px 10px 50px;
+				}
 			}
 		}
 

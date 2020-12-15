@@ -50,7 +50,7 @@ const Topbar: React.FC<TopbarProps> = (props: TopbarProps) => {
 				</div>
 				<img src={logo} alt='Facilito App' onClick={sendFormularios} />
 			</div>
-			{props.search ? <InputFA placeholder='Busqueda' width='569px' icon={<Search />} /> : <div />}
+			{props.search ? <InputFA placeholder='Busqueda' width='100%' icon={<Search />} /> : <div />}
 			<div className={Styles.cont_2}>
 				<NotificationsOutlined style={{ width: '35px', height: '35px', marginRight: '25px' }} />
 				<img src={user?.picture || ''} alt='cliente' onClick={openAccountMenuEv} />
