@@ -6,6 +6,8 @@ interface RoutesProps {
 	visitor: string
 	edit: string
 	form: string
+	products: string
+	newProduct: string
 }
 
 const ROUTES: RoutesProps = {
@@ -16,6 +18,8 @@ const ROUTES: RoutesProps = {
 	visitor: '/e/:companyURL',
 	edit: '/f/:companyURL/editar',
 	form: '/f/:companyURL/:formID',
+	products: '/:companyURL/productos',
+	newProduct: '/:companyURL/p/create'
 }
 
 export default ROUTES

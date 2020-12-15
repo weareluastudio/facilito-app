@@ -107,26 +107,26 @@
 		}
 	}
 
-	.cont_buttons{
-		@include flexPosition(row, flex-start, center );
+	.cont_buttons {
+		@include flexPosition(row, flex-start, center);
 		flex-wrap: wrap;
 		width: 500px;
-		
+
 		label {
-			@include flexPosition(row , space-between , center );
+			@include flexPosition(row, space-between, center);
 			background: rgba(10, 62, 129, 0.5);
-			margin: 8px 0px;
+			margin: 8px 15px 8px 0px;
 			padding: 15px;
 			border-radius: 10px;
 		}
 
-		@include mobile{
+		@include mobile {
 			@include flexPosition(column, center, center);
 			width: 90%;
-			label{
+			label {
 				padding: 10px;
+				margin: 8px 0px;
 			}
-			
 		}
 	}
 }
@@ -262,11 +262,11 @@
 	border-radius: 40px;
 	border-bottom: 30px solid #f0f0f0;
 
-	@include mobile{
+	@include mobile {
 		min-width: 80%;
 	}
 
-	@include tablet{
+	@include tablet {
 		min-width: 80%;
 	}
 

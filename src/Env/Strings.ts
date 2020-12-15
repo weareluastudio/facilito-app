@@ -3,20 +3,22 @@ export interface Strings {
 }
 
 export interface Es {
-    components:  Components;
-    form:        Form;
-    appBar:      AppBar;
-    sendMethods: SendMethods;
-    customize:   Customize;
-    newForm:     NewForm;
-    signing:     Signing;
-    business:    Business;
-    login:       Login;
-    forms:       Forms;
-    summary:     Summary;
-    answers:     Answers;
-    visitor:     Visitor;
-    form_edit:   FormEdit;
+    components:     Components;
+    form:           Form;
+    appBar:         AppBar;
+    sendMethods:    SendMethods;
+    customize:      Customize;
+    newForm:        NewForm;
+    signing:        Signing;
+    business:       Business;
+    login:          Login;
+    forms:          Forms;
+    summary:        Summary;
+    answers:        Answers;
+    visitor:        Visitor;
+    form_edit:      FormEdit;
+    products:       Products;
+    create_product: CreateProduct;
 }
 
 export interface Answers {
@@ -127,6 +129,21 @@ export interface Tooltips {
     required: string;
 }
 
+export interface CreateProduct {
+    back:                string;
+    save_product:        string;
+    title:               string;
+    description:         string;
+    categori:            string;
+    add:                 string;
+    new_categori:        string;
+    save:                string;
+    picture_product:     string;
+    recomendate_picture: string;
+    size_max:            string;
+    replace_picture:     string;
+}
+
 export interface Customize {
     title:     string;
     back:      string;
@@ -143,7 +160,6 @@ export interface Form {
 }
 
 export interface FormEdit {
-    view_visitor:      string;
     change_perfil:     string;
     select_tema:       string;
     edit_info:         string;
@@ -153,6 +169,7 @@ export interface FormEdit {
     url_business1:     string;
     url_business2:     string;
     saving_business:   string;
+    view_visitor:      string;
 }
 
 export interface Forms {
@@ -242,6 +259,19 @@ export interface ShareMenu {
     link:   string;
     insert: string;
     qr:     string;
+}
+
+export interface Products {
+    cat_products: string;
+    product_1:    string;
+    categoris:    string;
+    new_product:  string;
+    title:        string;
+    categoro:     string;
+    price:        string;
+    state:        string;
+    actions:      string;
+    edith:        string;
 }
 
 export interface SendMethods {
