@@ -106,8 +106,6 @@
 			}
 		}
 	}
-
-	
 }
 
 .div_center {
@@ -134,6 +132,38 @@
 		font-size: 1.5em;
 	}
 
-	
+	.cont_buttons {
+		width: 360px;
+		@include flexPosition(row, space-between, center);
+	}
+}
 
+.products{
+    width: 87%;
+    height: auto;
+    padding: 21px 30px;
+	margin: 100px 100px;
+	border-radius: 20px;
+    box-shadow: 4px 4px 20px #0000001a;
+    
+    table {
+		width: 100%;
+
+		thead {
+			background: #511f731a;
+			height: 40px;
+			border: 0px;
+
+			th {
+				width: 16%;
+				height: 40px;
+			}
+		}
+
+		td {
+			flex: 1;
+			text-align: center;
+			height: 40px;
+		}
+	}
 }

@@ -85,6 +85,7 @@ const CustomAppBar = () => {
 			if (answers) setShowTopbar(true)
 			else if (path === '/formularios') setShowTopbar(true)
 			else if (/\/f\/.+$/.test(path)) setShowTopbar(true)
+			else if (path) setShowTopbar(true)
 			// OCULTAR
 			else setShowTopbar(false)
 		})

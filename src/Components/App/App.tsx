@@ -80,7 +80,7 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.edit} component={Edit} />
 							<Route exact path={ROUTES.form} component={Form} />
 							<Route exact path={ROUTES.products} component={Products}/>
-							<Route exact path={ROUTES.products} component={NewProduct}/>
+							<Route exact path={ROUTES.newProduct} component={NewProduct}/>
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>

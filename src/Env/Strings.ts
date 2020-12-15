@@ -130,6 +130,7 @@ export interface Tooltips {
 }
 
 export interface CreateProduct {
+    create:              string;
     back:                string;
     save_product:        string;
     title:               string;
@@ -267,7 +268,7 @@ export interface Products {
     categoris:    string;
     new_product:  string;
     title:        string;
-    categoro:     string;
+    categori:     string;
     price:        string;
     state:        string;
     actions:      string;

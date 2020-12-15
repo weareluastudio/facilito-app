@@ -21,11 +21,12 @@ import Business from '@material-ui/icons/Business'
 
 // HOOKS
 import Visibility from '@material-ui/icons/Visibility'
+import { Add, Category } from '@material-ui/icons'
 
 // COMPONENTE
 const Index = () => {
 	// ESTADO
-	const [products, setProducts] = useState<any>([])
+	const [products, setProducts] = useState<any>([1,2])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -34,10 +35,9 @@ const Index = () => {
 
 	// ENVIAR A VISITOR
 	const sendCreate = () => {
-		history.push(ROUTES.products.replace(':companyURL', company?.url || ''))
-    }
-    
-    setProducts([1,2,3])
+		history.push(ROUTES.newProduct.replace(':companyURL', company?.url || ''))
+		setProducts([1, 2])
+	}
 
 	return (
 		<div className={Styles.container}>
@@ -53,18 +53,66 @@ const Index = () => {
 						icon={<Visibility />}
 						onClick={sendCreate}
 						color='#FFFFFF'
-						background='#F0F0F01a'/>
+						background='#F0F0F01a'
+					/>
 				</div>
-				<div/>
+				<div />
 			</section>
 			<div className={Styles.div_center}>
 				<div className={Styles.center_info}>
-					<h1>{lang.forms.forms}</h1>
+					<h1>{lang.products.cat_products}</h1>
 					<p>{`${products.length} ${lang.products.product_1} ${company?.name}`}</p>
+				</div>
+				<div className={Styles.cont_buttons}>
+					<ButtonFA
+						background='#fff'
+						color='#1AA5BB'
+						name={lang.products.categoris}
+						icon={<Category />}
+					/>
+					<ButtonFA
+						background='#1AA5BB'
+						color='#fff'
+						name={lang.products.new_product}
+                        icon={<Add />}
+                        onClick={sendCreate}
+					/>
 				</div>
 			</div>
 			<section className={Styles.products}>
-				
+				<table cellSpacing='0'>
+					<thead>
+						<tr>
+							<th style={{ borderTopLeftRadius: '5px', borderBottomLeftRadius: '5px' }}>#</th>
+							<th>{lang.products.title}</th>
+							<th>{lang.products.categori}</th>
+							<th>{lang.products.price}</th>
+							<th>{lang.products.state}</th>
+							<th style={{ borderTopRightRadius: '5px', borderBottomRightRadius: '5px' }}>
+								{lang.answers.actions}
+							</th>
+						</tr>
+					</thead>
+					{products.map((product: any, index: number) => {
+						return (
+							<tr key={index}>
+								<td>{index + 1}</td>
+								<td>{product.name || 'pizza'}</td>
+								<td>{product.name || 'dona'}</td>
+								<td>
+									{products.states
+										? products.states[index]
+											? 'Confirmado'
+											: 'Cancelado'
+										: 'No leido'}
+								</td>
+								<td>
+									<p>Editar</p>
+								</td>
+							</tr>
+						)
+					})}
+				</table>
 			</section>
 		</div>
 	)

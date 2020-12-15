@@ -361,13 +361,14 @@
 			"categoris": "Categorías",
 			"new_product": "Crear producto",
 			"title": "Título",
-			"categoro": "Categoría",
+			"categori": "Categoría",
 			"price": "Precio", 
 			"state": "Estado",
 			"actions": "Acciones",
 			"edith": "Editar"
 		},
 		"create_product":{
+			"create": "Crear nuevo producto",
 			"back": "Regresar",
 			"save_product": "Guardar producto",
 			"title": "Título del producto",
