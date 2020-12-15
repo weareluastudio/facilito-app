@@ -76,6 +76,7 @@ export interface Components {
     tooltips:    Tooltips;
     stepper:     Stepper;
     formInput:   FormInput;
+    date:        DateClass;
     option:      Option;
     media:       Media;
     placeholder: Placeholder;
@@ -84,8 +85,18 @@ export interface Components {
     helper:      string;
 }
 
+export interface DateClass {
+    title:       string;
+    days:        string[];
+    range:       string;
+    rangeTitles: string[];
+    time:        string;
+    label:       string;
+}
+
 export interface FormInput {
     required: string;
+    nuevo:    string;
 }
 
 export interface Media {

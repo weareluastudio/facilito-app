@@ -16,7 +16,7 @@ import { DragDropContext, DropResult } from 'react-beautiful-dnd'
 
 // LISTA DE COMPONENTES POR DEFECTO
 import { formComponentsList, initialFormData } from 'Env/FormInitials'
-import { extractFormComponent, getQRCode } from 'Utils/Tools'
+import { extractFormComponent, getQRCode, splitBackgroundColors } from 'Utils/Tools'
 
 // HOOKS
 import { useUser, useCompany, useStrings } from 'Hooks/Context'
@@ -159,7 +159,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const saveComponentProps = (
 		index: number,
 		component: keyof BlockComponent,
-		val: string | string[]
+		val: string | string[] | boolean[] | number | (Date | null)[]
 	) => {
 		// BUSCAR REFERENCIAS EN ESTADO
 		const listCopy: BlockComponent[] = [...components].map((component: FormContainerProps) => {
@@ -265,14 +265,9 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 	// OBTENER COLORES
 	const { background } = formProps
-	const defColors: [string, string, string] = useMemo(() => {
-		if ((background || '').startsWith('transparent linear-gradient')) {
-			const firstColor: string = background.slice(36, 43)
-			const secondColor: string = background.slice(48, 55)
-			const degrees: string = background.slice(28, 31)
-			return [firstColor, secondColor, degrees]
-		} else return ['#346898', '#511F73', '042']
-	}, [background])
+	const defColors: [string, string, string] = useMemo(() => splitBackgroundColors(background), [
+		background,
+	])
 	const theme = useMemo(
 		() =>
 			createMuiTheme({

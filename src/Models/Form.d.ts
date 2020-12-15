@@ -45,7 +45,10 @@ interface ConnectionMethods {
 
 interface FormContainerProps extends BlockComponent {
 	[index: string]: any
-	onChange?: (component: keyof BlockComponent, value: string | string[]) => any
+	onChange?: (
+		component: keyof BlockComponent,
+		value: string | string[] | boolean[] | number | (Date | null)[]
+	) => any
 	onChangePersonalOptions?: (options: FormPersonalData) => any
 	personalOptions?: FormPersonalData
 	onRequired?: (required: boolean) => any

@@ -30,7 +30,7 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 				}
 				error={props.error}
 				value={props.value}
-				helperText={props.helper || lang.newForm.defValues.helper}
+				helperText={props.helper || undefined}
 				className={Styles.textField}
 				onChange={props.onChange}
 				onBlur={props.onBlur}

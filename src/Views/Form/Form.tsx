@@ -24,6 +24,8 @@ import { getInitialValues, getValidation } from './ValidationSchema'
 // UTILS
 import { saveFormAnswer, sendAnswersToWhatsapp } from 'Utils/Forms'
 import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
+import { splitBackgroundColors } from 'Utils/Tools'
+import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles'
 
 // PROPIEDADES
 interface FormProps {
@@ -43,6 +45,9 @@ const FormView = (props: FormProps) => {
 
 	// FETCH
 	useFormSchema(props.id, setFormData, user !== null || isAnonymous, props.companyURL)
+
+	// COLORES
+	const defColors = splitBackgroundColors(formData?.background || '')
 
 	// ENVIAR
 	const sendForm = (data: any) => {
@@ -133,77 +138,101 @@ const FormView = (props: FormProps) => {
 
 	if (formData && (formData.public || company?.url === props.companyURL))
 		return (
-			<div
-				className={Styles.container}
-				style={{
-					background: formData.background.startsWith('transparent linear-gradient')
-						? formData.background
-						: `url(${formData.background}) center center/cover no-repeat fixed`,
-				}}>
-				<div className={Styles.viewContent}>
-					<FormHeader
-						formTitle={formData.title}
-						formDescription={formData.description}
-						company={formData.company}
-						previewMode
-					/>
+			<ThemeProvider
+				theme={createMuiTheme({
+					palette: {
+						primary: {
+							main: defColors[0],
+						},
+						secondary: {
+							main: defColors[1],
+						},
+						info: {
+							main: defColors[1],
+						},
+					},
+				})}>
+				<div
+					className={Styles.container}
+					style={{
+						background: formData.background.startsWith('transparent linear-gradient')
+							? formData.background
+							: `url(${formData.background}) center center/cover no-repeat fixed`,
+					}}>
+					<div className={Styles.viewContent}>
+						<FormHeader
+							formTitle={formData.title}
+							formDescription={formData.description}
+							company={formData.company}
+							previewMode
+						/>
 
-					{/* FORMULARIO */}
-					<Formik
-						initialValues={getInitialValues(formData.components, formData.includePersonalData)}
-						validationSchema={getValidation(formData.components, formData.includePersonalData)}
-						onSubmit={sendForm}>
-						{(props: FormikProps<any>) => {
-							// FORM PROPS
-							const { values, touched, errors, handleBlur, handleChange, isSubmitting } = props
+						{/* FORMULARIO */}
+						<Formik
+							initialValues={getInitialValues(formData.components, formData.includePersonalData)}
+							validationSchema={getValidation(formData.components, formData.includePersonalData)}
+							onSubmit={sendForm}>
+							{(props: FormikProps<any>) => {
+								// FORM PROPS
+								const {
+									values,
+									touched,
+									errors,
+									handleBlur,
+									handleChange,
+									isSubmitting,
+									setFieldValue,
+								} = props
 
-							const componentsList = formData.components.map((cProps: BlockComponent) => {
-								const id = `${cProps.name}_${cProps.id}`
+								const componentsList = formData.components.map((cProps: BlockComponent) => {
+									const id = `${cProps.name}_${cProps.id}`
 
-								if (cProps.name !== 'multiple')
-									return (
-										<FormComponent
-											{...cProps}
-											// @ts-ignore
-											helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
-											error={errors[id] && touched[id] ? true : false}
-											onChange={handleChange}
-											onBlur={handleBlur}
-											value={values[id]}
-											key={id}
-										/>
-									)
-								else
-									return (
-										<MultipleInput
-											personalOptions={formData.includePersonalData}
-											errors={errors}
-											values={values}
-											touches={touched}
-											onChange={handleChange}
-											onBlur={handleBlur}
-											key={id}
-										/>
-									)
-							})
+									if (cProps.name !== 'multiple')
+										return (
+											<FormComponent
+												{...cProps}
+												// @ts-ignore
+												helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
+												error={errors[id] && touched[id] ? true : false}
+												setFieldValue={setFieldValue}
+												onChange={handleChange}
+												onBlur={handleBlur}
+												value={values[id]}
+												key={id}
+											/>
+										)
+									else
+										return (
+											<MultipleInput
+												personalOptions={formData.includePersonalData}
+												errors={errors}
+												values={values}
+												touches={touched}
+												onChange={handleChange}
+												onBlur={handleBlur}
+												key={id}
+											/>
+										)
+								})
 
-							return (
-								<Form className={Styles.form}>
-									<div>{componentsList}</div>
-									<Button
-										type='submit'
-										variant='contained'
-										color='primary'
-										disabled={isSubmitting}
-										className={Styles.submit}>
-										{lang.form.submit}
-									</Button>
-								</Form>
-							)
-						}}
-					</Formik>
+								return (
+									<Form className={Styles.form}>
+										<div>{componentsList}</div>
+										<Button
+											type='submit'
+											variant='contained'
+											color='primary'
+											disabled={isSubmitting}
+											className={Styles.submit}>
+											{lang.form.submit}
+										</Button>
+									</Form>
+								)
+							}}
+						</Formik>
+					</div>
 				</div>
-			</div>
+			</ThemeProvider>
 		)
 	else return <></>
 }

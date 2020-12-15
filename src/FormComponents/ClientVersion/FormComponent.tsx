@@ -11,12 +11,15 @@ import Radio from '@material-ui/core/Radio'
 // COMPONENTS
 import FormMultipleOptions from './MultipleOption'
 import SectionText from './SectionText'
+import DatePicker from './Datepicker'
 import TextInput from './TextInput'
 import FormMedia from './Media'
 
 // INTERFAZ
 interface FormWriteComponentProps extends WriteFormComponent {
+	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
 	onChange?: (ev: ChangeEvent) => any
+	onDate?: (ev: Date | null) => any
 	onBlur?: (ev: FocusEvent) => any
 }
 
@@ -36,6 +39,8 @@ const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteCompon
 					<FormMultipleOptions {...props} />
 				) : props.name === 'link' ? (
 					<SectionText {...props} isAnchor />
+				) : props.name === 'date' ? (
+					<DatePicker {...props} />
 				) : props.name === 'title' ? (
 					<SectionText {...props} />
 				) : props.name === 'image' ? (

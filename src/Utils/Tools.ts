@@ -82,8 +82,10 @@ String.prototype.reset = function () {
 
 // CONVERTIR FECHAS
 export const parseDate: (date: any) => Date = (date: any) => {
-	if ('toDate' in date) return date.toDate()
-	else return date
+	if (typeof date === 'object') {
+		if ('toDate' in date) return date.toDate()
+		else return date
+	}
 }
 
 // CORTAR DE INTERFAZ
@@ -222,4 +224,34 @@ export const getAnswersDifference = (
 
 	// RETORNAR
 	return formsI
+}
+
+// OBTENER COLORES DE FONDO
+export const splitBackgroundColors: (background: string) => [string, string, string] = (
+	background: string
+) => {
+	if ((background || '').startsWith('transparent linear-gradient')) {
+		const firstColor: string = background.slice(36, 43)
+		const secondColor: string = background.slice(48, 55)
+		const degrees: string = background.slice(28, 31)
+		return [firstColor, secondColor, degrees]
+	} else return ['#346898', '#511F73', '042']
+}
+
+// OBTENER HORAS EN SEGUNDOS
+export const hoursToSeconds = (date: Date | null) => {
+	if (date) {
+		const seconds = date.getHours() * 60 * 60 + date.getMinutes() * 60 + date.getSeconds()
+		return seconds
+	} else return 0
+}
+
+//  HORA A STRING
+export const hourToString = (date: Date | null) => {
+	if (date) {
+		return parseDate(date).toLocaleTimeString('en-US', {
+			hour: '2-digit',
+			minute: '2-digit',
+		})
+	} else return ''
 }

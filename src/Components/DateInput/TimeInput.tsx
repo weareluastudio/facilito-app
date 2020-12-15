@@ -1,0 +1,75 @@
+// REACT
+import React, { useState } from 'react'
+
+// PICKERS
+import { KeyboardTimePicker, KeyboardTimePickerProps } from '@material-ui/pickers'
+
+// INTERFACE
+interface PickerProps extends Omit<KeyboardTimePickerProps, 'value' | 'onChange'> {
+	onDates: (dates: (Date | null)[]) => any
+	def: (Date | null)[]
+	range?: boolean
+}
+
+const initialDate = new Date()
+const TimeInput = (props: PickerProps) => {
+	// ESTADO
+	const [selectedDate, handleDateChange] = useState<(Date | null)[]>(props.def || initialDate)
+
+	// ENVIAR TIEMPO
+	const sendDate = (index: number) => (date: Date | null) => {
+		// COPIAR
+		const dates = [...selectedDate] as (Date | null)[]
+
+		// ASIGNAR
+		dates[index] = date
+		if (
+			index === 1 &&
+			dates[1]?.getTime() &&
+			dates[0]?.getTime() &&
+			dates[1]?.getTime() - dates[0]?.getTime() < 0
+		)
+			dates[0] = dates[1]
+		else if (
+			index === 0 &&
+			dates[1]?.getTime() &&
+			dates[0]?.getTime() &&
+			dates[1]?.getTime() - dates[0]?.getTime() < 0
+		)
+			dates[1] = dates[0]
+
+		// ACTUALIZAR
+		props.onDates(dates)
+		handleDateChange(dates)
+	}
+
+	return (
+		<>
+			<KeyboardTimePicker
+				{...props}
+				placeholder='08:00 AM'
+				mask='__:__ _M'
+				value={selectedDate[0]}
+				onChange={sendDate(0)}
+				cancelLabel='Cancelar'
+				okLabel='Aceptar'
+			/>
+			{props.range && (
+				<KeyboardTimePicker
+					// @ts-ignore
+					minDate={selectedDate[0]}
+					{...props}
+					placeholder='08:00 AM'
+					mask='__:__ _M'
+					value={selectedDate[1]}
+					onChange={sendDate(1)}
+					minDateMessage='La hora final no puede ser menor a la inicial'
+					cancelLabel='Cancelar'
+					okLabel='Aceptar'
+				/>
+			)}
+		</>
+	)
+}
+
+export default TimeInput

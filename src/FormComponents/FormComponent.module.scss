@@ -39,9 +39,83 @@
 			border-radius: 10px 10px 0px 0px;
 			min-height: 50px;
 
+			&:hover::before {
+				border-bottom: 1px solid rgba(0, 0, 0, 0.42) !important;
+			}
+
 			input {
 				font-family: 'Orkney';
 			}
+		}
+
+		.daysRange {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			padding: 0 20px;
+			margin-top: 10px;
+
+			& * {
+				font-family: 'Orkney';
+			}
+		}
+
+		.gridInputs {
+			width: 100%;
+
+			h3 {
+				color: rgba(0, 0, 0, 0.54);
+				font-size: 1rem;
+				font-weight: normal;
+				margin-bottom: 10px;
+			}
+
+			.dateField:nth-child(2) {
+				margin-bottom: 15px;
+			}
+		}
+
+		.inputRow {
+			margin-top: 20px;
+			margin-left: 20px;
+			width: calc(100% - 40px);
+			align-self: flex-start;
+
+			h3 {
+				color: rgba(0, 0, 0, 0.54);
+				font-size: 1rem;
+				font-weight: normal;
+				margin-bottom: 10px;
+			}
+
+			& > div {
+				display: flex;
+
+				.dateField:first-child {
+					margin-right: 20px;
+				}
+			}
+		}
+
+		.dateField {
+			& > div {
+				&:hover::before {
+					border-bottom: 1px solid rgba(0, 0, 0, 0.42) !important;
+				}
+			}
+		}
+
+		.titleField {
+			color: #333;
+			text-align: left;
+			width: 100%;
+		}
+
+		.gridChecks {
+			margin-right: 200px;
+			display: grid;
+			grid-template-columns: auto auto;
+			grid-template-rows: repeat(4, auto);
 		}
 
 		.labelPreview {
@@ -81,6 +155,10 @@
 		.multipleInputs {
 			width: 100%;
 			padding: 0 20px 20px 20px;
+
+			& * {
+				font-family: 'Orkney';
+			}
 		}
 
 		.optionsPreview {

@@ -36,8 +36,9 @@ import Snackbar from '@material-ui/core/Snackbar'
 const evaluatePath = (path: string) => {
 	// MOSTRAR
 	if (/\/f\/.+\/respuestas/.test(path)) return true
+	else if (/\/f\/.+\/.+$/.test(path)) return false
 	else if (path === '/formularios') return true
-	else if (/\/f\/.+$/.test(path)) return true
+	else if (/\/f\/(.+)$/.test(path)) return true
 	else if (/\/e\/.+\/editar/.test(path)) return true
 	// OCULTAR
 	else return false
@@ -110,7 +111,7 @@ const CustomAppBar = () => {
 		setNotificationList((prevList: FormNotification[]) => {
 			const notifyListCopy = [...prevList]
 			notifications.forEach((not: FormNotification) => notifyListCopy.unshift(not))
-			if (notifyListCopy[notifyListCopy.length - 1]?.body) setOpenSnack(true)
+			if (notifyListCopy[0] && notifyListCopy[0].body) setOpenSnack(true)
 			return notifyListCopy
 		})
 	}, [])
@@ -183,7 +184,7 @@ const CustomAppBar = () => {
 						open={openSnack}
 						autoHideDuration={6000}
 						onClose={handleClose}
-						message={notificationList[notificationList.length - 1]?.body}
+						message={notificationList[0]?.body}
 					/>
 				</>
 			)}

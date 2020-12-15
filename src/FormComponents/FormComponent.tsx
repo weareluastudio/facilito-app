@@ -34,6 +34,7 @@ import MultipleInput from './MultipleInput'
 import SectionText from './SectionText'
 import TextInput from './TextInput'
 import FormMedia from './Media'
+import DatePicker from './DatePicker'
 
 const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
@@ -151,6 +152,14 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 					/>
 				) : props.name === 'select' ? (
 					<FormMultipleOptions
+						{...props}
+						onAddValue={sendComponent}
+						onWrite={sendComponent}
+						preview={!props.active}
+						required={required}
+					/>
+				) : props.name === 'date' ? (
+					<DatePicker
 						{...props}
 						onAddValue={sendComponent}
 						onWrite={sendComponent}

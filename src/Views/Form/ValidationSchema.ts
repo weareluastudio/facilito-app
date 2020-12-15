@@ -33,10 +33,10 @@ export const getInitialValues = (components: BlockComponent[], personalData: For
 	const ids = components
 		.map((component: BlockComponent) => {
 			if (component.name !== 'video' && component.name !== 'image' && component.name !== 'title')
-				return [component.name + '_' + component.id, '']
+				return [component.name + '_' + component.id, component.name === 'date' ? null : '']
 			else return undefined
 		})
-		.filter((cp: string[] | undefined) => cp !== undefined) as [string, string][]
+		.filter((cp: (string | null)[] | undefined) => cp !== undefined) as [string, string | null][]
 
 	// PAIR
 	const entries = new Map([...personalOptions, ...ids])
@@ -80,6 +80,7 @@ export const getValidation = (components: BlockComponent[], personalData: FormPe
 			)
 				yupCondition = Yup.string()
 			else if (component.name === 'checkboxes') yupCondition = Yup.array()
+			else if (component.name === 'date') yupCondition = Yup.date()
 
 			// OBLIGATORIO
 			if (component.required) yupCondition = yupCondition?.required('Este campo es obligatorio')
