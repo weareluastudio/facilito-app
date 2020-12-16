@@ -19,12 +19,12 @@ import { useAnonymous, useCompany, useStrings, useUser } from 'Hooks/Context'
 import { Formik, FormikProps, Form } from 'formik'
 
 // YUP
-import { getInitialValues, getValidation } from './ValidationSchema'
+import { getInitialValues, getValidation, reduceAnswers, reduceDates } from './ValidationSchema'
 
 // UTILS
 import { saveFormAnswer, sendAnswersToWhatsapp } from 'Utils/Forms'
 import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
-import { parseDate, splitBackgroundColors } from 'Utils/Tools'
+import { splitBackgroundColors } from 'Utils/Tools'
 import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles'
 
 // PROPIEDADES
@@ -74,47 +74,10 @@ const FormView = (props: FormProps) => {
 				quest: compQuest?.label || '',
 			}
 		})
-		const filterData: any = {
-			...dataCopy,
-			personal_name_0: {
-				quest: 'Nombre completo',
-				answer: data.personal_name_0,
-			},
-			personal_email_0: data.personal_email_0
-				? {
-						quest: 'Correo electrónico',
-						answer: data.personal_email_0,
-				  }
-				: undefined,
-			personal_phone_0: data.personal_email_0
-				? {
-						quest: 'Número de teléfono',
-						answer: data.personal_phone_0,
-				  }
-				: undefined,
-			personal_address_0: data.personal_address_0
-				? {
-						quest: 'Dirección exacta',
-						answer: data.personal_address_0,
-				  }
-				: undefined,
-			personal_instructions_0: data.personal_instructions_0
-				? {
-						quest: 'Observaciones',
-						answer: data.personal_instructions_0,
-				  }
-				: undefined,
-		}
 
 		// ELIMINAR DATOS PERSONALES
-		Object.keys(filterData).forEach((key: string) => {
-			if (filterData[key] === undefined) delete filterData[key]
-			if (key.startsWith('multiple')) delete filterData[key]
-			if (key.startsWith('date'))
-				filterData[key].answer = `El ${parseDate(filterData[key].answer).toLocaleDateString(
-					'en-GB'
-				)} a las ${parseDate(filterData[key].answer).toLocaleTimeString('en-US')}`
-		})
+		const filterData: any = reduceAnswers(data, dataCopy)
+		const customDates: any = reduceDates(filterData)
 
 		// ENVIAR
 		saveFormAnswer(props.companyURL, props.id, filterData).then(() => {
@@ -129,7 +92,7 @@ const FormView = (props: FormProps) => {
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))
 				sendAnswersToWhatsapp(
-					filterData,
+					customDates,
 					formData.company.name,
 					formData.title,
 					formData.answersConnection.whatsapp

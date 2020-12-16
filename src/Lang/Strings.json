@@ -24,7 +24,7 @@
 				"title": "Selecciona los dias de la semana disponibles:",
 				"days": ["Todos", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
 				"range": "También puedes seleccionar un rango de dias disponibles:",
-				"rangeTitles": ["Desde (HH:MM)", "Hasta (HH:MM)", "Duración (minutos)"],
+				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (minutos)"],
 				"time": "Selecciona las horas disponibles:",
 				"label": "Seleccionar fecha"
 			},

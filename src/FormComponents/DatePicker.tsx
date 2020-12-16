@@ -128,7 +128,6 @@ const DatePicker = (props: FormInputProps) => {
 						<h3>{lang.components.date.time}</h3>
 						<MuiPickersUtilsProvider utils={DateFnsUtils} locale={esLocale}>
 							<TimeInput
-								label={lang.components.date.rangeTitles[0]}
 								fullWidth
 								onDates={sendTime('time')}
 								def={defDates}

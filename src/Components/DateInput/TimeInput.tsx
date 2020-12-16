@@ -4,6 +4,9 @@ import React, { useState } from 'react'
 // PICKERS
 import { KeyboardTimePicker, KeyboardTimePickerProps } from '@material-ui/pickers'
 
+// HOOKS
+import { useStrings } from 'Hooks/Context'
+
 // INTERFACE
 interface PickerProps extends Omit<KeyboardTimePickerProps, 'value' | 'onChange'> {
 	onDates: (dates: (Date | null)[]) => any
@@ -15,6 +18,9 @@ const initialDate = new Date()
 const TimeInput = (props: PickerProps) => {
 	// ESTADO
 	const [selectedDate, handleDateChange] = useState<(Date | null)[]>(props.def || initialDate)
+
+	// STRINGS
+	const lang = useStrings()
 
 	// ENVIAR TIEMPO
 	const sendDate = (index: number) => (date: Date | null) => {
@@ -65,6 +71,7 @@ const TimeInput = (props: PickerProps) => {
 				onChange={sendDate(0)}
 				cancelLabel='Cancelar'
 				okLabel='Aceptar'
+				label={lang.components.date.rangeTitles[0]}
 			/>
 			{props.range && (
 				<KeyboardTimePicker
@@ -77,6 +84,7 @@ const TimeInput = (props: PickerProps) => {
 					cancelLabel='Cancelar'
 					okLabel='Aceptar'
 					id={`${props.name}_from_to_${props.id}`}
+					label={lang.components.date.rangeTitles[1]}
 				/>
 			)}
 		</>

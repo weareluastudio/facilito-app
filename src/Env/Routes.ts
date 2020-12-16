@@ -5,6 +5,7 @@ interface RoutesProps {
 	answers: string
 	visitor: string
 	edit: string
+	calendar: string
 	form: string
 }
 
@@ -16,6 +17,7 @@ const ROUTES: RoutesProps = {
 	visitor: '/e/:companyURL',
 	edit: '/e/:companyURL/editar',
 	form: '/f/:companyURL/:formID',
+	calendar: '/calendario',
 }
 
 export default ROUTES

@@ -33,15 +33,16 @@ import { useNotifications } from 'Hooks/Business'
 import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
 import Snackbar from '@material-ui/core/Snackbar'
 
-const evaluatePath = (path: string) => {
+const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 	// MOSTRAR
-	if (/\/f\/.+\/respuestas/.test(path)) return true
-	else if (/\/f\/.+\/.+$/.test(path)) return false
-	else if (path === '/formularios') return true
-	else if (/\/f\/(.+)$/.test(path)) return true
-	else if (/\/e\/.+\/editar/.test(path)) return true
+	if (/\/f\/.+\/respuestas/.test(path)) return [true, true]
+	else if (/\/f\/.+\/.+$/.test(path)) return [false, true]
+	else if (path === '/formularios') return [true, true]
+	else if (/\/f\/(.+)$/.test(path)) return [true, true]
+	else if (/\/e\/.+\/editar/.test(path)) return [true, true]
+	else if (/\/calendario$/.test(path)) return [true, false]
 	// OCULTAR
-	else return false
+	else return [false, true]
 }
 
 const CustomAppBar = () => {
@@ -55,7 +56,9 @@ const CustomAppBar = () => {
 
 	// ESTADO
 	const [notificationList, setNotificationList] = useState<FormNotification[]>([])
-	const [showTopbar, setShowTopbar] = useState<boolean>(evaluatePath(history.location.pathname))
+	const [showTopbar, setShowTopbar] = useState<[boolean, boolean]>(
+		evaluatePath(history.location.pathname)
+	)
 
 	// SNACKS
 	const [openSnack, setOpenSnack] = useState<boolean>(false)
@@ -121,7 +124,7 @@ const CustomAppBar = () => {
 
 	return (
 		<>
-			{showTopbar && (
+			{showTopbar[0] && (
 				<>
 					<AppBar position='static' className={Styles.container}>
 						<Toolbar>
@@ -136,17 +139,19 @@ const CustomAppBar = () => {
 								<img src={Logo} alt='Logo' onClick={goToHome} />
 							</div>
 
-							<div className={Styles.search}>
-								<div className={Styles.searchIcon}>
-									<Search />
+							{showTopbar[1] && (
+								<div className={Styles.search}>
+									<div className={Styles.searchIcon}>
+										<Search />
+									</div>
+									<InputBase
+										placeholder={lang.appBar.search}
+										type='search'
+										className={Styles.searchInp}
+										inputProps={{ 'aria-label': 'search' }}
+									/>
 								</div>
-								<InputBase
-									placeholder={lang.appBar.search}
-									type='search'
-									className={Styles.searchInp}
-									inputProps={{ 'aria-label': 'search' }}
-								/>
-							</div>
+							)}
 
 							<div className={Styles.actions}>
 								<IconButton

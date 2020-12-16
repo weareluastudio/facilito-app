@@ -11,6 +11,7 @@ import Strings from 'Lang/Strings.json'
 import MainContext from 'Context/MainContext'
 
 // PAGINAS
+import Calendar from 'Pages/Calendar/Calendar'
 import Company from 'Pages/Company/Company'
 import NewForm from 'Pages/NewForm/NewForm'
 import Index from 'Pages/Index/Index'
@@ -72,6 +73,7 @@ const App: React.FC = () => {
 							<Route exact path='/' component={Index} />
 							<Route exact path={ROUTES.company} component={Company} />
 							<Route exact path={ROUTES.newForm} component={NewForm} />
+							<Route exact path={ROUTES.calendar} component={Calendar} />
 							<Route exact path={ROUTES.forms} component={Forms} />
 							<Route exact path={ROUTES.answers} component={Answers} />
 							<Route exact path={ROUTES.visitor} component={Visitor} />
