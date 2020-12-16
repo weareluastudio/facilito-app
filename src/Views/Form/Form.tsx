@@ -24,7 +24,7 @@ import { getInitialValues, getValidation } from './ValidationSchema'
 // UTILS
 import { saveFormAnswer, sendAnswersToWhatsapp } from 'Utils/Forms'
 import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
-import { splitBackgroundColors } from 'Utils/Tools'
+import { parseDate, splitBackgroundColors } from 'Utils/Tools'
 import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles'
 
 // PROPIEDADES
@@ -107,9 +107,14 @@ const FormView = (props: FormProps) => {
 		}
 
 		// ELIMINAR DATOS PERSONALES
-		Object.keys(filterData).forEach(
-			(key) => filterData[key] === undefined && delete filterData[key]
-		)
+		Object.keys(filterData).forEach((key: string) => {
+			if (filterData[key] === undefined) delete filterData[key]
+			if (key.startsWith('multiple')) delete filterData[key]
+			if (key.startsWith('date'))
+				filterData[key].answer = `El ${parseDate(filterData[key].answer).toLocaleDateString(
+					'en-GB'
+				)} a las ${parseDate(filterData[key].answer).toLocaleTimeString('en-US')}`
+		})
 
 		// ENVIAR
 		saveFormAnswer(props.companyURL, props.id, filterData).then(() => {
