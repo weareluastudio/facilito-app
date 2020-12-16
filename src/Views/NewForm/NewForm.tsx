@@ -26,6 +26,7 @@ import saveFormSchema, { readFormSchema, replaceFormID } from 'Utils/Forms'
 import { replaceBusinessFormURL } from 'Utils/Business'
 import { ThemeProvider } from '@material-ui/core'
 import { createMuiTheme } from '@material-ui/core/styles'
+import { replaceEventFormURL } from 'Utils/Events'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -331,6 +332,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 			// GUARDAR
 			await saveFormOnCloud(false)
 			await replaceBusinessFormURL(oldId, id, company.url)
+			await replaceEventFormURL(oldId, id, company.url)
 
 			// ACTUALIZAR
 			setFormProps(formProps)

@@ -1,0 +1,197 @@
+.calendar-container {
+	position: relative;
+
+	& * {
+		font-family: 'Orkney' !important;
+	}
+
+	// DIAS DE LA SEMANA
+	& > div:first-child > div:nth-child(2) > div:nth-child(2) > div:first-child > div:first-child {
+		background: transparent;
+	}
+
+	&
+		> div:first-child
+		> div:nth-child(2)
+		> div:nth-child(2)
+		> div:first-child
+		> div:first-child
+		> div:first-child {
+		background: transparent linear-gradient(90deg, #173348 0%, #114c6b 100%) 0% 0% no-repeat
+			padding-box;
+		border-radius: 8px;
+		margin-bottom: 8px;
+
+		& > div:first-child > table > tbody > tr > td {
+			border: none;
+			padding: 13px 0;
+		}
+
+		& > div:first-child > table > tbody > tr > td > div:first-child {
+			padding: 0;
+			display: inline-flex;
+			align-items: center;
+			color: var(--white);
+			font-family: Arial;
+			font-weight: bold;
+			font-size: 1.2em;
+			text-transform: capitalize;
+		}
+	}
+
+	// CELDAS
+	&
+		> div:first-child
+		> div:nth-child(2)
+		> div:nth-child(2)
+		> div:first-child
+		> div:nth-child(2)
+		> div:first-child
+		> div:first-child
+		> table
+		> tbody
+		> tr
+		> td {
+		border-bottom-color: rgba(23, 51, 72, 0.3);
+		border-bottom-width: 2.2px;
+		border-right-color: rgba(23, 51, 72, 0.3);
+		border-right-width: 2.2px;
+
+		div:first-child {
+			font-weight: normal;
+		}
+	}
+
+	// GRID
+	&
+		> div:first-child
+		> div:nth-child(2)
+		> div:nth-child(2)
+		> div:first-child
+		> div:nth-child(2)
+		> div:first-child
+		> div:first-child {
+		height: calc(100vh - 377px);
+		overflow-y: scroll;
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+		border: none;
+
+		&::-webkit-scrollbar {
+			width: 5px;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			border-radius: 100px;
+			background: var(--teal);
+		}
+	}
+
+	// TOOLBAR
+	& > div:first-child > div:nth-child(2) > div:first-child > div:nth-child(3) {
+		background: transparent;
+	}
+
+	& > div:first-child > div:nth-child(2) > div:first-child > div:nth-child(2) {
+		width: 265px;
+		background: var(--white);
+		border-radius: 10px;
+		box-shadow: 3px 3px 7px #4040401a;
+		display: grid;
+		grid-template-columns: 50px auto 50px;
+		grid-template-rows: auto;
+		align-items: center;
+		padding: 5px 0;
+
+		button:nth-child(2) {
+			grid-column: 3/4;
+		}
+
+		button:nth-child(3) {
+			grid-column: 2/3;
+			grid-row: 1/1;
+		}
+
+		button:nth-child(1) {
+			grid-column: 1/2;
+		}
+	}
+
+	& > div:first-child > div:nth-child(2) > div:first-child {
+		border: none;
+		outline: none;
+		padding: 0;
+		margin-bottom: 13px;
+		background: transparent;
+
+		& > button:nth-child(1) {
+			background: transparent linear-gradient(270deg, #4fb799 0%, #47b6bd 100%) 0% 0% no-repeat
+				padding-box;
+			box-shadow: 0px 3px 6px #00000029;
+			border-radius: 8px;
+			border: none;
+			padding: 14px 20px;
+			margin-right: 10px;
+
+			.MuiButton-label {
+				font-weight: bold;
+				font-size: 1.3em;
+				color: var(--white);
+				text-transform: capitalize;
+			}
+		}
+
+		button {
+			.MuiButton-label {
+				font-family: Arial;
+				font-weight: 500;
+				color: var(--ocean);
+				text-transform: capitalize;
+				font-size: 1.1em;
+			}
+		}
+	}
+
+	// PAPER
+	& > div:first-child {
+		background: transparent;
+	}
+}
+
+// CALENDAR PICKER
+.MuiPaper-root.MuiPopover-paper.MuiPaper-elevation8.MuiPaper-rounded {
+	padding: 20px;
+	border-radius: 10px;
+	margin-left: 50px;
+
+	& * {
+		font-family: 'Orkney';
+	}
+}
+
+.calendar-appoint {
+	display: flex;
+	align-items: center;
+	color: #fff;
+	font-weight: bold;
+	margin-left: 5px;
+
+	svg {
+		width: 20px;
+		height: 20px;
+		position: relative;
+		top: -2px;
+		margin-right: 5px;
+	}
+}
+
+.calendar-appoint-title {
+	color: #fff;
+	font-weight: bold;
+	margin-left: 5px;
+	display: block;
+	width: 90%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

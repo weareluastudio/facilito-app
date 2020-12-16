@@ -62,6 +62,10 @@
 				"body": "Gracias por responder, se guardaron tus respuestas correctamente, puedes cerrar este formulario si deseas"
 			}
 		},
+		"calendar": {
+			"title": "Calendario",
+			"text": "¿Cómo funciona?, Añade un campo avanzados de agenda de citas en tus formularios y todas las citas agendadas aparecerán en este calendario. Importante: Aparecerán todas la citas solicitadas a través de los formularios de "
+		},
 		"appBar": {
 			"search": "Búsqueda"
 		},

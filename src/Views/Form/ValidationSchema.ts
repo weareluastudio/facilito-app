@@ -150,9 +150,9 @@ export const reduceAnswers = (data: any, dataCopy: any) => {
 }
 
 // TRADUCIR FECHAS
-export const reduceDates = (filterData: any) => {
+export const reduceDates = (filteredData: any) => {
 	// COPIAR
-	const customDates = { ...filterData }
+	const customDates = { ...filteredData }
 	Object.keys(customDates).forEach((key: string) => {
 		if (key.startsWith('date')) {
 			customDates[key].quest = '📆 ' + customDates[key].quest

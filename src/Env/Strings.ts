@@ -5,6 +5,7 @@ export interface Strings {
 export interface Es {
     components:  Components;
     form:        Form;
+    calendar:    Calendar;
     appBar:      AppBar;
     sendMethods: SendMethods;
     customize:   Customize;
@@ -70,6 +71,11 @@ export interface YetBrand {
     info:     string;
     inputs:   Category[];
     category: Category;
+}
+
+export interface Calendar {
+    title: string;
+    text:  string;
 }
 
 export interface Components {

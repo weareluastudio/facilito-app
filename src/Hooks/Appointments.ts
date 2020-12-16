@@ -1,19 +1,23 @@
 import { useEffect } from 'react'
 import { AppointmentModel } from '@devexpress/dx-react-scheduler'
+import { appointmentsListener } from 'Utils/Events'
 
 // LEER DATOS
-export const useAppointments = (cb: (arg0: AppointmentModel[]) => void) => {
+export const useAppointments = (
+	setEvents: (events: AppointmentModel[]) => any,
+	companyURL?: string
+) => {
 	useEffect(() => {
-		// FETCH
-		const fetchTasks = async () => {
-			const tasks: AppointmentModel[] = []
-			const appointments: AppointmentModel[] = tasks
+		// LISTENER
+		let listener: any
 
-			// ACTUALIZAR ESTADOS
-			cb(appointments)
-			return appointments
+		// VERIFICAR EMPRESA
+		if (companyURL)
+			appointmentsListener(companyURL, setEvents).then((listen) => (listener = listen))
+
+		// LIMPIAR LISTENER
+		return () => {
+			if (listener) listener()
 		}
-
-		fetchTasks()
-	}, [cb])
+	}, [companyURL, setEvents])
 }

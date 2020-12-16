@@ -249,8 +249,8 @@ export const hoursToSeconds = (date: Date | null) => {
 }
 
 //  HORA A STRING
-export const hourToString = (date: Date | null) => {
-	if (date) {
+export const hourToString = (date: Date | null | string | number) => {
+	if (date && typeof date !== 'string' && typeof date !== 'number') {
 		return parseDate(date).toLocaleTimeString('en-US', {
 			hour: '2-digit',
 			minute: '2-digit',

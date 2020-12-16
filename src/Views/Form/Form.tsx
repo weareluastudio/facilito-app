@@ -9,6 +9,7 @@ import Styles from './Form.module.scss'
 
 // COMPONENTES
 import FormComponent from 'FormComponents/ClientVersion/FormComponent'
+import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import Button from '@material-ui/core/Button'
 
@@ -23,9 +24,13 @@ import { getInitialValues, getValidation, reduceAnswers, reduceDates } from './V
 
 // UTILS
 import { saveFormAnswer, sendAnswersToWhatsapp } from 'Utils/Forms'
-import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
-import { splitBackgroundColors } from 'Utils/Tools'
+import { parseDate, splitBackgroundColors } from 'Utils/Tools'
+
+// MATERIAL
 import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles'
+
+// CALENDAR
+import { AppointmentModel } from '@devexpress/dx-react-scheduler'
 
 // PROPIEDADES
 interface FormProps {
@@ -77,10 +82,46 @@ const FormView = (props: FormProps) => {
 
 		// ELIMINAR DATOS PERSONALES
 		const filterData: any = reduceAnswers(data, dataCopy)
-		const customDates: any = reduceDates(filterData)
+
+		// GUARDAR CITA
+		let isDatesPresent: boolean = false
+		const eventsRequest = Object.keys(filterData)
+			.map((formKey: string) => {
+				if (formKey.startsWith('date')) {
+					isDatesPresent = true
+					const resolve = async () => {
+						// BUSCAR DOCUMENTO
+						const component:
+							| BlockComponent
+							| undefined = formData?.components.find((component: BlockComponent) =>
+							formKey.includes(component.id.toString())
+						)
+
+						// AGREGAR DURACIÓN
+						const endDate: Date = new Date(parseDate(filterData[formKey].answer).getTime())
+						const startDate: Date = new Date(endDate.getTime())
+						endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
+
+						// CREAR EVENTO
+						const { saveEvent } = await import('Utils/Events')
+						const appointment: AppointmentModel = {
+							startDate,
+							endDate,
+							title: formData?.title,
+							background: defColors[0],
+						}
+
+						// GUARDAR
+						if (formData?.title && props.companyURL)
+							return await saveEvent(props.companyURL, formData.id, appointment)
+					}
+					return resolve()
+				} else return undefined
+			})
+			.filter((req) => req !== undefined) as Promise<void>[]
 
 		// ENVIAR
-		saveFormAnswer(props.companyURL, props.id, filterData).then(() => {
+		saveFormAnswer(props.companyURL, props.id, filterData).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
@@ -89,10 +130,13 @@ const FormView = (props: FormProps) => {
 				})
 			}
 
+			// GUARDAR EVENTOS
+			if (isDatesPresent) await Promise.all(eventsRequest)
+
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))
-				sendAnswersToWhatsapp(
-					customDates,
+				await sendAnswersToWhatsapp(
+					reduceDates(filterData),
 					formData.company.name,
 					formData.title,
 					formData.answersConnection.whatsapp
