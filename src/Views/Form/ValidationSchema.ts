@@ -80,7 +80,7 @@ export const getValidation = (components: BlockComponent[], personalData: FormPe
 			)
 				yupCondition = Yup.string()
 			else if (component.name === 'checkboxes') yupCondition = Yup.array()
-			else if (component.name === 'date') yupCondition = Yup.date()
+			else if (component.name === 'date') yupCondition = Yup.date().typeError('Fecha invalida')
 
 			// OBLIGATORIO
 			if (component.required) yupCondition = yupCondition?.required('Este campo es obligatorio')

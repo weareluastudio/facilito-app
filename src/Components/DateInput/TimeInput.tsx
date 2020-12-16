@@ -43,10 +43,22 @@ const TimeInput = (props: PickerProps) => {
 		handleDateChange(dates)
 	}
 
+	// ELIMINAR PROPS DE COMPONENTE
+	const customProps: any = {
+		...props,
+		onDates: undefined,
+		def: undefined,
+		range: undefined,
+	}
+	Object.keys(customProps).forEach(
+		(key) => customProps[key] === undefined && delete customProps[key]
+	)
+
 	return (
 		<>
 			<KeyboardTimePicker
-				{...props}
+				{...customProps}
+				id={`${props.name}_from_time_${props.id}`}
 				placeholder='08:00 AM'
 				mask='__:__ _M'
 				value={selectedDate[0]}
@@ -56,9 +68,7 @@ const TimeInput = (props: PickerProps) => {
 			/>
 			{props.range && (
 				<KeyboardTimePicker
-					// @ts-ignore
-					minDate={selectedDate[0]}
-					{...props}
+					{...customProps}
 					placeholder='08:00 AM'
 					mask='__:__ _M'
 					value={selectedDate[1]}
@@ -66,6 +76,7 @@ const TimeInput = (props: PickerProps) => {
 					minDateMessage='La hora final no puede ser menor a la inicial'
 					cancelLabel='Cancelar'
 					okLabel='Aceptar'
+					id={`${props.name}_from_to_${props.id}`}
 				/>
 			)}
 		</>

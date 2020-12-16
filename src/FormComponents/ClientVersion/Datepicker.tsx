@@ -58,14 +58,16 @@ const DatePicker = (props: DateComponent) => {
 					}
 					showTodayButton
 					value={props.value}
-					format={`dd/MM/yyyy 'a las' HH:mm a`}
+					format={`dd/MM/yyyy 'a las' hh:mm a`}
 					disablePast
 					error={props.error}
 					helperText={
 						props.error
-							? `Ingresa una fecha valida entre ${hourToString(
-									props.time ? props.time[0] : null
-							  )} a ${hourToString(props.time ? props.time[1] : null)}`
+							? props.time
+								? `Ingresa una fecha valida entre ${hourToString(props.time[0])} a ${hourToString(
+										props.time[1]
+								  )}`
+								: props.helper
 							: props.helper || undefined
 					}
 					name={props.name + '_' + props.id}

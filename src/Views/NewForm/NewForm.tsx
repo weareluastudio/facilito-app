@@ -202,6 +202,9 @@ const NewFormView = ({ id }: FormViewProps) => {
 							emptyError = true
 						if (component.name === 'link') {
 							if (component.href?.length === 0) emptyError = true
+						} else if (component.name === 'date') {
+							if (!component.time || !component.duration || component.duration === 0)
+								emptyError = true
 						} else if (component.helper.length === 0 && !component.values) emptyError = true
 						if (component.values && component.values[0] === '') emptyError = true
 					} else if (!component.alt || component.alt?.length === 0) emptyError = true
