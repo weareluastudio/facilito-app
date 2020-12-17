@@ -145,7 +145,7 @@ const Edit = () => {
 						background='#f0f0f041'
 						onClick={sendVisitor}
 					/>
-					<label htmlFor='user_image' style={{ marginRight: '20px' }}>
+					<label htmlFor='user_image' >
 						<Image style={{ marginRight: '8px' }} />
 						{lang.form_edit.change_perfil}
 					</label>

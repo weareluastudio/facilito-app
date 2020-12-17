@@ -376,7 +376,6 @@
 			"edit": "Editar perfil"
 		},
 		"form_edit": {
-			"view_visitor": "Ver como visitante",
 			"change_perfil": "Cambiar foto de perfil",
 			"select_tema": "Seleccionar tema",
 			"edit_info": "Editar información",
@@ -385,7 +384,50 @@
 			"cat_business": "Categoría del negocio (*)",
 			"url_business1": "URL personalizada",
 			"url_business2": "no se permiten espacios vacíos",
-			"saving_business": "Aplicar y guardar cambios"
+			"saving_business": "Aplicar y guardar cambios",
+			"view_visitor": "Ver como visitante"
+		},
+		"products":{
+			"cat_products": "Catálogo de productos",
+			"product_1": "producto(s) en",
+			"categoris": "Categorías",
+			"new_product": "Crear producto",
+			"title": "Título",
+			"categori": "Categoría",
+			"price": "Precio", 
+			"state": "Estado",
+			"actions": "Acciones",
+			"edith": "Editar"
+		},
+		"create_product":{
+			"create": "Crear nuevo producto",
+			"back": "Regresar",
+			"save_product": "Guardar producto",
+			"title": "Título del producto",
+			"description": "Descripción del producto",
+			"categori": "Categoría",
+			"add": "Añadir",
+			"new_categori": "Crear una nueva categoría",
+			"save": "Guardar",
+			"picture_product": "Foto del producto",
+			"recomendate_picture": "Medidas recomendadas: 800 x 800px",
+			"size_max": "Tamaño máximo: 2Mb",
+			"replace_picture": "Reemplazar imagen",
+			"price_product": "Precio del producto",
+			"price_promo": "Precio promocional",
+			"united": "Unidad",
+			"united_name": "Nombre de la unidad",
+			"active": "Activar",
+			"SKU": "SKU (código unico del producto)",
+			"stock": "Stock",
+			"stock_infinite": "Stock infinito",
+			"stock_limited": "Stock limitado a disponibilidad",
+			"stock_no": "Continuar vendiendo sin stock",
+			"state": "Estado",
+			"the_products": "Los productos inactivos no se mostraran en ningun formulario",
+			"product_desta": "Producto destacado",
+			"desta": "Destacado",
+			"the_products_desta": "Los productos destacados se mostrarán automáticamente si añades un campo de destacado en tu formulario"
 		}
 	}
 }

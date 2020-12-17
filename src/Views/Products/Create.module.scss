@@ -1,0 +1,267 @@
+@mixin flexPosition($dir, $pos, $alg) {
+	display: flex;
+	flex-direction: $dir;
+	justify-content: $pos;
+	align-items: $alg;
+}
+
+@mixin cont {
+	width: 100%;
+	background-color: #fff;
+	padding: 21px;
+	box-shadow: 4px 4px 20px #0000001a;
+	border-radius: 20px;
+	margin-right: 14px;
+}
+
+@mixin mobile {
+	@media only screen and (max-width: 600px) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media only screen and (max-width: 768px) {
+		@content;
+	}
+}
+
+@mixin desktop {
+	@media only screen and (max-width: 992px) {
+		@content;
+	}
+}
+
+@mixin large {
+	@media only screen and (max-width: 1200px) {
+		@content;
+	}
+}
+
+.container {
+	width: 100%;
+	height: auto;
+	@include flexPosition(column, space-between, center);
+}
+
+.header {
+	width: 100%;
+	@include flexPosition(row, space-between, center);
+	padding: 0px 100px;
+	min-height: 285px;
+	padding-bottom: 40px;
+	background: transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat
+		padding-box;
+	color: #fff;
+	position: relative;
+
+	@include mobile {
+		@include flexPosition(column, flex-start, center);
+		padding: 10px;
+		min-height: 320px;
+	}
+	@include tablet {
+		padding: 0px 50px;
+	}
+
+	.header_info {
+		min-width: 500px;
+		height: 106px;
+		@include flexPosition(row, flex-start, center);
+		position: relative;
+
+		@include mobile {
+			height: auto;
+			@include flexPosition(row, center, center);
+			flex-wrap: wrap;
+			min-width: 100%;
+			width: 100%;
+			font-size: 0.9em;
+			margin: 15px 0px;
+		}
+
+		& > svg,
+		& > img {
+			width: 106px;
+			height: 106px;
+			border-radius: 53px;
+			margin-right: 20px;
+			object-fit: cover;
+
+			@include mobile {
+				width: 80px;
+				height: 80px;
+				margin-right: 15px;
+				margin-bottom: 8px;
+			}
+		}
+
+		.header_info_text {
+			height: 100%;
+			@include flexPosition(column, space-evenly, flex-start);
+			margin-right: 20px;
+
+			@include mobile {
+				@include flexPosition(column, center, center);
+				margin: 0px;
+			}
+
+			h1 {
+				font-size: 2em;
+			}
+
+			p {
+				font-size: 1.5em;
+			}
+		}
+	}
+}
+
+.div_center {
+	width: 87%;
+	height: auto;
+	@include flexPosition(row, space-between, flex-start);
+	margin: 0px 100px;
+	position: absolute;
+	top: 351px;
+	z-index: 2;
+	padding-bottom: 50px;
+
+	@include mobile {
+		top: 360px;
+		font-size: 0.8em;
+		padding: 20px 15px;
+	}
+
+	.div_sections {
+		@include flexPosition(column, flex-start, flex-start);
+		flex: 2;
+
+		& > * {
+			margin-bottom: 28px;
+		}
+
+		.info_product {
+			@include flexPosition(column, flex-start, flex-start);
+			@include cont;
+
+			.cont_input_info {
+				width: 100%;
+				@include flexPosition(row, space-between, flex-end);
+			}
+
+			hr {
+				width: 100%;
+				height: 1px;
+				border: 0px solid;
+				background: #3c3c3c;
+				color: #3c3c3c;
+			}
+
+			& > * {
+				margin: 5px 0px;
+			}
+		}
+
+		.cont_price {
+			@include flexPosition(row, space-between, flex-end);
+			@include cont;
+		}
+
+		.cont_united {
+			@include flexPosition(row, space-between, flex-start);
+			@include cont;
+		}
+
+		.cont_stock {
+			@include flexPosition(row, flex-start, flex-end);
+			@include cont;
+			flex-wrap: wrap;
+
+			.stock_select {
+				padding: 11px 14px;
+				border-radius: 10px;
+				border: 2px solid #511f73;
+				margin-top: 10px;
+
+				&:hover {
+					color: #fff;
+					background: #511f73;
+				}
+			}
+
+			& > * {
+				margin-right: 15px;
+			}
+		}
+	}
+
+	.cont_data {
+		@include flexPosition(column, flex-start, flex-start);
+		flex: 1;
+		margin-left: 30px;
+
+		& > * {
+			margin-bottom: 28px;
+		}
+
+		.picture_product {
+			@include flexPosition(column, flex-start, flex-start);
+			@include cont;
+			color: #3c3c3c;
+
+			.title {
+				@include flexPosition(row, flex-start, center);
+				color: #000000;
+				font-size: 1.2em;
+				font-weight: 600;
+
+				& > * {
+					margin-right: 8px;
+				}
+			}
+
+			img {
+				width: 213px;
+				height: 213px;
+				border-radius: 20px;
+			}
+
+			label {
+				@include flexPosition(row, space-between, center);
+				background: #1aa5bb;
+				color: #fff;
+				margin: 8px 15px 8px 0px;
+				padding: 10px 15px;
+				border-radius: 10px;
+			}
+
+			& > * {
+				margin: 5px 0px;
+			}
+		}
+
+		.cont_state {
+			@include flexPosition(column, flex-start, flex-start);
+			@include cont;
+			color: #3c3c3c;
+
+			& > * {
+				margin-bottom: 15px;
+			}
+
+			hr {
+				width: 100%;
+			}
+		}
+	}
+
+	.cont_swtich {
+		@include flexPosition(row, flex-start, center);
+		width: 100%;
+
+		& > * {
+			margin-right: 10px;
+		}
+	}
+}

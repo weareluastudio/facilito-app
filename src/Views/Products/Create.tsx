@@ -1,0 +1,325 @@
+// REACT
+import React, { useState } from 'react' // useState
+
+// COMPONENTES
+import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+
+// LENGUAJE
+import { useCompany, useStrings } from 'Hooks/Context'
+
+// HISTORY
+import { useHistory } from 'react-router-dom'
+
+// RUTAS
+import ROUTES from 'Env/Routes'
+
+// ESTILOS
+import Styles from './Create.module.scss'
+
+// MATERIAL UI
+import Business from '@material-ui/icons/Business'
+
+// HOOKS
+import { Add, KeyboardBackspace, Save } from '@material-ui/icons'
+import InputForm from 'Components/InputForm/InputForm'
+import TextareaForm from 'Components/InputForm/TextareaForm'
+import SelectForm from 'Components/InputForm/SelectForm'
+import { Image } from '@material-ui/icons'
+import { Switch } from '@material-ui/core'
+
+// COMPONENTE
+const Create = () => {
+	// ESTADO
+	const [producto, setProducto] = useState<Product>({
+		title: '',
+		description: '',
+		category: '',
+		picture: '',
+		price: 0,
+		isPromo: false,
+		unit: 1,
+		unitName: '',
+		sku: '',
+		count: 0,
+		stockOption: 'inf',
+		active: false,
+		feactured: false,
+	})
+
+	// LENGUAJE, HISTORY, EMPRESA
+	const lang = useStrings()
+	const history = useHistory()
+	const company = useCompany()
+
+	// ENVIAR A VISITOR
+	const sendCreate = () => {
+		history.push(ROUTES.products.replace(':companyURL', company?.url || ''))
+	}
+
+	// FILTRO DE FORMULARIOS
+	const dataFilter = lang.business.newBrand.category.data!.map((category: string) => {
+		return { name: category, value: category }
+	})
+
+	const computeProduct = (value: any, name: string) => {
+		const val = value.target.value
+		switch (name) {
+			case 'title':
+				setProducto((state: any) => {
+					state.title = val
+					return state
+				})
+				break
+			case 'descript':
+				setProducto((state) => {
+					state.description = val
+					return state
+				})
+				break
+			case 'category':
+				setProducto((state) => {
+					state.category = val
+					return state
+				})
+				break
+			case 'picture':
+				setProducto((state) => {
+					state.picture = val
+					return state
+				})
+				break
+			case 'price':
+				setProducto((state) => {
+					state.price = val
+					return state
+				})
+				break
+			case 'promoPrice':
+				setProducto((state) => {
+					state.promoPrice = val
+					return state
+				})
+				break
+			case 'unit':
+				setProducto((state) => {
+					state.unit = val
+					return state
+				})
+				break
+			case 'unitName':
+				setProducto((state) => {
+					state.unitName = val
+					return state
+				})
+				break
+			case 'sku':
+				setProducto((state) => {
+					state.sku = val
+					return state
+				})
+				break
+			case 'count':
+				setProducto((state) => {
+					state.count = val
+					return state
+				})
+				break
+			case 'stockOption':
+				setProducto((state) => {
+					state.stockOption = val
+					return state
+				})
+				break
+			case 'active':
+				setProducto((state) => {
+					state.active = val
+					return state
+				})
+				break
+			case 'featured':
+				setProducto((state) => {
+					state.feactured = val
+					return state
+				})
+				break
+		}
+
+		console.log(producto)
+	}
+
+	const newCategory = (e: any) => {
+		console.log('Nueva vategoria a agregar', e.target.value)
+	}
+
+	return (
+		<div className={Styles.container}>
+			<section className={Styles.header}>
+				<div className={Styles.header_info}>
+					{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
+					<div className={Styles.header_info_text}>
+						<h1>{lang.create_product.create}</h1>
+					</div>
+					<ButtonFA
+						name={lang.create_product.back}
+						icon={<KeyboardBackspace />}
+						onClick={sendCreate}
+						color='#FFFFFF'
+						background='#F0F0F01a'
+					/>
+				</div>
+				<div />
+				<ButtonFA
+					name={lang.create_product.save_product}
+					icon={<Save />}
+					onClick={sendCreate}
+					color='#FFFFFF'
+					background='#F0F0F01a'
+				/>
+			</section>
+			<div className={Styles.div_center}>
+				<div className={Styles.div_sections}>
+					<div className={Styles.info_product}>
+						<InputForm
+							name={lang.create_product.title}
+							placeholder='Añade el titulo de tu producto'
+							onChange={(e: any) => computeProduct(e, 'title')}
+						/>
+						<TextareaForm
+							width='100%'
+							name={lang.create_product.description}
+							placeholder='Añade una descripcion a tu producto'
+							onChange={(e: any) => computeProduct(e, 'descript')}
+						/>
+						<div className={Styles.cont_input_info}>
+							<SelectForm
+								name={lang.create_product.categori}
+								onChange={(e: any) => computeProduct(e, 'category')}
+								options={dataFilter}
+								width='70%'
+							/>
+							<ButtonFA
+								name={lang.create_product.add}
+								background='#1AA5BB'
+								color='#fff'
+								icon={<Add />}
+							/>
+						</div>
+						<hr />
+						<div className={Styles.cont_input_info}>
+							<InputForm
+								name={lang.create_product.new_categori}
+								placeholder='Añade el titulo de tu nueva categoria'
+								onChange={(e: any) => newCategory(e)}
+								width='70%'
+							/>
+							<ButtonFA
+								name={lang.create_product.save}
+								background='#511F73'
+								color='#fff'
+								icon={<Save />}
+							/>
+						</div>
+					</div>
+					<div className={Styles.cont_price}>
+						<InputForm
+							name={lang.create_product.price_product}
+							placeholder='Q0.00'
+							onChange={(e: any) => computeProduct(e, 'price')}
+							width='38%'
+						/>
+						<InputForm
+							name={lang.create_product.price_promo}
+							placeholder='Q0.00'
+							onChange={(e: any) => computeProduct(e, 'pricePromo')}
+							width='38%'
+						/>
+						<div className={Styles.cont_swtich} style={{ width: '20%' }}>
+							<Switch color='primary' /> <p>Activar</p>
+						</div>
+					</div>
+					<div className={Styles.cont_united}>
+						<SelectForm
+							name={lang.create_product.united}
+							onChange={(e: any) => computeProduct(e, 'unit')}
+							width='20%'
+							options={[{ name: '1 unidad', value: 1 }]}
+						/>
+						<InputForm
+							name={lang.create_product.united_name}
+							placeholder='Kilo'
+							onChange={(e: any) => computeProduct(e, 'unitName')}
+							width='30%'
+						/>
+						<InputForm
+							name={lang.create_product.SKU}
+							placeholder='F6C0045'
+							onChange={(e: any) => computeProduct(e, 'sku')}
+							width='40%'
+						/>
+					</div>
+					<div className={Styles.cont_stock}>
+						<InputForm
+							name={lang.create_product.stock}
+							placeholder='0.00'
+							onChange={(e: any) => computeProduct(e, 'stock')}
+							width='30%'
+						/>
+						<div
+							className={Styles.stock_select}
+							onClick={() => computeProduct('inf', 'stockOption')}>
+							<p>{lang.create_product.stock_infinite}</p>
+						</div>
+						<div
+							className={Styles.stock_select}
+							onClick={() => computeProduct('lim', 'stockOption')}>
+							<p>{lang.create_product.stock_limited}</p>
+						</div>
+						<div
+							className={Styles.stock_select}
+							onClick={() => computeProduct('ctn', 'stockOption')}>
+							<p>{lang.create_product.stock_no}</p>
+						</div>
+					</div>
+				</div>
+				<div className={Styles.cont_data}>
+					<div className={Styles.picture_product}>
+						<div className={Styles.title}>
+							<Image />
+							{lang.create_product.picture_product}
+						</div>
+						<img
+							src='https://miro.medium.com/max/10368/1*o8tTGo3vsocTKnCUyz0wHA.jpeg'
+							alt='photo_product'
+						/>
+						<p>{lang.create_product.recomendate_picture}</p>
+						<p>{lang.create_product.size_max}</p>
+						<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>
+						<input
+							type='file'
+							accept='image/*'
+							multiple={false}
+							id='user_image'
+							style={{ display: 'none' }}
+							onChange={(e: any) => computeProduct(e, 'picture')}
+						/>
+					</div>
+					<div className={Styles.cont_state}>
+						<p style={{ fontWeight: 'bold' }}>{lang.create_product.state}</p>
+						<div className={Styles.cont_swtich}>
+							<Switch color='primary' /> <p>Activo</p>
+						</div>
+						<p>{lang.create_product.the_products}</p>
+						<hr />
+						<p style={{ fontWeight: 'bold' }}>{lang.create_product.product_desta}</p>
+						<div className={Styles.cont_swtich}>
+							<Switch color='primary' /> <p>Activo</p>
+						</div>
+						<p>{lang.create_product.the_products_desta}</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	)
+}
+
+export default Create
