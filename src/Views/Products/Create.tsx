@@ -43,8 +43,9 @@ const Create = () => {
 		count: 0,
 		stockOption: 'inf',
 		active: false,
-		feactured: false,
+		featured: false,
 	})
+	const [category, setCategory] = useState<boolean>(false)
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -53,7 +54,7 @@ const Create = () => {
 
 	// ENVIAR A VISITOR
 	const sendCreate = () => {
-		history.push(ROUTES.products.replace(':companyURL', company?.url || ''))
+		history.push(ROUTES.newProduct)
 	}
 
 	// FILTRO DE FORMULARIOS
@@ -62,7 +63,13 @@ const Create = () => {
 	})
 
 	const computeProduct = (value: any, name: string) => {
-		const val = value.target.value
+		let val: any = ''
+		if (value === 'inf' || value === 'lim' || value === 'ctn') {
+			val = value
+		} else {
+			val = value.target.value
+		}
+
 		switch (name) {
 			case 'title':
 				setProducto((state: any) => {
@@ -125,8 +132,45 @@ const Create = () => {
 				})
 				break
 			case 'stockOption':
+				if (value === 'inf' || value === 'lim' || value === 'ctn')
+					setProducto((state) => {
+						state.stockOption = val
+						return state
+					})
+				break
+			case 'active':
 				setProducto((state) => {
-					state.stockOption = val
+					state.active = val
+					return state
+				})
+				break
+			case 'featured':
+				setProducto((state) => {
+					state.featured = val
+					return state
+				})
+				break
+		}
+
+		console.log(producto)
+	}
+
+	const newCategory = (e: any) => {
+		console.log('Nueva vategoria a agregar', e.target.value)
+	}
+
+	const activeCategory = () => {
+		setCategory(true)
+	}
+
+	// CAMBIAR LOS ACTIVOS BOOLEANOS
+	const computeActive = (e: any, name: string)=>{
+	
+		const val: boolean = e.target.checked
+		switch (name){
+			case 'isPromo':
+				setProducto((state) => {
+					state.isPromo = val
 					return state
 				})
 				break
@@ -138,17 +182,11 @@ const Create = () => {
 				break
 			case 'featured':
 				setProducto((state) => {
-					state.feactured = val
+					state.featured = val
 					return state
 				})
 				break
 		}
-
-		console.log(producto)
-	}
-
-	const newCategory = (e: any) => {
-		console.log('Nueva vategoria a agregar', e.target.value)
 	}
 
 	return (
@@ -201,11 +239,14 @@ const Create = () => {
 								name={lang.create_product.add}
 								background='#1AA5BB'
 								color='#fff'
+								onClick={activeCategory}
 								icon={<Add />}
 							/>
 						</div>
-						<hr />
-						<div className={Styles.cont_input_info}>
+						<hr style={{ display: category === false ? 'none' : 'flex' }} />
+						<div
+							className={Styles.cont_input_info}
+							style={{ display: category === false ? 'none' : 'flex' }}>
 							<InputForm
 								name={lang.create_product.new_categori}
 								placeholder='Añade el titulo de tu nueva categoria'
@@ -234,7 +275,7 @@ const Create = () => {
 							width='38%'
 						/>
 						<div className={Styles.cont_swtich} style={{ width: '20%' }}>
-							<Switch color='primary' /> <p>Activar</p>
+							<Switch color='primary' onChange={(e: any) => computeActive(e,'isPromo')} defaultChecked={producto.isPromo} /> <p>Activar</p>
 						</div>
 					</div>
 					<div className={Styles.cont_united}>
@@ -266,17 +307,29 @@ const Create = () => {
 						/>
 						<div
 							className={Styles.stock_select}
-							onClick={() => computeProduct('inf', 'stockOption')}>
+							onClick={() => computeProduct('inf', 'stockOption')}
+							style={{
+								color: producto.stockOption === 'inf' ? '#fff' : '#000',
+								background: producto.stockOption === 'inf' ? '#511f73' : '#fff',
+							}}>
 							<p>{lang.create_product.stock_infinite}</p>
 						</div>
 						<div
 							className={Styles.stock_select}
-							onClick={() => computeProduct('lim', 'stockOption')}>
+							onClick={() => computeProduct('lim', 'stockOption')}
+							style={{
+								color: producto.stockOption === 'lim' ? '#fff' : '#000',
+								background: producto.stockOption === 'lim' ? '#511f73' : '#fff',
+							}}>
 							<p>{lang.create_product.stock_limited}</p>
 						</div>
 						<div
 							className={Styles.stock_select}
-							onClick={() => computeProduct('ctn', 'stockOption')}>
+							onClick={() => computeProduct('ctn', 'stockOption')}
+							style={{
+								color: producto.stockOption === 'ctn' ? '#fff' : '#000',
+								background: producto.stockOption === 'ctn' ? '#511f73' : '#fff',
+							}}>
 							<p>{lang.create_product.stock_no}</p>
 						</div>
 					</div>
@@ -306,13 +359,13 @@ const Create = () => {
 					<div className={Styles.cont_state}>
 						<p style={{ fontWeight: 'bold' }}>{lang.create_product.state}</p>
 						<div className={Styles.cont_swtich}>
-							<Switch color='primary' /> <p>Activo</p>
+							<Switch color='primary' onChange={(e: any) => computeActive(e,'active')} defaultChecked={producto.active} /> <p>Activo</p>
 						</div>
 						<p>{lang.create_product.the_products}</p>
 						<hr />
 						<p style={{ fontWeight: 'bold' }}>{lang.create_product.product_desta}</p>
 						<div className={Styles.cont_swtich}>
-							<Switch color='primary' /> <p>Activo</p>
+							<Switch color='primary' onChange={(e: any) => computeActive(e,'featured')} defaultChecked={producto.featured} /> <p>Activo</p>
 						</div>
 						<p>{lang.create_product.the_products_desta}</p>
 					</div>
