@@ -143,6 +143,21 @@ export interface CreateProduct {
     recomendate_picture: string;
     size_max:            string;
     replace_picture:     string;
+    price_product:       string;
+    price_promo:         string;
+    united:              string;
+    united_name:         string;
+    active:              string;
+    SKU:                 string;
+    stock:               string;
+    stock_infinite:      string;
+    stock_limited:       string;
+    stock_no:            string;
+    state:               string;
+    the_products:        string;
+    product_desta:       string;
+    desta:               string;
+    the_products_desta:  string;
 }
 
 export interface Customize {

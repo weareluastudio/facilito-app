@@ -1,5 +1,5 @@
 // REACT
-import React from 'react' // useState
+import React, { useState} from 'react' // useState
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -25,11 +25,12 @@ import InputForm from 'Components/InputForm/InputForm'
 import TextareaForm from 'Components/InputForm/TextareaForm'
 import SelectForm from 'Components/InputForm/SelectForm'
 import { Image } from '@material-ui/icons'
+import { Switch } from '@material-ui/core'
 
 // COMPONENTE
 const Create = () => {
 	// ESTADO
-	// const [products, setProducts] = useState<any>([])
+	const [producto, setProducto] = useState<any>({})
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -72,62 +73,136 @@ const Create = () => {
 				/>
 			</section>
 			<div className={Styles.div_center}>
-				<div className={Styles.info_product}>
-					<InputForm
-						name={lang.create_product.title}
-						placeholder='Añade el titulo de tu producto'
-						onChange={''}
-					/>
-					<TextareaForm
-						width='100%'
-						name={lang.create_product.description}
-						placeholder='Añade una descripcion a tu producto'
-						onChange={''}
-					/>
-					<div className={Styles.cont_input_info}>
-						<SelectForm
-							name={lang.create_product.categori}
-							onChange={''}
-							options={dataFilter}
-							width='70%'
-						/>
-
-						<ButtonFA
-							name={lang.create_product.add}
-							background='#1AA5BB'
-							color='#fff'
-							icon={<Add/>}
-						/>
-					</div>
-					<hr />
-					<div className={Styles.cont_input_info}>
-						
+				<div className={Styles.div_sections}>
+					<div className={Styles.info_product}>
 						<InputForm
-							name={lang.create_product.new_categori}
+							name={lang.create_product.title}
 							placeholder='Añade el titulo de tu producto'
 							onChange={''}
-							width='70%'
 						/>
-						<ButtonFA
-							name={lang.create_product.save}
-							background='#511F73'
-							color='#fff'
-							icon={<Save/>}
+						<TextareaForm
+							width='100%'
+							name={lang.create_product.description}
+							placeholder='Añade una descripcion a tu producto'
+							onChange={''}
 						/>
+						<div className={Styles.cont_input_info}>
+							<SelectForm
+								name={lang.create_product.categori}
+								onChange={''}
+								options={dataFilter}
+								width='70%'
+							/>
+							<ButtonFA
+								name={lang.create_product.add}
+								background='#1AA5BB'
+								color='#fff'
+								icon={<Add />}
+							/>
+						</div>
+						<hr />
+						<div className={Styles.cont_input_info}>
+							<InputForm
+								name={lang.create_product.new_categori}
+								placeholder='Añade el titulo de tu producto'
+								onChange={''}
+								width='70%'
+							/>
+							<ButtonFA
+								name={lang.create_product.save}
+								background='#511F73'
+								color='#fff'
+								icon={<Save />}
+							/>
+						</div>
+					</div>
+					<div className={Styles.cont_price}>
+						<InputForm
+							name={lang.create_product.price_product}
+							placeholder='Q0.00'
+							onChange={''}
+							width='38%'
+						/>
+						<InputForm
+							name={lang.create_product.price_promo}
+							placeholder='Q0.00'
+							onChange={''}
+							width='38%'
+						/>
+						<div className={Styles.cont_swtich} style={{ width: '20%' }}>
+							<Switch color='primary' /> <p>Activar</p>
+						</div>
+					</div>
+					<div className={Styles.cont_united}>
+						<SelectForm
+							name={lang.create_product.united}
+							onChange={''}
+							width='20%'
+							options={[{ name: '1 unidad', value: 1 }]}
+						/>
+						<InputForm
+							name={lang.create_product.united_name}
+							placeholder='Kilo'
+							onChange={''}
+							width='30%'
+						/>
+						<InputForm
+							name={lang.create_product.SKU}
+							placeholder='F6C0045'
+							onChange={''}
+							width='40%'
+						/>
+					</div>
+					<div className={Styles.cont_stock}>
+						<InputForm
+							name={lang.create_product.stock}
+							placeholder='0.00'
+							onChange={''}
+							width='30%'
+							
+						/>
+						<div className={Styles.stock_select}>
+							<p>{lang.create_product.stock_infinite}</p>
+						</div>
+						<div className={Styles.stock_select}>
+							<p>{lang.create_product.stock_limited}</p>
+						</div>
+						<div className={Styles.stock_select}>
+							<p>{lang.create_product.stock_no}</p>
+						</div>
 					</div>
 				</div>
-				<div className={Styles.picture_product}>
-					<div className={Styles.title}>
-						<Image />
-						{lang.create_product.picture_product}
+				<div className={Styles.cont_data}>
+					<div className={Styles.picture_product}>
+						<div className={Styles.title}>
+							<Image />
+							{lang.create_product.picture_product}
+						</div>
+						<img
+							src='https://miro.medium.com/max/10368/1*o8tTGo3vsocTKnCUyz0wHA.jpeg'
+							alt='photo_product'
+						/>
+						<p>{lang.create_product.recomendate_picture}</p>
+						<p>{lang.create_product.size_max}</p>
+						<ButtonFA
+							name={lang.create_product.replace_picture}
+							background='#1AA5BB'
+							color='#fff'
+						/>
 					</div>
-					<img
-						src='https://miro.medium.com/max/10368/1*o8tTGo3vsocTKnCUyz0wHA.jpeg'
-						alt='photo_product'
-					/>
-					<p>{lang.create_product.recomendate_picture}</p>
-					<p>{lang.create_product.size_max}</p>
-					<ButtonFA name={lang.create_product.replace_picture} background='#1AA5BB' color='#fff' />
+					<div className={Styles.cont_state}>
+						<p style={{ fontWeight: 'bold' }}>{lang.create_product.state}</p>
+						<div className={Styles.cont_swtich}>
+							<Switch color='primary' /> <p>Activo</p>
+						</div>
+						<p>{lang.create_product.the_products}</p>
+						<hr />
+						<p style={{ fontWeight: 'bold' }}>{lang.create_product.product_desta}</p>
+						<div className={Styles.cont_swtich}>
+							<Switch color='primary' /> <p>Activo</p>
+						</div>
+						<p>{lang.create_product.the_products_desta}</p>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -380,7 +380,22 @@
 			"picture_product": "Foto del producto",
 			"recomendate_picture": "Medidas recomendadas: 800 x 800px",
 			"size_max": "Tamaño máximo: 2Mb",
-			"replace_picture": "Reemplazar imagen"
+			"replace_picture": "Reemplazar imagen",
+			"price_product": "Precio del producto",
+			"price_promo": "Precio promocional",
+			"united": "Unidad",
+			"united_name": "Nombre de la unidad",
+			"active": "Activar",
+			"SKU": "SKU (código unico del producto)",
+			"stock": "Stock",
+			"stock_infinite": "Stock infinito",
+			"stock_limited": "Stock limitado a disponibilidad",
+			"stock_no": "Continuar vendiendo sin stock",
+			"state": "Estado",
+			"the_products": "Los productos inactivos no se mostraran en ningun formulario",
+			"product_desta": "Producto destacado",
+			"desta": "Destacado",
+			"the_products_desta": "Los productos destacados se mostrarán automáticamente si añades un campo de destacado en tu formulario"
 		}
 	}
 }

@@ -5,6 +5,15 @@
 	align-items: $alg;
 }
 
+@mixin cont {
+	width: 100%;
+	background-color: #fff;
+	padding: 21px;
+	box-shadow: 4px 4px 20px #0000001a;
+	border-radius: 20px;
+	margin-right: 14px;
+}
+
 @mixin mobile {
 	@media only screen and (max-width: 600px) {
 		@content;
@@ -32,7 +41,7 @@
 .container {
 	width: 100%;
 	height: auto;
-    @include flexPosition(column, space-between, center);
+	@include flexPosition(column, space-between, center);
 }
 
 .header {
@@ -112,11 +121,11 @@
 	width: 87%;
 	height: auto;
 	@include flexPosition(row, space-between, flex-start);
-    margin: 0px 100px;
+	margin: 0px 100px;
 	position: absolute;
 	top: 351px;
-    z-index: 2;
-    padding-bottom: 50px;
+	z-index: 2;
+	padding-bottom: 50px;
 
 	@include mobile {
 		top: 360px;
@@ -124,61 +133,126 @@
 		padding: 20px 15px;
 	}
 
-	.info_product {
+	.div_sections {
 		@include flexPosition(column, flex-start, flex-start);
 		flex: 2;
-		background-color: #fff;
-		padding: 21px;
-		box-shadow: 4px 4px 20px #0000001a;
-		border-radius: 20px;
-		margin-right: 14px;
-
-		.cont_input_info {
-			width: 100%;
-			@include flexPosition(row, space-between, center);
-		}
-
-		hr {
-			width: 100%;
-			height: 2px;
-			border: 0px solid;
-			background: #cacaca;
-			color: #cacaca;
-		}
 
 		& > * {
-			margin: 5px 0px;
+			margin-bottom: 28px;
 		}
-	}
 
-	.picture_product {
-		@include flexPosition(column, flex-start, flex-start);
-		flex: 1;
-		background-color: #fff;
-		padding: 21px 30px;
-		box-shadow: 4px 4px 20px #0000001a;
-		border-radius: 20px;
-		margin-left: 14px;
+		.info_product {
+			@include flexPosition(column, flex-start, flex-start);
+			@include cont;
 
-		.title {
-			@include flexPosition(row, flex-start, center);
-			color: #000000;
-			font-size: 1.2em;
-			font-weight: 600;
+			.cont_input_info {
+				width: 100%;
+				@include flexPosition(row, space-between, flex-end);
+			}
+
+			hr {
+				width: 100%;
+				height: 1px;
+				border: 0px solid;
+				background: #3c3c3c;
+				color: #3c3c3c;
+			}
 
 			& > * {
-				margin-right: 8px;
+				margin: 5px 0px;
 			}
 		}
 
-		img {
-			width: 213px;
-			height: 213px;
-			border-radius: 20px;
+		.cont_price {
+			@include flexPosition(row, space-between, flex-end);
+			@include cont;
 		}
 
+		.cont_united {
+			@include flexPosition(row, space-between, flex-start);
+			@include cont;
+		}
+
+		.cont_stock {
+			@include flexPosition(row, flex-start, flex-end);
+			@include cont;
+			flex-wrap: wrap;
+
+			.stock_select {
+				padding: 11px 14px;
+				border-radius: 10px;
+				border: 2px solid #511f73;
+				margin-top: 10px;
+
+				&:hover {
+					color: #fff;
+					background: #511f73;
+				}
+			}
+
+			& > * {
+				margin-right: 15px;
+			}
+		}
+	}
+
+	.cont_data {
+		@include flexPosition(column, flex-start, flex-start);
+		flex: 1;
+		margin-left: 30px;
+
 		& > * {
-			margin: 5px 0px;
+			margin-bottom: 28px;
+		}
+
+		.picture_product {
+			@include flexPosition(column, flex-start, flex-start);
+			@include cont;
+			color: #3c3c3c;
+
+			.title {
+				@include flexPosition(row, flex-start, center);
+				color: #000000;
+				font-size: 1.2em;
+				font-weight: 600;
+
+				& > * {
+					margin-right: 8px;
+				}
+			}
+
+			img {
+				width: 213px;
+				height: 213px;
+				border-radius: 20px;
+			}
+
+			& > * {
+				margin: 5px 0px;
+			}
+		}
+
+		.cont_state {
+			@include flexPosition(column, flex-start, flex-start);
+			@include cont;
+			color: #3c3c3c;
+
+			& > * {
+				margin-bottom: 15px;
+			}
+
+			hr {
+				width: 100%;
+			}
+		}
+	}
+
+	.cont_swtich {
+		@include flexPosition(row, flex-start, center);
+		width: 100%;
+
+		& > * {
+			margin-right: 10px;
 		}
 	}
 }
