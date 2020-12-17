@@ -47,7 +47,6 @@ const Appointment = ({ data, style, ...restProps }: Appointments.AppointmentProp
 			<AccessTime />
 			{hourToString(data.startDate)} <br />
 			{hourToString(data.endDate)}
-			{console.log(data.background)}
 		</span>
 	</Appointments.Appointment>
 )
@@ -85,4 +84,4 @@ const Calendar: React.FC = () => {
 	)
 }
 
-export default React.memo(Calendar)
+export default Calendar

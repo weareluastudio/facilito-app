@@ -49,6 +49,7 @@ export interface Answers {
 
 export interface AppBar {
     search: string;
+    routes: string[];
 }
 
 export interface Business {

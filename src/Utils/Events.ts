@@ -14,29 +14,32 @@ const getEventDoc = async (companyUrl: string) => {
 interface EventFormContainer {
 	events: AppointmentModel[]
 }
-export const saveEvent = async (
+export const saveEvents = async (
 	companyUrl: string,
 	formID: string,
-	eventData: AppointmentModel
+	eventData: AppointmentModel[]
 ) => {
 	// LEER
 	const eventDoc = await getEventDoc(companyUrl)
-	if (eventDoc) {
-		const eventFormData: { [x: string]: EventFormContainer } | undefined = (
-			await eventDoc.get()
-		).data()
-		if (eventFormData) {
-			// LEER EVENTOS
-			const events = eventFormData[formID].events || []
-			events.push(eventData)
+	const eventFormData: { [x: string]: EventFormContainer } | undefined = (
+		await eventDoc.get()
+	).data()
+	if (eventFormData) {
+		// LEER EVENTOS
+		const events = eventFormData[formID].events || []
+		eventData.forEach((event: AppointmentModel) => events.push(event))
 
-			// ASIGNAR
-			eventFormData[formID].events = events
+		// ASIGNAR
+		eventFormData[formID].events = events
 
-			// GUARDAR
-			await eventDoc.set(eventFormData, { merge: true })
-		}
-	}
+		// GUARDAR
+		await eventDoc.set(eventFormData, { merge: true })
+	} else
+		eventDoc.set({
+			[formID]: {
+				events: eventData,
+			},
+		})
 }
 
 // ESCUCHAR POR EVENTOS

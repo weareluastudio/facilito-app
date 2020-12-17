@@ -9,19 +9,30 @@ import Styles from './AppBar.module.scss'
 import Logo from 'Assets/brand/logo.png'
 
 // MATERIAL
+import ListItemText from '@material-ui/core/ListItemText'
+import ListItemIcon from '@material-ui/core/ListItemIcon'
 import IconButton from '@material-ui/core/IconButton'
+import Snackbar from '@material-ui/core/Snackbar'
+import ListItem from '@material-ui/core/ListItem'
 import Toolbar from '@material-ui/core/Toolbar'
 import AppBar from '@material-ui/core/AppBar'
+import Drawer from '@material-ui/core/Drawer'
 import Badge from '@material-ui/core/Badge'
+import List from '@material-ui/core/List'
 
 // ICONOS
 import NotificationsOutlined from '@material-ui/icons/NotificationsOutlined'
+import ShoppingCart from '@material-ui/icons/ShoppingCart'
+import Description from '@material-ui/icons/Description'
 import InputBase from '@material-ui/core/InputBase'
 import Search from '@material-ui/icons/Search'
 import Person from '@material-ui/icons/Person'
+import Event from '@material-ui/icons/Event'
 import Menu from '@material-ui/icons/Menu'
+import Link from '@material-ui/icons/Link'
 
 // COMPONENTES
+import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
 import AccountMenu from 'Components/AccountMenu/AccountMenu'
 
 // STRINGS
@@ -30,8 +41,6 @@ import { useCompany, useStrings, useUser } from 'Hooks/Context'
 // RUTAS
 import ROUTES from 'Env/Routes'
 import { useNotifications } from 'Hooks/Business'
-import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
-import Snackbar from '@material-ui/core/Snackbar'
 
 const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 	// MOSTRAR
@@ -44,6 +53,9 @@ const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 	// OCULTAR
 	else return [false, true]
 }
+
+// ICONOS
+const drawerIcons = [<Description />, <ShoppingCart />, <Link />, <Event />]
 
 const CustomAppBar = () => {
 	// STRINGS Y USER
@@ -59,6 +71,7 @@ const CustomAppBar = () => {
 	const [showTopbar, setShowTopbar] = useState<[boolean, boolean]>(
 		evaluatePath(history.location.pathname)
 	)
+	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 
 	// SNACKS
 	const [openSnack, setOpenSnack] = useState<boolean>(false)
@@ -77,6 +90,9 @@ const CustomAppBar = () => {
 		setNotificationList([])
 		setNotificationsMenu(null)
 	}
+
+	// ABRIR SIDE
+	const openDrawerEv = () => setOpenDrawer(true)
 
 	// ABRIR MENU
 	const openAccountMenuEv = (ev: MouseEvent<HTMLButtonElement>) => setAccountMenu(ev.currentTarget)
@@ -122,6 +138,9 @@ const CustomAppBar = () => {
 	// HOOK DE NOTIFICACIONES
 	useNotifications(saveNotifications, company?.url)
 
+	// CERRAR
+	const toggleDrawer = () => setOpenDrawer(false)
+
 	return (
 		<>
 			{showTopbar[0] && (
@@ -132,6 +151,7 @@ const CustomAppBar = () => {
 								<IconButton
 									edge='start'
 									className={Styles.menuButton}
+									onClick={openDrawerEv}
 									color='inherit'
 									aria-label='drawer'>
 									<Menu />
@@ -191,6 +211,19 @@ const CustomAppBar = () => {
 						onClose={handleClose}
 						message={notificationList[0]?.body}
 					/>
+
+					<Drawer anchor='left' open={openDrawer} onClose={toggleDrawer}>
+						<div>
+							<List>
+								{lang.appBar.routes.map((route: string, index: number) => (
+									<ListItem button key={route}>
+										<ListItemText primary={route} />
+										<ListItemIcon>{drawerIcons[index]}</ListItemIcon>
+									</ListItem>
+								))}
+							</List>
+						</div>
+					</Drawer>
 				</>
 			)}
 		</>

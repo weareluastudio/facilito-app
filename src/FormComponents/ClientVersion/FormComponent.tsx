@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, FocusEvent } from 'react'
+import React, { ChangeEvent, FocusEvent, memo } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -55,4 +55,4 @@ const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteCompon
 	)
 }
 
-export default FormComponent
+export default memo(FormComponent)
