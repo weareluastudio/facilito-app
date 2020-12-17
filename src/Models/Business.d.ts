@@ -11,3 +11,13 @@ interface Business {
 	users?: string[] // lista de emails de usuarios
 	picture?: string
 }
+
+interface Admission {
+	user: {
+		email?: string
+		phone: string | null
+		picture: string | null
+		name: string
+	}
+	business: string
+}

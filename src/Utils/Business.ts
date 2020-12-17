@@ -1,6 +1,8 @@
 // DB
 import { setUserFirestore } from './Auth'
 import { getCollection } from './DB'
+import { getCallable } from './Functions'
+import { getRealtimeRef } from './Realtime'
 
 // DOCUMENTO DE EMPRES
 const getBusinessDoc = async (url: string) => {
@@ -42,6 +44,21 @@ export const getCompany = async (url: string) => {
 		const businessData = (await businessDoc.get()).data() as Business
 		return businessData
 	} else return null
+}
+
+// AGREGAR USUARIO
+export const addUserToCompany = async (companyURL: string, userEmail: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+	const businessData = (await businessDoc.get()).data() as Business
+	const users = businessData.users || []
+
+	// AGREGAR
+	users.push(userEmail)
+	businessData.users = users
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
 }
 
 export const setUserRole = async (business: string, email: string, role: 'admin' | 'user') => {
@@ -106,6 +123,37 @@ export const removeBusinessFormURL = async (url: string, companyURL: string) => 
 
 	// ACTUALIZAR
 	return businessDoc.set(businessData)
+}
+
+// ENVIAR SOLICITUD DE ADMISIÓN
+export const sendAdmissionRequest = async (userName: string, business: Business) => {
+	const userAdmission = await getCallable('userAdmission')
+	return userAdmission({
+		userName,
+		business,
+	})
+}
+
+// BUSCAR ADMISIÓN
+export const getAdmission = async (id: string, setAdmission: (admission?: Admission) => any) => {
+	// LEER
+	const admissionRef = await getRealtimeRef('admissions')
+	const admissionDoc = admissionRef.child(id)
+
+	// ENVIAR
+	admissionDoc.once('value', (snap) => {
+		setAdmission(snap.val())
+	})
+}
+
+// BORRAR ADMISSION
+export const deleteAdmission = async (id: string) => {
+	// LEER
+	const admissionRef = await getRealtimeRef('admissions')
+	const admissionDoc = admissionRef.child(id)
+
+	// ENVIAR
+	return admissionDoc.remove()
 }
 
 // REMPLAZAR LA URL A LA LISTA DE FORMULARIOS

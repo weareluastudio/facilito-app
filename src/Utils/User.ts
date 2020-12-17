@@ -12,3 +12,25 @@ export const getUser = async (email: string) => {
 		return user
 	} else return null
 }
+
+// ACTUALIZAR USUARIO
+export const addCompanyToUser = async (
+	role: 'admin' | 'user',
+	email?: string,
+	companyURL?: string
+) => {
+	if (companyURL && email) {
+		// DOC
+		const userCol = await getCollection('users')
+		const userDoc = userCol.doc(email)
+
+		// USUARIO
+		return userDoc.set(
+			{
+				business: companyURL,
+				role,
+			},
+			{ merge: true }
+		)
+	} else return null
+}

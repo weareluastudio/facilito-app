@@ -69,8 +69,8 @@ const TimeInput = (props: PickerProps) => {
 				mask='__:__ _M'
 				value={selectedDate[0]}
 				onChange={sendDate(0)}
-				cancelLabel='Cancelar'
-				okLabel='Aceptar'
+				cancelLabel={lang.components.date.buttons[0]}
+				okLabel={lang.components.date.buttons[1]}
 				label={lang.components.date.rangeTitles[0]}
 			/>
 			{props.range && (
@@ -80,9 +80,8 @@ const TimeInput = (props: PickerProps) => {
 					mask='__:__ _M'
 					value={selectedDate[1]}
 					onChange={sendDate(1)}
-					minDateMessage='La hora final no puede ser menor a la inicial'
-					cancelLabel='Cancelar'
-					okLabel='Aceptar'
+					cancelLabel={lang.components.date.buttons[0]}
+					okLabel={lang.components.date.buttons[1]}
 					id={`${props.name}_from_to_${props.id}`}
 					label={lang.components.date.rangeTitles[1]}
 				/>

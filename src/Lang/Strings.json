@@ -1,5 +1,18 @@
 {
 	"es": {
+		"admission": {
+			"title": "Nueva solicitud de admisión",
+			"text": "El usuario {{ name }} desea unirse a tu equipo, puedes asignarle un rol al usuario como administrador o colaborador, si consideras que este usuario no pertenece a tu empresa presiona 'Denegar'. Aquí tienes mas información sobre el:",
+			"buttons": ["Denegar", "Admitir"],
+			"role": {
+				"label": "Seleccionar cargo",
+				"roles": ["Administrador", "Colaborador"]
+			},
+			"wait": {
+				"title": "Espera...",
+				"body": "Se esta esta agregando un nuevo usuario a tu empresa, esto no suele tardar mucho."
+			}
+		},
 		"components": {
 			"tooltips": {
 				"new": "Respuesta",
@@ -26,7 +39,8 @@
 				"range": "También puedes seleccionar un rango de dias disponibles:",
 				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (minutos)"],
 				"time": "Selecciona las horas disponibles:",
-				"label": "Seleccionar fecha"
+				"label": "Seleccionar fecha",
+				"buttons": ["Cancelar", "Aceptar"]
 			},
 			"option": {
 				"label": "Texto de la opción",
@@ -173,6 +187,10 @@
 			"wait": {
 				"title": "Espera...",
 				"body": "Se esta esta registrando tu empresa, esto no suele tardar demasiado."
+			},
+			"waitYet": {
+				"title": "Espera...",
+				"body": "Se esta esta enviando tu solicitud, esto no suele tardar demasiado."
 			},
 			"errors": "Ocurrió un error",
 			"steps": ["Usuario", "Empresa", "My Forms"],

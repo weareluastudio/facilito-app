@@ -11,6 +11,7 @@ import Strings from 'Lang/Strings.json'
 import MainContext from 'Context/MainContext'
 
 // PAGINAS
+import Admission from 'Pages/Admission/Admission'
 import Calendar from 'Pages/Calendar/Calendar'
 import Company from 'Pages/Company/Company'
 import NewForm from 'Pages/NewForm/NewForm'
@@ -79,6 +80,7 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.visitor} component={Visitor} />
 							<Route exact path={ROUTES.edit} component={Edit} />
 							<Route exact path={ROUTES.form} component={Form} />
+							<Route exact path={ROUTES.admission} component={Admission} />
 						</Switch>
 					</AuthProvider>
 				</BrowserRouter>

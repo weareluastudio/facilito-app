@@ -7,6 +7,7 @@ interface RoutesProps {
 	edit: string
 	calendar: string
 	form: string
+	admission: string
 }
 
 const ROUTES: RoutesProps = {
@@ -18,6 +19,7 @@ const ROUTES: RoutesProps = {
 	edit: '/e/:companyURL/editar',
 	form: '/f/:companyURL/:formID',
 	calendar: '/calendario',
+	admission: '/a/:id',
 }
 
 export default ROUTES

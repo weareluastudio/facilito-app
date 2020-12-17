@@ -3,6 +3,7 @@ export interface Strings {
 }
 
 export interface Es {
+    admission:   Admission;
     components:  Components;
     form:        Form;
     calendar:    Calendar;
@@ -20,6 +21,24 @@ export interface Es {
     form_edit:   FormEdit;
 }
 
+export interface Admission {
+    title:   string;
+    text:    string;
+    buttons: string[];
+    role:    Role;
+    wait:    Wait;
+}
+
+export interface Role {
+    label: string;
+    roles: string[];
+}
+
+export interface Wait {
+    title: string;
+    body:  string;
+}
+
 export interface Answers {
     list:    string;
     name:    string;
@@ -34,6 +53,7 @@ export interface AppBar {
 
 export interface Business {
     wait:     Wait;
+    waitYet:  Wait;
     errors:   string;
     steps:    string[];
     next:     string;
@@ -56,11 +76,6 @@ export interface Category {
     data?:         string[];
     field:         string;
     autocomplete?: string;
-}
-
-export interface Wait {
-    title: string;
-    body:  string;
 }
 
 export interface YetBrand {
@@ -98,6 +113,7 @@ export interface DateClass {
     rangeTitles: string[];
     time:        string;
     label:       string;
+    buttons:     string[];
 }
 
 export interface FormInput {
