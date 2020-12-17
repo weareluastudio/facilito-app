@@ -36,7 +36,7 @@ const Edit = () => {
 
 	// CONTEXT
 	const ctx = useSetCompanyCtx()
-	
+
 	// DATOS DE LA EMPRESA
 	const [dataBusiness, setDataBusiness] = useState<Business>({
 		name: '',
@@ -90,7 +90,7 @@ const Edit = () => {
 			body: '¿Estás seguro qué deseas guardar los cambios?',
 			type: 'confirm',
 			onConfirm: () => {
-				updateBusiness(dataBusiness, company?.url || '').then(()=>{
+				updateBusiness(dataBusiness, company?.url || '').then(() => {
 					ctx(dataBusiness)
 					history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 				})

@@ -9,6 +9,7 @@ import Styles from './Form.module.scss'
 
 // COMPONENTES
 import FormComponent from 'FormComponents/ClientVersion/FormComponent'
+import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import Button from '@material-ui/core/Button'
 
@@ -19,11 +20,17 @@ import { useAnonymous, useCompany, useStrings, useUser } from 'Hooks/Context'
 import { Formik, FormikProps, Form } from 'formik'
 
 // YUP
-import { getInitialValues, getValidation } from './ValidationSchema'
+import { getInitialValues, getValidation, reduceAnswers, reduceDates } from './ValidationSchema'
 
 // UTILS
 import { saveFormAnswer, sendAnswersToWhatsapp } from 'Utils/Forms'
-import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
+import { parseDate, splitBackgroundColors } from 'Utils/Tools'
+
+// MATERIAL
+import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles'
+
+// CALENDAR
+import { AppointmentModel } from '@devexpress/dx-react-scheduler'
 
 // PROPIEDADES
 interface FormProps {
@@ -43,6 +50,9 @@ const FormView = (props: FormProps) => {
 
 	// FETCH
 	useFormSchema(props.id, setFormData, user !== null || isAnonymous, props.companyURL)
+
+	// COLORES
+	const defColors = splitBackgroundColors(formData?.background || '')
 
 	// ENVIAR
 	const sendForm = (data: any) => {
@@ -69,45 +79,49 @@ const FormView = (props: FormProps) => {
 				quest: compQuest?.label || '',
 			}
 		})
-		const filterData: any = {
-			...dataCopy,
-			personal_name_0: {
-				quest: 'Nombre completo',
-				answer: data.personal_name_0,
-			},
-			personal_email_0: data.personal_email_0
-				? {
-						quest: 'Correo electrónico',
-						answer: data.personal_email_0,
-				  }
-				: undefined,
-			personal_phone_0: data.personal_email_0
-				? {
-						quest: 'Número de teléfono',
-						answer: data.personal_phone_0,
-				  }
-				: undefined,
-			personal_address_0: data.personal_address_0
-				? {
-						quest: 'Dirección exacta',
-						answer: data.personal_address_0,
-				  }
-				: undefined,
-			personal_instructions_0: data.personal_instructions_0
-				? {
-						quest: 'Observaciones',
-						answer: data.personal_instructions_0,
-				  }
-				: undefined,
-		}
 
 		// ELIMINAR DATOS PERSONALES
-		Object.keys(filterData).forEach(
-			(key) => filterData[key] === undefined && delete filterData[key]
-		)
+		const filterData: any = reduceAnswers(data, dataCopy)
+
+		// GUARDAR CITA
+		let isDatesPresent: boolean = false
+		const eventsRequest = Object.keys(filterData)
+			.map((formKey: string) => {
+				if (formKey.startsWith('date')) {
+					isDatesPresent = true
+					const resolve = async () => {
+						// BUSCAR DOCUMENTO
+						const component:
+							| BlockComponent
+							| undefined = formData?.components.find((component: BlockComponent) =>
+							formKey.includes(component.id.toString())
+						)
+
+						// AGREGAR DURACIÓN
+						const endDate: Date = new Date(parseDate(filterData[formKey].answer).getTime())
+						const startDate: Date = new Date(endDate.getTime())
+						endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
+
+						// CREAR EVENTO
+						const { saveEvent } = await import('Utils/Events')
+						const appointment: AppointmentModel = {
+							startDate,
+							endDate,
+							title: formData?.title,
+							background: defColors[0],
+						}
+
+						// GUARDAR
+						if (formData?.title && props.companyURL)
+							return await saveEvent(props.companyURL, formData.id, appointment)
+					}
+					return resolve()
+				} else return undefined
+			})
+			.filter((req) => req !== undefined) as Promise<void>[]
 
 		// ENVIAR
-		saveFormAnswer(props.companyURL, props.id, filterData).then(() => {
+		saveFormAnswer(props.companyURL, props.id, filterData).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
@@ -116,10 +130,13 @@ const FormView = (props: FormProps) => {
 				})
 			}
 
+			// GUARDAR EVENTOS
+			if (isDatesPresent) await Promise.all(eventsRequest)
+
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))
-				sendAnswersToWhatsapp(
-					filterData,
+				await sendAnswersToWhatsapp(
+					reduceDates(filterData),
 					formData.company.name,
 					formData.title,
 					formData.answersConnection.whatsapp
@@ -133,77 +150,101 @@ const FormView = (props: FormProps) => {
 
 	if (formData && (formData.public || company?.url === props.companyURL))
 		return (
-			<div
-				className={Styles.container}
-				style={{
-					background: formData.background.startsWith('transparent linear-gradient')
-						? formData.background
-						: `url(${formData.background}) center center/cover no-repeat fixed`,
-				}}>
-				<div className={Styles.viewContent}>
-					<FormHeader
-						formTitle={formData.title}
-						formDescription={formData.description}
-						company={formData.company}
-						previewMode
-					/>
+			<ThemeProvider
+				theme={createMuiTheme({
+					palette: {
+						primary: {
+							main: defColors[0],
+						},
+						secondary: {
+							main: defColors[1],
+						},
+						info: {
+							main: defColors[1],
+						},
+					},
+				})}>
+				<div
+					className={Styles.container}
+					style={{
+						background: formData.background.startsWith('transparent linear-gradient')
+							? formData.background
+							: `url(${formData.background}) center center/cover no-repeat fixed`,
+					}}>
+					<div className={Styles.viewContent}>
+						<FormHeader
+							formTitle={formData.title}
+							formDescription={formData.description}
+							company={formData.company}
+							previewMode
+						/>
 
-					{/* FORMULARIO */}
-					<Formik
-						initialValues={getInitialValues(formData.components, formData.includePersonalData)}
-						validationSchema={getValidation(formData.components, formData.includePersonalData)}
-						onSubmit={sendForm}>
-						{(props: FormikProps<any>) => {
-							// FORM PROPS
-							const { values, touched, errors, handleBlur, handleChange, isSubmitting } = props
+						{/* FORMULARIO */}
+						<Formik
+							initialValues={getInitialValues(formData.components, formData.includePersonalData)}
+							validationSchema={getValidation(formData.components, formData.includePersonalData)}
+							onSubmit={sendForm}>
+							{(props: FormikProps<any>) => {
+								// FORM PROPS
+								const {
+									values,
+									touched,
+									errors,
+									handleBlur,
+									handleChange,
+									isSubmitting,
+									setFieldValue,
+								} = props
 
-							const componentsList = formData.components.map((cProps: BlockComponent) => {
-								const id = `${cProps.name}_${cProps.id}`
+								const componentsList = formData.components.map((cProps: BlockComponent) => {
+									const id = `${cProps.name}_${cProps.id}`
 
-								if (cProps.name !== 'multiple')
-									return (
-										<FormComponent
-											{...cProps}
-											// @ts-ignore
-											helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
-											error={errors[id] && touched[id] ? true : false}
-											onChange={handleChange}
-											onBlur={handleBlur}
-											value={values[id]}
-											key={id}
-										/>
-									)
-								else
-									return (
-										<MultipleInput
-											personalOptions={formData.includePersonalData}
-											errors={errors}
-											values={values}
-											touches={touched}
-											onChange={handleChange}
-											onBlur={handleBlur}
-											key={id}
-										/>
-									)
-							})
+									if (cProps.name !== 'multiple')
+										return (
+											<FormComponent
+												{...cProps}
+												// @ts-ignore
+												helper={errors[id] && touched[id] ? errors[id] : cProps.helper}
+												error={errors[id] && touched[id] ? true : false}
+												setFieldValue={setFieldValue}
+												onChange={handleChange}
+												onBlur={handleBlur}
+												value={values[id]}
+												key={id}
+											/>
+										)
+									else
+										return (
+											<MultipleInput
+												personalOptions={formData.includePersonalData}
+												errors={errors}
+												values={values}
+												touches={touched}
+												onChange={handleChange}
+												onBlur={handleBlur}
+												key={id}
+											/>
+										)
+								})
 
-							return (
-								<Form className={Styles.form}>
-									<div>{componentsList}</div>
-									<Button
-										type='submit'
-										variant='contained'
-										color='primary'
-										disabled={isSubmitting}
-										className={Styles.submit}>
-										{lang.form.submit}
-									</Button>
-								</Form>
-							)
-						}}
-					</Formik>
+								return (
+									<Form className={Styles.form}>
+										<div>{componentsList}</div>
+										<Button
+											type='submit'
+											variant='contained'
+											color='primary'
+											disabled={isSubmitting}
+											className={Styles.submit}>
+											{lang.form.submit}
+										</Button>
+									</Form>
+								)
+							}}
+						</Formik>
+					</div>
 				</div>
-			</div>
+			</ThemeProvider>
 		)
 	else return <></>
 }

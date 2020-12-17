@@ -3,8 +3,10 @@ export interface Strings {
 }
 
 export interface Es {
+    admission:      Admission;
     components:     Components;
     form:           Form;
+    calendar:       Calendar;
     appBar:         AppBar;
     sendMethods:    SendMethods;
     customize:      Customize;
@@ -21,6 +23,24 @@ export interface Es {
     create_product: CreateProduct;
 }
 
+export interface Admission {
+    title:   string;
+    text:    string;
+    buttons: string[];
+    role:    Role;
+    wait:    Wait;
+}
+
+export interface Role {
+    label: string;
+    roles: string[];
+}
+
+export interface Wait {
+    title: string;
+    body:  string;
+}
+
 export interface Answers {
     list:    string;
     name:    string;
@@ -35,6 +55,7 @@ export interface AppBar {
 
 export interface Business {
     wait:     Wait;
+    waitYet:  Wait;
     errors:   string;
     steps:    string[];
     next:     string;
@@ -59,11 +80,6 @@ export interface Category {
     autocomplete?: string;
 }
 
-export interface Wait {
-    title: string;
-    body:  string;
-}
-
 export interface YetBrand {
     onSend:   Wait;
     emailMsg: string[];
@@ -74,10 +90,16 @@ export interface YetBrand {
     category: Category;
 }
 
+export interface Calendar {
+    title: string;
+    text:  string;
+}
+
 export interface Components {
     tooltips:    Tooltips;
     stepper:     Stepper;
     formInput:   FormInput;
+    date:        DateClass;
     option:      Option;
     media:       Media;
     placeholder: Placeholder;
@@ -86,8 +108,19 @@ export interface Components {
     helper:      string;
 }
 
+export interface DateClass {
+    title:       string;
+    days:        string[];
+    range:       string;
+    rangeTitles: string[];
+    time:        string;
+    label:       string;
+    buttons:     string[];
+}
+
 export interface FormInput {
     required: string;
+    nuevo:    string;
 }
 
 export interface Media {

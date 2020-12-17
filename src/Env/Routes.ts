@@ -5,9 +5,11 @@ interface RoutesProps {
 	answers: string
 	visitor: string
 	edit: string
+	calendar: string
 	form: string
 	products: string
 	newProduct: string
+	admission: string
 }
 
 const ROUTES: RoutesProps = {
@@ -16,10 +18,12 @@ const ROUTES: RoutesProps = {
 	forms: '/formularios',
 	answers: '/f/:formID/respuestas',
 	visitor: '/e/:companyURL',
-	edit: '/f/:companyURL/editar',
+	edit: '/e/:companyURL/editar',
 	form: '/f/:companyURL/:formID',
 	products: '/:companyURL/productos',
-	newProduct: '/:companyURL/p/create'
+	newProduct: '/:companyURL/p/create',
+	calendar: '/calendario',
+	admission: '/a/:id',
 }
 
 export default ROUTES

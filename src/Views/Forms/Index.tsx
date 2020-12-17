@@ -66,8 +66,10 @@ const Index = () => {
 	const computeAnswers = useCallback(() => {
 		const data = new Date()
 		const mes = data.getMonth()
-
-		const forms: any = listForms.answers.map((form: FormAnswer) => form.dates).flat()
+		const forms: any = listForms.answers
+			.map((form: FormAnswer) => form?.dates)
+			.filter(Boolean)
+			.flat()
 		let answers: any = []
 		answers = forms.filter((ans: any) => {
 			const date = parseDate(ans)
@@ -93,7 +95,8 @@ const Index = () => {
 						icon={<Visibility />}
 						onClick={sendVisitor}
 						color='#FFFFFF'
-						background='#F0F0F01a'/>
+						background='#F0F0F01a'
+					/>
 				</div>
 				<Summary
 					period={[localDate, localMonth]}

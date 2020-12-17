@@ -26,7 +26,7 @@ import Person from '@material-ui/icons/Person'
 import Phone from '@material-ui/icons/Phone'
 
 // UTILS
-import newBusiness, { setUserRole } from 'Utils/Business'
+import newBusiness, { sendAdmissionRequest, setUserRole } from 'Utils/Business'
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
 
@@ -98,11 +98,19 @@ const CompanyView = () => {
 				}
 			} else {
 				// ALERTA DE INICIO
-				window.Alert({ ...lang.business.yetBrand.onSend, type: 'window', fixed: true })
+				window.Alert({ ...lang.business.waitYet, type: 'window' })
+
+				// ENVIAR
+				if (user?.name && selectedBusiness)
+					sendAdmissionRequest(user?.name, selectedBusiness).then(() =>
+						window.Alert({ ...lang.business.yetBrand.onSend, type: 'window', fixed: true })
+					)
 			}
 		},
 		[
 			isNewCompany,
+			lang.business.waitYet,
+			selectedBusiness,
 			user,
 			businessData,
 			lang.business.errors,

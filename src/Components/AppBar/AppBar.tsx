@@ -33,15 +33,32 @@ import { useNotifications } from 'Hooks/Business'
 import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
 import Snackbar from '@material-ui/core/Snackbar'
 
+const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
+	// MOSTRAR
+	if (/\/f\/.+\/respuestas/.test(path)) return [true, true]
+	else if (/\/f\/.+\/.+$/.test(path)) return [false, true]
+	else if (path === '/formularios') return [true, true]
+	else if (/\/f\/(.+)$/.test(path)) return [true, true]
+	else if (/\/e\/.+\/editar/.test(path)) return [true, true]
+	else if (/\/calendario$/.test(path)) return [true, false]
+	// OCULTAR
+	else return [false, true]
+}
+
 const CustomAppBar = () => {
 	// STRINGS Y USER
 	const company = useCompany()
 	const lang = useStrings()
 	const user = useUser()
 
+	// HISTORIAL
+	const history = useHistory()
+
 	// ESTADO
 	const [notificationList, setNotificationList] = useState<FormNotification[]>([])
-	const [showTopbar, setShowTopbar] = useState<boolean>(false)
+	const [showTopbar, setShowTopbar] = useState<[boolean, boolean]>(
+		evaluatePath(history.location.pathname)
+	)
 
 	// SNACKS
 	const [openSnack, setOpenSnack] = useState<boolean>(false)
@@ -53,9 +70,6 @@ const CustomAppBar = () => {
 	// MENU DE NOTIFICACIÓN
 	const [notificationsMenu, setNotificationsMenu] = useState<HTMLElement | null>(null)
 	const openNotificationsMenu = Boolean(notificationsMenu)
-
-	// HISTORIAL
-	const history = useHistory()
 
 	// CERRAR
 	const closeAccountMenu = () => setAccountMenu(null)
@@ -79,15 +93,7 @@ const CustomAppBar = () => {
 		// LISTENER
 		let listener = history.listen((location) => {
 			const path: string = location.pathname
-			const answers = /\/f\/.+\/respuestas/.test(path)
-
-			// MOSTRAR
-			if (answers) setShowTopbar(true)
-			else if (path === '/formularios') setShowTopbar(true)
-			else if (/\/f\/.+$/.test(path)) setShowTopbar(true)
-			else if (path) setShowTopbar(true)
-			// OCULTAR
-			else setShowTopbar(false)
+			setShowTopbar(evaluatePath(path))
 		})
 
 		// LIMPIAR
@@ -105,10 +111,10 @@ const CustomAppBar = () => {
 	// GUARDAR NOTIFICACIONES
 	const saveNotifications = useCallback((notifications: FormNotification[]) => {
 		// ACTUALIZAR
-		setOpenSnack(true)
 		setNotificationList((prevList: FormNotification[]) => {
 			const notifyListCopy = [...prevList]
 			notifications.forEach((not: FormNotification) => notifyListCopy.unshift(not))
+			if (notifyListCopy[0] && notifyListCopy[0].body) setOpenSnack(true)
 			return notifyListCopy
 		})
 	}, [])
@@ -118,7 +124,7 @@ const CustomAppBar = () => {
 
 	return (
 		<>
-			{showTopbar && (
+			{showTopbar[0] && (
 				<>
 					<AppBar position='static' className={Styles.container}>
 						<Toolbar>
@@ -133,17 +139,19 @@ const CustomAppBar = () => {
 								<img src={Logo} alt='Logo' onClick={goToHome} />
 							</div>
 
-							<div className={Styles.search}>
-								<div className={Styles.searchIcon}>
-									<Search />
+							{showTopbar[1] && (
+								<div className={Styles.search}>
+									<div className={Styles.searchIcon}>
+										<Search />
+									</div>
+									<InputBase
+										placeholder={lang.appBar.search}
+										type='search'
+										className={Styles.searchInp}
+										inputProps={{ 'aria-label': 'search' }}
+									/>
 								</div>
-								<InputBase
-									placeholder={lang.appBar.search}
-									type='search'
-									className={Styles.searchInp}
-									inputProps={{ 'aria-label': 'search' }}
-								/>
-							</div>
+							)}
 
 							<div className={Styles.actions}>
 								<IconButton
@@ -181,7 +189,7 @@ const CustomAppBar = () => {
 						open={openSnack}
 						autoHideDuration={6000}
 						onClose={handleClose}
-						message={notificationList[notificationList.length - 1]?.body}
+						message={notificationList[0]?.body}
 					/>
 				</>
 			)}

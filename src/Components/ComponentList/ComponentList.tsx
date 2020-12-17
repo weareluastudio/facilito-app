@@ -6,6 +6,7 @@ import Styles from './ComponentList.module.scss'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
+import { useTheme } from '@material-ui/core/styles'
 import Tooltip from '@material-ui/core/Tooltip'
 
 // ICONOS
@@ -18,6 +19,7 @@ import TextFields from '@material-ui/icons/TextFields'
 import ShortText from '@material-ui/icons/ShortText'
 import CheckBox from '@material-ui/icons/CheckBox'
 import Subject from '@material-ui/icons/Subject'
+import Event from '@material-ui/icons/Event'
 import Link from '@material-ui/icons/Link'
 
 // DND
@@ -58,6 +60,10 @@ const componentsItems: FormComponentItemProps[] = [
 		icon: <ArrowDropDownCircle />,
 		text: 'Desplegable',
 	},
+	{
+		icon: <Event />,
+		text: 'Fecha y Hora',
+	},
 ]
 
 // COMPONENTES ÚNICOS
@@ -80,6 +86,9 @@ const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) 
 	// STRINGS
 	const lang = useStrings()
 
+	// TEMA
+	const theme = useTheme()
+
 	// TOOLTIPS
 	const tooltips = [
 		lang.components.tooltips.new,
@@ -96,7 +105,11 @@ const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) 
 	const selfComponentButtons: JSX.Element[] = selfComponentsIcons.map(
 		(icon: JSX.Element, key: number) => (
 			<Tooltip placement='left' key={key} title={tooltips[key]} arrow>
-				<IconButton onClick={sendComponent(key)}>{icon}</IconButton>
+				<IconButton
+					style={key === 0 ? { background: theme.palette.primary.main } : undefined}
+					onClick={sendComponent(key)}>
+					{icon}
+				</IconButton>
 			</Tooltip>
 		)
 	)
@@ -123,7 +136,12 @@ const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) 
 													{...provided.dragHandleProps}
 													className={Styles.itemDrag}
 													style={style}>
-													<div className={Styles.item}>
+													<div
+														className={Styles.item}
+														style={{
+															borderColor: theme.palette.primary.main,
+															color: theme.palette.primary.main,
+														}}>
 														{item.icon}
 														<p>{item.text}</p>
 													</div>

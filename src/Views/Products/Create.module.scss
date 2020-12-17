@@ -227,6 +227,15 @@
 				border-radius: 20px;
 			}
 
+			label {
+				@include flexPosition(row, space-between, center);
+				background: #1aa5bb;
+				color: #fff;
+				margin: 8px 15px 8px 0px;
+				padding: 10px 15px;
+				border-radius: 10px;
+			}
+
 			& > * {
 				margin: 5px 0px;
 			}

@@ -8,7 +8,10 @@ interface FormComponent {
 
 interface BlockComponent extends FormComponent {
 	[index: keyof BlockComponent]: any
+	daysOfWeek?: boolean[]
+	duration?: number
 	values?: string[]
+	time?: (Date | null)[]
 	helper: string
 	label: string
 	href?: string

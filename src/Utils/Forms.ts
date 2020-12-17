@@ -228,7 +228,7 @@ export const sendAnswersToWhatsapp = async (
 	const dataAnswers = Object.values(data) as FormAnswerItem[]
 
 	const stringAns: string =
-		`*${companyName}*\nFormulario: ${formTitle}\n--------------------\n` +
+		`*${companyName}*\n📝 Formulario: ${formTitle}\n--------------------\n` +
 		dataAnswers
 			.map((reqAnswer: FormAnswerItem) => `*${reqAnswer.quest}*:\n${reqAnswer.answer}\n`)
 			.join('\n')

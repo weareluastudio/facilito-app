@@ -177,7 +177,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 											: key === 0
 											? props.connectionMethods.methods.includes('whatsapp')
 											: props.connectionMethods.methods.includes('email')
-										: false
+										: key === 2
 								}
 								disabled={key === 2 ? true : undefined}
 							/>

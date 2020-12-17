@@ -19,6 +19,7 @@ import DragIndicator from '@material-ui/icons/DragIndicator'
 // MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
 import IconButton from '@material-ui/core/IconButton'
+import { useTheme } from '@material-ui/core/styles'
 import Checkbox from '@material-ui/core/Checkbox'
 import Tooltip from '@material-ui/core/Tooltip'
 import Switch from '@material-ui/core/Switch'
@@ -33,10 +34,14 @@ import MultipleInput from './MultipleInput'
 import SectionText from './SectionText'
 import TextInput from './TextInput'
 import FormMedia from './Media'
+import DatePicker from './DatePicker'
 
 const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// TEMA
+	const theme = useTheme()
 
 	// ESTADO
 	const [required, setRequired] = useState<boolean>(props.required)
@@ -104,6 +109,11 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 	return (
 		<div className={Styles.container} ref={inputRef} onAnimationEnd={handleComponent}>
 			<div className={`${Styles.content} ${props.active ? Styles.active : Styles.inactive}`}>
+				{props.active && (
+					<div
+						className={Styles.activeBar}
+						style={{ background: theme.palette.secondary.main }}></div>
+				)}
 				<Tooltip title={lang.components.tooltips.drag} placement='right' arrow>
 					<DragIndicator />
 				</Tooltip>
@@ -142,6 +152,14 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 					/>
 				) : props.name === 'select' ? (
 					<FormMultipleOptions
+						{...props}
+						onAddValue={sendComponent}
+						onWrite={sendComponent}
+						preview={!props.active}
+						required={required}
+					/>
+				) : props.name === 'date' ? (
+					<DatePicker
 						{...props}
 						onAddValue={sendComponent}
 						onWrite={sendComponent}

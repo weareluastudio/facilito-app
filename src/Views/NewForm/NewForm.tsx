@@ -1,5 +1,5 @@
 // REACT
-import React, { MutableRefObject, RefObject, useEffect, useRef, useState } from 'react'
+import React, { MutableRefObject, RefObject, useEffect, useMemo, useRef, useState } from 'react'
 
 // ESTILOS
 import Styles from './NewForm.module.scss'
@@ -16,7 +16,7 @@ import { DragDropContext, DropResult } from 'react-beautiful-dnd'
 
 // LISTA DE COMPONENTES POR DEFECTO
 import { formComponentsList, initialFormData } from 'Env/FormInitials'
-import { extractFormComponent, getQRCode } from 'Utils/Tools'
+import { extractFormComponent, getQRCode, splitBackgroundColors } from 'Utils/Tools'
 
 // HOOKS
 import { useUser, useCompany, useStrings } from 'Hooks/Context'
@@ -24,6 +24,9 @@ import { useUser, useCompany, useStrings } from 'Hooks/Context'
 // UTILS
 import saveFormSchema, { readFormSchema, replaceFormID } from 'Utils/Forms'
 import { replaceBusinessFormURL } from 'Utils/Business'
+import { ThemeProvider } from '@material-ui/core'
+import { createMuiTheme } from '@material-ui/core/styles'
+import { replaceEventFormURL } from 'Utils/Events'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -157,7 +160,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const saveComponentProps = (
 		index: number,
 		component: keyof BlockComponent,
-		val: string | string[]
+		val: string | string[] | boolean[] | number | (Date | null)[]
 	) => {
 		// BUSCAR REFERENCIAS EN ESTADO
 		const listCopy: BlockComponent[] = [...components].map((component: FormContainerProps) => {
@@ -200,6 +203,9 @@ const NewFormView = ({ id }: FormViewProps) => {
 							emptyError = true
 						if (component.name === 'link') {
 							if (component.href?.length === 0) emptyError = true
+						} else if (component.name === 'date') {
+							if (!component.time || !component.duration || component.duration === 0)
+								emptyError = true
 						} else if (component.helper.length === 0 && !component.values) emptyError = true
 						if (component.values && component.values[0] === '') emptyError = true
 					} else if (!component.alt || component.alt?.length === 0) emptyError = true
@@ -261,6 +267,29 @@ const NewFormView = ({ id }: FormViewProps) => {
 			})
 	}, [company, id, user])
 
+	// OBTENER COLORES
+	const { background } = formProps
+	const defColors: [string, string, string] = useMemo(() => splitBackgroundColors(background), [
+		background,
+	])
+	const theme = useMemo(
+		() =>
+			createMuiTheme({
+				palette: {
+					primary: {
+						main: defColors[0],
+					},
+					secondary: {
+						main: defColors[1],
+					},
+					info: {
+						main: defColors[1],
+					},
+				},
+			}),
+		[defColors]
+	)
+
 	// GUARDA TITULO
 	const setTitle = (title: string) => {
 		formData.current.title = title
@@ -303,6 +332,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 			// GUARDAR
 			await saveFormOnCloud(false)
 			await replaceBusinessFormURL(oldId, id, company.url)
+			await replaceEventFormURL(oldId, id, company.url)
 
 			// ACTUALIZAR
 			setFormProps(formProps)
@@ -320,62 +350,64 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 	return (
 		<div className={Styles.container}>
-			<FormTopbar
-				id={id}
-				onId={setId}
-				onTitle={setTitle}
-				onPublish={onPublish}
-				onSave={saveFormOnCloud}
-				formQR={formData.current.qr}
-				onCustomize={handleCustomizeMenu(true)}
-				public={formData.current.public}
-				onAnswersConnection={saveSendMethods}
-				answersConnection={formData.current.answersConnection}
-				defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
-			/>
-			<DragDropContext onDragEnd={onDragEnd}>
-				<div className={Styles.editor}>
-					<div className={Styles.components}>
+			<ThemeProvider theme={theme}>
+				<FormTopbar
+					id={id}
+					onId={setId}
+					onTitle={setTitle}
+					onPublish={onPublish}
+					onSave={saveFormOnCloud}
+					formQR={formData.current.qr}
+					onCustomize={handleCustomizeMenu(true)}
+					public={formData.current.public}
+					onAnswersConnection={saveSendMethods}
+					answersConnection={formData.current.answersConnection}
+					defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
+				/>
+				<DragDropContext onDragEnd={onDragEnd}>
+					<div className={Styles.editor}>
+						<div className={Styles.components}>
+							<div
+								className={Styles.compsContent}
+								style={{ left: `${openCustomized ? '-100%' : '0'}` }}>
+								<ComponentList onSelfComponent={addSelfComponent} />
+								<CustomizeMenu
+									id={id}
+									onBack={handleCustomizeMenu(false)}
+									onColor={changeBackground}
+									defaultBackground={formProps.background}
+								/>
+							</div>
+						</div>
 						<div
-							className={Styles.compsContent}
-							style={{ left: `${openCustomized ? '-100%' : '0'}` }}>
-							<ComponentList onSelfComponent={addSelfComponent} />
-							<CustomizeMenu
-								id={id}
-								onBack={handleCustomizeMenu(false)}
-								onColor={changeBackground}
-								defaultBackground={formProps.background}
-							/>
+							className={Styles.viewer}
+							ref={viewerRef}
+							style={{
+								background: formProps.background.startsWith('transparent linear-gradient')
+									? formProps.background
+									: `url(${formProps.background}) center center/cover no-repeat fixed`,
+							}}>
+							<div className={Styles.viewContent}>
+								<FormHeader
+									formTitle={formProps.title}
+									formDescription={formProps.description}
+									onChangeDescription={saveDescription}
+								/>
+								<ComponentsViewer
+									personalOptions={formData.current.includePersonalData}
+									onChangePersonalOptions={setPersonalInputs}
+									onRequired={changeRequiredComponent}
+									onChange={saveComponentProps}
+									onDelete={deleteComponent}
+									onFile={saveSrcComponent}
+									components={components}
+									onCopy={copyComponent}
+								/>
+							</div>
 						</div>
 					</div>
-					<div
-						className={Styles.viewer}
-						ref={viewerRef}
-						style={{
-							background: formProps.background.startsWith('transparent linear-gradient')
-								? formProps.background
-								: `url(${formProps.background}) center center/cover no-repeat fixed`,
-						}}>
-						<div className={Styles.viewContent}>
-							<FormHeader
-								formTitle={formProps.title}
-								formDescription={formProps.description}
-								onChangeDescription={saveDescription}
-							/>
-							<ComponentsViewer
-								personalOptions={formData.current.includePersonalData}
-								onChangePersonalOptions={setPersonalInputs}
-								onRequired={changeRequiredComponent}
-								onChange={saveComponentProps}
-								onDelete={deleteComponent}
-								onFile={saveSrcComponent}
-								components={components}
-								onCopy={copyComponent}
-							/>
-						</div>
-					</div>
-				</div>
-			</DragDropContext>
+				</DragDropContext>
+			</ThemeProvider>
 		</div>
 	)
 }

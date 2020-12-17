@@ -10,8 +10,8 @@ import { useAuth } from 'Hooks/Auth'
 
 // UTILS
 import { signingAnonymously } from 'Utils/Auth'
-import { getUser } from 'Utils/User'
 import { getCompany } from 'Utils/Business'
+import { getUser } from 'Utils/User'
 
 // RUTAS
 import ROUTES from 'Env/Routes'
@@ -44,7 +44,7 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	count++
 
 	// VALIDAR RUTA
-	const form = /(f|e)\/.+\/.+/.test(path)
+	const form = /f|e\/.+\/.+/.test(path)
 	const validate = userData.user === null && path !== '/' && !form
 
 	if (validate) history.replace('/')

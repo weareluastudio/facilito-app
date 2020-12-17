@@ -5,5 +5,8 @@ export const theme = createMuiTheme({
 		primary: {
 			main: '#511F73',
 		},
+		info: {
+			main: '#346898',
+		},
 	},
 })

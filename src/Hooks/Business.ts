@@ -2,7 +2,7 @@
 import { MutableRefObject, useEffect, useRef } from 'react'
 
 // UTILS
-import { getBusiness } from 'Utils/Business'
+import { getAdmission, getBusiness } from 'Utils/Business'
 import { formsListener } from 'Utils/Forms'
 import { getAnswersDifference, getFormsDifference } from 'Utils/Tools'
 
@@ -19,6 +19,13 @@ const useBusiness = (cb: (business: Business[]) => any) => {
 			})
 		else cb(listRef.current)
 	}, [cb])
+}
+
+// ADMISIONES
+export const useAdmission = (id: string, setAdmission: (admission?: Admission) => any) => {
+	useEffect(() => {
+		getAdmission(id, setAdmission)
+	}, [id, setAdmission])
 }
 
 // NOTIFICACIONES

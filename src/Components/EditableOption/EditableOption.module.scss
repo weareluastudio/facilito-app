@@ -16,9 +16,13 @@
 		height: 40px !important;
 	}
 
-	input {
+	.input {
 		font-family: 'Orkney';
 		color: #333;
+
+		&:hover::before {
+			border-bottom: 1px solid rgba(0, 0, 0, 0.42) !important;
+		}
 	}
 
 	.optionPreview {

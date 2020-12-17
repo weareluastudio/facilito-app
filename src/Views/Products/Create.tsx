@@ -1,5 +1,5 @@
 // REACT
-import React, { useState} from 'react' // useState
+import React, { useState } from 'react' // useState
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -30,7 +30,21 @@ import { Switch } from '@material-ui/core'
 // COMPONENTE
 const Create = () => {
 	// ESTADO
-	const [producto, setProducto] = useState<any>({})
+	const [producto, setProducto] = useState<Product>({
+		title: '',
+		description: '',
+		category: '',
+		picture: '',
+		price: 0,
+		isPromo: false,
+		unit: 1,
+		unitName: '',
+		sku: '',
+		count: 0,
+		stockOption: 'inf',
+		active: false,
+		feactured: false,
+	})
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -46,6 +60,96 @@ const Create = () => {
 	const dataFilter = lang.business.newBrand.category.data!.map((category: string) => {
 		return { name: category, value: category }
 	})
+
+	const computeProduct = (value: any, name: string) => {
+		const val = value.target.value
+		switch (name) {
+			case 'title':
+				setProducto((state: any) => {
+					state.title = val
+					return state
+				})
+				break
+			case 'descript':
+				setProducto((state) => {
+					state.description = val
+					return state
+				})
+				break
+			case 'category':
+				setProducto((state) => {
+					state.category = val
+					return state
+				})
+				break
+			case 'picture':
+				setProducto((state) => {
+					state.picture = val
+					return state
+				})
+				break
+			case 'price':
+				setProducto((state) => {
+					state.price = val
+					return state
+				})
+				break
+			case 'promoPrice':
+				setProducto((state) => {
+					state.promoPrice = val
+					return state
+				})
+				break
+			case 'unit':
+				setProducto((state) => {
+					state.unit = val
+					return state
+				})
+				break
+			case 'unitName':
+				setProducto((state) => {
+					state.unitName = val
+					return state
+				})
+				break
+			case 'sku':
+				setProducto((state) => {
+					state.sku = val
+					return state
+				})
+				break
+			case 'count':
+				setProducto((state) => {
+					state.count = val
+					return state
+				})
+				break
+			case 'stockOption':
+				setProducto((state) => {
+					state.stockOption = val
+					return state
+				})
+				break
+			case 'active':
+				setProducto((state) => {
+					state.active = val
+					return state
+				})
+				break
+			case 'featured':
+				setProducto((state) => {
+					state.feactured = val
+					return state
+				})
+				break
+		}
+
+		console.log(producto)
+	}
+
+	const newCategory = (e: any) => {
+		console.log('Nueva vategoria a agregar', e.target.value)
+	}
 
 	return (
 		<div className={Styles.container}>
@@ -78,18 +182,18 @@ const Create = () => {
 						<InputForm
 							name={lang.create_product.title}
 							placeholder='Añade el titulo de tu producto'
-							onChange={''}
+							onChange={(e: any) => computeProduct(e, 'title')}
 						/>
 						<TextareaForm
 							width='100%'
 							name={lang.create_product.description}
 							placeholder='Añade una descripcion a tu producto'
-							onChange={''}
+							onChange={(e: any) => computeProduct(e, 'descript')}
 						/>
 						<div className={Styles.cont_input_info}>
 							<SelectForm
 								name={lang.create_product.categori}
-								onChange={''}
+								onChange={(e: any) => computeProduct(e, 'category')}
 								options={dataFilter}
 								width='70%'
 							/>
@@ -104,8 +208,8 @@ const Create = () => {
 						<div className={Styles.cont_input_info}>
 							<InputForm
 								name={lang.create_product.new_categori}
-								placeholder='Añade el titulo de tu producto'
-								onChange={''}
+								placeholder='Añade el titulo de tu nueva categoria'
+								onChange={(e: any) => newCategory(e)}
 								width='70%'
 							/>
 							<ButtonFA
@@ -120,13 +224,13 @@ const Create = () => {
 						<InputForm
 							name={lang.create_product.price_product}
 							placeholder='Q0.00'
-							onChange={''}
+							onChange={(e: any) => computeProduct(e, 'price')}
 							width='38%'
 						/>
 						<InputForm
 							name={lang.create_product.price_promo}
 							placeholder='Q0.00'
-							onChange={''}
+							onChange={(e: any) => computeProduct(e, 'pricePromo')}
 							width='38%'
 						/>
 						<div className={Styles.cont_swtich} style={{ width: '20%' }}>
@@ -136,20 +240,20 @@ const Create = () => {
 					<div className={Styles.cont_united}>
 						<SelectForm
 							name={lang.create_product.united}
-							onChange={''}
+							onChange={(e: any) => computeProduct(e, 'unit')}
 							width='20%'
 							options={[{ name: '1 unidad', value: 1 }]}
 						/>
 						<InputForm
 							name={lang.create_product.united_name}
 							placeholder='Kilo'
-							onChange={''}
+							onChange={(e: any) => computeProduct(e, 'unitName')}
 							width='30%'
 						/>
 						<InputForm
 							name={lang.create_product.SKU}
 							placeholder='F6C0045'
-							onChange={''}
+							onChange={(e: any) => computeProduct(e, 'sku')}
 							width='40%'
 						/>
 					</div>
@@ -157,17 +261,22 @@ const Create = () => {
 						<InputForm
 							name={lang.create_product.stock}
 							placeholder='0.00'
-							onChange={''}
+							onChange={(e: any) => computeProduct(e, 'stock')}
 							width='30%'
-							
 						/>
-						<div className={Styles.stock_select}>
+						<div
+							className={Styles.stock_select}
+							onClick={() => computeProduct('inf', 'stockOption')}>
 							<p>{lang.create_product.stock_infinite}</p>
 						</div>
-						<div className={Styles.stock_select}>
+						<div
+							className={Styles.stock_select}
+							onClick={() => computeProduct('lim', 'stockOption')}>
 							<p>{lang.create_product.stock_limited}</p>
 						</div>
-						<div className={Styles.stock_select}>
+						<div
+							className={Styles.stock_select}
+							onClick={() => computeProduct('ctn', 'stockOption')}>
 							<p>{lang.create_product.stock_no}</p>
 						</div>
 					</div>
@@ -184,10 +293,14 @@ const Create = () => {
 						/>
 						<p>{lang.create_product.recomendate_picture}</p>
 						<p>{lang.create_product.size_max}</p>
-						<ButtonFA
-							name={lang.create_product.replace_picture}
-							background='#1AA5BB'
-							color='#fff'
+						<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>
+						<input
+							type='file'
+							accept='image/*'
+							multiple={false}
+							id='user_image'
+							style={{ display: 'none' }}
+							onChange={(e: any) => computeProduct(e, 'picture')}
 						/>
 					</div>
 					<div className={Styles.cont_state}>

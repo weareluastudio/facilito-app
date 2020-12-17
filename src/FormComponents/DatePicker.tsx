@@ -1,0 +1,163 @@
+// REACT
+import React, { ChangeEvent, useState } from 'react'
+
+// ESTILOS
+import Styles from './FormComponent.module.scss'
+
+// HOOKS
+import { useStrings } from 'Hooks/Context'
+
+// COMPONENTES
+import FormControlLabel from '@material-ui/core/FormControlLabel'
+import FormControl from '@material-ui/core/FormControl'
+import FormGroup from '@material-ui/core/FormGroup'
+import FormLabel from '@material-ui/core/FormLabel'
+import Checkbox from '@material-ui/core/Checkbox'
+import Input from '@material-ui/core/Input'
+import TextField from '@material-ui/core/TextField'
+import TimeInput from 'Components/DateInput/TimeInput'
+
+// MATERIAL UI PICKERS
+import { MuiPickersUtilsProvider } from '@material-ui/pickers'
+import DateFnsUtils from '@date-io/date-fns'
+import esLocale from 'date-fns/locale/es'
+
+// TOOLS
+import { parseDate } from 'Utils/Tools'
+
+const DatePicker = (props: FormInputProps) => {
+	// ESTADOS
+	const [days, setDays] = useState<boolean[]>(
+		props.daysOfWeek
+			? [props.daysOfWeek.every((day: boolean) => day === true), ...props.daysOfWeek]
+			: Array(8).fill(false)
+	)
+
+	// STRINGS
+	const lang = useStrings()
+
+	// LLENAR TODOS LOS DIAS
+	const setAllDays = (ev: ChangeEvent<HTMLInputElement>) => {
+		setDays(Array(8).fill(ev.target.checked))
+		props.onChange && props.onChange('daysOfWeek', Array(7).fill(ev.target.checked))
+	}
+
+	// SELECCIONAR DIA
+	const setSelectedDay = (index: number) => (ev: ChangeEvent<HTMLInputElement>) => {
+		/// COPIAR DIAS
+		const daysCopy = [...days]
+
+		// ASIGNAR
+		daysCopy[index] = ev.target.checked
+		daysCopy[0] = true
+
+		// VALIDAR TODOS
+		daysCopy[0] = daysCopy.every((day: boolean) => day === true)
+
+		// ACTUALIZAR
+		setDays(daysCopy)
+		props.onChange &&
+			props.onChange(
+				'daysOfWeek',
+				daysCopy.filter((_d, index: number) => index > 0)
+			)
+	}
+
+	// ENVIAR TIEMPOS
+	const sendTime = (index: keyof BlockComponent) => (date: (Date | null)[]) =>
+		props.onChange && props.onChange(index, date)
+
+	// ENVIAR DURACIÓN
+	const sendDuration = (ev: ChangeEvent<HTMLInputElement>) =>
+		props.onChange && props.onChange('duration', ev.target.valueAsNumber)
+
+	// ESTADO INICIAL
+	const defDates: (Date | null)[] = props.time
+		? [
+				props.time[0] ? parseDate(props.time[0]) : null,
+				props.time[1] ? parseDate(props.time[1]) : null,
+		  ]
+		: [null, null]
+
+	return (
+		<>
+			{}
+			<Input
+				required
+				placeholder={lang.components.placeholder.title}
+				defaultValue={props.label}
+				className={`${Styles.label} ${props.preview && Styles.labelPreview} ${
+					props.preview && Styles.titlePreview
+				}`}
+				id={`${props.name}_${props.id}`}
+				onChange={props.onWrite && props.onWrite('label')}
+				inputProps={{ 'aria-label': 'Answer' }}
+			/>
+			<input
+				required
+				aria-label='Helper'
+				className={`${Styles.label} ${Styles.helper}`}
+				placeholder={props.isAnchor ? lang.components.linkHelper : lang.components.titleHelper}
+				defaultValue={props.helper}
+				style={props.isAnchor ? { color: 'var(--blue)' } : undefined}
+				id={`${props.name}_helper_${props.id}`}
+				onChange={props.onWrite && props.onWrite(props.isAnchor ? 'href' : 'helper')}
+			/>
+			{props.active && (
+				<div className={Styles.daysRange}>
+					<FormControl component='fieldset'>
+						<FormLabel component='legend'>{lang.components.date.title}</FormLabel>
+						<FormGroup className={Styles.gridChecks}>
+							{lang.components.date.days.map((day: string, key: number) => (
+								<FormControlLabel
+									key={`days_${key}`}
+									control={
+										<Checkbox
+											checked={days[key]}
+											onChange={key === 0 ? setAllDays : setSelectedDay(key)}
+											name={day}
+											color='primary'
+										/>
+									}
+									label={day}
+								/>
+							))}
+						</FormGroup>
+					</FormControl>
+					<div className={Styles.gridInputs}>
+						<h3>{lang.components.date.time}</h3>
+						<MuiPickersUtilsProvider utils={DateFnsUtils} locale={esLocale}>
+							<TimeInput
+								fullWidth
+								onDates={sendTime('time')}
+								def={defDates}
+								className={Styles.dateField}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								range
+							/>
+
+							<TextField
+								id={`${props.name}_duration_${props.id}`}
+								label={lang.components.date.rangeTitles[2]}
+								type='number'
+								fullWidth
+								placeholder='00.00'
+								defaultValue={props.duration}
+								onChange={sendDuration}
+								style={{ marginTop: '15px' }}
+								className={Styles.dateField}
+								InputLabelProps={{
+									shrink: true,
+								}}
+							/>
+						</MuiPickersUtilsProvider>
+					</div>
+				</div>
+			)}
+		</>
+	)
+}
+
+export default DatePicker
