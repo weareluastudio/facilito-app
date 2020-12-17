@@ -29,7 +29,6 @@ import Search from '@material-ui/icons/Search'
 import Person from '@material-ui/icons/Person'
 import Event from '@material-ui/icons/Event'
 import Menu from '@material-ui/icons/Menu'
-import Link from '@material-ui/icons/Link'
 
 // COMPONENTES
 import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
@@ -55,7 +54,7 @@ const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 }
 
 // ICONOS
-const drawerIcons = [<Description />, <ShoppingCart />, <Link />, <Event />]
+const drawerIcons = [<Description />, <ShoppingCart />, <Event />]
 
 const CustomAppBar = () => {
 	// STRINGS Y USER
@@ -213,10 +212,11 @@ const CustomAppBar = () => {
 					/>
 
 					<Drawer anchor='left' open={openDrawer} onClose={toggleDrawer}>
-						<div>
+						<div className={Styles.drawer}>
+							<img src={Logo} alt='Brand' />
 							<List>
 								{lang.appBar.routes.map((route: string, index: number) => (
-									<ListItem button key={route}>
+									<ListItem button key={route} className={Styles.listItem}>
 										<ListItemText primary={route} />
 										<ListItemIcon>{drawerIcons[index]}</ListItemIcon>
 									</ListItem>

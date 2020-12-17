@@ -25,7 +25,7 @@
 .container {
 	background-color: #fff !important;
 	padding: 15px;
-	@include mobile{
+	@include mobile {
 		padding: 10px;
 	}
 
@@ -42,7 +42,7 @@
 
 			img {
 				height: 50px;
-				@include mobile{
+				@include mobile {
 					display: none;
 				}
 			}
@@ -62,7 +62,7 @@
 			display: flex;
 			position: relative;
 			align-items: center;
-			@include mobile{
+			@include mobile {
 				width: 50%;
 			}
 
@@ -111,4 +111,36 @@
 
 .snack {
 	z-index: 5003 !important;
+}
+
+.drawer {
+	display: flex;
+	flex-direction: column;
+	padding: 20px 0px;
+	width: 350px;
+
+	img {
+		width: 140px;
+		margin-bottom: 13px;
+		margin-left: 30px;
+	}
+
+	.listItem {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 15px 30px;
+
+		& * {
+			font-family: 'Orkney';
+		}
+
+		span {
+			font-size: 1.2em;
+		}
+
+		& > div:nth-child(2) {
+			min-width: 0px;
+		}
+	}
 }
