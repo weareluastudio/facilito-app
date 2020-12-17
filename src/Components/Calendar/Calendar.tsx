@@ -77,7 +77,7 @@ const Calendar: React.FC = () => {
 					<TodayButton messages={{ today: 'Hoy' }} />
 					<ViewSwitcher />
 					<Appointments appointmentComponent={Appointment} />
-					<AppointmentTooltip showCloseButton />
+					<AppointmentTooltip showCloseButton showDeleteButton />
 				</Scheduler>
 			</Paper>
 		</div>

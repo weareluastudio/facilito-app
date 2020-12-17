@@ -1,6 +1,6 @@
 // REACT
 import React, { useState, MouseEvent, useEffect, useCallback, SyntheticEvent } from 'react'
-import { useHistory } from 'react-router-dom'
+import { useHistory, Link } from 'react-router-dom'
 
 // ESTILOS
 import Styles from './AppBar.module.scss'
@@ -55,6 +55,7 @@ const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 
 // ICONOS
 const drawerIcons = [<Description />, <ShoppingCart />, <Event />]
+const routes = [ROUTES.forms, ROUTES.products, ROUTES.calendar]
 
 const CustomAppBar = () => {
 	// STRINGS Y USER
@@ -64,6 +65,7 @@ const CustomAppBar = () => {
 
 	// HISTORIAL
 	const history = useHistory()
+	const path = history.location.pathname
 
 	// ESTADO
 	const [notificationList, setNotificationList] = useState<FormNotification[]>([])
@@ -216,10 +218,18 @@ const CustomAppBar = () => {
 							<img src={Logo} alt='Brand' />
 							<List>
 								{lang.appBar.routes.map((route: string, index: number) => (
-									<ListItem button key={route} className={Styles.listItem}>
-										<ListItemText primary={route} />
-										<ListItemIcon>{drawerIcons[index]}</ListItemIcon>
-									</ListItem>
+									<Link to={routes[index]} key={route} onClick={toggleDrawer}>
+										<ListItem
+											className={
+												path.includes(route.toLowerCase())
+													? `${Styles.listItem} ${Styles.activeRoute}`
+													: Styles.listItem
+											}
+											button>
+											<ListItemText primary={route} />
+											<ListItemIcon>{drawerIcons[index]}</ListItemIcon>
+										</ListItem>
+									</Link>
 								))}
 							</List>
 						</div>

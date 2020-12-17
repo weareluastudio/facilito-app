@@ -120,7 +120,7 @@ const FormView = (props: FormProps) => {
 			) as AppointmentModel[]
 
 		// ENVIAR
-		saveFormAnswer(props.companyURL, props.id, filterData).then(async () => {
+		saveFormAnswer(props.companyURL, props.id, reduceDates(filterData)).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
@@ -138,7 +138,7 @@ const FormView = (props: FormProps) => {
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))
 				await sendAnswersToWhatsapp(
-					reduceDates(filterData),
+					filterData,
 					formData.company.name,
 					formData.title,
 					formData.answersConnection.whatsapp
@@ -150,7 +150,7 @@ const FormView = (props: FormProps) => {
 			// ENVIAR A EMAIL
 			if (formData?.answersConnection?.methods.includes('email')) {
 				await sendAnswersToEmail(
-					reduceDates(filterData),
+					filterData,
 					formData.company.name,
 					formData.title,
 					formData.answersConnection?.email

@@ -13,6 +13,9 @@ import { useStrings } from 'Hooks/Context'
 // MATERIAL
 import CircularProgress from '@material-ui/core/CircularProgress'
 
+// HOOKS
+import { useTheme } from '@material-ui/core/styles'
+
 // PROPIEDADES
 interface SaveProps {
 	onSave: (ctrl: boolean) => any
@@ -24,6 +27,9 @@ const SaveOnCloud = (props: SaveProps) => {
 
 	// ESTADO
 	const [loading, setLoading] = useState<boolean>(false)
+
+	// TEMA
+	const theme = useTheme()
 
 	// EVENTOS
 	useEffect(() => {
@@ -64,12 +70,12 @@ const SaveOnCloud = (props: SaveProps) => {
 		return (
 			<>
 				<div className={Styles.loading}>
-					<CircularProgress className={Styles.progress} size='25px' />
-					<p>{lang.newForm.cloudLoad}</p>
+					<CircularProgress color='primary' className={Styles.progress} size='25px' />
+					<p style={{ color: theme.palette.primary.main }}>{lang.newForm.cloudLoad}</p>
 				</div>
 				<div className={Styles.save} onAnimationEnd={reset}>
-					<CloudOutlined />
-					<p>{lang.newForm.cloud}</p>
+					<CloudOutlined color='primary' />
+					<p style={{ color: theme.palette.primary.main }}>{lang.newForm.cloud}</p>
 				</div>
 			</>
 		)
