@@ -81,7 +81,8 @@
 			"text": "¿Cómo funciona?, Añade un campo avanzados de agenda de citas en tus formularios y todas las citas agendadas aparecerán en este calendario. Importante: Aparecerán todas la citas solicitadas a través de los formularios de "
 		},
 		"appBar": {
-			"search": "Búsqueda"
+			"search": "Búsqueda",
+			"routes": ["Formularios", "Catalogo de productos", "Calendario"]
 		},
 		"sendMethods": {
 			"whts": "Numero de WhatsApp",

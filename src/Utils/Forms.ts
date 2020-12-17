@@ -1,4 +1,5 @@
 import { getCollection } from './DB'
+import { getCallable } from './Functions'
 
 // LEER FORMULARIO
 const getFormDoc = async (companyUrl: string) => {
@@ -243,6 +244,34 @@ export const sendAnswersToWhatsapp = async (
 
 	// RETURN
 	return queryString
+}
+
+// ENVIAR MENSAJE A CORREO
+export const sendAnswersToEmail = async (
+	data: any,
+	companyName: string,
+	formTitle: string,
+	email?: string
+) => {
+	// CREAR TEXTO
+	const dataAnswers = Object.values(data) as FormAnswerItem[]
+
+	const stringAns: string =
+		`<h1>${companyName}</h1><h2>📝Formulario: ${formTitle}</h2><hr/>` +
+		dataAnswers
+			.map(
+				(reqAnswer: FormAnswerItem) =>
+					`<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer}</p>\n`
+			)
+			.join('\n')
+
+	// QUERY STRING
+	const sendEmail = await getCallable('sendEmail')
+
+	return await sendEmail({
+		email,
+		content: stringAns,
+	})
 }
 
 // BORRAR FORMULARIO

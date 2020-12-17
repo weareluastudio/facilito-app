@@ -1,6 +1,6 @@
 // REACT
 import React, { useState, MouseEvent, useEffect, useCallback, SyntheticEvent } from 'react'
-import { useHistory } from 'react-router-dom'
+import { useHistory, Link } from 'react-router-dom'
 
 // ESTILOS
 import Styles from './AppBar.module.scss'
@@ -9,19 +9,29 @@ import Styles from './AppBar.module.scss'
 import Logo from 'Assets/brand/logo.png'
 
 // MATERIAL
+import ListItemText from '@material-ui/core/ListItemText'
+import ListItemIcon from '@material-ui/core/ListItemIcon'
 import IconButton from '@material-ui/core/IconButton'
+import Snackbar from '@material-ui/core/Snackbar'
+import ListItem from '@material-ui/core/ListItem'
 import Toolbar from '@material-ui/core/Toolbar'
 import AppBar from '@material-ui/core/AppBar'
+import Drawer from '@material-ui/core/Drawer'
 import Badge from '@material-ui/core/Badge'
+import List from '@material-ui/core/List'
 
 // ICONOS
 import NotificationsOutlined from '@material-ui/icons/NotificationsOutlined'
+import ShoppingCart from '@material-ui/icons/ShoppingCart'
+import Description from '@material-ui/icons/Description'
 import InputBase from '@material-ui/core/InputBase'
 import Search from '@material-ui/icons/Search'
 import Person from '@material-ui/icons/Person'
+import Event from '@material-ui/icons/Event'
 import Menu from '@material-ui/icons/Menu'
 
 // COMPONENTES
+import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
 import AccountMenu from 'Components/AccountMenu/AccountMenu'
 
 // STRINGS
@@ -30,8 +40,6 @@ import { useCompany, useStrings, useUser } from 'Hooks/Context'
 // RUTAS
 import ROUTES from 'Env/Routes'
 import { useNotifications } from 'Hooks/Business'
-import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
-import Snackbar from '@material-ui/core/Snackbar'
 
 const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 	// MOSTRAR
@@ -45,6 +53,10 @@ const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 	else return [false, true]
 }
 
+// ICONOS
+const drawerIcons = [<Description />, <ShoppingCart />, <Event />]
+const routes = [ROUTES.forms, ROUTES.products, ROUTES.calendar]
+
 const CustomAppBar = () => {
 	// STRINGS Y USER
 	const company = useCompany()
@@ -53,12 +65,14 @@ const CustomAppBar = () => {
 
 	// HISTORIAL
 	const history = useHistory()
+	const path = history.location.pathname
 
 	// ESTADO
 	const [notificationList, setNotificationList] = useState<FormNotification[]>([])
 	const [showTopbar, setShowTopbar] = useState<[boolean, boolean]>(
 		evaluatePath(history.location.pathname)
 	)
+	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 
 	// SNACKS
 	const [openSnack, setOpenSnack] = useState<boolean>(false)
@@ -77,6 +91,9 @@ const CustomAppBar = () => {
 		setNotificationList([])
 		setNotificationsMenu(null)
 	}
+
+	// ABRIR SIDE
+	const openDrawerEv = () => setOpenDrawer(true)
 
 	// ABRIR MENU
 	const openAccountMenuEv = (ev: MouseEvent<HTMLButtonElement>) => setAccountMenu(ev.currentTarget)
@@ -122,6 +139,9 @@ const CustomAppBar = () => {
 	// HOOK DE NOTIFICACIONES
 	useNotifications(saveNotifications, company?.url)
 
+	// CERRAR
+	const toggleDrawer = () => setOpenDrawer(false)
+
 	return (
 		<>
 			{showTopbar[0] && (
@@ -132,6 +152,7 @@ const CustomAppBar = () => {
 								<IconButton
 									edge='start'
 									className={Styles.menuButton}
+									onClick={openDrawerEv}
 									color='inherit'
 									aria-label='drawer'>
 									<Menu />
@@ -191,6 +212,28 @@ const CustomAppBar = () => {
 						onClose={handleClose}
 						message={notificationList[0]?.body}
 					/>
+
+					<Drawer anchor='left' open={openDrawer} onClose={toggleDrawer}>
+						<div className={Styles.drawer}>
+							<img src={Logo} alt='Brand' />
+							<List>
+								{lang.appBar.routes.map((route: string, index: number) => (
+									<Link to={routes[index]} key={route} onClick={toggleDrawer}>
+										<ListItem
+											className={
+												path.includes(route.toLowerCase())
+													? `${Styles.listItem} ${Styles.activeRoute}`
+													: Styles.listItem
+											}
+											button>
+											<ListItemText primary={route} />
+											<ListItemIcon>{drawerIcons[index]}</ListItemIcon>
+										</ListItem>
+									</Link>
+								))}
+							</List>
+						</div>
+					</Drawer>
 				</>
 			)}
 		</>

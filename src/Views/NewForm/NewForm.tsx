@@ -48,8 +48,8 @@ const initialCustomFormState: CustomFormState = {
 
 const NewFormView = ({ id }: FormViewProps) => {
 	// COMPANY USER
-	const lang = useStrings()
 	const company = useCompany()
+	const lang = useStrings()
 	const user = useUser()
 
 	// ESTADOS
@@ -321,8 +321,8 @@ const NewFormView = ({ id }: FormViewProps) => {
 		// REMPLAZARn
 		if (company?.url) {
 			// REMPLAZAR
-			await replaceFormID(company.url, oldId, id, formData.current)
 
+			await replaceFormID(company.url, oldId, id, formData.current)
 			// CREAR QR NUEVO
 			const url = await getQRCode(
 				`${window.location.origin}/f/${company?.url}/${formData.current.id}`

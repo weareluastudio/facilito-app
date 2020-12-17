@@ -23,7 +23,7 @@ import { Formik, FormikProps, Form } from 'formik'
 import { getInitialValues, getValidation, reduceAnswers, reduceDates } from './ValidationSchema'
 
 // UTILS
-import { saveFormAnswer, sendAnswersToWhatsapp } from 'Utils/Forms'
+import { saveFormAnswer, sendAnswersToEmail, sendAnswersToWhatsapp } from 'Utils/Forms'
 import { parseDate, splitBackgroundColors } from 'Utils/Tools'
 
 // MATERIAL
@@ -31,6 +31,7 @@ import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles'
 
 // CALENDAR
 import { AppointmentModel } from '@devexpress/dx-react-scheduler'
+import { saveEvents } from 'Utils/Events'
 
 // PROPIEDADES
 interface FormProps {
@@ -85,43 +86,41 @@ const FormView = (props: FormProps) => {
 
 		// GUARDAR CITA
 		let isDatesPresent: boolean = false
-		const eventsRequest = Object.keys(filterData)
+		const appointments = Object.keys(filterData)
 			.map((formKey: string) => {
 				if (formKey.startsWith('date')) {
 					isDatesPresent = true
-					const resolve = async () => {
-						// BUSCAR DOCUMENTO
-						const component:
-							| BlockComponent
-							| undefined = formData?.components.find((component: BlockComponent) =>
-							formKey.includes(component.id.toString())
-						)
+					// BUSCAR DOCUMENTO
+					const component:
+						| BlockComponent
+						| undefined = formData?.components.find((component: BlockComponent) =>
+						formKey.includes(component.id.toString())
+					)
 
-						// AGREGAR DURACIÓN
-						const endDate: Date = new Date(parseDate(filterData[formKey].answer).getTime())
-						const startDate: Date = new Date(endDate.getTime())
-						endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
+					// AGREGAR DURACIÓN
+					const endDate: Date = new Date(parseDate(filterData[formKey].answer).getTime())
+					const startDate: Date = new Date(endDate.getTime())
+					endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
 
-						// CREAR EVENTO
-						const { saveEvent } = await import('Utils/Events')
-						const appointment: AppointmentModel = {
-							startDate,
-							endDate,
-							title: formData?.title,
-							background: defColors[0],
-						}
-
-						// GUARDAR
-						if (formData?.title && props.companyURL)
-							return await saveEvent(props.companyURL, formData.id, appointment)
+					// CREAR EVENTO
+					const appointment: AppointmentModel = {
+						startDate,
+						endDate,
+						title: formData?.title,
+						background: defColors[0],
 					}
-					return resolve()
+
+					// GUARDAR
+					if (formData?.title && props.companyURL) return appointment
+					else return undefined
 				} else return undefined
 			})
-			.filter((req) => req !== undefined) as Promise<void>[]
+			.filter(
+				(appoint: AppointmentModel | undefined) => appoint !== undefined
+			) as AppointmentModel[]
 
 		// ENVIAR
-		saveFormAnswer(props.companyURL, props.id, filterData).then(async () => {
+		saveFormAnswer(props.companyURL, props.id, reduceDates(filterData)).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
@@ -131,12 +130,15 @@ const FormView = (props: FormProps) => {
 			}
 
 			// GUARDAR EVENTOS
-			if (isDatesPresent) await Promise.all(eventsRequest)
+			if (isDatesPresent) {
+				if (formData?.title && props.companyURL)
+					await saveEvents(props.companyURL, formData.id, appointments)
+			}
 
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))
 				await sendAnswersToWhatsapp(
-					reduceDates(filterData),
+					filterData,
 					formData.company.name,
 					formData.title,
 					formData.answersConnection.whatsapp
@@ -144,6 +146,18 @@ const FormView = (props: FormProps) => {
 					window.open(`https://api.whatsapp.com/send?${text}`)
 					successAlert()
 				})
+
+			// ENVIAR A EMAIL
+			if (formData?.answersConnection?.methods.includes('email')) {
+				await sendAnswersToEmail(
+					filterData,
+					formData.company.name,
+					formData.title,
+					formData.answersConnection?.email
+				).then(successAlert)
+			}
+
+			// SALIR
 			else successAlert()
 		})
 	}
