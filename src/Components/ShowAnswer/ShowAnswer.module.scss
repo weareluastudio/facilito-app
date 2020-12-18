@@ -1,7 +1,15 @@
 .container {
-    width: 100%;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    
+	width: 100%;
+	height: auto;
+	display: flex;
+	flex-direction: column;
+	color: #333333;
+
+	.cont_info {
+		margin: 5px 0px;
+
+		h1 {
+			font-weight: 500;
+		}
+	}
 }

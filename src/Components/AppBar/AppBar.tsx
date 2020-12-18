@@ -47,6 +47,8 @@ const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 	else if (/\/f\/.+\/.+$/.test(path)) return [false, true]
 	else if (path === '/formularios') return [true, true]
 	else if (/\/f\/(.+)$/.test(path)) return [true, true]
+	else if (path === '/productos') return [true, true]
+	else if (/\/p\/(.+)$/.test(path)) return [true, true]
 	else if (/\/e\/.+\/editar/.test(path)) return [true, true]
 	else if (/\/calendario$/.test(path)) return [true, false]
 	// OCULTAR

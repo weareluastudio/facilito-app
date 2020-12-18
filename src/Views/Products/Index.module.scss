@@ -138,15 +138,15 @@
 	}
 }
 
-.products{
-    width: 87%;
-    height: auto;
-    padding: 21px 30px;
+.products {
+	width: 87%;
+	height: auto;
+	padding: 21px 30px;
 	margin: 100px 100px;
 	border-radius: 20px;
-    box-shadow: 4px 4px 20px #0000001a;
-    
-    table {
+	box-shadow: 4px 4px 20px #0000001a;
+
+	table {
 		width: 100%;
 
 		thead {
@@ -167,7 +167,9 @@
 		}
 
 		.row_info {
-			margin: 5px 0px;
+			margin: 10px 0px;
+			height: 60px;
+			
 
 			img {
 				width: 35px;
@@ -176,37 +178,36 @@
 			}
 
 			.state {
-				color: #2ECC71;
+				color: #2ecc71;
 			}
-
 		}
 	}
 }
 
-.cont_drawer{
-	width: 355px;
+.cont_drawer {
 	@include flexPosition(column, flex-start, center);
-	color: #3C3C3C;
+	width: 355px;
+	color: #3c3c3c;
 
 	.categoris_drawer {
 		@include flexPosition(row, space-between, center);
 		width: 100%;
-		border-bottom: 1px solid #3C3C3C;
+		border-bottom: 1px solid #3c3c3c;
 		padding: 28px;
 	}
 
-	.cont_categoris_draw{
+	.cont_categoris_draw {
 		@include flexPosition(row, space-between, center);
 		width: 80%;
 		padding: 12px 15px;
-		color: #3C3C3C;
+		color: #3c3c3c;
 		border: 3px solid #346898;
 		border-radius: 10px;
 		margin: 5px 0px;
-		
+
 		.info {
 			@include flexPosition(row, flex-start, center);
-			
+
 			& > * {
 				margin-right: 10px;
 			}

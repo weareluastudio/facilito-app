@@ -25,6 +25,14 @@ import savePicture from 'Utils/Storage'
 
 // COMPONENTE
 const Edit = () => {
+	// DATOS DE LA EMPRESA
+	const [dataBusiness, setDataBusiness] = useState<Business>({
+		name: '',
+		category: 'Tecnología',
+		url: '',
+		phone: '',
+	})
+
 	// COMPANY
 	const company = useCompany()
 
@@ -36,14 +44,6 @@ const Edit = () => {
 
 	// CONTEXT
 	const ctx = useSetCompanyCtx()
-
-	// DATOS DE LA EMPRESA
-	const [dataBusiness, setDataBusiness] = useState<Business>({
-		name: '',
-		category: 'Tecnología',
-		url: '',
-		phone: '',
-	})
 
 	useEffect(() => {
 		if (company) setDataBusiness(company)
@@ -126,6 +126,20 @@ const Edit = () => {
 
 		e.target.value = ''
 	}
+
+	// PERSONALIZACION
+	const changeColor = () => {
+		window.Alert({
+			title: 'Personaliza el color',
+			body: 'Elige 2 colores para tu marca.',
+			type: 'confirm',
+			onConfirm: () => {
+				console.log('Hello world')
+			},
+			customElements: <p>Personaliza tu color</p>,
+		})
+	}
+
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
 			<section className={Styles.header}>
@@ -145,7 +159,7 @@ const Edit = () => {
 						background='#f0f0f041'
 						onClick={sendVisitor}
 					/>
-					<label htmlFor='user_image' >
+					<label htmlFor='user_image'>
 						<Image style={{ marginRight: '8px' }} />
 						{lang.form_edit.change_perfil}
 					</label>
@@ -162,6 +176,7 @@ const Edit = () => {
 						icon={<Palette />}
 						color='#FFFFFF'
 						background='#0a3e8180'
+						onClick={changeColor}
 					/>
 				</div>
 			</section>

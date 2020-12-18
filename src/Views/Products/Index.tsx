@@ -39,9 +39,15 @@ const Index = () => {
 	const history = useHistory()
 	const company = useCompany()
 
-	// ENVIAR A VISITOR
+	// ENVIAR A CREATE
 	const sendCreate = () => {
-		history.push(ROUTES.newProduct.replace(':companyURL', company?.url || ''))
+		history.push(ROUTES.newProduct)
+		setProducts([1, 2])
+	}
+
+	// ENVIAR A VISITOR
+	const sendVisitor = () => {
+		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 		setProducts([1, 2])
 	}
 
@@ -83,7 +89,7 @@ const Index = () => {
 						<ButtonFA
 							name={lang.form_edit.view_visitor}
 							icon={<Visibility />}
-							onClick={sendCreate}
+							onClick={sendVisitor}
 							color='#FFFFFF'
 							background='#F0F0F01a'
 						/>

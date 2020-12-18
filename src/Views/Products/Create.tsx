@@ -64,6 +64,7 @@ const Create = () => {
 	const sendCreate = () => {
 		history.push(ROUTES.products)
 	}
+
 	let dataFilter: any = []
 	if (company && company.categories) {
 		dataFilter = company.categories.map((category: string) => {
@@ -111,13 +112,13 @@ const Create = () => {
 				break
 			case 'price':
 				setProducto((state) => {
-					state.price = val
+					state.price = parseInt(val)
 					return state
 				})
 				break
 			case 'promoPrice':
 				setProducto((state) => {
-					state.promoPrice = val
+					state.promoPrice = parseInt(val)
 					return state
 				})
 				break
@@ -141,7 +142,7 @@ const Create = () => {
 				break
 			case 'count':
 				setProducto((state) => {
-					state.count = val
+					state.count = parseInt(val)
 					return state
 				})
 				break
@@ -153,7 +154,6 @@ const Create = () => {
 						return state
 					})
 				}
-
 				break
 			case 'active':
 				setProducto((state) => {
@@ -287,7 +287,7 @@ const Create = () => {
 						</div>
 						<hr style={{ display: category === false ? 'none' : 'flex' }} />
 						<div
-							className={Styles.cont_input_info}
+							className={`${Styles.cont_input_info} ${Styles.cont_input_info_add}`}
 							style={{ display: category === false ? 'none' : 'flex' }}>
 							<InputForm
 								name={lang.create_product.new_categori}
@@ -331,6 +331,7 @@ const Create = () => {
 							name={lang.create_product.united}
 							onChange={(e: any) => computeProduct(e, 'unit')}
 							width='20%'
+							defautlValue='1'
 							options={[
 								{ name: '1 unidad', value: 1 },
 								{ name: '1/2 unidad', value: 0.5 },
@@ -354,7 +355,7 @@ const Create = () => {
 						<InputForm
 							name={lang.create_product.stock}
 							placeholder='0.00'
-							onChange={(e: any) => computeProduct(e, 'stock')}
+							onChange={(e: any) => computeProduct(e, 'count')}
 							width='30%'
 						/>
 						<div

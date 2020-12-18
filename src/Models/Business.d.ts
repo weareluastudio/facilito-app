@@ -10,6 +10,8 @@ interface Business {
 	forms?: string[] // lista de IDs de formularios
 	users?: string[] // lista de emails de usuarios
 	picture?: string
+	categories?: string[] // Listado de categorias personales
+	products?: string[]
 }
 
 interface Admission {

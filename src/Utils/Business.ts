@@ -108,6 +108,36 @@ export const addBusinessFormURL = async (url: string, companyURL: string) => {
 	return businessDoc.set(businessData)
 }
 
+// AGREGAR LA URL A LA LISTA DE CATEGORIAS
+export const addBusinessCategory = async (url: string, companyURL: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+	const businessData = (await businessDoc.get()).data() as Business
+	const categories = businessData.categories || []
+
+	// AGREGAR
+	categories.push(url)
+	businessData.categories = categories
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}
+
+// AGREGAR LA URL A LA LISTA DE CATEGORIAS
+export const addBusinessProducts = async (url: string, companyURL: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+	const businessData = (await businessDoc.get()).data() as Business
+	const products = businessData.products || []
+
+	// AGREGAR
+	products.push(url)
+	businessData.products = products
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}
+
 // REMOVER LA URL A LA LISTA DE FORMULARIOS
 export const removeBusinessFormURL = async (url: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA

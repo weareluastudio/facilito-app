@@ -150,6 +150,21 @@
 				@include flexPosition(row, space-between, flex-end);
 			}
 
+			.cont_input_info_add {
+				animation-duration: 1s;
+				animation-name: slidein;
+			}
+
+			@keyframes slidein {
+				from {
+					opacity: 0;
+				}
+
+				to {
+					opacity: 1;
+				}
+			}
+
 			hr {
 				width: 100%;
 				height: 1px;
