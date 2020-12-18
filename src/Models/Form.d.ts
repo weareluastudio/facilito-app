@@ -47,7 +47,7 @@ interface FormContainerProps extends BlockComponent {
 	[index: string]: any
 	onChange?: (
 		component: keyof BlockComponent,
-		value: string | string[] | boolean[] | number | (Date | null)[]
+		value: string | string[] | boolean[] | number | (Date | null)[] | Product[]
 	) => any
 	onChangePersonalOptions?: (options: FormPersonalData) => any
 	personalOptions?: FormPersonalData

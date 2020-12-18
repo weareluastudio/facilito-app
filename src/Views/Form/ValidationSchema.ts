@@ -143,6 +143,7 @@ export const reduceAnswers = (data: any, dataCopy: any) => {
 	Object.keys(tmpData).forEach((key: string) => {
 		if (tmpData[key] === undefined) delete tmpData[key]
 		if (key.startsWith('multiple')) delete tmpData[key]
+		if (key.startsWith('products')) delete tmpData[key]
 	})
 
 	// RETORNO

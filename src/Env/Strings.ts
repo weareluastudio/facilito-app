@@ -19,7 +19,7 @@ export interface Es {
     answers:        Answers;
     visitor:        Visitor;
     form_edit:      FormEdit;
-    products:       Products;
+    products:       EsProducts;
     create_product: CreateProduct;
 }
 
@@ -99,6 +99,7 @@ export interface Calendar {
 export interface Components {
     tooltips:    Tooltips;
     stepper:     Stepper;
+    products:    ComponentsProducts;
     formInput:   FormInput;
     date:        DateClass;
     option:      Option;
@@ -136,6 +137,7 @@ export interface Option {
 export interface Placeholder {
     short:     string;
     long:      string;
+    products:  string;
     options:   string;
     checkbox:  string;
     link:      string;
@@ -144,6 +146,11 @@ export interface Placeholder {
     imageHref: string;
     video:     string;
     videoHref: string;
+}
+
+export interface ComponentsProducts {
+    alert: Wait;
+    wait:  Wait;
 }
 
 export interface Stepper {
@@ -161,6 +168,7 @@ export interface Tooltips {
     delete:   string;
     copy:     string;
     required: string;
+    products: string;
 }
 
 export interface CreateProduct {
@@ -311,7 +319,7 @@ export interface ShareMenu {
     qr:     string;
 }
 
-export interface Products {
+export interface EsProducts {
     cat_products: string;
     product_1:    string;
     categoris:    string;

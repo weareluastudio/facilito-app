@@ -23,11 +23,22 @@
 				"drag": "Mover",
 				"delete": "Borrar",
 				"copy": "Duplicar",
-				"required": "Obligatorio"
+				"required": "Obligatorio",
+				"products": "Productos"
 			},
 			"stepper": {
 				"next": "Siguiente",
 				"back": "Atrás"
+			},
+			"products": {
+				"alert": {
+					"title": "Buscar productos",
+					"body": "Utiliza el siguiente buscador para seleccionar un producto y agregarlo a tu bloque de productos, solo puedes seleccionar un producto a la vez."
+				},
+				"wait": {
+					"title": "Cargando productos...",
+					"body": "Espera un momento se están cargando todos tus productos, esto no suele tardar mucho."
+				}
 			},
 			"formInput": {
 				"required": "Obligatorio",
@@ -52,6 +63,7 @@
 			"placeholder": {
 				"short": "Describe tu pregunta aquí, (Respuesta con máximo de 60 caracteres)",
 				"long": "Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)",
+				"products": "Describe el titulo de estos productos",
 				"options": "Describe el titulo o pregunta para las opciones",
 				"checkbox": "Describe el titulo o pregunta para las casillas",
 				"link": "Describe el titulo del enlace",
@@ -387,19 +399,19 @@
 			"saving_business": "Aplicar y guardar cambios",
 			"view_visitor": "Ver como visitante"
 		},
-		"products":{
+		"products": {
 			"cat_products": "Catálogo de productos",
 			"product_1": "producto(s) en",
 			"categoris": "Categorías",
 			"new_product": "Crear producto",
 			"title": "Título",
 			"categori": "Categoría",
-			"price": "Precio", 
+			"price": "Precio",
 			"state": "Estado",
 			"actions": "Acciones",
 			"edith": "Editar"
 		},
-		"create_product":{
+		"create_product": {
 			"create": "Crear nuevo producto",
 			"back": "Regresar",
 			"save_product": "Guardar producto",

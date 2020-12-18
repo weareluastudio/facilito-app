@@ -32,6 +32,7 @@ const defFormComponent: FormContainerProps = {
 	label: '',
 	helper: '',
 }
+
 export const formComponentsList: FormContainerProps[] = [
 	// RESPUESTA CORTA
 	{
@@ -111,6 +112,13 @@ export const formComponentsList: FormContainerProps[] = [
 	{
 		...defFormComponent,
 		name: 'multiple',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// PRODUCTOS
+	{
+		...defFormComponent,
+		name: 'products',
 		id: Math.round(Math.random() * 100000),
 	},
 ]

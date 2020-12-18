@@ -23,10 +23,10 @@ import { useUser, useCompany, useStrings } from 'Hooks/Context'
 
 // UTILS
 import saveFormSchema, { readFormSchema, replaceFormID } from 'Utils/Forms'
-import { replaceBusinessFormURL } from 'Utils/Business'
-import { ThemeProvider } from '@material-ui/core'
 import { createMuiTheme } from '@material-ui/core/styles'
+import { replaceBusinessFormURL } from 'Utils/Business'
 import { replaceEventFormURL } from 'Utils/Events'
+import { ThemeProvider } from '@material-ui/core'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -160,7 +160,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const saveComponentProps = (
 		index: number,
 		component: keyof BlockComponent,
-		val: string | string[] | boolean[] | number | (Date | null)[]
+		val: string | string[] | boolean[] | number | (Date | null)[] | Product[]
 	) => {
 		// BUSCAR REFERENCIAS EN ESTADO
 		const listCopy: BlockComponent[] = [...components].map((component: FormContainerProps) => {

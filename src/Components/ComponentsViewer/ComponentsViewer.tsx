@@ -23,7 +23,7 @@ interface ComponentsViewerProps {
 	onChange: (
 		index: number,
 		component: keyof BlockComponent,
-		val: string | string[] | boolean[] | number | (Date | null)[]
+		val: string | string[] | boolean[] | number | (Date | null)[] | Product[]
 	) => any
 	onRequired: (index: number, required: boolean) => any
 	onChangePersonalOptions: (options: FormPersonalData) => any
@@ -44,7 +44,7 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 	// GUARDAR
 	const saveComponent = (index: number) => (
 		component: keyof BlockComponent,
-		val: string | string[] | boolean[] | number | (Date | null)[]
+		val: string | string[] | boolean[] | number | (Date | null)[] | Product[]
 	) => props.onChange(index, component, val)
 
 	// BORRAR

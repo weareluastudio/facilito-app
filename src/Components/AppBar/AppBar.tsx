@@ -43,12 +43,13 @@ import { useNotifications } from 'Hooks/Business'
 
 const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
 	// MOSTRAR
-	if (/\/f\/.+\/respuestas/.test(path)) return [true, true]
-	else if (/\/f\/.+\/.+$/.test(path)) return [false, true]
-	else if (path === '/formularios') return [true, true]
-	else if (/\/f\/(.+)$/.test(path)) return [true, true]
-	else if (/\/e\/.+\/editar/.test(path)) return [true, true]
+	if (/\/f\/.+\/respuestas/.test(path)) return [true, false]
+	else if (/\/f\/.+\/.+$/.test(path)) return [false, false]
+	else if (path === '/formularios') return [true, false]
+	else if (/\/f\/(.+)$/.test(path)) return [true, false]
+	else if (/\/e\/.+\/editar/.test(path)) return [true, false]
 	else if (/\/calendario$/.test(path)) return [true, false]
+	else if (/\/productos$/.test(path)) return [true, false]
 	// OCULTAR
 	else return [false, true]
 }
