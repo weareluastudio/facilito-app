@@ -18,7 +18,7 @@ import Close from '@material-ui/icons/Close'
 import Add from '@material-ui/icons/Add'
 
 // UTILS
-import { getProduct } from 'Utils/Product'
+import { getProduct } from 'Utils/Products'
 
 const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS

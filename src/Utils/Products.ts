@@ -18,11 +18,16 @@ export const getProduct = async (sku: string) => {
 	return data
 }
 
-
 // LEER PRODUCTO SIN IMPORTAR LA EMPRESA
 export const getProducts = async () => {
 	const col = await getCollection('products')
 	const docs = (await col.get()).docs
 	const products = docs.map((doc) => doc.data()) as Product[]
 	return products
+}
+
+export const deleteProduct = async (sku: string) => {
+	const col = await getCollection('products')
+	const product = col.doc(sku)
+	return product.delete()
 }

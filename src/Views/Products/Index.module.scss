@@ -169,7 +169,6 @@
 		.row_info {
 			margin: 10px 0px;
 			height: 60px;
-			
 
 			img {
 				width: 35px;
@@ -178,7 +177,11 @@
 			}
 
 			.state {
-				color: #2ecc71;
+				@include flexPosition(row, center, center);
+
+				& > * {
+					margin-right: 5px
+				}
 			}
 		}
 	}
