@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 // HOOKS
 import useFormSchema from 'Hooks/Form'
@@ -10,6 +10,8 @@ import Styles from './Form.module.scss'
 // COMPONENTES
 import FormComponent from 'FormComponents/ClientVersion/FormComponent'
 import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
+import TreeView from '@material-ui/lab/TreeView/TreeView'
+import TreeItem from '@material-ui/lab/TreeItem/TreeItem'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import Button from '@material-ui/core/Button'
 
@@ -23,7 +25,12 @@ import { Formik, FormikProps, Form } from 'formik'
 import { getInitialValues, getValidation, reduceAnswers, reduceDates } from './ValidationSchema'
 
 // UTILS
-import { saveFormAnswer, sendAnswersToEmail, sendAnswersToWhatsapp } from 'Utils/Forms'
+import {
+	findFormIdByURL,
+	saveFormAnswer,
+	sendAnswersToEmail,
+	sendAnswersToWhatsapp,
+} from 'Utils/Forms'
 import { parseDate, splitBackgroundColors } from 'Utils/Tools'
 
 // MATERIAL
@@ -33,13 +40,17 @@ import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles'
 import { AppointmentModel } from '@devexpress/dx-react-scheduler'
 import { saveEvents } from 'Utils/Events'
 
+// ICONOS
+import ExpandMore from '@material-ui/icons/ExpandMore'
+import ChevronRight from '@material-ui/icons/ChevronRight'
+
 // PROPIEDADES
 interface FormProps {
-	id: string
+	url: string
 	companyURL: string
 }
 
-const FormView = (props: FormProps) => {
+const FormView = ({ url, companyURL }: FormProps) => {
 	// USER
 	const isAnonymous = useAnonymous()
 	const company = useCompany()
@@ -48,9 +59,20 @@ const FormView = (props: FormProps) => {
 
 	// ESTADO
 	const [formData, setFormData] = useState<Form | undefined>()
+	const [formId, setFormId] = useState<string>('j')
 
 	// FETCH
-	useFormSchema(props.id, setFormData, user !== null || isAnonymous, props.companyURL)
+	useFormSchema(
+		formId,
+		setFormData,
+		formId.length > 0 && (user !== null || isAnonymous),
+		companyURL
+	)
+
+	// BUSCAR ID
+	useEffect(() => {
+		if (user !== null || isAnonymous) findFormIdByURL(companyURL, url).then(setFormId)
+	}, [companyURL, url, user, isAnonymous])
 
 	// COLORES
 	const defColors = splitBackgroundColors(formData?.background || '')
@@ -74,10 +96,13 @@ const FormView = (props: FormProps) => {
 				id.includes(component.id.toString())
 			)
 
+			// RESUMEN DE PRODUCTOS
+			const productsSummary: string = id.startsWith('summary') ? '💰 Total de ' : ''
+
 			// CREAR OBJETO
 			dataCopy[id] = {
-				answer: data[id],
-				quest: compQuest?.label || '',
+				answer: id.startsWith('summary') ? 'Q ' + data[id] : data[id],
+				quest: compQuest ? productsSummary + compQuest?.label : '',
 			}
 		})
 
@@ -111,7 +136,7 @@ const FormView = (props: FormProps) => {
 					}
 
 					// GUARDAR
-					if (formData?.title && props.companyURL) return appointment
+					if (formData?.title && companyURL) return appointment
 					else return undefined
 				} else return undefined
 			})
@@ -120,7 +145,7 @@ const FormView = (props: FormProps) => {
 			) as AppointmentModel[]
 
 		// ENVIAR
-		saveFormAnswer(props.companyURL, props.id, reduceDates(filterData)).then(async () => {
+		saveFormAnswer(companyURL, formId, reduceDates(filterData)).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
@@ -131,8 +156,7 @@ const FormView = (props: FormProps) => {
 
 			// GUARDAR EVENTOS
 			if (isDatesPresent) {
-				if (formData?.title && props.companyURL)
-					await saveEvents(props.companyURL, formData.id, appointments)
+				if (formData?.title && companyURL) await saveEvents(companyURL, formId, appointments)
 			}
 
 			// ENVIAR A WHATSAPP
@@ -149,12 +173,10 @@ const FormView = (props: FormProps) => {
 
 			// ENVIAR A EMAIL
 			if (formData?.answersConnection?.methods.includes('email')) {
-				await sendAnswersToEmail(
-					filterData,
-					formData.company.name,
-					formData.title,
-					formData.answersConnection?.email
-				).then(successAlert)
+				await sendAnswersToEmail(filterData, formData.company.name, formData.title, [
+					formData.answersConnection?.email,
+					filterData.personal_email_0.answer,
+				]).then(successAlert)
 			}
 
 			// SALIR
@@ -162,7 +184,7 @@ const FormView = (props: FormProps) => {
 		})
 	}
 
-	if (formData && (formData.public || company?.url === props.companyURL))
+	if (formData && (formData.public || company?.url === companyURL))
 		return (
 			<ThemeProvider
 				theme={createMuiTheme({
@@ -210,6 +232,15 @@ const FormView = (props: FormProps) => {
 									setFieldValue,
 								} = props
 
+								// CALCULAR PRECIO TOTAL
+								const totalPrice: number = Object.keys(values)
+									.map((resp: string) => {
+										if (resp.startsWith('summary')) return values[resp]
+										else return 0
+									})
+									.reduce((price: number, nextPrice: number) => price + nextPrice)
+
+								// RECORRER COMPONENTES
 								const componentsList = formData.components.map((cProps: BlockComponent) => {
 									const id = `${cProps.name}_${cProps.id}`
 
@@ -243,7 +274,59 @@ const FormView = (props: FormProps) => {
 
 								return (
 									<Form className={Styles.form}>
-										<div>{componentsList}</div>
+										<div>
+											{componentsList}
+											{totalPrice > 0 && (
+												<div className={Styles.jagged}>
+													<h2>{lang.form.summary.title}</h2>
+													{Object.keys(values).map((resp: string, key: number) => {
+														if (resp.startsWith('summary')) {
+															// BUSCAR SLIDER
+															const slider:
+																| BlockComponent
+																| undefined = formData.components.find(
+																(component: BlockComponent) =>
+																	resp.includes(`${component.name}_${component.id}`)
+															)
+
+															return (
+																<TreeView
+																	key={`summary_${slider?.id}_${key}`}
+																	defaultCollapseIcon={<ExpandMore />}
+																	defaultExpandIcon={<ChevronRight />}>
+																	<TreeItem
+																		nodeId={`total_${slider?.id}_${key}`}
+																		label={
+																			<div className={Styles.summaryLabel}>
+																				<strong>{`Total de ${slider?.label}`}</strong>
+																				<span>Q{values[resp]}</span>
+																			</div>
+																		}>
+																		{values[`${slider?.name}_${slider?.id}`].map(
+																			(label: (string | number)[], index: number) => (
+																				<TreeItem
+																					key={`${slider?.id}_${index}`}
+																					nodeId={`${slider?.id}_${index}`}
+																					label={
+																						<div className={Styles.summaryLabel}>
+																							<span>{label[0]}</span>
+																							<span>Q{label[1]}</span>
+																						</div>
+																					}
+																				/>
+																			)
+																		)}
+																	</TreeItem>
+																</TreeView>
+															)
+														} else return null
+													})}
+													<h2 className={Styles.totalPrice}>
+														<span>{lang.form.summary.total}</span> <span>Q{totalPrice}</span>
+													</h2>
+												</div>
+											)}
+										</div>
 										<Button
 											type='submit'
 											variant='contained'

@@ -94,22 +94,52 @@ export const updateBusiness = async (data: Business, url: string) => {
 }
 
 // AGREGAR LA URL A LA LISTA DE FORMULARIOS
-export const addBusinessFormURL = async (url: string, companyURL: string) => {
+export const addBusinessFormURL = async (id: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyURL)
 	const businessData = (await businessDoc.get()).data() as Business
 	const forms = businessData.forms || []
 
 	// AGREGAR
-	forms.push(url)
+	forms.push(id)
 	businessData.forms = forms
 
 	// ACTUALIZAR
 	return businessDoc.set(businessData)
 }
 
+// AGREGAR LA URL A LA LISTA DE CATEGORÍAS
+export const addBusinessCategory = async (url: string, companyURL: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+	const businessData = (await businessDoc.get()).data() as Business
+	const categories = businessData.categories || []
+
+	// AGREGAR
+	categories.push(url)
+	businessData.categories = categories
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}
+
+// AGREGAR LA URL A LA LISTA DE CATEGORÍAS
+export const addBusinessProducts = async (url: string, companyURL: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+	const businessData = (await businessDoc.get()).data() as Business
+	const products = businessData.products || []
+
+	// AGREGAR
+	products.push(url)
+	businessData.products = products
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}
+
 // REMOVER LA URL A LA LISTA DE FORMULARIOS
-export const removeBusinessFormURL = async (url: string, companyURL: string) => {
+export const removeBusinessForm = async (id: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyURL)
 
@@ -118,7 +148,7 @@ export const removeBusinessFormURL = async (url: string, companyURL: string) => 
 	const forms = businessData.forms || []
 
 	// REMOVER
-	const formsFiltered = forms.filter((formId: string) => formId !== url)
+	const formsFiltered = forms.filter((formId: string) => formId !== id)
 	businessData.forms = formsFiltered
 
 	// ACTUALIZAR

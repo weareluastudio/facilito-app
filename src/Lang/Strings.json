@@ -78,6 +78,11 @@
 			"helper": "Agrega un texto de ayuda"
 		},
 		"form": {
+			"summary": {
+				"title": "Resumen",
+				"total": "Total",
+				"payMethod": "Pago en efectivo"
+			},
 			"submit": "Enviar información",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
@@ -122,13 +127,14 @@
 			},
 			"personalOptions": {
 				"name": "Nombre completo",
+				"email": "Correo electrónico",
 				"nameHelper": "Escribe tu nombre completo",
-				"helper": "El nombre es obligatorio",
+				"emailHelper": "Verifica que tenga un formato correcto",
+				"helper": "El nombre y el correo es obligatorio",
 				"title": "Preguntar datos personales",
-				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección exacta", "Observaciones"],
+				"fields": ["Numero de teléfono", "Dirección exacta", "Observaciones"],
 				"helpers": [
 					"Recuerda agregar la extension",
-					"Verifica tu email",
 					"La dirección debe incluir el país",
 					"Indica instrucciones, y opiniones"
 				]

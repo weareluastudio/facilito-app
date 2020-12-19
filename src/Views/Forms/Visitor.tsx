@@ -92,7 +92,7 @@ const Visitor = (props: RouteComponentProps) => {
 					{stateForm.map((form: Form, i: number) => {
 						if (form.public) {
 							return (
-								<div className={Styles.form_data} key={i} onClick={openForm(form.id)}>
+								<div className={Styles.form_data} key={i} onClick={openForm(form.url)}>
 									<p>{form.title}</p>
 								</div>
 							)

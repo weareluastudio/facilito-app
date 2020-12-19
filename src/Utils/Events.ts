@@ -24,7 +24,7 @@ export const saveEvents = async (
 	const eventFormData: { [x: string]: EventFormContainer } | undefined = (
 		await eventDoc.get()
 	).data()
-	if (eventFormData) {
+	if (eventFormData && eventFormData[formID]) {
 		// LEER EVENTOS
 		const events = eventFormData[formID].events || []
 		eventData.forEach((event: AppointmentModel) => events.push(event))
@@ -69,26 +69,4 @@ export const appointmentsListener = async (
 			setAppointments(events)
 		}
 	})
-}
-
-// RENOMBRAR FORMULARIO
-export const replaceEventFormURL = async (oldId: string, newId: string, companyUrl: string) => {
-	// LEER
-	const eventDoc = await getEventDoc(companyUrl)
-	if (eventDoc) {
-		const eventFormData: { [x: string]: EventFormContainer } | undefined = (
-			await eventDoc.get()
-		).data()
-		if (eventFormData) {
-			// LEER Y BORRAR EVENTOS
-			const form = { ...eventFormData[oldId] }
-			delete eventFormData[oldId]
-
-			// ASIGNAR
-			eventFormData[newId] = form
-
-			// GUARDAR
-			await eventDoc.set(eventFormData)
-		}
-	}
 }

@@ -24,8 +24,6 @@ import { useUser, useCompany, useStrings } from 'Hooks/Context'
 // UTILS
 import saveFormSchema, { readFormSchema, replaceFormID } from 'Utils/Forms'
 import { createMuiTheme } from '@material-ui/core/styles'
-import { replaceBusinessFormURL } from 'Utils/Business'
-import { replaceEventFormURL } from 'Utils/Events'
 import { ThemeProvider } from '@material-ui/core'
 
 // PROPIEDADES
@@ -225,6 +223,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 	useEffect(() => {
 		// ASIGNAR DATOS NORMALES
 		formData.current.id = id
+		formData.current.url = id
 		formData.current.company = {
 			name: company?.name || '',
 			picture: company?.picture || null,
@@ -233,7 +232,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 
 		// CREAR
 		const setQRCode = () =>
-			getQRCode(`${window.location.origin}/f/${company?.url}/${formData.current.id}`).then(
+			getQRCode(`${window.location.origin}/f/${company?.url}/${formData.current.url}`).then(
 				(url: string) => (formData.current.qr = url)
 			)
 
@@ -313,26 +312,23 @@ const NewFormView = ({ id }: FormViewProps) => {
 		(formData.current.includePersonalData = personalOptions)
 
 	// ACTUALIZAR ID DE FORMULARIO
-	const setId = async (id: string) => {
+	const setId = async (newUrl: string) => {
 		// COPIAR Y ASIGNAR
-		const oldId: string = formData.current.id
-		formData.current.id = id
+		const id: string = formData.current.id
+		formData.current.url = newUrl
 
 		// REMPLAZARn
 		if (company?.url) {
 			// REMPLAZAR
-
-			await replaceFormID(company.url, oldId, id, formData.current)
+			await replaceFormID(company.url, id, newUrl)
 			// CREAR QR NUEVO
-			const url = await getQRCode(
-				`${window.location.origin}/f/${company?.url}/${formData.current.id}`
+			const qrUrl = await getQRCode(
+				`${window.location.origin}/f/${company?.url}/${formData.current.url}`
 			)
-			formData.current.qr = url
+			formData.current.qr = qrUrl
 
 			// GUARDAR
 			await saveFormOnCloud(false)
-			await replaceBusinessFormURL(oldId, id, company.url)
-			await replaceEventFormURL(oldId, id, company.url)
 
 			// ACTUALIZAR
 			setFormProps(formProps)
@@ -352,8 +348,9 @@ const NewFormView = ({ id }: FormViewProps) => {
 		<div className={Styles.container}>
 			<ThemeProvider theme={theme}>
 				<FormTopbar
-					id={id}
-					onId={setId}
+					url={formData.current.url}
+					id={formData.current.id}
+					onChangeURL={setId}
 					onTitle={setTitle}
 					onPublish={onPublish}
 					onSave={saveFormOnCloud}

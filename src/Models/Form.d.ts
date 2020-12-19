@@ -9,11 +9,12 @@ interface Form {
 	qr: string
 	description: string
 	background: string
-	id: string
+	url: string
 	public: boolean
 	components: BlockComponent[]
 	payMethod?: 'cash' | 'card'
 	answersConnection?: ConnectionMethods
+	id: string
 }
 
 interface FormContainer {
@@ -24,7 +25,6 @@ interface FormContainer {
 interface FormPersonalData {
 	[index: keyof FormPersonalData]: boolean
 	phone: boolean
-	email: boolean
 	address: boolean
 	instructions: boolean
 }

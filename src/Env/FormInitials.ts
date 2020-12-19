@@ -7,7 +7,6 @@ export const initialFormData: Form = {
 	},
 	includePersonalData: {
 		phone: false,
-		email: false,
 		address: false,
 		instructions: false,
 	},
@@ -17,6 +16,7 @@ export const initialFormData: Form = {
 	public: false,
 	background:
 		'transparent linear-gradient(042deg, #346898 0%, #511F73 100%) 0% 0% no-repeat padding-box',
+	url: '',
 	id: '',
 	components: [],
 }

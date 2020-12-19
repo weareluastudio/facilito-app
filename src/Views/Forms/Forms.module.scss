@@ -36,6 +36,7 @@
 }
 
 .header {
+	z-index: -1;
 	width: 100%;
 	@include flexPosition(row, space-between, center);
 	padding: 0px 100px;
@@ -137,7 +138,7 @@
 	@include flexPosition(row, space-between, center);
 	background-color: #fff;
 	padding: 21px 30px;
-	margin: 0px 100px;
+	margin: 0 auto;
 	border-radius: 20px;
 	position: absolute;
 	top: 351px;

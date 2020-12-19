@@ -58,32 +58,21 @@ export const saveFormAnswer = async (companyUrl: string, id: string, form: any) 
 }
 
 // REMPLAZAR DOC ID
-export const replaceFormID = async (
-	companyUrl: string,
-	oldID: string,
-	newID: string,
-	form: Form
-) => {
+export const replaceFormID = async (companyUrl: string, id: string, newUrl: string) => {
 	// LEER
 	const formsCol = await getFormDoc(companyUrl)
-	const formData = (await formsCol.get()).data()
 
-	if (formData) {
-		// COPIAR RESPUESTAS
-		const answers = { ...formData[oldID].answers }
-
-		// BORRAR ANTIGUO Y AGREGAR NUEVO
-		delete formData[oldID]
-		formData[newID] = Object.keys(answers).length
-			? {
-					answers,
-					schema: form,
-			  }
-			: { schema: form }
-
-		// AGREGAR NUEVO
-		await formsCol.set(formData)
-	}
+	// AGREGAR NUEVO
+	await formsCol.set(
+		{
+			[id]: {
+				schema: {
+					url: newUrl,
+				},
+			},
+		},
+		{ merge: true }
+	)
 }
 
 // GUARDAR FORMULARIO
@@ -218,6 +207,22 @@ export const answersListener = async (
 	}
 }
 
+// BUSCAR ID POR URL
+export const findFormIdByURL = async (companyUrl: string, url: string) => {
+	// LEER
+	const formDoc = await getFormDoc(companyUrl)
+	const forms = (await formDoc.get()).data()
+	let tmpForm: string = ''
+
+	// RECORRER
+	if (forms)
+		for (let formKey in forms)
+			if (forms[formKey].schema.url === url) tmpForm = forms[formKey].schema.id
+
+	// RETORNAR
+	return tmpForm
+}
+
 // ENVIAR MENSAJE A WHATSAPP
 export const sendAnswersToWhatsapp = async (
 	data: any,
@@ -251,7 +256,7 @@ export const sendAnswersToEmail = async (
 	data: any,
 	companyName: string,
 	formTitle: string,
-	email?: string
+	email?: string[]
 ) => {
 	// CREAR TEXTO
 	const dataAnswers = Object.values(data) as FormAnswerItem[]

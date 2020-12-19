@@ -57,6 +57,32 @@ const MultipleInput = (props: MultipleInputProps) => {
 					/>
 				</div>
 			</div>
+			<div className={Styles.container} style={{ marginTop: '-5px' }}>
+				<div className={Styles.content} style={{ paddingTop: '0px' }}>
+					<TextInput
+						// @ts-ignore
+						helper={
+							props.errors['personal_email_0'] && props.touches['personal_email_0']
+								? props.errors['personal_email_0']
+								: lang.newForm.personalOptions.nameHelper
+						}
+						value={props.values['personal_email_0'] || ''}
+						error={
+							props.errors['personal_email_0'] && props.touches['personal_email_0'] ? true : false
+						}
+						label={lang.newForm.personalOptions.email}
+						onChange={props.onChange}
+						onBlur={props.onBlur}
+						type='email'
+						name='personal_email'
+						id={0}
+						text=''
+						background=''
+						color=''
+						required
+					/>
+				</div>
+			</div>
 			{personalOptions[0].map((option: boolean, key: number) => {
 				const name: string = personalOptions[1][key]
 

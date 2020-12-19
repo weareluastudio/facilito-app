@@ -19,9 +19,9 @@ const ROUTES: RoutesProps = {
 	answers: '/f/:formID/respuestas',
 	visitor: '/e/:companyURL',
 	edit: '/e/:companyURL/editar',
-	form: '/f/:companyURL/:formID',
-	products: '/:companyURL/productos',
-	newProduct: '/:companyURL/p/create',
+	form: '/f/:companyURL/:formURL',
+	products: '/productos',
+	newProduct: '/p/crear',
 	calendar: '/calendario',
 	admission: '/a/:id',
 }

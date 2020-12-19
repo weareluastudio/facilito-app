@@ -12,5 +12,5 @@ interface Product {
 	count: number
 	stockOption: 'inf' | 'lim' | 'ctn'
 	active: boolean
-	feactured: boolean
+	featured: boolean
 }

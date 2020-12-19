@@ -1,5 +1,12 @@
 // REACT
-import React, { ChangeEvent, useState, useEffect, MouseEvent } from 'react'
+import React, {
+	ChangeEvent,
+	useState,
+	useEffect,
+	MouseEvent,
+	MutableRefObject,
+	useRef,
+} from 'react'
 import { useHistory } from 'react-router-dom'
 
 // ASSETS
@@ -41,13 +48,14 @@ interface FormTopbarProps {
 	onAnswersConnection: (answersConnection?: ConnectionMethods) => any
 	answersConnection?: ConnectionMethods
 	onPublish: (published: boolean) => any
-	onId: (id: string) => Promise<void>
+	onChangeURL: (url: string) => Promise<void>
 	onTitle: (title: string) => any
 	onSave: (ctrl: boolean) => any
 	onCustomize: () => any
 	defValue?: string
 	public: boolean
 	formQR: string
+	url: string
 	id: string
 }
 
@@ -59,6 +67,9 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 
 	// HISTORY
 	const history = useHistory()
+
+	// REFERENCIAS
+	const formUrl: MutableRefObject<string> = useRef(props.url)
 
 	// ESTADOS DE MENU DE CONFIGURACIONES
 	const [publishOptions, setPublishOptions] = useState<null | HTMLElement>(null)
@@ -75,6 +86,12 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// ESTADOS DE MENU DE COMPARTIR
 	const [shareOptions, setShareOptions] = useState<null | HTMLElement>(null)
 	const openShareOptions = Boolean(shareOptions)
+
+	// ENVIAR URL
+	const onChangeURL = (newUrl: string) => {
+		formUrl.current = newUrl
+		return props.onChangeURL(newUrl)
+	}
 
 	// ENVIAR INPUT
 	const sendTitle = (ev: ChangeEvent) => {
@@ -124,7 +141,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 								props.onPublish(true)
 							},
 							onConfirm: () =>
-								window.open(`${window.location.origin}/f/${company?.url}/${props.id}`),
+								window.open(`${window.location.origin}/f/${company?.url}/${formUrl.current}`),
 							customElements: (
 								<p>
 									{lang.newForm.publishSuccess.body}
@@ -134,8 +151,8 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 									<a
 										style={{ color: 'var(--lightblue)' }}
 										rel='noopener noreferrer'
-										href={`${window.location.origin}/f/${company?.url}/${props.id}`}
-										target='_blank'>{`${window.location.origin}/f/${company?.url}/${props.id}`}</a>{' '}
+										href={`${window.location.origin}/f/${company?.url}/${formUrl.current}`}
+										target='_blank'>{`${window.location.origin}/f/${company?.url}/${formUrl.current}`}</a>{' '}
 									<br />
 									<br />
 									{lang.newForm.publishSuccess.see}
@@ -146,7 +163,10 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 				}
 
 				// VERIFICAR MÉTODOS DE ENVIÓ
-				if (!props.answersConnection?.methods)
+				if (
+					props.answersConnection?.whatsapp.toString().length === 0 ||
+					props.answersConnection?.email.length === 0
+				)
 					window.Alert({
 						...lang.newForm.optionsAlert,
 						type: 'window',
@@ -179,6 +199,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 
 	// ACTUALIZAR ESTADO DE PUBLICACIÓN
 	useEffect(() => {
+		formUrl.current = props.url
 		setPublished(props.public)
 		setConnectionMethods(props.answersConnection)
 	}, [props])
@@ -196,7 +217,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// PREVIEW
 	const openPreview = () => {
 		props.onSave(false)
-		window.open(`${window.location.origin}/f/${company?.url}/${props.id}`)
+		window.open(`${window.location.origin}/f/${company?.url}/${formUrl.current}`)
 	}
 
 	// BOTONES DE ACCIÓN
@@ -249,7 +270,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 					open={openShareOptions}
 					formQR={props.formQR}
 					url={company?.url}
-					id={props.id}
+					id={props.url}
 				/>
 
 				{/* MENU DE CONFIGURACIÓN */}
@@ -261,8 +282,8 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 					publishOptions={publishOptions}
 					open={openPublishOptions}
 					onSave={props.onSave}
-					onId={props.onId}
-					id={props.id}
+					onChangeURL={onChangeURL}
+					url={props.url}
 				/>
 
 				<IconButton>

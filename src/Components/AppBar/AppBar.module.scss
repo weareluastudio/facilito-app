@@ -23,6 +23,8 @@
 }
 
 .container {
+	position: relative;
+	z-index: 5010 !important;
 	background-color: #fff !important;
 	padding: 15px;
 	@include mobile {

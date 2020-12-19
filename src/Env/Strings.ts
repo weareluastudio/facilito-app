@@ -15,7 +15,7 @@ export interface Es {
     business:       Business;
     login:          Login;
     forms:          Forms;
-    summary:        Summary;
+    summary:        EsSummary;
     answers:        Answers;
     visitor:        Visitor;
     form_edit:      FormEdit;
@@ -212,9 +212,16 @@ export interface Customize {
 }
 
 export interface Form {
+    summary:   FormSummary;
     submit:    string;
     sendAlert: Wait;
     success:   Wait;
+}
+
+export interface FormSummary {
+    title:     string;
+    total:     string;
+    payMethod: string;
 }
 
 export interface FormEdit {
@@ -298,12 +305,14 @@ export interface IFrame {
 }
 
 export interface PersonalOptions {
-    name:       string;
-    nameHelper: string;
-    helper:     string;
-    title:      string;
-    fields:     string[];
-    helpers:    string[];
+    name:        string;
+    email:       string;
+    nameHelper:  string;
+    emailHelper: string;
+    helper:      string;
+    title:       string;
+    fields:      string[];
+    helpers:     string[];
 }
 
 export interface PublishSuccess {
@@ -346,7 +355,7 @@ export interface Signing {
     create:    string;
 }
 
-export interface Summary {
+export interface EsSummary {
     title: string;
     desc:  string;
 }

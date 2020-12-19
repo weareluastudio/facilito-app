@@ -26,6 +26,9 @@ import TextareaForm from 'Components/InputForm/TextareaForm'
 import SelectForm from 'Components/InputForm/SelectForm'
 import { Image } from '@material-ui/icons'
 import { Switch } from '@material-ui/core'
+import savePicture from 'Utils/Storage'
+import { saveProduct } from 'Utils/Products'
+import { addBusinessCategory, addBusinessProducts } from 'Utils/Business'
 
 // COMPONENTE
 const Create = () => {
@@ -43,8 +46,14 @@ const Create = () => {
 		count: 0,
 		stockOption: 'inf',
 		active: false,
-		feactured: false,
+		featured: false,
 	})
+	const [category, setCategory] = useState<boolean>(false)
+	const [categoryName, setCategoryName] = useState<string>('')
+	const [image, setImage] = useState<string>(
+		'https://www.allianceplast.com/wp-content/uploads/2017/11/no-image.png'
+	)
+	const [stock, setStock] = useState<string>('inf')
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -53,16 +62,25 @@ const Create = () => {
 
 	// ENVIAR A VISITOR
 	const sendCreate = () => {
-		history.push(ROUTES.products.replace(':companyURL', company?.url || ''))
+		history.push(ROUTES.products)
 	}
 
-	// FILTRO DE FORMULARIOS
-	const dataFilter = lang.business.newBrand.category.data!.map((category: string) => {
-		return { name: category, value: category }
-	})
+	let dataFilter: any = []
+	if (company && company.categories) {
+		dataFilter = company.categories.map((category: string) => {
+			return { name: category, value: category }
+		})
+	}
 
+	// EVALUAR Y SETEAR LOS DATOS A GUARDAR
 	const computeProduct = (value: any, name: string) => {
-		const val = value.target.value
+		let val: any = ''
+		if (value === 'inf' || value === 'lim' || value === 'ctn') {
+			val = value
+		} else {
+			val = value.target.value
+		}
+
 		switch (name) {
 			case 'title':
 				setProducto((state: any) => {
@@ -83,20 +101,24 @@ const Create = () => {
 				})
 				break
 			case 'picture':
-				setProducto((state) => {
-					state.picture = val
-					return state
+				const file = value.target.files[0]
+				savePicture(file, company?.url || '', producto.sku, 'products').then((url: string) => {
+					setImage(url)
+					setProducto((state) => {
+						state.picture = url
+						return state
+					})
 				})
 				break
 			case 'price':
 				setProducto((state) => {
-					state.price = val
+					state.price = parseInt(val)
 					return state
 				})
 				break
 			case 'promoPrice':
 				setProducto((state) => {
-					state.promoPrice = val
+					state.promoPrice = parseInt(val)
 					return state
 				})
 				break
@@ -120,13 +142,63 @@ const Create = () => {
 				break
 			case 'count':
 				setProducto((state) => {
-					state.count = val
+					state.count = parseInt(val)
 					return state
 				})
 				break
 			case 'stockOption':
+				if (value === 'inf' || value === 'lim' || value === 'ctn') {
+					setStock(val)
+					setProducto((state) => {
+						state.stockOption = val
+						return state
+					})
+				}
+				break
+			case 'active':
 				setProducto((state) => {
-					state.stockOption = val
+					state.active = val
+					return state
+				})
+				break
+			case 'featured':
+				setProducto((state) => {
+					state.featured = val
+					return state
+				})
+				break
+		}
+
+		console.log(producto)
+	}
+
+	// Nueva categoria
+	const newCategory = (e: any) => {
+		setCategoryName(e.target.value)
+	}
+
+	// SETEAR LA NUEVA CATEGORIA
+	const setNewCategory = () => {
+		addBusinessCategory(categoryName, company?.url || '')
+		window.Alert({
+			title: 'Categoria creada con exito',
+			body: `La categoria "${categoryName}" se creo correctamente`,
+			type: 'confirm',
+		})
+	}
+
+	// Activar categoria
+	const activeCategory = () => {
+		setCategory(true)
+	}
+
+	// CAMBIAR LOS ACTIVOS BOOLEANOS
+	const computeActive = (e: any, name: string) => {
+		const val: boolean = e.target.checked
+		switch (name) {
+			case 'isPromo':
+				setProducto((state) => {
+					state.isPromo = val
 					return state
 				})
 				break
@@ -138,17 +210,25 @@ const Create = () => {
 				break
 			case 'featured':
 				setProducto((state) => {
-					state.feactured = val
+					state.featured = val
 					return state
 				})
 				break
 		}
-
-		console.log(producto)
 	}
 
-	const newCategory = (e: any) => {
-		console.log('Nueva vategoria a agregar', e.target.value)
+	// GUARDAR EL PRODUCTO
+	const saveDataProduct = () => {
+		saveProduct(producto.sku, producto)
+		addBusinessProducts(producto.sku, company?.url || '')
+		window.Alert({
+			title: 'Producto guardado correctamente',
+			body: 'Tu producto se guardo exitosamente',
+			type: 'confirm',
+			onConfirm: () => {
+				history.push(ROUTES.products)
+			},
+		})
 	}
 
 	return (
@@ -171,7 +251,7 @@ const Create = () => {
 				<ButtonFA
 					name={lang.create_product.save_product}
 					icon={<Save />}
-					onClick={sendCreate}
+					onClick={saveDataProduct}
 					color='#FFFFFF'
 					background='#F0F0F01a'
 				/>
@@ -201,11 +281,14 @@ const Create = () => {
 								name={lang.create_product.add}
 								background='#1AA5BB'
 								color='#fff'
+								onClick={activeCategory}
 								icon={<Add />}
 							/>
 						</div>
-						<hr />
-						<div className={Styles.cont_input_info}>
+						<hr style={{ display: category === false ? 'none' : 'flex' }} />
+						<div
+							className={`${Styles.cont_input_info} ${Styles.cont_input_info_add}`}
+							style={{ display: category === false ? 'none' : 'flex' }}>
 							<InputForm
 								name={lang.create_product.new_categori}
 								placeholder='Añade el titulo de tu nueva categoria'
@@ -217,6 +300,7 @@ const Create = () => {
 								background='#511F73'
 								color='#fff'
 								icon={<Save />}
+								onClick={setNewCategory}
 							/>
 						</div>
 					</div>
@@ -234,7 +318,12 @@ const Create = () => {
 							width='38%'
 						/>
 						<div className={Styles.cont_swtich} style={{ width: '20%' }}>
-							<Switch color='primary' /> <p>Activar</p>
+							<Switch
+								color='primary'
+								onChange={(e: any) => computeActive(e, 'isPromo')}
+								defaultChecked={producto.isPromo}
+							/>{' '}
+							<p>Activar</p>
 						</div>
 					</div>
 					<div className={Styles.cont_united}>
@@ -242,7 +331,12 @@ const Create = () => {
 							name={lang.create_product.united}
 							onChange={(e: any) => computeProduct(e, 'unit')}
 							width='20%'
-							options={[{ name: '1 unidad', value: 1 }]}
+							defautlValue='1'
+							options={[
+								{ name: '1 unidad', value: 1 },
+								{ name: '1/2 unidad', value: 0.5 },
+								{ name: '1/4 unidad', value: 0.25 },
+							]}
 						/>
 						<InputForm
 							name={lang.create_product.united_name}
@@ -261,22 +355,34 @@ const Create = () => {
 						<InputForm
 							name={lang.create_product.stock}
 							placeholder='0.00'
-							onChange={(e: any) => computeProduct(e, 'stock')}
+							onChange={(e: any) => computeProduct(e, 'count')}
 							width='30%'
 						/>
 						<div
 							className={Styles.stock_select}
-							onClick={() => computeProduct('inf', 'stockOption')}>
+							onClick={() => computeProduct('inf', 'stockOption')}
+							style={{
+								color: stock === 'inf' ? '#fff' : '#000',
+								background: stock === 'inf' ? '#511f73' : '#fff',
+							}}>
 							<p>{lang.create_product.stock_infinite}</p>
 						</div>
 						<div
 							className={Styles.stock_select}
-							onClick={() => computeProduct('lim', 'stockOption')}>
+							onClick={() => computeProduct('lim', 'stockOption')}
+							style={{
+								color: stock === 'lim' ? '#fff' : '#000',
+								background: stock === 'lim' ? '#511f73' : '#fff',
+							}}>
 							<p>{lang.create_product.stock_limited}</p>
 						</div>
 						<div
 							className={Styles.stock_select}
-							onClick={() => computeProduct('ctn', 'stockOption')}>
+							onClick={() => computeProduct('ctn', 'stockOption')}
+							style={{
+								color: stock === 'ctn' ? '#fff' : '#000',
+								background: stock === 'ctn' ? '#511f73' : '#fff',
+							}}>
 							<p>{lang.create_product.stock_no}</p>
 						</div>
 					</div>
@@ -287,10 +393,7 @@ const Create = () => {
 							<Image />
 							{lang.create_product.picture_product}
 						</div>
-						<img
-							src='https://miro.medium.com/max/10368/1*o8tTGo3vsocTKnCUyz0wHA.jpeg'
-							alt='photo_product'
-						/>
+						<img src={image} alt='photo_product' />
 						<p>{lang.create_product.recomendate_picture}</p>
 						<p>{lang.create_product.size_max}</p>
 						<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>
@@ -306,13 +409,23 @@ const Create = () => {
 					<div className={Styles.cont_state}>
 						<p style={{ fontWeight: 'bold' }}>{lang.create_product.state}</p>
 						<div className={Styles.cont_swtich}>
-							<Switch color='primary' /> <p>Activo</p>
+							<Switch
+								color='primary'
+								onChange={(e: any) => computeActive(e, 'active')}
+								defaultChecked={producto.active}
+							/>{' '}
+							<p>Activo</p>
 						</div>
 						<p>{lang.create_product.the_products}</p>
 						<hr />
 						<p style={{ fontWeight: 'bold' }}>{lang.create_product.product_desta}</p>
 						<div className={Styles.cont_swtich}>
-							<Switch color='primary' /> <p>Activo</p>
+							<Switch
+								color='primary'
+								onChange={(e: any) => computeActive(e, 'featured')}
+								defaultChecked={producto.featured}
+							/>
+							<p>Activo</p>
 						</div>
 						<p>{lang.create_product.the_products_desta}</p>
 					</div>
