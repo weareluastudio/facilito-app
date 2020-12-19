@@ -123,6 +123,23 @@ export const addBusinessCategory = async (url: string, companyURL: string) => {
 	return businessDoc.set(businessData)
 }
 
+// BORRAR UNA CATEGORIA
+export const deleteBusinessCategory = async (companyURL: string, category: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+
+	// LISTA
+	const businessData = (await businessDoc.get()).data() as Business
+	const categories = businessData.categories || []
+
+	// REMOVER
+	const categoriesFiltered = categories.filter((categoriId: string) => categoriId !== category)
+	businessData.categories = categoriesFiltered
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}
+
 // AGREGAR LA URL A LA LISTA DE CATEGORIAS
 export const addBusinessProducts = async (url: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA

@@ -10,6 +10,7 @@ interface RoutesProps {
 	products: string
 	newProduct: string
 	admission: string
+	editProduct: string
 }
 
 const ROUTES: RoutesProps = {
@@ -22,6 +23,7 @@ const ROUTES: RoutesProps = {
 	form: '/f/:companyURL/:formID',
 	products: '/productos',
 	newProduct: '/p/crear',
+	editProduct: '/p/:product/editar',
 	calendar: '/calendario',
 	admission: '/a/:id',
 }

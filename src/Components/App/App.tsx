@@ -20,6 +20,7 @@ import Forms from 'Pages/Forms/Forms'
 import Form from 'Pages/Form/Form'
 import Products from 'Pages/Products/Products';
 import NewProduct from 'Pages/NewProduct/NewProduct';
+import EditProduct from './../../Pages/EditProduct/EditProduct';
 
 // INTERFACE
 import { Es } from 'Env/Strings'
@@ -84,6 +85,7 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.form} component={Form} />
 							<Route exact path={ROUTES.products} component={Products}/>
 							<Route exact path={ROUTES.newProduct} component={NewProduct}/>
+							<Route exact path={ROUTES.editProduct} component={EditProduct}/>
 							<Route exact path={ROUTES.admission} component={Admission} />
 						</Switch>
 					</AuthProvider>

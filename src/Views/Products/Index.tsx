@@ -21,18 +21,29 @@ import Business from '@material-ui/icons/Business'
 
 // HOOKS
 import Visibility from '@material-ui/icons/Visibility'
-import { Add, BorderColor, Category, Close, Create, Delete, HighlightOff } from '@material-ui/icons'
-import { Button, Drawer, Menu, MenuItem } from '@material-ui/core'
+import {
+	Add,
+	BorderColor,
+	Cancel,
+	Category,
+	CheckCircle,
+	Close,
+	Create,
+	Delete,
+	HighlightOff,
+} from '@material-ui/icons'
+import { Button, Drawer, Menu, MenuItem, TextField } from '@material-ui/core'
 import { MoreVert } from '@material-ui/icons'
-import { getProduct } from 'Utils/Products'
+import { deleteProduct, getProduct } from 'Utils/Products'
+import { deleteBusinessCategory } from './../../Utils/Business'
 
 // COMPONENTE
 const Index = () => {
 	// ESTADO
-	const [products, setProducts] = useState<any>([])
+	const [products, setProducts] = useState<Product[]>([])
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
-	const [closeMenu, setCloseMenu] = useState<any>(null)
-	const openCloseMenu = Boolean(closeMenu)
+	const [editMenu, setEditMenu] = useState<[HTMLElement | null, number]>([null, 0])
+	const openEditMenu = Boolean(editMenu[0])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -42,13 +53,11 @@ const Index = () => {
 	// ENVIAR A CREATE
 	const sendCreate = () => {
 		history.push(ROUTES.newProduct)
-		setProducts([1, 2])
 	}
 
 	// ENVIAR A VISITOR
 	const sendVisitor = () => {
 		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
-		setProducts([1, 2])
 	}
 
 	useEffect(() => {
@@ -72,9 +81,70 @@ const Index = () => {
 	// CERRAR
 	const toggleDrawer = () => setOpenDrawer(false)
 	// ABRIR MENU
-	const openCloseMenuEv = (ev: MouseEvent<HTMLOrSVGElement>) => setCloseMenu(ev.currentTarget)
+	const openEditMenuEv = (ev: MouseEvent<HTMLElement>, i: number) => {
+		setEditMenu([ev.currentTarget, i])
+	}
 	// CERRAR
-	const closeCloseMenu = () => setCloseMenu(null)
+	const closeEditMenu = () => setEditMenu([null, 0])
+
+	// EDITAR LA CATEGORIA
+	const editCategory = (i: number) => () => {
+		let nameTmp: string = ''
+		toggleDrawer()
+
+		window.Alert({
+			title: 'Edita la categoria',
+			body: 'Renombra tu categoria',
+			type: 'confirm',
+			onConfirm: () => {
+				console.log('Categoria renombrada', nameTmp)
+			},
+			customElements: (
+				<TextField
+					label='Nombre de tu categoria'
+					helperText='texto de ayuda'
+					fullWidth={true}
+					onChange={(e: any) => (nameTmp = e.target.value)}
+				/>
+			),
+		})
+
+		console.log(i, nameTmp)
+	}
+
+	// ELIMINAR CATEGORIA
+	const deleteCategory = (i: number) => () => {
+		window.Alert({
+			title: 'Eliminar categoria',
+			body: '¿Seguro que quieres eliminar esta categoria?',
+			type: 'confirm',
+			onConfirm: () => {
+				if (company && company.categories)
+					deleteBusinessCategory(company.url, company.categories[i])
+			},
+		})
+	}
+
+	// EDITAR EL PRODUCTO
+	const sendEdit = () => {
+		history.push(ROUTES.editProduct.replace(':product', products[editMenu[1]].sku))
+	}
+
+	// ELIMINAR PRODUCTO
+	const delProduct = () => {
+		const productTmp = [...products]
+
+		window.Alert({
+			title: '¿Seguro que quieres eliminar este producto?',
+			body: 'El producto se eliminara de forma permanente',
+			type: 'confirm',
+			onConfirm: () => {
+				deleteProduct(products[editMenu[1]].sku)
+				setProducts(productTmp.filter((pro: Product) => pro.sku !== products[editMenu[1]].sku))
+			},
+		})
+		closeEditMenu()
+	}
 
 	return (
 		<>
@@ -141,28 +211,14 @@ const Index = () => {
 									<td>{product.title}</td>
 									<td>{product.category || 'Sin categoria'}</td>
 									<td>Q{product.price}</td>
-									<td className={Styles.state}>{product.active ? 'Activo' : 'Desactivado'}</td>
+									<td
+										className={Styles.state}
+										style={{ color: product.active ? '#2ecc71' : 'red' }}>
+										{product.active ? <CheckCircle /> : <Cancel />}
+										{product.active ? 'Activo' : 'Inactivo'}
+									</td>
 									<td className={Styles.edit}>
-										<MoreVert onClick={openCloseMenuEv} />
-										<Menu
-											keepMounted
-											anchorEl={closeMenu}
-											open={openCloseMenu}
-											onClose={closeCloseMenu}
-											id='close-menu'>
-											<MenuItem>
-												<Create
-													style={{ marginRight: '10px', color: '#1AA5BB', fontWeight: 'bold' }}
-												/>
-												Editar
-											</MenuItem>
-											<MenuItem>
-												<HighlightOff
-													style={{ marginRight: '10px', color: 'red', fontWeight: 'bold' }}
-												/>
-												Eliminar
-											</MenuItem>
-										</Menu>
+										<MoreVert onClick={(e: any) => openEditMenuEv(e, index)} />
 									</td>
 								</tr>
 							)
@@ -185,16 +241,31 @@ const Index = () => {
 								return (
 									<div key={i} className={Styles.cont_categoris_draw}>
 										<div className={Styles.info}>
-											<BorderColor />
+											<BorderColor onClick={editCategory(i)} />
 											{cat}
 										</div>
-										<Delete />
+										<Delete onClick={deleteCategory(i)} />
 									</div>
 								)
 						  })
 						: ''}
 				</div>
 			</Drawer>
+			<Menu
+				keepMounted
+				anchorEl={editMenu[0]}
+				open={openEditMenu}
+				onClose={closeEditMenu}
+				id='close-menu'>
+				<MenuItem onClick={sendEdit}>
+					<Create style={{ marginRight: '10px', color: '#1AA5BB', fontWeight: 'bold' }} />
+					Editar
+				</MenuItem>
+				<MenuItem onClick={delProduct}>
+					<HighlightOff style={{ marginRight: '10px', color: 'red', fontWeight: 'bold' }} />
+					Eliminar
+				</MenuItem>
+			</Menu>
 		</>
 	)
 }

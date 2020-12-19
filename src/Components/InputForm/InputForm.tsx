@@ -10,14 +10,30 @@ interface InputFormProps {
 	placeholder: string
 	onChange: any
 	width?: string
-	defautlValue?: string
+	defautlValue?: number | string
+	type?: string
+	value?: string | number
 }
 
 const InputForm: React.FC<InputFormProps> = (props: InputFormProps) => {
 	return (
 		<div className={Styles.container} style={{ width: props.width || '100%' }}>
 			<p>{props.name}</p>
-			<input placeholder={props.placeholder} onChange={props.onChange} defaultValue={props.defautlValue}/>
+			{props.value ? (
+				<input
+					type={props.type || 'text'}
+					placeholder={props.placeholder}
+					onChange={props.onChange}
+					value={props.value}
+				/>
+			) : (
+				<input
+					type={props.type || 'text'}
+					placeholder={props.placeholder}
+					onChange={props.onChange}
+					defaultValue={props.defautlValue}
+				/>
+			)}
 		</div>
 	)
 }
