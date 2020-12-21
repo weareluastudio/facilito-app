@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, MutableRefObject, useEffect, useRef, useState } from 'react'
+import React, { ChangeEvent, useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './SettingsMenu.module.scss'
@@ -22,19 +22,18 @@ import Cloud from '@material-ui/icons/Cloud'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 import { verifyEmail } from 'Utils/Auth'
-import { useHistory } from 'react-router-dom'
 
 // PROPIEDADES
 interface SettingsMenuProps {
-	id: string
 	updateConnectionMethods: (answersConnection?: ConnectionMethods) => any
 	onAnswersConnection: (answersConnection?: ConnectionMethods) => any
 	connectionMethods?: ConnectionMethods
 	publishOptions: null | HTMLElement
-	onId: (id: string) => Promise<void>
+	onChangeURL: (url: string) => Promise<void>
 	onSave: (ctrl: boolean) => any
 	onClose: () => any
 	open: boolean
+	url: string
 }
 
 // ICONOS
@@ -44,9 +43,6 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	// STRINGS
 	const lang = useStrings()
 
-	// HISTORY
-	const history = useHistory()
-
 	// ESTADO
 	const [whatsappNumber, setWhatsappNumber] = useState<string | undefined>(
 		props.connectionMethods?.whatsapp.toString()
@@ -55,7 +51,13 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	const [errs, setErrs] = useState<[boolean, boolean]>([false, false])
 
 	// REFERENCIAS
-	const formNameRef: MutableRefObject<string> = useRef(props.id)
+	const [formURL, setFormURL] = useState<string>(props.url)
+
+	// ACTUALIZAR ESTADO CON PROPS
+	const { url } = props
+	useEffect(() => {
+		setFormURL(url)
+	}, [url])
 
 	// ACTUALIZAR WHATSAPP , EMAIL
 	const handleInput = (key: 'whatsapp' | 'email') => (ev: ChangeEvent<HTMLInputElement>) => {
@@ -64,8 +66,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	}
 
 	// ACTUALIZAR NOMBRE DE FORMULARIO
-	const updateFormName = (ev: ChangeEvent<HTMLInputElement>) =>
-		(formNameRef.current = ev.target.value)
+	const updateFormURL = (ev: ChangeEvent<HTMLInputElement>) => setFormURL(ev.target.value)
 
 	const changeSendMethods = (key: 'whatsapp' | 'email') => (ev: ChangeEvent<HTMLInputElement>) => {
 		// ACTUALIZAR MÉTODOS DE ENVÍO
@@ -123,13 +124,9 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 
 	// CERRAR
 	const handlePublishOptionsClose = () => {
-		// ACTUALIZAR ID
-		if (props.id !== formNameRef.current) {
-			props
-				.onId(formNameRef.current)
-				.then(() =>
-					history.replace(history.location.pathname.replace(props.id, formNameRef.current))
-				)
+		// ACTUALIZAR URL
+		if (url !== formURL) {
+			props.onChangeURL(formURL)
 		}
 
 		// CERRAR
@@ -151,8 +148,8 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					fullWidth
 					type='text'
 					color='primary'
-					defaultValue={props.id}
-					onChange={updateFormName}
+					value={formURL}
+					onChange={updateFormURL}
 					InputProps={{
 						startAdornment: (
 							<InputAdornment position='start'>

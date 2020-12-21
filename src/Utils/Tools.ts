@@ -184,8 +184,8 @@ export const downloadQR = (dataURL: string, filename: string) => {
 // OBTENER DIFERENCIA EN ARRAY
 export const getFormsDifference = (first: Form[], second: Form[]) => {
 	// OBTENER IDS
-	const firstIds: string[] = first.map((form: Form) => form.id)
-	const secondIds: string[] = second.map((form: Form) => form.id)
+	const firstIds: string[] = first.map((form: Form) => form.url)
+	const secondIds: string[] = second.map((form: Form) => form.url)
 
 	// FILTRAR IDS
 	const formsUnion: Form[] = first.concat(second)
@@ -195,7 +195,7 @@ export const getFormsDifference = (first: Form[], second: Form[]) => {
 
 	// DEVOLVER FORMULARIOS
 	return filteredIds
-		.map((id: string) => formsUnion.find((form: Form) => form.id === id))
+		.map((id: string) => formsUnion.find((form: Form) => form.url === id))
 		.filter((form: Form | undefined) => form !== undefined) as Form[]
 }
 

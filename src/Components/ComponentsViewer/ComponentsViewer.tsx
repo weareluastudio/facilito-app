@@ -23,7 +23,7 @@ interface ComponentsViewerProps {
 	onChange: (
 		index: number,
 		component: keyof BlockComponent,
-		val: string | string[] | boolean[] | number | (Date | null)[]
+		val: string | string[] | boolean[] | number | (Date | null)[] | Product[]
 	) => any
 	onRequired: (index: number, required: boolean) => any
 	onChangePersonalOptions: (options: FormPersonalData) => any
@@ -32,6 +32,7 @@ interface ComponentsViewerProps {
 	onDelete: (index: number) => any
 	components: FormContainerProps[]
 	onCopy: (index: number) => any
+	formId?: string
 }
 
 const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsViewerProps) => {
@@ -44,7 +45,7 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 	// GUARDAR
 	const saveComponent = (index: number) => (
 		component: keyof BlockComponent,
-		val: string | string[] | boolean[] | number | (Date | null)[]
+		val: string | string[] | boolean[] | number | (Date | null)[] | Product[]
 	) => props.onChange(index, component, val)
 
 	// BORRAR
@@ -89,6 +90,7 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 													style={style}>
 													<FormComponent
 														{...componentProps}
+														formId={props.formId}
 														id={componentProps.id}
 														onFile={uploadFile(key)}
 														onCopy={copyComponent(key)}

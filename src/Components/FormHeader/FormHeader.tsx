@@ -16,6 +16,8 @@ interface FormHeaderProps {
 	formDescription?: string
 	previewMode?: boolean
 	formTitle?: string
+	clientMode?: boolean
+	banner: string
 	company?: {
 		picture: string | null
 		name: string
@@ -41,6 +43,7 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 
 	return (
 		<div className={Styles.container}>
+			<img src={props.banner} alt='Banner' className={Styles.banner} />
 			{props.company?.picture || company?.picture ? (
 				<img src={props.company?.picture || company?.picture} alt='Company Pic' />
 			) : (
@@ -48,15 +51,19 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 			)}
 			<h1>{props.company?.name || company?.name}</h1>
 			<h2>{props.formTitle || lang.newForm.title}</h2>
-			<textarea
-				readOnly={props.previewMode}
-				defaultValue={props.formDescription}
-				rows={3}
-				id='description'
-				placeholder={lang.newForm.description}
-				onChange={sendDescription}
-				className={props.previewMode ? Styles.previewDescription : undefined}
-			/>
+			{props.clientMode ? (
+				<p>{props.formDescription}</p>
+			) : (
+				<textarea
+					readOnly={props.previewMode}
+					defaultValue={props.formDescription}
+					rows={3}
+					id='description'
+					placeholder={lang.newForm.description}
+					onChange={sendDescription}
+					className={props.previewMode ? Styles.previewDescription : undefined}
+				/>
+			)}
 		</div>
 	)
 }

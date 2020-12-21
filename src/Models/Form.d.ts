@@ -4,16 +4,18 @@ interface Form {
 		name: string
 		user: string
 	}
+	banner: string
 	includePersonalData: FormPersonalData
 	title: string
 	qr: string
 	description: string
 	background: string
-	id: string
+	url: string
 	public: boolean
 	components: BlockComponent[]
 	payMethod?: 'cash' | 'card'
 	answersConnection?: ConnectionMethods
+	id: string
 }
 
 interface FormContainer {
@@ -47,7 +49,7 @@ interface FormContainerProps extends BlockComponent {
 	[index: string]: any
 	onChange?: (
 		component: keyof BlockComponent,
-		value: string | string[] | boolean[] | number | (Date | null)[]
+		value: string | string[] | boolean[] | number | (Date | null)[] | Product[]
 	) => any
 	onChangePersonalOptions?: (options: FormPersonalData) => any
 	personalOptions?: FormPersonalData
@@ -56,6 +58,7 @@ interface FormContainerProps extends BlockComponent {
 	onDelete?: () => any
 	onCopy?: () => any
 	active?: boolean
+	formId?: string
 }
 
 interface FormInputProps extends FormContainerProps {

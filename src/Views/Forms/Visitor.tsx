@@ -47,7 +47,7 @@ const Visitor = (props: RouteComponentProps) => {
 
 	// REDIRECCIONAR A EDITAR EMPRESA
 	const redirectEdit = () => {
-		history.push(ROUTES.edit.replace(':companyURL', company?.url || ''))
+		history.push(ROUTES.edit)
 	}
 
 	// OBTENER LOS FORMULARIOS
@@ -92,7 +92,7 @@ const Visitor = (props: RouteComponentProps) => {
 					{stateForm.map((form: Form, i: number) => {
 						if (form.public) {
 							return (
-								<div className={Styles.form_data} key={i} onClick={openForm(form.id)}>
+								<div className={Styles.form_data} key={i} onClick={openForm(form.url)}>
 									<p>{form.title}</p>
 								</div>
 							)

@@ -23,30 +23,31 @@ import { useUser, useCompany, useStrings } from 'Hooks/Context'
 
 // UTILS
 import saveFormSchema, { readFormSchema, replaceFormID } from 'Utils/Forms'
-import { replaceBusinessFormURL } from 'Utils/Business'
-import { ThemeProvider } from '@material-ui/core'
 import { createMuiTheme } from '@material-ui/core/styles'
-import { replaceEventFormURL } from 'Utils/Events'
+import { ThemeProvider } from '@material-ui/core'
 
 // PROPIEDADES
 interface FormViewProps {
 	id: string
+	formTitle?: string
 }
 
 // ESTADO
 interface CustomFormState {
 	title: string
-	description: string
+	banner: string
 	background: string
+	description: string
 }
 const initialCustomFormState: CustomFormState = {
 	title: initialFormData.title,
+	banner: '',
 	description: '',
 	background:
 		'transparent linear-gradient(042deg, #346898 0%, #511F73 100%) 0% 0% no-repeat padding-box',
 }
 
-const NewFormView = ({ id }: FormViewProps) => {
+const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	// COMPANY USER
 	const company = useCompany()
 	const lang = useStrings()
@@ -160,7 +161,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const saveComponentProps = (
 		index: number,
 		component: keyof BlockComponent,
-		val: string | string[] | boolean[] | number | (Date | null)[]
+		val: string | string[] | boolean[] | number | (Date | null)[] | Product[]
 	) => {
 		// BUSCAR REFERENCIAS EN ESTADO
 		const listCopy: BlockComponent[] = [...components].map((component: FormContainerProps) => {
@@ -225,15 +226,17 @@ const NewFormView = ({ id }: FormViewProps) => {
 	useEffect(() => {
 		// ASIGNAR DATOS NORMALES
 		formData.current.id = id
+		formData.current.url = id
 		formData.current.company = {
 			name: company?.name || '',
 			picture: company?.picture || null,
 			user: user?.email || '',
 		}
+		if (formTitle) formData.current.title = formTitle
 
 		// CREAR
 		const setQRCode = () =>
-			getQRCode(`${window.location.origin}/f/${company?.url}/${formData.current.id}`).then(
+			getQRCode(`${window.location.origin}/f/${company?.url}/${formData.current.url}`).then(
 				(url: string) => (formData.current.qr = url)
 			)
 
@@ -254,6 +257,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 						title: form.title,
 						description: form.description,
 						background: form.background,
+						banner: form.banner,
 					})
 				} else {
 					setQRCode().then(() => {
@@ -261,11 +265,12 @@ const NewFormView = ({ id }: FormViewProps) => {
 							title: formData.current.title,
 							description: formData.current.description,
 							background: formData.current.background,
+							banner: formData.current.banner,
 						})
 					})
 				}
 			})
-	}, [company, id, user])
+	}, [company, id, user, formTitle])
 
 	// OBTENER COLORES
 	const { background } = formProps
@@ -308,31 +313,34 @@ const NewFormView = ({ id }: FormViewProps) => {
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, background }))
 	}
 
+	// CAMBIAR BANNER DE FONDO
+	const changeBanner = (banner: string) => {
+		formData.current.banner = banner
+		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, banner }))
+	}
+
 	// CAMBIAR OPCIONES DE INPUTS CON DATOS PERSONALES
 	const setPersonalInputs = (personalOptions: FormPersonalData) =>
 		(formData.current.includePersonalData = personalOptions)
 
 	// ACTUALIZAR ID DE FORMULARIO
-	const setId = async (id: string) => {
+	const setId = async (newUrl: string) => {
 		// COPIAR Y ASIGNAR
-		const oldId: string = formData.current.id
-		formData.current.id = id
+		const id: string = formData.current.id
+		formData.current.url = newUrl
 
 		// REMPLAZARn
 		if (company?.url) {
 			// REMPLAZAR
-
-			await replaceFormID(company.url, oldId, id, formData.current)
+			await replaceFormID(company.url, id, newUrl)
 			// CREAR QR NUEVO
-			const url = await getQRCode(
-				`${window.location.origin}/f/${company?.url}/${formData.current.id}`
+			const qrUrl = await getQRCode(
+				`${window.location.origin}/f/${company?.url}/${formData.current.url}`
 			)
-			formData.current.qr = url
+			formData.current.qr = qrUrl
 
 			// GUARDAR
 			await saveFormOnCloud(false)
-			await replaceBusinessFormURL(oldId, id, company.url)
-			await replaceEventFormURL(oldId, id, company.url)
 
 			// ACTUALIZAR
 			setFormProps(formProps)
@@ -352,8 +360,9 @@ const NewFormView = ({ id }: FormViewProps) => {
 		<div className={Styles.container}>
 			<ThemeProvider theme={theme}>
 				<FormTopbar
-					id={id}
-					onId={setId}
+					url={formData.current.url}
+					id={formData.current.id}
+					onChangeURL={setId}
 					onTitle={setTitle}
 					onPublish={onPublish}
 					onSave={saveFormOnCloud}
@@ -374,6 +383,8 @@ const NewFormView = ({ id }: FormViewProps) => {
 								<CustomizeMenu
 									id={id}
 									onBack={handleCustomizeMenu(false)}
+									onBanner={changeBanner}
+									defaultBanner={formProps.banner}
 									onColor={changeBackground}
 									defaultBackground={formProps.background}
 								/>
@@ -389,6 +400,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 							}}>
 							<div className={Styles.viewContent}>
 								<FormHeader
+									banner={formProps.banner}
 									formTitle={formProps.title}
 									formDescription={formProps.description}
 									onChangeDescription={saveDescription}
@@ -402,6 +414,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 									onFile={saveSrcComponent}
 									components={components}
 									onCopy={copyComponent}
+									formId={id}
 								/>
 							</div>
 						</div>

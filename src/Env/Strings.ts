@@ -15,11 +15,11 @@ export interface Es {
     business:       Business;
     login:          Login;
     forms:          Forms;
-    summary:        Summary;
+    summary:        EsSummary;
     answers:        Answers;
     visitor:        Visitor;
     form_edit:      FormEdit;
-    products:       Products;
+    products:       EsProducts;
     create_product: CreateProduct;
 }
 
@@ -99,6 +99,7 @@ export interface Calendar {
 export interface Components {
     tooltips:    Tooltips;
     stepper:     Stepper;
+    products:    ComponentsProducts;
     formInput:   FormInput;
     date:        DateClass;
     option:      Option;
@@ -136,6 +137,7 @@ export interface Option {
 export interface Placeholder {
     short:     string;
     long:      string;
+    products:  string;
     options:   string;
     checkbox:  string;
     link:      string;
@@ -144,6 +146,11 @@ export interface Placeholder {
     imageHref: string;
     video:     string;
     videoHref: string;
+}
+
+export interface ComponentsProducts {
+    alert: Wait;
+    wait:  Wait;
 }
 
 export interface Stepper {
@@ -161,6 +168,7 @@ export interface Tooltips {
     delete:   string;
     copy:     string;
     required: string;
+    products: string;
 }
 
 export interface CreateProduct {
@@ -195,18 +203,27 @@ export interface CreateProduct {
 }
 
 export interface Customize {
-    title:     string;
-    back:      string;
-    imageHelp: string;
-    gradient:  string;
-    degrees:   string;
-    image:     string;
+    title:      string;
+    back:       string;
+    imageHelp:  string;
+    bannerHelp: string;
+    gradient:   string;
+    degrees:    string;
+    image:      string;
+    banner:     string;
 }
 
 export interface Form {
+    summary:   FormSummary;
     submit:    string;
     sendAlert: Wait;
     success:   Wait;
+}
+
+export interface FormSummary {
+    title:     string;
+    total:     string;
+    payMethod: string;
 }
 
 export interface FormEdit {
@@ -311,7 +328,7 @@ export interface ShareMenu {
     qr:     string;
 }
 
-export interface Products {
+export interface EsProducts {
     cat_products: string;
     product_1:    string;
     categoris:    string;
@@ -338,7 +355,7 @@ export interface Signing {
     create:    string;
 }
 
-export interface Summary {
+export interface EsSummary {
     title: string;
     desc:  string;
 }

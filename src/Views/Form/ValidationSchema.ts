@@ -59,7 +59,6 @@ export const getValidation = (components: BlockComponent[], personalData: FormPe
 
 			// ELEMENTOS
 			if (key === 0) yupCondition = Yup.number()
-			else if (key === 1) yupCondition = yupCondition.email('Debe ser un email valido')
 
 			// OBLIGATORIO
 			if (option) yupCondition = yupCondition.required('Este campo es obligatorio')
@@ -80,8 +79,10 @@ export const getValidation = (components: BlockComponent[], personalData: FormPe
 				component.name === 'select'
 			)
 				yupCondition = Yup.string()
-			else if (component.name === 'checkboxes') yupCondition = Yup.array()
-			else if (component.name === 'date') yupCondition = Yup.date().typeError('Fecha invalida')
+			else if (component.name === 'checkboxes' || component.name === 'products') {
+				yupCondition = Yup.array()
+				if (component.required) yupCondition = yupCondition.min(1, 'Este campo es obligatorio')
+			} else if (component.name === 'date') yupCondition = Yup.date().typeError('Fecha invalida')
 
 			// OBLIGATORIO
 			if (component.required) yupCondition = yupCondition?.required('Este campo es obligatorio')
@@ -119,7 +120,7 @@ export const reduceAnswers = (data: any, dataCopy: any) => {
 					answer: data.personal_email_0,
 			  }
 			: undefined,
-		personal_phone_0: data.personal_email_0
+		personal_phone_0: data.personal_phone_0
 			? {
 					quest: '📞 Número de teléfono',
 					answer: data.personal_phone_0,
@@ -143,6 +144,10 @@ export const reduceAnswers = (data: any, dataCopy: any) => {
 	Object.keys(tmpData).forEach((key: string) => {
 		if (tmpData[key] === undefined) delete tmpData[key]
 		if (key.startsWith('multiple')) delete tmpData[key]
+		if (key.startsWith('products'))
+			tmpData[key].answer = tmpData[key].answer
+				.map((resp: (string | number)[]) => `${resp[0]} - Q${resp[1]}`)
+				.join('\n')
 	})
 
 	// RETORNO
@@ -164,6 +169,7 @@ export const reduceDates = (filteredData: any) => {
 		else if (key.startsWith('radios')) customDates[key].quest = '🔘 ' + customDates[key].quest
 		else if (key.startsWith('checkboxes')) customDates[key].quest = '☑️ ' + customDates[key].quest
 		else if (key.startsWith('select')) customDates[key].quest = '🗂 ' + customDates[key].quest
+		else if (key.startsWith('products')) customDates[key].quest = '🛒 ' + customDates[key].quest
 	})
 
 	// RETORNO

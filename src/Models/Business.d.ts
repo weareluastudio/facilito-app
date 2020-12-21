@@ -9,6 +9,7 @@ interface Business {
 	description?: string
 	forms?: string[] // lista de IDs de formularios
 	users?: string[] // lista de emails de usuarios
+	products?: string[]
 	picture?: string
 	categories?: string[] // Listado de categorias personales
 	products?: string[]

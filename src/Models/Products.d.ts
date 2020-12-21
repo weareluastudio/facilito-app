@@ -14,9 +14,3 @@ interface Product {
 	active: boolean
 	featured: boolean
 }
-
-interface ProductSlider {
-	description: string
-	products: Product[]
-	getTotalPrice: any
-}

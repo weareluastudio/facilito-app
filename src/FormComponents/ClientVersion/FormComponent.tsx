@@ -10,6 +10,7 @@ import Radio from '@material-ui/core/Radio'
 
 // COMPONENTS
 import FormMultipleOptions from './MultipleOption'
+import ProductSlider from './ProductSlider'
 import SectionText from './SectionText'
 import DatePicker from './Datepicker'
 import TextInput from './TextInput'
@@ -47,6 +48,8 @@ const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteCompon
 					<FormMedia {...props} />
 				) : props.name === 'video' ? (
 					<FormMedia {...props} isVideo />
+				) : props.name === 'products' ? (
+					<ProductSlider {...props} />
 				) : (
 					<TextInput {...props} />
 				)}

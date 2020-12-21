@@ -10,6 +10,7 @@ import { useTheme } from '@material-ui/core/styles'
 import Tooltip from '@material-ui/core/Tooltip'
 
 // ICONOS
+import ShoppingCartOutlined from '@material-ui/icons/ShoppingCartOutlined'
 import ArrowDropDownCircle from '@material-ui/icons/ArrowDropDownCircle'
 import RadioButtonChecked from '@material-ui/icons/RadioButtonChecked'
 import AddCircleOutline from '@material-ui/icons/AddCircleOutline'
@@ -73,6 +74,7 @@ const selfComponentsIcons: JSX.Element[] = [
 	<TextFields />,
 	<ImageOutlined />,
 	<SlideshowRounded />,
+	<ShoppingCartOutlined />,
 ]
 const selfComponents: FormContainerProps[] = [
 	formComponentsList[0],
@@ -80,6 +82,7 @@ const selfComponents: FormContainerProps[] = [
 	formComponentsList[6],
 	formComponentsList[7],
 	formComponentsList[8],
+	formComponentsList[11],
 ]
 
 const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) => {
@@ -96,6 +99,7 @@ const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) 
 		lang.components.tooltips.title,
 		lang.components.tooltips.image,
 		lang.components.tooltips.video,
+		lang.components.tooltips.products,
 	]
 
 	// ENVIAR COMPONENT

@@ -48,6 +48,10 @@ body {
 	overflow-x: hidden;
 }
 
+.MuiAutocomplete-popper {
+	z-index: 5004 !important;
+}
+
 /* LISTAS */
 
 ul,
@@ -66,4 +70,3 @@ a {
 		font-size: 14px;
 	}
 }
-

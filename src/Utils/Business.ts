@@ -61,6 +61,7 @@ export const addUserToCompany = async (companyURL: string, userEmail: string) =>
 	return businessDoc.set(businessData)
 }
 
+// CAMBIAR ROLE DE USUARIO
 export const setUserRole = async (business: string, email: string, role: 'admin' | 'user') => {
 	// ASIGNAR ROLE
 	setUserFirestore(
@@ -94,21 +95,21 @@ export const updateBusiness = async (data: Business, url: string) => {
 }
 
 // AGREGAR LA URL A LA LISTA DE FORMULARIOS
-export const addBusinessFormURL = async (url: string, companyURL: string) => {
+export const addBusinessFormURL = async (id: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyURL)
 	const businessData = (await businessDoc.get()).data() as Business
 	const forms = businessData.forms || []
 
 	// AGREGAR
-	forms.push(url)
+	forms.push(id)
 	businessData.forms = forms
 
 	// ACTUALIZAR
 	return businessDoc.set(businessData)
 }
 
-// AGREGAR LA URL A LA LISTA DE CATEGORIAS
+// AGREGAR LA URL A LA LISTA DE CATEGORÍAS
 export const addBusinessCategory = async (url: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyURL)
@@ -123,7 +124,7 @@ export const addBusinessCategory = async (url: string, companyURL: string) => {
 	return businessDoc.set(businessData)
 }
 
-// BORRAR UNA CATEGORIA
+// BORRAR UNA CATEGORÍA
 export const deleteBusinessCategory = async (companyURL: string, category: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyURL)
@@ -140,7 +141,7 @@ export const deleteBusinessCategory = async (companyURL: string, category: strin
 	return businessDoc.set(businessData)
 }
 
-// AGREGAR LA URL A LA LISTA DE CATEGORIAS
+// AGREGAR LA URL A LA LISTA DE CATEGORÍAS
 export const addBusinessProducts = async (url: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyURL)
@@ -156,7 +157,7 @@ export const addBusinessProducts = async (url: string, companyURL: string) => {
 }
 
 // REMOVER LA URL A LA LISTA DE FORMULARIOS
-export const removeBusinessFormURL = async (url: string, companyURL: string) => {
+export const removeBusinessForm = async (id: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyURL)
 
@@ -165,7 +166,7 @@ export const removeBusinessFormURL = async (url: string, companyURL: string) => 
 	const forms = businessData.forms || []
 
 	// REMOVER
-	const formsFiltered = forms.filter((formId: string) => formId !== url)
+	const formsFiltered = forms.filter((formId: string) => formId !== id)
 	businessData.forms = formsFiltered
 
 	// ACTUALIZAR

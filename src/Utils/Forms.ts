@@ -58,32 +58,21 @@ export const saveFormAnswer = async (companyUrl: string, id: string, form: any) 
 }
 
 // REMPLAZAR DOC ID
-export const replaceFormID = async (
-	companyUrl: string,
-	oldID: string,
-	newID: string,
-	form: Form
-) => {
+export const replaceFormID = async (companyUrl: string, id: string, newUrl: string) => {
 	// LEER
 	const formsCol = await getFormDoc(companyUrl)
-	const formData = (await formsCol.get()).data()
 
-	if (formData) {
-		// COPIAR RESPUESTAS
-		const answers = { ...formData[oldID].answers }
-
-		// BORRAR ANTIGUO Y AGREGAR NUEVO
-		delete formData[oldID]
-		formData[newID] = Object.keys(answers).length
-			? {
-					answers,
-					schema: form,
-			  }
-			: { schema: form }
-
-		// AGREGAR NUEVO
-		await formsCol.set(formData)
-	}
+	// AGREGAR NUEVO
+	await formsCol.set(
+		{
+			[id]: {
+				schema: {
+					url: newUrl,
+				},
+			},
+		},
+		{ merge: true }
+	)
 }
 
 // GUARDAR FORMULARIO
@@ -218,6 +207,22 @@ export const answersListener = async (
 	}
 }
 
+// BUSCAR ID POR URL
+export const findFormIdByURL = async (companyUrl: string, url: string) => {
+	// LEER
+	const formDoc = await getFormDoc(companyUrl)
+	const forms = (await formDoc.get()).data()
+	let tmpForm: string = ''
+
+	// RECORRER
+	if (forms)
+		for (let formKey in forms)
+			if (forms[formKey].schema.url === url) tmpForm = forms[formKey].schema.id
+
+	// RETORNAR
+	return tmpForm
+}
+
 // ENVIAR MENSAJE A WHATSAPP
 export const sendAnswersToWhatsapp = async (
 	data: any,
@@ -251,7 +256,7 @@ export const sendAnswersToEmail = async (
 	data: any,
 	companyName: string,
 	formTitle: string,
-	email?: string
+	email?: string[]
 ) => {
 	// CREAR TEXTO
 	const dataAnswers = Object.values(data) as FormAnswerItem[]
@@ -285,4 +290,27 @@ export const deleteForm = async (companyUrl: string, id: string) => {
 		delete formsCols[id]
 		await formDoc.set(formsCols)
 	}
+}
+
+// BORRAR FORMULARIO DE STORAGE
+export const deleteFormFromStorage = async (companyUrl: string, id: string) => {
+	// FIREBASE
+	const frb = await import('Keys/Firebase')
+	await import('firebase/storage')
+
+	// STORAGE
+	const str = frb.default.storage()
+	const refName: string = `/${companyUrl}/forms`
+	const ref = str.ref(refName)
+
+	// LISTA
+	const list = await ref.listAll()
+	const deleteReq = list.items.map(async (list: firebase.default.storage.Reference) => {
+		const tmpPath: string = list.fullPath.substr(refName.length)
+		if (tmpPath.startsWith(id)) return await list.delete()
+		else return null
+	})
+
+	// BORRAR
+	await Promise.all(deleteReq)
 }

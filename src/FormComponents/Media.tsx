@@ -48,14 +48,16 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 
 			// SUBIR A CLOUD
 			if (company?.url)
-				savePicture(files[0], company?.url, props.id, 'forms').then((src: string) => {
-					if (src) {
-						window.hideAlert()
-						setOpenSnack(true)
-						props.onFile && props.onFile(src)
-						setCurrentImage(src)
+				savePicture(files[0], company?.url, `${props.formId}_${props.id}`, 'forms').then(
+					(src: string) => {
+						if (src) {
+							window.hideAlert()
+							setOpenSnack(true)
+							props.onFile && props.onFile(src)
+							setCurrentImage(src)
+						}
 					}
-				})
+				)
 		}
 		inp.value = ''
 	}

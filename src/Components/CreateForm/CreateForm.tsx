@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { ChangeEvent } from 'react'
 
 // ESTILOS
 import Styles from './CreateForm.module.scss'
@@ -12,7 +12,11 @@ import { useHistory } from 'react-router-dom'
 
 // RUTAS
 import ROUTES from 'Env/Routes'
+
+// MATERIAL
 import { TextField } from '@material-ui/core'
+
+// UTILS & HOOKS
 import { addBusinessFormURL } from 'Utils/Business'
 import { useCompany } from 'Hooks/Context'
 
@@ -24,27 +28,31 @@ const CreateForm = () => {
 	// COMPANY
 	const company = useCompany()
 
-	// ENVIAR A LA CREACION DEL FORMULARIO
+	// ENVIAR A LA CREACIÓN DEL FORMULARIO
 	const sendCreate = () => {
-		let url: string = ''
+		let name: string = ''
 
+		// MOSTRAR
 		window.Alert({
 			title: 'Crear formulario',
-			body: 'Para crear un nuevo formulario debes escribir la URL pública.',
+			body: 'Para crear un nuevo formulario debes escribir el nombre de formulario',
 			type: 'confirm',
 			onConfirm: () => {
-				if (company && url && company.url) {
-					addBusinessFormURL(url, company.url).then(() => {
-						history.push(ROUTES.newForm.replace(':formID', url))
+				if (company && name && company.url) {
+					// GUARDAR NOMBRE
+					const parsedName = name.replace(/[^\w\s]/gi, '').replace(/ /g, '_')
+
+					addBusinessFormURL(parsedName, company.url).then(() => {
+						history.push(`${ROUTES.newForm}?title=${name}`.replace(':formID', parsedName))
 					})
 				}
 			},
 			customElements: (
 				<TextField
-					label='URL del formulario'
-					helperText='No incluyas simbolos ni espacios en blanco'
+					label='Nombre del formulario'
+					helperText='No incluyas símbolos ni espacios en blanco'
 					fullWidth={true}
-					onChange={(e: any) => (url = e.target.value)}
+					onChange={(e: ChangeEvent<HTMLInputElement>) => (name = e.target.value)}
 				/>
 			),
 		})
