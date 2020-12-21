@@ -27,31 +27,17 @@ import SelectForm from 'Components/InputForm/SelectForm'
 import { Image } from '@material-ui/icons'
 import { Switch } from '@material-ui/core'
 import savePicture from 'Utils/Storage'
-import { getProduct, saveProduct } from 'Utils/Products'
-import { addBusinessCategory, addBusinessProducts } from 'Utils/Business'
+import { getProduct, updateProduct } from 'Utils/Products'
+import { addBusinessCategory } from 'Utils/Business'
 
 // COMPONENTE
 const Edit = () => {
 	// ESTADO
-	const [producto, setProducto] = useState<Product>({
-		title: '',
-		description: '',
-		category: '',
-		picture: '',
-		price: 0,
-		isPromo: false,
-		unit: 1,
-		unitName: '',
-		sku: '',
-		count: 0,
-		stockOption: 'inf',
-		active: false,
-		featured: false,
-	})
+	const [producto, setProducto] = useState<Product | null>(null)
 	const [category, setCategory] = useState<boolean>(false)
 	const [categoryName, setCategoryName] = useState<string>('')
-	const [image, setImage] = useState<string>(producto.picture)
-	const [stock, setStock] = useState<string>(producto.stockOption)
+	const [image, setImage] = useState<string>('')
+	const [stock, setStock] = useState<string>('')
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -95,66 +81,66 @@ const Edit = () => {
 		switch (name) {
 			case 'title':
 				setProducto((state: any) => {
-					state.title = val
+					if (state) state.title = val
 					return state
 				})
 				break
 			case 'descript':
 				setProducto((state) => {
-					state.description = val
+					if (state) state.description = val
 					return state
 				})
 				break
 			case 'category':
 				setProducto((state) => {
-					state.category = val
+					if (state) state.category = val
 					return state
 				})
 				break
 			case 'picture':
 				const file = value.target.files[0]
-				savePicture(file, company?.url || '', producto.sku, 'products').then((url: string) => {
-					setImage(url)
-					setProducto((state) => {
-						state.picture = url
-						return state
+				if (producto)
+					savePicture(file, company?.url || '', producto.sku, 'products').then((url: string) => {
+						setImage(url)
+						setProducto((state) => {
+							if (state) state.picture = url
+							return state
+						})
 					})
-				})
 				break
 			case 'price':
-				console.log('Valor del price', val, producto.price)
 				setProducto((state) => {
-					state.price = parseInt(val)
+					if (state) state.price = parseInt(val)
 					return state
 				})
 				break
 			case 'promoPrice':
 				setProducto((state) => {
-					state.promoPrice = parseInt(val)
+					if (state) state.promoPrice = parseInt(val)
 					return state
 				})
 				break
 			case 'unit':
 				setProducto((state) => {
-					state.unit = val
+					if (state) state.unit = val
 					return state
 				})
 				break
 			case 'unitName':
 				setProducto((state) => {
-					state.unitName = val
+					if (state) state.unitName = val
 					return state
 				})
 				break
 			case 'sku':
 				setProducto((state) => {
-					state.sku = val
+					if (state) state.sku = val
 					return state
 				})
 				break
 			case 'count':
 				setProducto((state) => {
-					state.count = parseInt(val)
+					if (state) state.count = parseInt(val)
 					return state
 				})
 				break
@@ -162,20 +148,20 @@ const Edit = () => {
 				if (value === 'inf' || value === 'lim' || value === 'ctn') {
 					setStock(val)
 					setProducto((state) => {
-						state.stockOption = val
+						if (state) state.stockOption = val
 						return state
 					})
 				}
 				break
 			case 'active':
 				setProducto((state) => {
-					state.active = val
+					if (state) state.active = val
 					return state
 				})
 				break
 			case 'featured':
 				setProducto((state) => {
-					state.featured = val
+					if (state) state.featured = val
 					return state
 				})
 				break
@@ -206,41 +192,44 @@ const Edit = () => {
 
 	// CAMBIAR LOS ACTIVOS BOOLEANOS
 	const computeActive = (e: any, name: string) => {
-		const val: boolean = e.target.checked
-		switch (name) {
-			case 'isPromo':
-				setProducto((state) => {
-					state.isPromo = val
-					return state
-				})
-				break
-			case 'active':
-				setProducto((state) => {
-					state.active = val
-					return state
-				})
-				break
-			case 'featured':
-				setProducto((state) => {
-					state.featured = val
-					return state
-				})
-				break
+		if (producto) {
+			const val: boolean = e.target.checked
+			switch (name) {
+				case 'isPromo':
+					setProducto((state) => {
+						if (state) state.isPromo = val
+						return state
+					})
+					break
+				case 'active':
+					setProducto((state) => {
+						if (state) state.active = val
+						return state
+					})
+					break
+				case 'featured':
+					setProducto((state) => {
+						if (state) state.featured = val
+						return state
+					})
+					break
+			}
 		}
 	}
 
 	// GUARDAR EL PRODUCTO
 	const saveDataProduct = () => {
-		saveProduct(producto.sku, producto)
-		addBusinessProducts(producto.sku, company?.url || '')
-		window.Alert({
-			title: 'Producto guardado correctamente',
-			body: 'Tu producto se guardo exitosamente',
-			type: 'confirm',
-			onConfirm: () => {
-				history.push(ROUTES.products)
-			},
-		})
+		if (producto) {
+			updateProduct(producto.sku, producto)
+			window.Alert({
+				title: 'Producto actualizado correctamente',
+				body: 'Tu producto se actualizo exitosamente',
+				type: 'confirm',
+				onConfirm: () => {
+					history.push(ROUTES.products)
+				},
+			})
+		}
 	}
 
 	return (
@@ -268,190 +257,194 @@ const Edit = () => {
 					background='#F0F0F01a'
 				/>
 			</section>
-			<div className={Styles.div_center}>
-				<div className={Styles.div_sections}>
-					<div className={Styles.info_product}>
-						<InputForm
-							name={lang.create_product.title}
-							placeholder='Añade el titulo de tu producto'
-							onChange={(e: any) => computeProduct(e, 'title')}
-							defautlValue={producto.title}
-						/>
-						<TextareaForm
-							width='100%'
-							name={lang.create_product.description}
-							placeholder='Añade una descripcion a tu producto'
-							onChange={(e: any) => computeProduct(e, 'descript')}
-							defautlValue={producto.description}
-						/>
-						<div className={Styles.cont_input_info}>
-							<SelectForm
-								name={lang.create_product.categori}
-								onChange={(e: any) => computeProduct(e, 'category')}
-								options={dataFilter}
-								width='70%'
-								defautlValue={producto.category}
-							/>
-							<ButtonFA
-								name={lang.create_product.add}
-								background='#1AA5BB'
-								color='#fff'
-								onClick={activeCategory}
-								icon={<Add />}
-							/>
-						</div>
-						<hr style={{ display: category === false ? 'none' : 'flex' }} />
-						<div
-							className={`${Styles.cont_input_info} ${Styles.cont_input_info_add}`}
-							style={{ display: category === false ? 'none' : 'flex' }}>
+			{producto ? (
+				<div className={Styles.div_center}>
+					<div className={Styles.div_sections}>
+						<div className={Styles.info_product}>
 							<InputForm
-								name={lang.create_product.new_categori}
-								placeholder='Añade el titulo de tu nueva categoria'
-								onChange={(e: any) => newCategory(e)}
-								width='70%'
+								name={lang.create_product.title}
+								placeholder='Añade el titulo de tu producto'
+								onChange={(e: any) => computeProduct(e, 'title')}
+								defaultValue={producto.title}
 							/>
-							<ButtonFA
-								name={lang.create_product.save}
-								background='#511F73'
-								color='#fff'
-								icon={<Save />}
-								onClick={setNewCategory}
+							<TextareaForm
+								width='100%'
+								name={lang.create_product.description}
+								placeholder='Añade una descripcion a tu producto'
+								onChange={(e: any) => computeProduct(e, 'descript')}
+								defautlValue={producto.description}
+							/>
+							<div className={Styles.cont_input_info}>
+								<SelectForm
+									name={lang.create_product.categori}
+									onChange={(e: any) => computeProduct(e, 'category')}
+									options={dataFilter}
+									width='70%'
+									defautlValue={producto.category}
+								/>
+								<ButtonFA
+									name={lang.create_product.add}
+									background='#1AA5BB'
+									color='#fff'
+									onClick={activeCategory}
+									icon={<Add />}
+								/>
+							</div>
+							<hr style={{ display: category === false ? 'none' : 'flex' }} />
+							<div
+								className={`${Styles.cont_input_info} ${Styles.cont_input_info_add}`}
+								style={{ display: category === false ? 'none' : 'flex' }}>
+								<InputForm
+									name={lang.create_product.new_categori}
+									placeholder='Añade el titulo de tu nueva categoria'
+									onChange={(e: any) => newCategory(e)}
+									width='70%'
+								/>
+								<ButtonFA
+									name={lang.create_product.save}
+									background='#511F73'
+									color='#fff'
+									icon={<Save />}
+									onClick={setNewCategory}
+								/>
+							</div>
+						</div>
+						<div className={Styles.cont_price}>
+							<InputForm
+								name={lang.create_product.price_product}
+								type='number'
+								placeholder='Q0.00'
+								onChange={(e: any) => computeProduct(e, 'price')}
+								width='38%'
+								defaultValue={producto.price}
+							/>
+							<InputForm
+								name={lang.create_product.price_promo}
+								placeholder='Q0.00'
+								onChange={(e: any) => computeProduct(e, 'pricePromo')}
+								width='38%'
+								defaultValue={producto.promoPrice}
+							/>
+							<div className={Styles.cont_swtich} style={{ width: '20%' }}>
+								<Switch
+									color='primary'
+									onChange={(e: any) => computeActive(e, 'isPromo')}
+									defaultChecked={producto.isPromo}
+								/>{' '}
+								<p>Activar</p>
+							</div>
+						</div>
+						<div className={Styles.cont_united}>
+							<SelectForm
+								name={lang.create_product.united}
+								onChange={(e: any) => computeProduct(e, 'unit')}
+								width='20%'
+								defautlValue={producto.unit + ''}
+								options={[
+									{ name: '1 unidad', value: 1 },
+									{ name: '1/2 unidad', value: 0.5 },
+									{ name: '1/4 unidad', value: 0.25 },
+								]}
+							/>
+							<InputForm
+								name={lang.create_product.united_name}
+								placeholder='Kilo'
+								onChange={(e: any) => computeProduct(e, 'unitName')}
+								width='30%'
+								defaultValue={producto.unitName}
+							/>
+							<InputForm
+								name={lang.create_product.SKU}
+								placeholder='F6C0045'
+								onChange={(e: any) => computeProduct(e, 'sku')}
+								width='40%'
+								defaultValue={producto.sku}
 							/>
 						</div>
-					</div>
-					<div className={Styles.cont_price}>
-						<InputForm
-							name={lang.create_product.price_product}
-							type='number'
-							placeholder='Q0.00'
-							onChange={(e: any) => computeProduct(e, 'price')}
-							width='38%'
-							value={producto.price}
-						/>
-						<InputForm
-							name={lang.create_product.price_promo}
-							placeholder='Q0.00'
-							onChange={(e: any) => computeProduct(e, 'pricePromo')}
-							width='38%'
-							defautlValue={producto.promoPrice ? producto.promoPrice + '' : ''}
-						/>
-						<div className={Styles.cont_swtich} style={{ width: '20%' }}>
-							<Switch
-								color='primary'
-								onChange={(e: any) => computeActive(e, 'isPromo')}
-								defaultChecked={producto.isPromo}
-							/>{' '}
-							<p>Activar</p>
+						<div className={Styles.cont_stock}>
+							<InputForm
+								name={lang.create_product.stock}
+								placeholder='0.00'
+								onChange={(e: any) => computeProduct(e, 'count')}
+								width='30%'
+								defaultValue={producto.count + ''}
+							/>
+							<div
+								className={Styles.stock_select}
+								onClick={() => computeProduct('inf', 'stockOption')}
+								style={{
+									color: stock === 'inf' ? '#fff' : '#000',
+									background: stock === 'inf' ? '#511f73' : '#fff',
+								}}>
+								<p>{lang.create_product.stock_infinite}</p>
+							</div>
+							<div
+								className={Styles.stock_select}
+								onClick={() => computeProduct('lim', 'stockOption')}
+								style={{
+									color: stock === 'lim' ? '#fff' : '#000',
+									background: stock === 'lim' ? '#511f73' : '#fff',
+								}}>
+								<p>{lang.create_product.stock_limited}</p>
+							</div>
+							<div
+								className={Styles.stock_select}
+								onClick={() => computeProduct('ctn', 'stockOption')}
+								style={{
+									color: stock === 'ctn' ? '#fff' : '#000',
+									background: stock === 'ctn' ? '#511f73' : '#fff',
+								}}>
+								<p>{lang.create_product.stock_no}</p>
+							</div>
 						</div>
 					</div>
-					<div className={Styles.cont_united}>
-						<SelectForm
-							name={lang.create_product.united}
-							onChange={(e: any) => computeProduct(e, 'unit')}
-							width='20%'
-							defautlValue={producto.unit + ''}
-							options={[
-								{ name: '1 unidad', value: 1 },
-								{ name: '1/2 unidad', value: 0.5 },
-								{ name: '1/4 unidad', value: 0.25 },
-							]}
-						/>
-						<InputForm
-							name={lang.create_product.united_name}
-							placeholder='Kilo'
-							onChange={(e: any) => computeProduct(e, 'unitName')}
-							width='30%'
-							defautlValue={producto.unitName}
-						/>
-						<InputForm
-							name={lang.create_product.SKU}
-							placeholder='F6C0045'
-							onChange={(e: any) => computeProduct(e, 'sku')}
-							width='40%'
-							defautlValue={producto.sku}
-						/>
-					</div>
-					<div className={Styles.cont_stock}>
-						<InputForm
-							name={lang.create_product.stock}
-							placeholder='0.00'
-							onChange={(e: any) => computeProduct(e, 'count')}
-							width='30%'
-							defautlValue={producto.count + ''}
-						/>
-						<div
-							className={Styles.stock_select}
-							onClick={() => computeProduct('inf', 'stockOption')}
-							style={{
-								color: stock === 'inf' ? '#fff' : '#000',
-								background: stock === 'inf' ? '#511f73' : '#fff',
-							}}>
-							<p>{lang.create_product.stock_infinite}</p>
+					<div className={Styles.cont_data}>
+						<div className={Styles.picture_product}>
+							<div className={Styles.title}>
+								<Image />
+								{lang.create_product.picture_product}
+							</div>
+							<img src={image} alt='photo_product' />
+							<p>{lang.create_product.recomendate_picture}</p>
+							<p>{lang.create_product.size_max}</p>
+							<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>
+							<input
+								type='file'
+								accept='image/*'
+								multiple={false}
+								id='user_image'
+								style={{ display: 'none' }}
+								onChange={(e: any) => computeProduct(e, 'picture')}
+							/>
 						</div>
-						<div
-							className={Styles.stock_select}
-							onClick={() => computeProduct('lim', 'stockOption')}
-							style={{
-								color: stock === 'lim' ? '#fff' : '#000',
-								background: stock === 'lim' ? '#511f73' : '#fff',
-							}}>
-							<p>{lang.create_product.stock_limited}</p>
-						</div>
-						<div
-							className={Styles.stock_select}
-							onClick={() => computeProduct('ctn', 'stockOption')}
-							style={{
-								color: stock === 'ctn' ? '#fff' : '#000',
-								background: stock === 'ctn' ? '#511f73' : '#fff',
-							}}>
-							<p>{lang.create_product.stock_no}</p>
+						<div className={Styles.cont_state}>
+							<p style={{ fontWeight: 'bold' }}>{lang.create_product.state}</p>
+							<div className={Styles.cont_swtich}>
+								<Switch
+									color='primary'
+									onChange={(e: any) => computeActive(e, 'active')}
+									defaultChecked={producto.active}
+								/>{' '}
+								<p>Activo</p>
+							</div>
+							<p>{lang.create_product.the_products}</p>
+							<hr />
+							<p style={{ fontWeight: 'bold' }}>{lang.create_product.product_desta}</p>
+							<div className={Styles.cont_swtich}>
+								<Switch
+									color='primary'
+									onChange={(e: any) => computeActive(e, 'featured')}
+									defaultChecked={producto.featured}
+								/>
+								<p>Activo</p>
+							</div>
+							<p>{lang.create_product.the_products_desta}</p>
 						</div>
 					</div>
 				</div>
-				<div className={Styles.cont_data}>
-					<div className={Styles.picture_product}>
-						<div className={Styles.title}>
-							<Image />
-							{lang.create_product.picture_product}
-						</div>
-						<img src={image} alt='photo_product' />
-						<p>{lang.create_product.recomendate_picture}</p>
-						<p>{lang.create_product.size_max}</p>
-						<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>
-						<input
-							type='file'
-							accept='image/*'
-							multiple={false}
-							id='user_image'
-							style={{ display: 'none' }}
-							onChange={(e: any) => computeProduct(e, 'picture')}
-						/>
-					</div>
-					<div className={Styles.cont_state}>
-						<p style={{ fontWeight: 'bold' }}>{lang.create_product.state}</p>
-						<div className={Styles.cont_swtich}>
-							<Switch
-								color='primary'
-								onChange={(e: any) => computeActive(e, 'active')}
-								defaultChecked={producto.active}
-							/>{' '}
-							<p>Activo</p>
-						</div>
-						<p>{lang.create_product.the_products}</p>
-						<hr />
-						<p style={{ fontWeight: 'bold' }}>{lang.create_product.product_desta}</p>
-						<div className={Styles.cont_swtich}>
-							<Switch
-								color='primary'
-								onChange={(e: any) => computeActive(e, 'featured')}
-								defaultChecked={producto.featured}
-							/>
-							<p>Activo</p>
-						</div>
-						<p>{lang.create_product.the_products_desta}</p>
-					</div>
-				</div>
-			</div>
+			) : (
+				''
+			)}
 		</div>
 	)
 }

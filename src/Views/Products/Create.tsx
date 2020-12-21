@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react' // useState
+import React, { useState, useEffect } from 'react' // useState
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -29,6 +29,7 @@ import { Switch } from '@material-ui/core'
 import savePicture from 'Utils/Storage'
 import { saveProduct } from 'Utils/Products'
 import { addBusinessCategory, addBusinessProducts } from 'Utils/Business'
+import { useSetCompanyCtx } from 'Hooks/Context'
 
 // COMPONENTE
 const Create = () => {
@@ -54,22 +55,23 @@ const Create = () => {
 		'https://www.allianceplast.com/wp-content/uploads/2017/11/no-image.png'
 	)
 	const [stock, setStock] = useState<string>('inf')
+	const [categories, setCategories] = useState<string[]>([])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
 	const history = useHistory()
 	const company = useCompany()
+	const setCompany = useSetCompanyCtx()
+
+	useEffect(() => {
+		if (company && company.categories) {
+			setCategories(company.categories)
+		}
+	}, [company, categories])
 
 	// ENVIAR A VISITOR
 	const sendCreate = () => {
 		history.push(ROUTES.products)
-	}
-
-	let dataFilter: any = []
-	if (company && company.categories) {
-		dataFilter = company.categories.map((category: string) => {
-			return { name: category, value: category }
-		})
 	}
 
 	// EVALUAR Y SETEAR LOS DATOS A GUARDAR
@@ -168,7 +170,6 @@ const Create = () => {
 				})
 				break
 		}
-
 		console.log(producto)
 	}
 
@@ -179,11 +180,17 @@ const Create = () => {
 
 	// SETEAR LA NUEVA CATEGORIA
 	const setNewCategory = () => {
+		const tmp = categories
+		categories.push(categoryName)
+		setCategories(tmp)
 		addBusinessCategory(categoryName, company?.url || '')
 		window.Alert({
 			title: 'Categoria creada con exito',
 			body: `La categoria "${categoryName}" se creo correctamente`,
 			type: 'confirm',
+			onConfirm: () => {
+				setCategory(false)
+			},
 		})
 	}
 
@@ -226,7 +233,12 @@ const Create = () => {
 			body: 'Tu producto se guardo exitosamente',
 			type: 'confirm',
 			onConfirm: () => {
-				history.push(ROUTES.products)
+				const companyTmp: Business | null = company ? { ...company } : null
+				if (companyTmp) {
+					companyTmp.products?.push(producto.sku)
+					history.push(ROUTES.products)
+					setCompany(companyTmp)
+				}
 			},
 		})
 	}
@@ -274,8 +286,11 @@ const Create = () => {
 							<SelectForm
 								name={lang.create_product.categori}
 								onChange={(e: any) => computeProduct(e, 'category')}
-								options={dataFilter}
+								options={categories.map((category: string) => {
+									return { name: category, value: category }
+								})}
 								width='70%'
+								selectDefault='Sin categoria'
 							/>
 							<ButtonFA
 								name={lang.create_product.add}
@@ -314,7 +329,7 @@ const Create = () => {
 						<InputForm
 							name={lang.create_product.price_promo}
 							placeholder='Q0.00'
-							onChange={(e: any) => computeProduct(e, 'pricePromo')}
+							onChange={(e: any) => computeProduct(e, 'promoPrice')}
 							width='38%'
 						/>
 						<div className={Styles.cont_swtich} style={{ width: '20%' }}>

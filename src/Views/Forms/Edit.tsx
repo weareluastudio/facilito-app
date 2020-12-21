@@ -193,7 +193,7 @@ const Edit = () => {
 					<InputForm
 						name={lang.form_edit.name_business}
 						placeholder={dataBusiness.name || ''}
-						defautlValue={dataBusiness.name || ''}
+						defaultValue={dataBusiness.name || ''}
 						onChange={(e: any) => changeDataCompany(e, 'name')}
 						width='47%'
 					/>

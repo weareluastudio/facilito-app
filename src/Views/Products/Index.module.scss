@@ -191,6 +191,7 @@
 	@include flexPosition(column, flex-start, center);
 	width: 355px;
 	color: #3c3c3c;
+	margin-bottom: 50px;
 
 	.categoris_drawer {
 		@include flexPosition(row, space-between, center);
