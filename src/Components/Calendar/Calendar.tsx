@@ -8,7 +8,7 @@ import Paper from '@material-ui/core/Paper'
 import './Calendar.scss'
 
 // REACT SCHEDULER
-import { ViewState, AppointmentModel } from '@devexpress/dx-react-scheduler'
+import { ViewState } from '@devexpress/dx-react-scheduler'
 import {
 	Scheduler,
 	MonthView,
@@ -57,8 +57,8 @@ const Calendar: React.FC = () => {
 
 	// ESTADO
 	const [appointments, setAppointments]: [
-		AppointmentModel[] | undefined,
-		Dispatch<SetStateAction<AppointmentModel[] | undefined>>
+		CustomAppointment[] | undefined,
+		Dispatch<SetStateAction<CustomAppointment[] | undefined>>
 	] = useState()
 
 	// LEER ACTIVIDADES
