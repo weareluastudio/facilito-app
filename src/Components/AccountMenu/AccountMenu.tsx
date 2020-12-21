@@ -10,6 +10,7 @@ import Menu from '@material-ui/core/Menu'
 
 // ICONOS
 import ExitToApp from '@material-ui/icons/ExitToApp'
+import Settings from '@material-ui/icons/Settings'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
@@ -19,6 +20,7 @@ import { logout } from 'Utils/Auth'
 
 // HOOKS
 import { useHistory } from 'react-router-dom'
+import ROUTES from 'Env/Routes'
 
 // PROPS
 interface AccountMenuProps {
@@ -37,6 +39,9 @@ const AccountMenu: React.FC<AccountMenuProps> = (props: AccountMenuProps) => {
 	// CERRAR SESIÓN
 	const logoutEv = () => logout().then(() => history.push('/'))
 
+	// IR SETTINGS
+	const goToSettings = () => history.push(ROUTES.edit)
+
 	return (
 		<Menu
 			keepMounted
@@ -48,6 +53,10 @@ const AccountMenu: React.FC<AccountMenuProps> = (props: AccountMenuProps) => {
 			<MenuItem onClick={logoutEv}>
 				<ExitToApp style={{ marginRight: '10px' }} />
 				{lang.forms.accountMenuOptions[0]}
+			</MenuItem>
+			<MenuItem onClick={goToSettings}>
+				<Settings style={{ marginRight: '10px' }} />
+				{lang.forms.accountMenuOptions[1]}
 			</MenuItem>
 		</Menu>
 	)

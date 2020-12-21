@@ -27,3 +27,11 @@ export const useUpdate = () => {
 		import('Utils/Tools').then(({ updateApp }) => updateApp())
 	}, [])
 }
+
+// USAR COLOR DE META THEME
+export const useMetaTheme = (color: string) => {
+	useEffect(() => {
+		let metaThemeColor = document.querySelector('meta[name=theme-color]')
+		if (metaThemeColor) metaThemeColor.setAttribute('content', color)
+	}, [color])
+}

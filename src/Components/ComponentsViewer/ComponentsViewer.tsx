@@ -32,6 +32,7 @@ interface ComponentsViewerProps {
 	onDelete: (index: number) => any
 	components: FormContainerProps[]
 	onCopy: (index: number) => any
+	formId?: string
 }
 
 const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsViewerProps) => {
@@ -89,6 +90,7 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 													style={style}>
 													<FormComponent
 														{...componentProps}
+														formId={props.formId}
 														id={componentProps.id}
 														onFile={uploadFile(key)}
 														onCopy={copyComponent(key)}

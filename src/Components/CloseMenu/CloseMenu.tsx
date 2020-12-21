@@ -7,7 +7,7 @@ import Menu from '@material-ui/core/Menu'
 
 // ICONOS
 import { HighlightOff } from '@material-ui/icons'
-import { deleteForm } from './../../Utils/Forms'
+import { deleteForm, deleteFormFromStorage } from './../../Utils/Forms'
 import { removeBusinessForm } from 'Utils/Business'
 
 // PROPS
@@ -26,10 +26,10 @@ const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 			title: 'Eliminar formulario',
 			body: 'El formulario se eliminara de forma permanente ¿Deseas eliminarlo?',
 			type: 'confirm',
-			onConfirm: () => {
-				deleteForm(props.urlCompany, props.formID).then(() => {
-					removeBusinessForm(props.formID, props.urlCompany)
-				})
+			onConfirm: async () => {
+				await deleteForm(props.urlCompany, props.formID)
+				await removeBusinessForm(props.formID, props.urlCompany)
+				await deleteFormFromStorage(props.urlCompany, props.formID)
 			},
 		})
 	}

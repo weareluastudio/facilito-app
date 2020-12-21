@@ -291,3 +291,26 @@ export const deleteForm = async (companyUrl: string, id: string) => {
 		await formDoc.set(formsCols)
 	}
 }
+
+// BORRAR FORMULARIO DE STORAGE
+export const deleteFormFromStorage = async (companyUrl: string, id: string) => {
+	// FIREBASE
+	const frb = await import('Keys/Firebase')
+	await import('firebase/storage')
+
+	// STORAGE
+	const str = frb.default.storage()
+	const refName: string = `/${companyUrl}/forms`
+	const ref = str.ref(refName)
+
+	// LISTA
+	const list = await ref.listAll()
+	const deleteReq = list.items.map(async (list: firebase.default.storage.Reference) => {
+		const tmpPath: string = list.fullPath.substr(refName.length)
+		if (tmpPath.startsWith(id)) return await list.delete()
+		else return null
+	})
+
+	// BORRAR
+	await Promise.all(deleteReq)
+}

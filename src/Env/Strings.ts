@@ -203,12 +203,14 @@ export interface CreateProduct {
 }
 
 export interface Customize {
-    title:     string;
-    back:      string;
-    imageHelp: string;
-    gradient:  string;
-    degrees:   string;
-    image:     string;
+    title:      string;
+    back:       string;
+    imageHelp:  string;
+    bannerHelp: string;
+    gradient:   string;
+    degrees:    string;
+    image:      string;
+    banner:     string;
 }
 
 export interface Form {
@@ -305,14 +307,12 @@ export interface IFrame {
 }
 
 export interface PersonalOptions {
-    name:        string;
-    email:       string;
-    nameHelper:  string;
-    emailHelper: string;
-    helper:      string;
-    title:       string;
-    fields:      string[];
-    helpers:     string[];
+    name:       string;
+    nameHelper: string;
+    helper:     string;
+    title:      string;
+    fields:     string[];
+    helpers:    string[];
 }
 
 export interface PublishSuccess {

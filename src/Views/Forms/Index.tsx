@@ -26,7 +26,7 @@ import Business from '@material-ui/icons/Business'
 
 // HOOKS
 import { useForms } from 'Hooks/Form'
-import { parseDate } from './../../Utils/Tools'
+import { parseDate } from 'Utils/Tools'
 
 // ESTADO
 

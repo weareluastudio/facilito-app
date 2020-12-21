@@ -7,10 +7,12 @@ export const initialFormData: Form = {
 	},
 	includePersonalData: {
 		phone: false,
+		email: false,
 		address: false,
 		instructions: false,
 	},
 	qr: '',
+	banner: '',
 	title: 'Formulario sin titulo',
 	description: '',
 	public: false,

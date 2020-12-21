@@ -113,9 +113,11 @@
 			"title": "Personalizar formulario",
 			"back": "Cambiar fondo",
 			"imageHelp": "Esta imagen remplazara el fondo degradado.",
+			"bannerHelp": "Sube una imagen de 650px x 250px",
 			"gradient": "Selecciona dos colores para el degradado",
 			"degrees": "Grado de inclinación",
-			"image": "Sube una imagen como fondo"
+			"image": "Sube una imagen como fondo",
+			"banner": "Sube una imagen de portada"
 		},
 		"newForm": {
 			"iFrame": {
@@ -127,14 +129,13 @@
 			},
 			"personalOptions": {
 				"name": "Nombre completo",
-				"email": "Correo electrónico",
 				"nameHelper": "Escribe tu nombre completo",
-				"emailHelper": "Verifica que tenga un formato correcto",
 				"helper": "El nombre y el correo es obligatorio",
 				"title": "Preguntar datos personales",
-				"fields": ["Numero de teléfono", "Dirección exacta", "Observaciones"],
+				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección exacta", "Observaciones"],
 				"helpers": [
 					"Recuerda agregar la extension",
+					"Verifica que tenga un formato correcto",
 					"La dirección debe incluir el país",
 					"Indica instrucciones, y opiniones"
 				]
@@ -371,7 +372,7 @@
 			]
 		},
 		"forms": {
-			"accountMenuOptions": ["Cerrar sesión"],
+			"accountMenuOptions": ["Cerrar sesión", "Configuraciones"],
 			"forms": "Formularios",
 			"forms-desc": "formulario(s) en",
 			"filter": "Filtrar por fechas de creación",

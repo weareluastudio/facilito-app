@@ -40,8 +40,13 @@ const MultipleInput: React.FC<FormInputProps> = (props: FormInputProps) => {
 	}
 
 	// LISTA DE OPCIONES
-	const optionsList = [personalOptions.phone, personalOptions.address, personalOptions.instructions]
-	const optionsKeys: (keyof FormPersonalData)[] = ['phone', 'address', 'instructions']
+	const optionsList = [
+		personalOptions.phone,
+		personalOptions.email,
+		personalOptions.address,
+		personalOptions.instructions,
+	]
+	const optionsKeys: (keyof FormPersonalData)[] = ['phone', 'email', 'address', 'instructions']
 
 	return (
 		<>
@@ -51,10 +56,6 @@ const MultipleInput: React.FC<FormInputProps> = (props: FormInputProps) => {
 					<FormControlLabel
 						control={<Checkbox checked color='primary' name='name' disabled />}
 						label={lang.newForm.personalOptions.name}
-					/>
-					<FormControlLabel
-						control={<Checkbox checked color='primary' name='email' disabled />}
-						label={lang.newForm.personalOptions.email}
 					/>
 					{lang.newForm.personalOptions.fields.map((field: string, key: number) => (
 						<FormControlLabel

@@ -19,7 +19,7 @@ const ROUTES: RoutesProps = {
 	forms: '/formularios',
 	answers: '/f/:formID/respuestas',
 	visitor: '/e/:companyURL',
-	edit: '/e/:companyURL/editar',
+	edit: '/e/editar',
 	form: '/f/:companyURL/:formURL',
 	products: '/productos',
 	newProduct: '/p/crear',

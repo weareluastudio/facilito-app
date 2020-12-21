@@ -47,7 +47,7 @@ const Visitor = (props: RouteComponentProps) => {
 
 	// REDIRECCIONAR A EDITAR EMPRESA
 	const redirectEdit = () => {
-		history.push(ROUTES.edit.replace(':companyURL', company?.url || ''))
+		history.push(ROUTES.edit)
 	}
 
 	// OBTENER LOS FORMULARIOS

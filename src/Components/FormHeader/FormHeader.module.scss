@@ -8,8 +8,8 @@
 	justify-content: center;
 	flex-direction: column;
 	color: #333;
-	height: 250px !important;
-	margin-top: 80px;
+	padding: 40px 30px;
+	margin-top: 240px;
 	margin-bottom: 25px;
 
 	h1 {
@@ -38,6 +38,12 @@
 		border-radius: 10px;
 	}
 
+	p {
+		text-align: center;
+		width: 100%;
+		max-width: 350px;
+	}
+
 	.previewDescription {
 		background-color: #fff;
 	}
@@ -54,6 +60,16 @@
 
 	img {
 		object-fit: cover;
+	}
+
+	.banner {
+		width: 100%;
+		position: absolute;
+		top: -50%;
+		left: 0%;
+		height: 250px;
+		border-radius: 20px;
+		z-index: -1;
 	}
 
 	svg {

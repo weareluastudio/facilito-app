@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 
 // HOOKS
+import { useMetaTheme } from 'Hooks/Fx'
 import useFormSchema from 'Hooks/Form'
 
 // ESTILOS
@@ -41,8 +42,8 @@ import { AppointmentModel } from '@devexpress/dx-react-scheduler'
 import { saveEvents } from 'Utils/Events'
 
 // ICONOS
-import ExpandMore from '@material-ui/icons/ExpandMore'
 import ChevronRight from '@material-ui/icons/ChevronRight'
+import ExpandMore from '@material-ui/icons/ExpandMore'
 
 // PROPIEDADES
 interface FormProps {
@@ -76,6 +77,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	// COLORES
 	const defColors = splitBackgroundColors(formData?.background || '')
+	useMetaTheme(defColors[0])
 
 	// ENVIAR
 	const sendForm = (data: any) => {
@@ -173,16 +175,29 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 			// ENVIAR A EMAIL
 			if (formData?.answersConnection?.methods.includes('email')) {
-				await sendAnswersToEmail(filterData, formData.company.name, formData.title, [
-					formData.answersConnection?.email,
-					filterData.personal_email_0.answer,
-				]).then(successAlert)
+				await sendAnswersToEmail(
+					filterData,
+					formData.company.name,
+					formData.title,
+					[
+						formData.answersConnection?.email,
+						filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
+					].filter(Boolean)
+				).then(successAlert)
 			}
 
 			// SALIR
 			else successAlert()
 		})
 	}
+
+	// COLOR DE FONDO
+	useEffect(() => {
+		document.body.style.background = formData?.background.startsWith('transparent linear-gradient')
+			? formData.background
+			: `url(${formData?.background}) center center/cover no-repeat fixed`
+		document.body.style.backgroundAttachment = 'fixed'
+	}, [formData])
 
 	if (formData && (formData.public || company?.url === companyURL))
 		return (
@@ -200,19 +215,15 @@ const FormView = ({ url, companyURL }: FormProps) => {
 						},
 					},
 				})}>
-				<div
-					className={Styles.container}
-					style={{
-						background: formData.background.startsWith('transparent linear-gradient')
-							? formData.background
-							: `url(${formData.background}) center center/cover no-repeat fixed`,
-					}}>
+				<div className={Styles.container}>
 					<div className={Styles.viewContent}>
 						<FormHeader
 							formTitle={formData.title}
 							formDescription={formData.description}
+							banner={formData.banner}
 							company={formData.company}
 							previewMode
+							clientMode
 						/>
 
 						{/* FORMULARIO */}

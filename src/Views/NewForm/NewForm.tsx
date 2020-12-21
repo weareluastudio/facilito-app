@@ -29,22 +29,25 @@ import { ThemeProvider } from '@material-ui/core'
 // PROPIEDADES
 interface FormViewProps {
 	id: string
+	formTitle?: string
 }
 
 // ESTADO
 interface CustomFormState {
 	title: string
-	description: string
+	banner: string
 	background: string
+	description: string
 }
 const initialCustomFormState: CustomFormState = {
 	title: initialFormData.title,
+	banner: '',
 	description: '',
 	background:
 		'transparent linear-gradient(042deg, #346898 0%, #511F73 100%) 0% 0% no-repeat padding-box',
 }
 
-const NewFormView = ({ id }: FormViewProps) => {
+const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	// COMPANY USER
 	const company = useCompany()
 	const lang = useStrings()
@@ -229,6 +232,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 			picture: company?.picture || null,
 			user: user?.email || '',
 		}
+		if (formTitle) formData.current.title = formTitle
 
 		// CREAR
 		const setQRCode = () =>
@@ -253,6 +257,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 						title: form.title,
 						description: form.description,
 						background: form.background,
+						banner: form.banner,
 					})
 				} else {
 					setQRCode().then(() => {
@@ -260,11 +265,12 @@ const NewFormView = ({ id }: FormViewProps) => {
 							title: formData.current.title,
 							description: formData.current.description,
 							background: formData.current.background,
+							banner: formData.current.banner,
 						})
 					})
 				}
 			})
-	}, [company, id, user])
+	}, [company, id, user, formTitle])
 
 	// OBTENER COLORES
 	const { background } = formProps
@@ -305,6 +311,12 @@ const NewFormView = ({ id }: FormViewProps) => {
 	const changeBackground = (background: string) => {
 		formData.current.background = background
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, background }))
+	}
+
+	// CAMBIAR BANNER DE FONDO
+	const changeBanner = (banner: string) => {
+		formData.current.banner = banner
+		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, banner }))
 	}
 
 	// CAMBIAR OPCIONES DE INPUTS CON DATOS PERSONALES
@@ -371,6 +383,8 @@ const NewFormView = ({ id }: FormViewProps) => {
 								<CustomizeMenu
 									id={id}
 									onBack={handleCustomizeMenu(false)}
+									onBanner={changeBanner}
+									defaultBanner={formProps.banner}
 									onColor={changeBackground}
 									defaultBackground={formProps.background}
 								/>
@@ -386,6 +400,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 							}}>
 							<div className={Styles.viewContent}>
 								<FormHeader
+									banner={formProps.banner}
 									formTitle={formProps.title}
 									formDescription={formProps.description}
 									onChangeDescription={saveDescription}
@@ -399,6 +414,7 @@ const NewFormView = ({ id }: FormViewProps) => {
 									onFile={saveSrcComponent}
 									components={components}
 									onCopy={copyComponent}
+									formId={id}
 								/>
 							</div>
 						</div>

@@ -4,6 +4,7 @@ interface Form {
 		name: string
 		user: string
 	}
+	banner: string
 	includePersonalData: FormPersonalData
 	title: string
 	qr: string
@@ -25,6 +26,7 @@ interface FormContainer {
 interface FormPersonalData {
 	[index: keyof FormPersonalData]: boolean
 	phone: boolean
+	email: boolean
 	address: boolean
 	instructions: boolean
 }
@@ -56,6 +58,7 @@ interface FormContainerProps extends BlockComponent {
 	onDelete?: () => any
 	onCopy?: () => any
 	active?: boolean
+	formId?: string
 }
 
 interface FormInputProps extends FormContainerProps {

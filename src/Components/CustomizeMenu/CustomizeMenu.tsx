@@ -23,7 +23,9 @@ import Snackbar from '@material-ui/core/Snackbar'
 // PROPIEDADES
 interface CustomizeMenuProps {
 	onColor: (backString: string) => any
+	onBanner: (bannerString: string) => any
 	defaultBackground: string
+	defaultBanner: string
 	onBack: () => any
 	id: string
 }
@@ -34,6 +36,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 	const company = useCompany()
 
 	// ESTADO
+	const [currentBanner, setCurrentBanner] = useState<string>('')
 	const [currentImage, setCurrentImage] = useState<string>('')
 	const [openSnack, setOpenSnack] = useState<boolean>(false)
 	const splits: string = (props.defaultBackground || '').startsWith('transparent linear-gradient')
@@ -80,7 +83,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 	}
 
 	// LEER ARCHIVO
-	const readFile = (ev: ChangeEvent) => {
+	const readFile = (prefix: string) => (ev: ChangeEvent) => {
 		// ARCHIVOS
 		const inp = ev.target as HTMLInputElement
 		const files = inp.files
@@ -96,13 +99,24 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 
 			// SUBIR A CLOUD
 			if (company?.url)
-				savePicture(files[0], company?.url, props.id + '_background', 'forms').then(
+				savePicture(files[0], company?.url, `${props.id}_${prefix}`, 'forms').then(
 					(src: string) => {
 						if (src) {
+							// REGRESAR
 							window.hideAlert()
 							setOpenSnack(true)
-							props.onColor(src)
-							setCurrentImage(src)
+
+							// CAMBIAR FONDO
+							if (prefix === 'background') {
+								setCurrentImage(src)
+								props.onColor(src)
+							}
+
+							// CAMBIAR BANNER
+							else if (prefix === 'banner') {
+								setCurrentBanner(src)
+								props.onBanner(src)
+							}
 						}
 					}
 				)
@@ -164,9 +178,33 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 						accept='image/*'
 						multiple={false}
 						style={{ display: 'none' }}
-						onChange={readFile}
+						onChange={readFile('background')}
 					/>
 					<span>{lang.customize.imageHelp}</span>
+				</div>
+			</div>
+			<div className={Styles.image}>
+				<p>{lang.customize.banner}</p>
+				<div>
+					<label htmlFor='formBanner'>
+						{currentBanner.length || props.defaultBanner.length ? (
+							<img
+								src={currentBanner.length ? currentBanner : props.defaultBanner}
+								alt='formBanner'
+							/>
+						) : (
+							<ImageOutlined />
+						)}
+					</label>
+					<input
+						type='file'
+						id='formBanner'
+						accept='image/*'
+						multiple={false}
+						style={{ display: 'none' }}
+						onChange={readFile('banner')}
+					/>
+					<span>{lang.customize.bannerHelp}</span>
 				</div>
 			</div>
 			<Snackbar

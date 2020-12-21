@@ -4,8 +4,18 @@ import * as Yup from 'yup'
 export const getPersonalStrings: (personalData: FormPersonalData) => [boolean[], string[]] = (
 	personalData: FormPersonalData
 ) => {
-	const personalOptionsList = [personalData.phone, personalData.address, personalData.instructions]
-	const personalOptionsStr = ['personal_phone_0', 'personal_address_0', 'personal_instructions_0']
+	const personalOptionsList = [
+		personalData.phone,
+		personalData.email,
+		personalData.address,
+		personalData.instructions,
+	]
+	const personalOptionsStr = [
+		'personal_phone_0',
+		'personal_email_0',
+		'personal_address_0',
+		'personal_instructions_0',
+	]
 	return [personalOptionsList, personalOptionsStr]
 }
 
@@ -34,7 +44,6 @@ export const getInitialValues = (components: BlockComponent[], personalData: For
 	const initialVals: any = Object.fromEntries(entries)
 	const out = {
 		personal_name_0: '',
-		personal_email_0: '',
 		...initialVals,
 	}
 	return out
@@ -91,7 +100,6 @@ export const getValidation = (components: BlockComponent[], personalData: FormPe
 
 	const yup = Yup.object().shape({
 		personal_name_0: Yup.string().required('El nombre es obligatorio'),
-		personal_email_0: Yup.string().email().required('El correo electrónico es obligatorio'),
 		...validation,
 	})
 
@@ -106,10 +114,12 @@ export const reduceAnswers = (data: any, dataCopy: any) => {
 			quest: '👨 Nombre completo',
 			answer: data.personal_name_0,
 		},
-		personal_email_0: {
-			quest: '✉️ Correo electrónico',
-			answer: data.personal_email_0,
-		},
+		personal_email_0: data.personal_email_0
+			? {
+					quest: '✉️ Correo electrónico',
+					answer: data.personal_email_0,
+			  }
+			: undefined,
 		personal_phone_0: data.personal_phone_0
 			? {
 					quest: '📞 Número de teléfono',

@@ -43,7 +43,7 @@ const CreateForm = () => {
 					const parsedName = name.replace(/[^\w\s]/gi, '').replace(/ /g, '_')
 
 					addBusinessFormURL(parsedName, company.url).then(() => {
-						history.push(ROUTES.newForm.replace(':formID', parsedName))
+						history.push(`${ROUTES.newForm}?title=${name}`.replace(':formID', parsedName))
 					})
 				}
 			},
