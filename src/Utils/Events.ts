@@ -12,12 +12,12 @@ const getEventDoc = async (companyUrl: string) => {
 
 // GUARDAR FORMULARIO
 interface EventFormContainer {
-	events: AppointmentModel[]
+	events: CustomAppointment[]
 }
 export const saveEvents = async (
 	companyUrl: string,
 	formID: string,
-	eventData: AppointmentModel[]
+	eventData: CustomAppointment[]
 ) => {
 	// LEER
 	const eventDoc = await getEventDoc(companyUrl)
@@ -27,7 +27,7 @@ export const saveEvents = async (
 	if (eventFormData && eventFormData[formID]) {
 		// LEER EVENTOS
 		const events = eventFormData[formID].events || []
-		eventData.forEach((event: AppointmentModel) => events.push(event))
+		eventData.forEach((event: CustomAppointment) => events.push(event))
 
 		// ASIGNAR
 		eventFormData[formID].events = events
@@ -42,10 +42,38 @@ export const saveEvents = async (
 		})
 }
 
+// BORRAR EVENTO
+export const deleteAppointment = async (
+	companyURL: string,
+	formId: string,
+	formData: AppointmentModel
+) => {
+	// LEER
+	const eventDoc = await getEventDoc(companyURL)
+	const eventFormData: { [x: string]: EventFormContainer } | undefined = (
+		await eventDoc.get()
+	).data()
+
+	if (eventFormData) {
+		// BORRAR
+		const events = eventFormData[formId].events.filter((appoint: CustomAppointment) => {
+			const tmpAppoint = { ...appoint }
+			tmpAppoint.startDate = parseDate(appoint.startDate)
+
+			// @ts-ignore
+			return tmpAppoint.startDate.getTime() !== formData.startDate.getTime()
+		})
+		eventFormData[formId].events = events
+
+		// ACTUALIZAR
+		eventDoc.set(eventFormData)
+	}
+}
+
 // ESCUCHAR POR EVENTOS
 export const appointmentsListener = async (
 	companyUrl: string,
-	setAppointments: (events: AppointmentModel[]) => any
+	setAppointments: (events: CustomAppointment[]) => any
 ) => {
 	// LEER
 	const eventDoc = await getEventDoc(companyUrl)
@@ -57,10 +85,10 @@ export const appointmentsListener = async (
 
 		if (eventCol) {
 			// ENVIAR
-			const events: AppointmentModel[] = Object.keys(eventCol)
+			const events: CustomAppointment[] = Object.keys(eventCol)
 				.map((key: string) => eventCol[key].events)
 				.flat()
-				.map((appoint: AppointmentModel) => ({
+				.map((appoint: CustomAppointment) => ({
 					...appoint,
 					title: '📝 Formulario: ' + appoint.title,
 					startDate: parseDate(appoint.startDate),

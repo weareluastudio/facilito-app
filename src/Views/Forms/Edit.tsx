@@ -106,8 +106,8 @@ const Edit = () => {
 	// CAMBIAR FOTO DE PERFIL
 	const saveImagePerfil = (e: ChangeEvent<HTMLInputElement>) => {
 		const files = e.target.files
-		if (files && files[0]) {
-			savePicture(files[0], company?.url || '', `${company?.url}_picture`, 'pictures').then(
+		if (files && files[0] && company?.url) {
+			savePicture(files[0], company?.url, `${company?.url}_picture`, 'pictures').then(
 				(url: string) => {
 					const tmpBusiness = dataBusiness
 					tmpBusiness.picture = url

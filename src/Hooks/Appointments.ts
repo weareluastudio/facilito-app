@@ -1,10 +1,9 @@
 import { useEffect } from 'react'
-import { AppointmentModel } from '@devexpress/dx-react-scheduler'
 import { appointmentsListener } from 'Utils/Events'
 
 // LEER DATOS
 export const useAppointments = (
-	setEvents: (events: AppointmentModel[]) => any,
+	setEvents: (events: CustomAppointment[]) => any,
 	companyURL?: string
 ) => {
 	useEffect(() => {

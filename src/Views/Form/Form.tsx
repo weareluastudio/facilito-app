@@ -38,7 +38,6 @@ import { parseDate, splitBackgroundColors } from 'Utils/Tools'
 import { createMuiTheme, ThemeProvider } from '@material-ui/core/styles'
 
 // CALENDAR
-import { AppointmentModel } from '@devexpress/dx-react-scheduler'
 import { saveEvents } from 'Utils/Events'
 
 // ICONOS
@@ -130,11 +129,13 @@ const FormView = ({ url, companyURL }: FormProps) => {
 					endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
 
 					// CREAR EVENTO
-					const appointment: AppointmentModel = {
+					const appointment: CustomAppointment = {
 						startDate,
 						endDate,
-						title: formData?.title,
+						title: formData?.title || 'Formulario sin titulo',
 						background: defColors[0],
+						id: formData?.id || '',
+						name: filterData.personal_name_0.answer,
 					}
 
 					// GUARDAR
@@ -143,8 +144,8 @@ const FormView = ({ url, companyURL }: FormProps) => {
 				} else return undefined
 			})
 			.filter(
-				(appoint: AppointmentModel | undefined) => appoint !== undefined
-			) as AppointmentModel[]
+				(appoint: CustomAppointment | undefined) => appoint !== undefined
+			) as CustomAppointment[]
 
 		// ENVIAR
 		saveFormAnswer(companyURL, formId, reduceDates(filterData)).then(async () => {
