@@ -4,4 +4,5 @@ interface CustomAppointment {
 	title: string
 	background: string
 	name: string
+	id: string
 }

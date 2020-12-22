@@ -134,6 +134,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 						endDate,
 						title: formData?.title || 'Formulario sin titulo',
 						background: defColors[0],
+						id: formData?.id || '',
 						name: filterData.personal_name_0.answer,
 					}
 

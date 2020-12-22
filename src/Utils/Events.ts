@@ -1,3 +1,4 @@
+import { AppointmentModel } from '@devexpress/dx-react-scheduler'
 import { getCollection } from './DB'
 import { parseDate } from './Tools'
 
@@ -39,6 +40,34 @@ export const saveEvents = async (
 				events: eventData,
 			},
 		})
+}
+
+// BORRAR EVENTO
+export const deleteAppointment = async (
+	companyURL: string,
+	formId: string,
+	formData: AppointmentModel
+) => {
+	// LEER
+	const eventDoc = await getEventDoc(companyURL)
+	const eventFormData: { [x: string]: EventFormContainer } | undefined = (
+		await eventDoc.get()
+	).data()
+
+	if (eventFormData) {
+		// BORRAR
+		const events = eventFormData[formId].events.filter((appoint: CustomAppointment) => {
+			const tmpAppoint = { ...appoint }
+			tmpAppoint.startDate = parseDate(appoint.startDate)
+
+			// @ts-ignore
+			return tmpAppoint.startDate.getTime() !== formData.startDate.getTime()
+		})
+		eventFormData[formId].events = events
+
+		// ACTUALIZAR
+		eventDoc.set(eventFormData)
+	}
 }
 
 // ESCUCHAR POR EVENTOS

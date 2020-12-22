@@ -3,6 +3,7 @@ import React, { Dispatch, SetStateAction, useState } from 'react'
 
 // MATERIAL/UI
 import Paper from '@material-ui/core/Paper'
+import Grid from '@material-ui/core/Grid'
 
 // ESTILOS
 import './Calendar.scss'
@@ -29,6 +30,8 @@ import { hourToString } from 'Utils/Tools'
 
 // ICONOS
 import AccessTime from '@material-ui/icons/AccessTime'
+import Person from '@material-ui/icons/Person'
+import { deleteAppointment } from 'Utils/Events'
 
 // COMPONENTE DE APPOINTMENT
 // @ts-ignore
@@ -50,6 +53,42 @@ const Appointment = ({ data, style, ...restProps }: Appointments.AppointmentProp
 		</span>
 	</Appointments.Appointment>
 )
+
+const Content = ({ children, appointmentData, ...restProps }: AppointmentTooltip.ContentProps) => (
+	<AppointmentTooltip.Content {...restProps} appointmentData={appointmentData}>
+		<Grid container alignItems='center' className='calendar-tooltip-userName'>
+			<Grid item xs={2}>
+				<Person />
+			</Grid>
+			<Grid item xs={10}>
+				<span>{appointmentData?.name}</span>
+			</Grid>
+		</Grid>
+	</AppointmentTooltip.Content>
+)
+
+const Header = (companyURL?: string) => ({
+	children,
+	appointmentData,
+	onHide,
+	...restProps
+}: AppointmentTooltip.HeaderProps) => {
+	// BORRAR EVENTO
+	const deleteAppoint = () => {
+		if (appointmentData?.id && companyURL) {
+			onHide && onHide()
+			deleteAppointment(companyURL, appointmentData?.id.toString(), appointmentData)
+		}
+	}
+
+	// COMPONENTE
+	return (
+		<AppointmentTooltip.Header
+			{...restProps}
+			onDeleteButtonClick={deleteAppoint}
+			appointmentData={appointmentData}></AppointmentTooltip.Header>
+	)
+}
 
 const Calendar: React.FC = () => {
 	// EMPRESA
@@ -77,7 +116,12 @@ const Calendar: React.FC = () => {
 					<TodayButton messages={{ today: 'Hoy' }} />
 					<ViewSwitcher />
 					<Appointments appointmentComponent={Appointment} />
-					<AppointmentTooltip showCloseButton showDeleteButton />
+					<AppointmentTooltip
+						showCloseButton
+						showDeleteButton
+						contentComponent={Content}
+						headerComponent={Header(company?.url)}
+					/>
 				</Scheduler>
 			</Paper>
 		</div>
