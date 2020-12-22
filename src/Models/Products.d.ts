@@ -13,4 +13,10 @@ interface Product {
 	stockOption: 'inf' | 'lim' | 'ctn'
 	active: boolean
 	featured: boolean
+	extras?: Extra[]
+}
+
+interface Extra {
+	title: string
+	price: number
 }

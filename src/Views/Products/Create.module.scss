@@ -126,6 +126,7 @@
 	top: 351px;
 	z-index: 2;
 	padding-bottom: 50px;
+	// color: #3c3c3c;
 
 	@include mobile {
 		top: 360px;
@@ -175,6 +176,35 @@
 
 			& > * {
 				margin: 5px 0px;
+			}
+		}
+
+		.cont_extras {
+			@include flexPosition(column, flex-start, flex-start);
+			@include cont;
+
+			.extra_title {
+				@include flexPosition(row, space-between, center);
+				width: 100%;
+				margin-bottom: 10px;
+			}
+
+			.cont_extra {
+				@include flexPosition(row, space-between, flex-end);
+				width: 100%;
+				margin: 10px 0px;
+				animation-duration: 1s;
+				animation-name: slidein;
+			}
+
+			@keyframes slidein {
+				from {
+					opacity: 0;
+				}
+
+				to {
+					opacity: 1;
+				}
 			}
 		}
 

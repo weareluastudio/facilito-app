@@ -38,6 +38,7 @@ const Edit = () => {
 	const [categoryName, setCategoryName] = useState<string>('')
 	const [image, setImage] = useState<string>('')
 	const [stock, setStock] = useState<string>('')
+	const [extras, setExtras] = useState<Extra[]>([])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -52,6 +53,7 @@ const Edit = () => {
 				setProducto(res)
 				setImage(res.picture)
 				setStock(res.stockOption)
+				if (res.extras) setExtras(res.extras)
 				console.log('Producto recibido', res)
 			})
 		}
@@ -232,6 +234,36 @@ const Edit = () => {
 		}
 	}
 
+	// AñADIR UN NUEVO EXTRA
+	const addNewExtra = () => {
+		const extraTMP: Extra = { title: '', price: 0 }
+		const ex: Extra[] = extras
+		ex.push(extraTMP)
+		setExtras([...ex])
+		console.log(extras)
+	}
+
+	// COMPUTAR LOS DATOS DEL LOS EXTRAS
+	const computeDataExtras = (e: any, type: 'title' | 'price', key: number) => {
+		let val: any = ''
+		val = e.target.value
+
+		switch (type) {
+			case 'title':
+				setExtras((state) => {
+					state[key].title = val
+					return state
+				})
+				break
+			case 'price':
+				setExtras((state) => {
+					state[key].price = parseInt(val)
+					return state
+				})
+				break
+		}
+	}
+
 	return (
 		<div className={Styles.container}>
 			<section className={Styles.header}>
@@ -308,6 +340,39 @@ const Edit = () => {
 									onClick={setNewCategory}
 								/>
 							</div>
+						</div>
+						<div className={Styles.cont_extras}>
+							<div className={Styles.extra_title}>
+								<h3>Agrega todos los extras u opcionales que quieras</h3>
+								<ButtonFA
+									name={lang.create_product.add}
+									background='#1AA5BB'
+									color='#fff'
+									onClick={addNewExtra}
+									icon={<Add />}
+								/>
+							</div>
+							{extras.map((extra: Extra, i: number) => {
+								return (
+									<div className={Styles.cont_extra} key={i}>
+										<InputForm
+											name='Extra / Opcional'
+											placeholder='Añade el titulo a tu extra'
+											onChange={(e: any) => computeDataExtras(e, 'title', i)}
+											width='40%'
+											defaultValue={extra.title}
+										/>
+										<InputForm
+											name='Precio'
+											type='number'
+											placeholder='Añade precio a tu extra'
+											onChange={(e: any) => computeDataExtras(e, 'price', i)}
+											defaultValue={extra.price}
+											width='40%'
+										/>
+									</div>
+								)
+							})}
 						</div>
 						<div className={Styles.cont_price}>
 							<InputForm
