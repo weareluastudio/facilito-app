@@ -20,7 +20,7 @@ import Styles from './Create.module.scss'
 import Business from '@material-ui/icons/Business'
 
 // HOOKS
-import { Add, KeyboardBackspace, Save } from '@material-ui/icons'
+import { Add, Delete, KeyboardBackspace, Save } from '@material-ui/icons'
 import InputForm from 'Components/InputForm/InputForm'
 import TextareaForm from 'Components/InputForm/TextareaForm'
 import SelectForm from 'Components/InputForm/SelectForm'
@@ -46,7 +46,7 @@ const Create = () => {
 		sku: '',
 		count: 0,
 		stockOption: 'inf',
-		active: false,
+		active: true,
 		featured: false,
 	})
 	const [category, setCategory] = useState<boolean>(false)
@@ -171,7 +171,7 @@ const Create = () => {
 				})
 				break
 		}
-		console.log(producto)
+		// console.log(producto)
 	}
 
 	// Nueva categoria
@@ -231,21 +231,44 @@ const Create = () => {
 			state.extras = extras
 			return state
 		})
-		saveProduct(producto.sku, producto)
-		addBusinessProducts(producto.sku, company?.url || '')
-		window.Alert({
-			title: 'Producto guardado correctamente',
-			body: 'Tu producto se guardo exitosamente',
-			type: 'confirm',
-			onConfirm: () => {
-				const companyTmp: Business | null = company ? { ...company } : null
-				if (companyTmp) {
-					companyTmp.products?.push(producto.sku)
-					history.push(ROUTES.products)
-					setCompany(companyTmp)
-				}
-			},
-		})
+
+		// VALIDAR EL PRODUCTO
+		if (producto.title === '' || producto.sku === '') {
+			window.Alert({
+				title: 'Faltan campos por completar',
+				body: 'El producto debe tener un titulo y SKU obligatorio',
+				type: 'error',
+			})
+		} else if (producto.stockOption === 'lim' && producto.count === 0) {
+			window.Alert({
+				title: 'Error en el stock',
+				body: 'Añade un stock o cambialo a inifinito',
+				type: 'error',
+			})
+		} else if (producto.price === 0) {
+			window.Alert({
+				title: 'Coloca un precio al producto',
+				body: 'Añade un precio que sea diferente de "0.00"',
+				type: 'error',
+			})
+		} else {
+			window.Alert({
+				title: 'Producto guardado correctamente',
+				body: 'Tu producto se guardo exitosamente',
+				type: 'confirm',
+				onConfirm: () => {
+					console.log('Producto:--', producto)
+					saveProduct(producto.sku, producto)
+					addBusinessProducts(producto.sku, company?.url || '')
+					const companyTmp: Business | null = company ? { ...company } : null
+					if (companyTmp) {
+						companyTmp.products?.push(producto.sku)
+						history.push(ROUTES.products)
+						setCompany(companyTmp)
+					}
+				},
+			})
+		}
 	}
 
 	// AñADIR UN NUEVO EXTRA
@@ -255,6 +278,16 @@ const Create = () => {
 		ex.push(extraTMP)
 		setExtras([...ex])
 		console.log(extras)
+	}
+
+	// ELIMINAR UNA EXTRA
+	const deleteExtra = (i: number) => () => {
+		// @ts-ignore
+		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
+			return index !== i
+		})
+		setExtras([...extrasTMP])
+		console.log(extrasTMP)
 	}
 
 	// COMPUTAR LOS DATOS DEL LOS EXTRAS
@@ -332,6 +365,7 @@ const Create = () => {
 								color='#fff'
 								onClick={activeCategory}
 								icon={<Add />}
+								className={Styles.button_extra_styles}
 							/>
 						</div>
 						<hr style={{ display: category === false ? 'none' : 'flex' }} />
@@ -350,6 +384,7 @@ const Create = () => {
 								color='#fff'
 								icon={<Save />}
 								onClick={setNewCategory}
+								className={Styles.button_extra_styles}
 							/>
 						</div>
 					</div>
@@ -361,6 +396,7 @@ const Create = () => {
 								background='#1AA5BB'
 								color='#fff'
 								onClick={addNewExtra}
+								className={Styles.button_extra_styles}
 								icon={<Add />}
 							/>
 						</div>
@@ -382,6 +418,14 @@ const Create = () => {
 										defaultValue={0}
 										width='40%'
 									/>
+									<ButtonFA
+										name='Borrar'
+										background='red'
+										color='#fff'
+										onClick={deleteExtra(i)}
+										className={Styles.button_extra_styles}
+										icon={<Delete />}
+									/>
 								</div>
 							)
 						})}
@@ -391,12 +435,14 @@ const Create = () => {
 							name={lang.create_product.price_product}
 							placeholder='Q0.00'
 							onChange={(e: any) => computeProduct(e, 'price')}
+							type='number'
 							width='38%'
 						/>
 						<InputForm
 							name={lang.create_product.price_promo}
 							placeholder='Q0.00'
 							onChange={(e: any) => computeProduct(e, 'promoPrice')}
+							type='number'
 							width='38%'
 						/>
 						<div className={Styles.cont_swtich} style={{ width: '20%' }}>
@@ -439,6 +485,7 @@ const Create = () => {
 							placeholder='0.00'
 							onChange={(e: any) => computeProduct(e, 'count')}
 							width='30%'
+							type='number'
 						/>
 						<div
 							className={Styles.stock_select}
