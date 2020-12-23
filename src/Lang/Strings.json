@@ -99,7 +99,7 @@
 		},
 		"appBar": {
 			"search": "Búsqueda",
-			"routes": ["Formularios", "Catalogo de productos", "Calendario"]
+			"routes": ["Formularios", "Catálogo de productos", "Calendario"]
 		},
 		"sendMethods": {
 			"whts": "Numero de WhatsApp",
