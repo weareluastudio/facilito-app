@@ -149,6 +149,10 @@
 			.cont_input_info {
 				width: 100%;
 				@include flexPosition(row, space-between, flex-end);
+
+				.button_extra_styles {
+					padding: 10px 15px;
+				}
 			}
 
 			.cont_input_info_add {
@@ -183,6 +187,10 @@
 			@include flexPosition(column, flex-start, flex-start);
 			@include cont;
 
+			.button_extra_styles {
+				padding: 10px 15px;
+			}
+
 			.extra_title {
 				@include flexPosition(row, space-between, center);
 				width: 100%;
@@ -195,6 +203,10 @@
 				margin: 10px 0px;
 				animation-duration: 1s;
 				animation-name: slidein;
+
+				.button_extra_styles {
+					padding: 10px 15px;
+				}
 			}
 
 			@keyframes slidein {
