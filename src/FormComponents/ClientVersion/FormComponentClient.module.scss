@@ -49,6 +49,7 @@
 
 		.productBackdrop {
 			z-index: 2;
+			padding: 30px;
 		}
 
 		.productContentBack {
@@ -115,6 +116,22 @@
 				span {
 					font-weight: bold;
 				}
+			}
+		}
+
+		.datepicker {
+			& * {
+				font-family: 'Orkney';
+			}
+
+			& > div:hover::before {
+				border-bottom: 1px solid rgba(0, 0, 0, 0.42) !important;
+			}
+
+			& > label {
+				font-weight: bold;
+				color: #333;
+				font-size: 1rem;
 			}
 		}
 
@@ -232,6 +249,30 @@
 				width: 100%;
 				text-align: left;
 				margin-top: 10px;
+			}
+		}
+	}
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		.content {
+			.productContentBack {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+
+				img {
+					margin-right: 0;
+					height: auto;
+					width: 100%;
+					border-radius: 15px 15px 0 0;
+				}
+
+				.productInfo {
+					border-radius: 0 0 15px 15px;
+				}
 			}
 		}
 	}

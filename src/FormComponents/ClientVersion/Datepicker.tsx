@@ -20,6 +20,7 @@ interface DateComponent extends WriteFormComponent {
 	onBlur?: (ev: FocusEvent) => any
 	type?: 'number' | 'email' | 'text'
 }
+
 const DatePicker = (props: DateComponent) => {
 	// STRINGS
 	const lang = useStrings()
@@ -36,12 +37,15 @@ const DatePicker = (props: DateComponent) => {
 			// OBTENER HORAS
 			const currentSeconds = hoursToSeconds(date)
 			const maxSeconds = [hoursToSeconds(time[0]), hoursToSeconds(time[1])]
+			const minutes = date?.getMinutes() || 0
 
 			// CONDICIONES DE TIEMPO
 			if (currentSeconds > 0) {
-				if (currentSeconds > maxSeconds[0] && currentSeconds < maxSeconds[1])
-					props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, date)
-				else sendNull()
+				if (minutes === 0 || minutes === 30) {
+					if (currentSeconds > maxSeconds[0] && currentSeconds < maxSeconds[1])
+						props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, date)
+					else sendNull()
+				} else sendNull()
 			} else sendNull()
 		} else sendNull()
 	}
@@ -61,9 +65,8 @@ const DatePicker = (props: DateComponent) => {
 							(props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
 						(props.required ? '*' : '')
 					}
-					showTodayButton
 					value={props.value}
-					format={`dd/MM/yyyy 'a las' hh:mm a`}
+					format={`'El' dd/MM/yyyy 'a las' hh:mm a`}
 					className={Styles.datepicker}
 					disablePast
 					error={props.error}
@@ -83,7 +86,7 @@ const DatePicker = (props: DateComponent) => {
 					shouldDisableDate={disableDates}
 					cancelLabel='Cancelar'
 					okLabel='Aceptar'
-					todayLabel='Hoy'
+					minutesStep={30}
 					ampm
 				/>
 			</MuiPickersUtilsProvider>

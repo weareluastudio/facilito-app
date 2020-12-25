@@ -15,7 +15,7 @@ export const updateUrl = async (
 	const id: string = formData.current.id
 	formData.current.url = newUrl
 
-	// REMPLAZARn
+	// REMPLAZAR
 	if (company?.url) {
 		// REMPLAZAR
 		await replaceFormID(company.url, id, newUrl)
@@ -31,4 +31,18 @@ export const updateUrl = async (
 		// ACTUALIZAR
 		setFormProps(formProps)
 	}
+}
+
+// ACTUALIZAR INPUTS OBLIGATORIOS
+export const updatePersonalInputs = (
+	formData: React.MutableRefObject<Form>,
+	personalOptions: FormPersonalData,
+	components: FormContainerProps[]
+) => {
+	formData.current.includePersonalData = personalOptions
+
+	// BUSCAR COMPONENTE DE CALENDARIO ( CORREO OBLIGATORIO )
+	components.forEach((component: FormContainerProps) => {
+		if (component.name.startsWith('date')) formData.current.includePersonalData.email = true
+	})
 }

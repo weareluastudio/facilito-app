@@ -32,7 +32,7 @@ import {
 } from './Helpers/ComponentTools'
 import { initialCustomFormState } from './Helpers/Initials'
 import { saveFormOnCloud } from './Helpers/Cloud'
-import { updateUrl } from './Helpers/FormProps'
+import { updatePersonalInputs, updateUrl } from './Helpers/FormProps'
 import { useCloudForm } from './Helpers/Hooks'
 import { generateTheme } from 'Utils/Tools'
 
@@ -70,7 +70,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// ON DRAG
 	const reOrderComponents = (res: DropResult) =>
-		onDragEnd(res, components, componentsList, setComponents)
+		onDragEnd(res, components, componentsList, setComponents, formData)
 
 	// BORRAR COMPONENTE
 	const deleteComp = (index: number) =>
@@ -136,7 +136,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// CAMBIAR OPCIONES DE INPUTS CON DATOS PERSONALES
 	const setPersonalInputs = (personalOptions: FormPersonalData) =>
-		(formData.current.includePersonalData = personalOptions)
+		updatePersonalInputs(formData, personalOptions, components)
 
 	// ACTUALIZAR ID DE FORMULARIO
 	const setUrl = (newUrl: string) =>

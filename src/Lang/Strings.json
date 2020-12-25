@@ -135,7 +135,7 @@
 			"personalOptions": {
 				"name": "Nombre completo",
 				"nameHelper": "Escribe tu nombre completo",
-				"helper": "El nombre y el correo es obligatorio",
+				"helper": "El nombre es obligatorio",
 				"title": "Preguntar datos personales",
 				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección exacta", "Observaciones"],
 				"helpers": [

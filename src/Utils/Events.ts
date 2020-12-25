@@ -1,6 +1,6 @@
 import { AppointmentModel } from '@devexpress/dx-react-scheduler'
 import { getCollection } from './DB'
-import { parseDate } from './Tools'
+import { parseDate, sendMail } from './Tools'
 
 // LEER FORMULARIO
 const getEventDoc = async (companyUrl: string) => {
@@ -44,6 +44,8 @@ export const saveEvents = async (
 
 // BORRAR EVENTO
 export const deleteAppointment = async (
+	companyName: string,
+	companyEmail: string,
 	companyURL: string,
 	formId: string,
 	formData: AppointmentModel
@@ -66,7 +68,18 @@ export const deleteAppointment = async (
 		eventFormData[formId].events = events
 
 		// ACTUALIZAR
-		eventDoc.set(eventFormData)
+		await eventDoc.set(eventFormData)
+
+		// ENVIAR CORREO
+		await sendMail(
+			`<h1> Hola, ${formData.name} </h1><p> Lamentamos informarte que tu cita de ${
+				formData.title
+			} para el ${formData.startDate.toLocaleString(
+				'en-GB'
+			)} ha sido cancelada, si no has sido notificado de este cambio, comunicate con ${companyName} <a href="${companyEmail}" alt="${companyEmail}" >${companyEmail}.</a></p><br/><strong>Att: Equipo de Facilito APP.</strong>`,
+			'Cita cancelada',
+			formData.email
+		)
 	}
 }
 

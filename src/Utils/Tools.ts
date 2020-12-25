@@ -1,6 +1,7 @@
 // IMPORTACIONES
 import { createMuiTheme } from '@material-ui/core/styles'
 import { colors } from 'Env/Globals'
+import { getCallable } from './Functions'
 
 // CAMBIAR UN COLOR
 export const changeColor = (selectedColor: IColor, dark: boolean) => {
@@ -274,3 +275,16 @@ export const generateTheme = (defColors: string[]) =>
 			},
 		},
 	})
+
+// ENVIAR CORREO ELECTRÓNICO
+export const sendMail = async (html: string, subject: string, email?: string | string[]) => {
+	// QUERY STRING
+	const sendEmail = await getCallable('sendEmail')
+
+	// ENVIAR CORREO
+	return await sendEmail({
+		email,
+		subject,
+		content: html,
+	})
+}

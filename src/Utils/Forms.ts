@@ -1,5 +1,6 @@
+// TOOLS
 import { getCollection } from './DB'
-import { getCallable } from './Functions'
+import { sendMail } from './Tools'
 
 // LEER FORMULARIO
 const getFormDoc = async (companyUrl: string) => {
@@ -270,13 +271,8 @@ export const sendAnswersToEmail = async (
 			)
 			.join('\n')
 
-	// QUERY STRING
-	const sendEmail = await getCallable('sendEmail')
-
-	return await sendEmail({
-		email,
-		content: stringAns,
-	})
+	// ENVIAR CORREO
+	sendMail(stringAns, 'Nueva respuesta', email)
 }
 
 // BORRAR FORMULARIO

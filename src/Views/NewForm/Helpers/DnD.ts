@@ -12,7 +12,8 @@ export const onDragEnd = (
 	res: DropResult,
 	components: FormContainerProps[],
 	componentsList: React.MutableRefObject<BlockComponent[]>,
-	setComponents: React.Dispatch<React.SetStateAction<FormContainerProps[]>>
+	setComponents: React.Dispatch<React.SetStateAction<FormContainerProps[]>>,
+	formData: React.MutableRefObject<Form>
 ) => {
 	// COPIA
 	const listCopy = [...components]
@@ -28,6 +29,9 @@ export const onDragEnd = (
 			// AGREGAR A ESTADO Y REFERENCIA
 			listCopy.splice(res.destination?.index, 0, tmpComponent)
 			componentsList.current.splice(res.destination?.index, 0, extractFormComponent(tmpComponent))
+
+			// BUSCAR COMPONENTE DE CALENDARIO ( CORREO OBLIGATORIO )
+			if (tmpComponent.name.startsWith('date')) formData.current.includePersonalData.email = true
 		}
 
 		// MOVER

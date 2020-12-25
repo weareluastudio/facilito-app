@@ -71,6 +71,7 @@ export const sendForm = (
 					title: formData?.title || 'Formulario sin titulo',
 					background: defColors[0],
 					id: formData?.id || '',
+					email: filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
 					name: filterData.personal_name_0.answer,
 				}
 
