@@ -1,4 +1,5 @@
 // IMPORTACIONES
+import { createMuiTheme } from '@material-ui/core/styles'
 import { colors } from 'Env/Globals'
 
 // CAMBIAR UN COLOR
@@ -257,3 +258,19 @@ export const hourToString = (date: Date | null | string | number) => {
 		})
 	} else return ''
 }
+
+// TEMA
+export const generateTheme = (defColors: string[]) =>
+	createMuiTheme({
+		palette: {
+			primary: {
+				main: defColors[0],
+			},
+			secondary: {
+				main: defColors[1],
+			},
+			info: {
+				main: defColors[1],
+			},
+		},
+	})

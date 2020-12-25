@@ -1,0 +1,128 @@
+import { Es } from 'Env/Strings'
+
+// UTILS
+import { saveFormAnswer, sendAnswersToEmail, sendAnswersToWhatsapp } from 'Utils/Forms'
+import { saveEvents } from 'Utils/Events'
+import { parseDate } from 'Utils/Tools'
+
+// RESPUESTAS
+import { reduceAnswers, reduceDates } from './Answers'
+
+export const sendForm = (
+	data: any,
+	lang: Es,
+	formData: Form | undefined,
+	defColors: string[],
+	companyURL: string,
+	formId: string
+) => {
+	// ALERTA DE INICIO
+	window.Alert({
+		...lang.form.sendAlert,
+		type: 'window',
+	})
+
+	// ENVIAR
+	const dataCopy = { ...data }
+	const dataIDS: string[] = Object.keys(data)
+	dataIDS.forEach((id: string) => {
+		// BUSCAR PREGUNTA
+		const compQuest:
+			| BlockComponent
+			| undefined = formData?.components.find((component: BlockComponent) =>
+			id.includes(component.id.toString())
+		)
+
+		// RESUMEN DE PRODUCTOS
+		const productsSummary: string = id.startsWith('summary') ? '💰 Total de ' : ''
+
+		// CREAR OBJETO
+		dataCopy[id] = {
+			answer: id.startsWith('summary') ? 'Q ' + data[id] : data[id],
+			quest: compQuest ? productsSummary + compQuest?.label : '',
+		}
+	})
+
+	// ELIMINAR DATOS PERSONALES
+	const filterData: any = reduceAnswers(data, dataCopy)
+
+	// GUARDAR CITA
+	let isDatesPresent: boolean = false
+	const appointments = Object.keys(filterData)
+		.map((formKey: string) => {
+			if (formKey.startsWith('date')) {
+				isDatesPresent = true
+				// BUSCAR DOCUMENTO
+				const component:
+					| BlockComponent
+					| undefined = formData?.components.find((component: BlockComponent) =>
+					formKey.includes(component.id.toString())
+				)
+
+				// AGREGAR DURACIÓN
+				const endDate: Date = new Date(parseDate(filterData[formKey].answer).getTime())
+				const startDate: Date = new Date(endDate.getTime())
+				endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
+
+				// CREAR EVENTO
+				const appointment: CustomAppointment = {
+					startDate,
+					endDate,
+					title: formData?.title || 'Formulario sin titulo',
+					background: defColors[0],
+					id: formData?.id || '',
+					name: filterData.personal_name_0.answer,
+				}
+
+				// GUARDAR
+				if (formData?.title && companyURL) return appointment
+				else return undefined
+			} else return undefined
+		})
+		.filter(
+			(appoint: CustomAppointment | undefined) => appoint !== undefined
+		) as CustomAppointment[]
+
+	// ENVIAR
+	saveFormAnswer(companyURL, formId, reduceDates(filterData)).then(async () => {
+		// ALERTA DE ENVIADOS
+		const successAlert = () => {
+			window.Alert({
+				...lang.form.success,
+				type: 'window',
+			})
+		}
+
+		// GUARDAR EVENTOS
+		if (isDatesPresent)
+			if (formData?.title && companyURL) await saveEvents(companyURL, formId, appointments)
+
+		// ENVIAR A WHATSAPP
+		if (formData?.answersConnection?.methods.includes('whatsapp'))
+			await sendAnswersToWhatsapp(
+				filterData,
+				formData.company.name,
+				formData.title,
+				formData.answersConnection.whatsapp
+			).then((text: string) => {
+				window.open(`https://api.whatsapp.com/send?${text}`)
+				successAlert()
+			})
+
+		// ENVIAR A EMAIL
+		if (formData?.answersConnection?.methods.includes('email')) {
+			await sendAnswersToEmail(
+				filterData,
+				formData.company.name,
+				formData.title,
+				[
+					formData.answersConnection?.email,
+					filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
+				].filter(Boolean)
+			).then(successAlert)
+		}
+
+		// SALIR
+		else successAlert()
+	})
+}

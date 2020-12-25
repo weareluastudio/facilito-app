@@ -32,9 +32,9 @@ import {
 } from './Helpers/ComponentTools'
 import { initialCustomFormState } from './Helpers/Initials'
 import { saveFormOnCloud } from './Helpers/Cloud'
-import { generateTheme } from './Helpers/Colors'
 import { updateUrl } from './Helpers/FormProps'
 import { useCloudForm } from './Helpers/Hooks'
+import { generateTheme } from 'Utils/Tools'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -154,6 +154,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	return (
 		<div className={Styles.container}>
 			<ThemeProvider theme={theme}>
+				{/* TOPBAR */}
 				<FormTopbar
 					url={formData.current.url}
 					id={formData.current.id}
@@ -168,9 +169,12 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 					answersConnection={formData.current.answersConnection}
 					defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
 				/>
+
+				{/* LISTA DRAG A DROP */}
 				<DragDropContext onDragEnd={reOrderComponents}>
 					<div className={Styles.editor}>
 						<div className={Styles.components}>
+							{/* MENU DE PERSONALIZACIÓN */}
 							<div
 								className={Styles.compsContent}
 								style={{ left: `${openCustomized ? '-100%' : '0'}` }}>
@@ -185,6 +189,8 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 								/>
 							</div>
 						</div>
+
+						{/* VIEWER DE COMPONENTES */}
 						<div
 							className={Styles.viewer}
 							ref={viewerRef}
@@ -194,12 +200,15 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 									: `url(${formProps.background}) center center/cover no-repeat fixed`,
 							}}>
 							<div className={Styles.viewContent}>
+								{/* HEADER */}
 								<FormHeader
 									banner={formProps.banner}
 									formTitle={formProps.title}
 									formDescription={formProps.description}
 									onChangeDescription={saveDescription}
 								/>
+
+								{/* LISTA DE COMPONENTES */}
 								<ComponentsViewer
 									personalOptions={formData.current.includePersonalData}
 									onChangePersonalOptions={setPersonalInputs}
