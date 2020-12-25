@@ -151,6 +151,13 @@ export interface Placeholder {
 export interface ComponentsProducts {
     alert: Wait;
     wait:  Wait;
+    info:  Info;
+}
+
+export interface Info {
+    category: string;
+    price:    string;
+    sku:      string;
 }
 
 export interface Stepper {

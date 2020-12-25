@@ -20,11 +20,7 @@ import { useStrings } from 'Hooks/Context'
 
 // PROPIEDADES
 interface ComponentsViewerProps {
-	onChange: (
-		index: number,
-		component: keyof BlockComponent,
-		val: string | string[] | boolean[] | number | (Date | null)[] | Product[]
-	) => any
+	onChange: (index: number, component: keyof BlockComponent, val: FormInputValue) => any
 	onRequired: (index: number, required: boolean) => any
 	onChangePersonalOptions: (options: FormPersonalData) => any
 	onFile: (index: number, src: string) => any
@@ -43,10 +39,8 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 	const [activeComponent, setActiveComponent] = useState<number>(0)
 
 	// GUARDAR
-	const saveComponent = (index: number) => (
-		component: keyof BlockComponent,
-		val: string | string[] | boolean[] | number | (Date | null)[] | Product[]
-	) => props.onChange(index, component, val)
+	const saveComponent = (index: number) => (component: keyof BlockComponent, val: FormInputValue) =>
+		props.onChange(index, component, val)
 
 	// BORRAR
 	const deleteComponent = (index: number) => () => props.onDelete(index)

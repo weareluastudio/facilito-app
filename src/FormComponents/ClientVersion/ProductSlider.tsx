@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { ChangeEvent, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -10,14 +10,23 @@ import { useStrings } from 'Hooks/Context'
 // MATERIAL
 import FormHelperText from '@material-ui/core/FormHelperText/FormHelperText'
 import ButtonGroup from '@material-ui/core/ButtonGroup/ButtonGroup'
+import IconButton from '@material-ui/core/IconButton/IconButton'
+import Backdrop from '@material-ui/core/Backdrop/Backdrop'
 import Button from '@material-ui/core/Button/Button'
 import { useTheme } from '@material-ui/core'
 
 // ICONOS
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
+import Close from '@material-ui/icons/Close'
+import Checkbox from '@material-ui/core/Checkbox/Checkbox'
+import FormControlLabel from '@material-ui/core/FormControlLabel/FormControlLabel'
 
 interface ProductComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
+}
+interface CurrentProduct {
+	index: number
+	product: Product
 }
 
 const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
@@ -25,6 +34,14 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	const [productsCount, setProductsCount] = useState<number[]>(
 		props.products ? props.products?.map(() => 0) : [0]
 	)
+	const [productsExtrasCount, setProductsExtrasCount] = useState<(Extra | undefined)[][]>(
+		props.products ? props.products?.map(() => []) : []
+	)
+
+	// BACKDROP
+	const [currentProduct, setCurrentProduct] = useState<CurrentProduct | null>(null)
+	const openBackdropProduct = (product: CurrentProduct) => () => setCurrentProduct(product)
+	const closeBackdropProduct = () => setCurrentProduct(null)
 
 	// STRINGS
 	const lang = useStrings()
@@ -33,7 +50,11 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	const theme = useTheme()
 
 	// AUMENTAR/DISMINUIR CONTADOR
-	const changeProductCount = (index: number, add: number) => () => {
+	const changeProductCount = (
+		index: number,
+		add: number,
+		extrasCopy?: (Extra | undefined)[][]
+	) => () => {
 		// STOCK
 		const stock = props.products ? props.products[index].count : 0
 
@@ -49,10 +70,15 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		const productsStr = props.products
 			? props.products
 					.map((product: Product, key: number) => {
+						const selectedExtras = extrasCopy || productsExtrasCount
+						const extras: number = selectedExtras[key]
+							.map((firstExtra: Extra | undefined) => (firstExtra ? firstExtra.price : 0))
+							.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
+
 						if (countCopy[key] > 0)
 							return [
 								`${countCopy[key]} ${product.unitName} de ${product.title} (${product.sku})`,
-								product.price * countCopy[key],
+								extras + product.price * countCopy[key],
 							]
 						else return undefined
 					})
@@ -63,7 +89,13 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		const totalPrice = props.products
 			? props.products
 					?.map((product: Product, key: number) => {
-						if (countCopy[key] > 0) return (product.promoPrice || product.price) * countCopy[key]
+						const selectedExtras = extrasCopy || productsExtrasCount
+						const extras: number = selectedExtras[key]
+							.map((firstExtra: Extra | undefined) => (firstExtra ? firstExtra.price : 0))
+							.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
+
+						if (countCopy[key] > 0)
+							return extras + (product.promoPrice || product.price) * countCopy[key]
 						else return 0
 					})
 					.reduce((price: number, nextPrice: number) => price + nextPrice)
@@ -72,6 +104,27 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		// ENVIAR
 		props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, productsStr)
 		props.setFieldValue && props.setFieldValue(`summary_${props.name}_${props.id}`, totalPrice)
+	}
+
+	// AUMENTAR/DISMINUIR CONTADOR DE EXTRAS
+	const changeProductExtras = (currentProduct: CurrentProduct, index: number, extra: Extra) => (
+		ev: ChangeEvent<HTMLInputElement>
+	) => {
+		// ASIGNAR EXTRA
+		const checked = ev.target.checked
+		const extrasCopy = [...productsExtrasCount]
+
+		if (checked) extrasCopy[currentProduct.index][index] = extra
+		else {
+			const currentExtra: (Extra | undefined)[] = [...extrasCopy[currentProduct.index]]
+			currentExtra[index] = undefined
+			extrasCopy[currentProduct.index] = currentExtra
+		}
+
+		// ACTUALIZAR
+		setProductsExtrasCount(extrasCopy)
+		changeProductCount(currentProduct.index, 0, extrasCopy)()
+		props.setFieldValue && props.setFieldValue(`extras_${props.name}_${props.id}`, extrasCopy)
 	}
 
 	return (
@@ -85,7 +138,14 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 								className={Styles.product}
 								style={{ borderColor: theme.palette.primary.main }}
 								key={`${props.name}_${props.id}_product_${key}`}>
-								<img src={productSpace.picture} alt={productSpace.title} />
+								<img
+									src={productSpace.picture}
+									alt={productSpace.title}
+									onClick={openBackdropProduct({
+										index: key,
+										product: productSpace,
+									})}
+								/>
 								<div className={Styles.productContent}>
 									<strong>{productSpace.title}</strong>
 									<span>{productSpace.description}</span>
@@ -111,6 +171,54 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 			<FormHelperText error={props.error} className={Styles.helperOrError}>
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
+			<Backdrop className={Styles.productBackdrop} open={Boolean(currentProduct)}>
+				{currentProduct?.product && (
+					<>
+						<IconButton onClick={closeBackdropProduct} className={Styles.backdropClose}>
+							<Close />
+						</IconButton>
+						<div className={Styles.productContentBack}>
+							<img src={currentProduct.product.picture} alt={currentProduct.product.title} />
+							<div className={Styles.productInfo}>
+								<h3>{currentProduct.product.title}</h3>
+								<p>{currentProduct.product.description}</p>
+								{currentProduct.product.category && (
+									<p>
+										<strong>{lang.components.products.info.category}</strong>{' '}
+										{currentProduct.product.category}
+									</p>
+								)}
+								<p>
+									<strong>{lang.components.products.info.price}</strong> Q
+									{currentProduct.product.promoPrice || currentProduct.product.price}
+								</p>
+								<p>
+									<strong>{lang.components.products.info.sku}</strong> {currentProduct.product.sku}
+								</p>
+								{currentProduct.product.extras &&
+									currentProduct.product.extras.map((extra: Extra, key: number) => (
+										<div
+											className={Styles.productExtraCounter}
+											key={`product_${currentProduct.product.title}_${key}`}>
+											<FormControlLabel
+												control={
+													<Checkbox
+														color='primary'
+														onChange={changeProductExtras(currentProduct, key, extra)}
+														inputProps={{ 'aria-label': `${extra.title} Q${extra.price}` }}
+														checked={Boolean(productsExtrasCount[currentProduct.index][key])}
+														name='checkedI'
+													/>
+												}
+												label={`${extra.title} Q${extra.price}`}
+											/>
+										</div>
+									))}
+							</div>
+						</div>
+					</>
+				)}
+			</Backdrop>
 		</>
 	)
 }

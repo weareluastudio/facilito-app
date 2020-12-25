@@ -38,6 +38,11 @@
 				"wait": {
 					"title": "Cargando productos...",
 					"body": "Espera un momento se están cargando todos tus productos, esto no suele tardar mucho."
+				},
+				"info": {
+					"category": "Categoría: ",
+					"price": "Precio: ",
+					"sku": "SKU"
 				}
 			},
 			"formInput": {

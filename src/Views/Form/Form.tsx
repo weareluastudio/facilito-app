@@ -324,8 +324,27 @@ const FormView = ({ url, companyURL }: FormProps) => {
 																							<span>{label[0]}</span>
 																							<span>Q{label[1]}</span>
 																						</div>
-																					}
-																				/>
+																					}>
+																					{values[`extras_${slider?.name}_${slider?.id}`] &&
+																						values[`extras_${slider?.name}_${slider?.id}`][index] &&
+																						values[`extras_${slider?.name}_${slider?.id}`][
+																							index
+																						].map(
+																							(extra: Extra | undefined, extraInd: number) =>
+																								extra && (
+																									<TreeItem
+																										key={`extra_${slider?.id}_${index}_${extraInd}`}
+																										nodeId={`extra_${slider?.id}_${index}_${extraInd}`}
+																										label={
+																											<div className={Styles.summaryLabel}>
+																												<span>{extra.title}</span>
+																												<span>Q{extra.price}</span>
+																											</div>
+																										}
+																									/>
+																								)
+																						)}
+																				</TreeItem>
 																			)
 																		)}
 																	</TreeItem>

@@ -78,7 +78,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						freeSolo
 						id='product-search'
 						options={companyProducts.current}
-						getOptionLabel={(option) => option.title}
+						getOptionLabel={(option) => (option ? option.title : '')}
 						onChange={saveProduct}
 						noOptionsText='Sin productos'
 						renderInput={(params) => (

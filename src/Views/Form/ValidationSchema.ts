@@ -144,6 +144,7 @@ export const reduceAnswers = (data: any, dataCopy: any) => {
 	Object.keys(tmpData).forEach((key: string) => {
 		if (tmpData[key] === undefined) delete tmpData[key]
 		if (key.startsWith('multiple')) delete tmpData[key]
+		if (key.startsWith('extras')) delete tmpData[key]
 		if (key.startsWith('products'))
 			tmpData[key].answer = tmpData[key].answer
 				.map((resp: (string | number)[]) => `${resp[0]} - Q${resp[1]}`)

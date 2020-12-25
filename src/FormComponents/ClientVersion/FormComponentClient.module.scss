@@ -28,6 +28,13 @@
 			}
 		}
 
+		.backdropClose {
+			position: absolute;
+			color: #fff;
+			top: 20px;
+			right: 20px;
+		}
+
 		.selectBox {
 			margin-top: 20px;
 		}
@@ -38,6 +45,51 @@
 			overflow-x: auto;
 			margin-top: 10px;
 			margin-bottom: 10px;
+		}
+
+		.productBackdrop {
+			z-index: 2;
+		}
+
+		.productContentBack {
+			display: flex;
+			align-items: center;
+
+			img {
+				width: 100%;
+				max-width: 450px;
+				height: 450px;
+				border-radius: 15px;
+				margin-right: 20px;
+				object-fit: contain;
+			}
+
+			.productInfo {
+				background-color: #fff;
+				padding: 30px;
+				border-radius: 15px;
+				color: #333;
+				box-shadow: 4px 4px 20px #0000001a;
+				width: 300px;
+				max-height: 400px;
+				overflow-y: auto;
+
+				h3 {
+					font-size: 1.4em;
+				}
+
+				p {
+					margin-bottom: 5px;
+				}
+
+				p:nth-child(2) {
+					margin: 10px 0;
+				}
+
+				.productCounter {
+					border: none;
+				}
+			}
 		}
 
 		.slider {

@@ -4,10 +4,15 @@ import React, { FocusEvent } from 'react'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
+// ESTILOS
+import Styles from './FormComponentClient.module.scss'
+
 // MATERIAL UI PICKERS
 import { DateTimePicker, MuiPickersUtilsProvider } from '@material-ui/pickers'
 import DateFnsUtils from '@date-io/date-fns'
 import esLocale from 'date-fns/locale/es'
+
+// TOOLS
 import { hoursToSeconds, hourToString, parseDate } from 'Utils/Tools'
 
 interface DateComponent extends WriteFormComponent {
@@ -59,6 +64,7 @@ const DatePicker = (props: DateComponent) => {
 					showTodayButton
 					value={props.value}
 					format={`dd/MM/yyyy 'a las' hh:mm a`}
+					className={Styles.datepicker}
 					disablePast
 					error={props.error}
 					helperText={

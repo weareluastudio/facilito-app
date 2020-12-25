@@ -1,0 +1,68 @@
+// REACT
+import { useEffect } from 'react'
+
+// UTILS
+import { readFormSchema } from 'Utils/Forms'
+import { getQRCode } from 'Utils/Tools'
+
+// HOOK DE LEER DATOS DE FORMULARIO
+export const useCloudForm = (
+	formData: React.MutableRefObject<Form>,
+	company: Business | null,
+	id: string,
+	user: User | null,
+	componentsList: React.MutableRefObject<BlockComponent[]>,
+	setComponents: React.Dispatch<React.SetStateAction<FormContainerProps[]>>,
+	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
+	formTitle?: string
+) => {
+	// GUARDAR EN CLOUD
+	useEffect(() => {
+		// ASIGNAR DATOS NORMALES
+		formData.current.id = id
+		formData.current.url = id
+		formData.current.company = {
+			name: company?.name || '',
+			picture: company?.picture || null,
+			user: user?.email || '',
+		}
+		if (formTitle) formData.current.title = formTitle
+
+		// CREAR
+		const setQRCode = () =>
+			getQRCode(`${window.location.origin}/f/${company?.url}/${formData.current.url}`).then(
+				(url: string) => (formData.current.qr = url)
+			)
+
+		// LEER FORMULARIO
+		if (company?.url)
+			readFormSchema(company?.url, formData.current.id).then((form: Form | undefined) => {
+				if (form) {
+					// GUARDAR EN REFERENCIAS
+					formData.current = form
+					componentsList.current = form.components
+
+					// CREAR CÓDIGO QR
+					if (!form.qr.length) setQRCode()
+
+					// ACTUALIZAR ESTADOS
+					setComponents(form.components)
+					setFormProps({
+						title: form.title,
+						description: form.description,
+						background: form.background,
+						banner: form.banner,
+					})
+				} else {
+					setQRCode().then(() => {
+						setFormProps({
+							title: formData.current.title,
+							description: formData.current.description,
+							background: formData.current.background,
+							banner: formData.current.banner,
+						})
+					})
+				}
+			})
+	}, [company, id, user, formTitle, componentsList, setComponents, setFormProps, formData])
+}

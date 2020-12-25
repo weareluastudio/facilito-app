@@ -92,3 +92,12 @@ interface FormInterface {
 	forms: Form[]
 	answers: FormAnswer[]
 }
+
+type FormInputValue = string | string[] | boolean[] | number | (Date | null)[] | Product[]
+
+interface CustomFormState {
+	title: string
+	banner: string
+	background: string
+	description: string
+}

@@ -1,0 +1,51 @@
+// DND
+import { DropResult } from 'react-beautiful-dnd'
+
+// LISTA DE COMPONENTES POR DEFECTO
+import { formComponentsList } from 'Env/FormInitials'
+
+// UTILS
+import { extractFormComponent } from 'Utils/Tools'
+
+// EVENTOS CON DRAG
+export const onDragEnd = (
+	res: DropResult,
+	components: FormContainerProps[],
+	componentsList: React.MutableRefObject<BlockComponent[]>,
+	setComponents: React.Dispatch<React.SetStateAction<FormContainerProps[]>>
+) => {
+	// COPIA
+	const listCopy = [...components]
+	const tmpComponentsList = [...formComponentsList]
+
+	// SPLICE
+	if (res.destination?.index || res.destination?.index === 0) {
+		if (res.source.droppableId === 'components') {
+			// CREAR COMPONENTE TEMPORAL
+			const tmpComponent = { ...tmpComponentsList[res.source.index] }
+			tmpComponent.id = Math.round(Math.random() * 100000)
+
+			// AGREGAR A ESTADO Y REFERENCIA
+			listCopy.splice(res.destination?.index, 0, tmpComponent)
+			componentsList.current.splice(res.destination?.index, 0, extractFormComponent(tmpComponent))
+		}
+
+		// MOVER
+		else if (res.source.droppableId === 'viewer') {
+			// COMPONENTE TEMPORAL
+			const [reorderedItem] = listCopy.splice(res.source.index, 1)
+			const [reorderedRefItem] = componentsList.current.splice(res.source.index, 1)
+
+			// AGREGAR A ESTADO Y REFERENCIA
+			listCopy.splice(res.destination?.index, 0, reorderedItem)
+			componentsList.current.splice(
+				res.destination?.index,
+				0,
+				extractFormComponent(reorderedRefItem)
+			)
+		}
+
+		// ACTUALIZAR
+		setComponents(listCopy)
+	}
+}
