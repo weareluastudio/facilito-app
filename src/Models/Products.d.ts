@@ -20,3 +20,8 @@ interface Extra {
 	title: string
 	price: number
 }
+
+interface CurrentProduct {
+	index: number
+	product: Product
+}

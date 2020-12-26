@@ -9,24 +9,16 @@ import { useStrings } from 'Hooks/Context'
 
 // MATERIAL
 import FormHelperText from '@material-ui/core/FormHelperText/FormHelperText'
-import ButtonGroup from '@material-ui/core/ButtonGroup/ButtonGroup'
-import IconButton from '@material-ui/core/IconButton/IconButton'
-import Backdrop from '@material-ui/core/Backdrop/Backdrop'
-import Button from '@material-ui/core/Button/Button'
-import { useTheme } from '@material-ui/core'
 
 // ICONOS
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
-import Close from '@material-ui/icons/Close'
-import Checkbox from '@material-ui/core/Checkbox/Checkbox'
-import FormControlLabel from '@material-ui/core/FormControlLabel/FormControlLabel'
+
+// COMPONENTES
+import ProductCard from 'Components/ProductCard/ProductCard'
+import ProductBackdrop from 'Components/ProductCard/ProductBackdrop'
 
 interface ProductComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-}
-interface CurrentProduct {
-	index: number
-	product: Product
 }
 
 const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
@@ -45,9 +37,6 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 
 	// STRINGS
 	const lang = useStrings()
-
-	// TEMA
-	const theme = useTheme()
 
 	// AUMENTAR/DISMINUIR CONTADOR
 	const changeProductCount = (
@@ -132,93 +121,30 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 			<h2 className={Styles.title}>{props.label || lang.newForm.defValues.title}</h2>
 			<div className={Styles.sliderContainer}>
 				<div className={Styles.slider}>
-					{props.products?.map((productSpace: Product | null, key: number) =>
-						productSpace ? (
-							<div
-								className={Styles.product}
-								style={{ borderColor: theme.palette.primary.main }}
-								key={`${props.name}_${props.id}_product_${key}`}>
-								<img
-									src={productSpace.picture}
-									alt={productSpace.title}
-									onClick={openBackdropProduct({
-										index: key,
-										product: productSpace,
-									})}
-								/>
-								<div className={Styles.productContent}>
-									<strong>{productSpace.title}</strong>
-									<span>{productSpace.description}</span>
-									<span>Q {productSpace.promoPrice || productSpace.price}</span>
-								</div>
-								<ButtonGroup
-									className={Styles.productCounter}
-									color='primary'
-									aria-label='primary button group'>
-									<Button variant='contained' onClick={changeProductCount(key, -1)}>
-										-
-									</Button>
-									<Button>{productsCount[key]}</Button>
-									<Button variant='contained' onClick={changeProductCount(key, 1)}>
-										+
-									</Button>
-								</ButtonGroup>
-							</div>
-						) : null
-					)}
+					{props.products?.map((productSpace: Product | null, key: number) => (
+						<ProductCard
+							productSpace={productSpace}
+							index={key}
+							key={`product_card_${props.name}_${props.id}_${key}`}
+							productsCount={productsCount}
+							name={props.name}
+							id={props.id}
+							openBackdropProduct={openBackdropProduct}
+							changeProductCount={changeProductCount}
+						/>
+					))}
 				</div>
 			</div>
 			<FormHelperText error={props.error} className={Styles.helperOrError}>
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
-			<Backdrop className={Styles.productBackdrop} open={Boolean(currentProduct)}>
-				{currentProduct?.product && (
-					<>
-						<IconButton onClick={closeBackdropProduct} className={Styles.backdropClose}>
-							<Close />
-						</IconButton>
-						<div className={Styles.productContentBack}>
-							<img src={currentProduct.product.picture} alt={currentProduct.product.title} />
-							<div className={Styles.productInfo}>
-								<h3>{currentProduct.product.title}</h3>
-								<p>{currentProduct.product.description}</p>
-								{currentProduct.product.category && (
-									<p>
-										<strong>{lang.components.products.info.category}</strong>{' '}
-										{currentProduct.product.category}
-									</p>
-								)}
-								<p>
-									<strong>{lang.components.products.info.price}</strong> Q
-									{currentProduct.product.promoPrice || currentProduct.product.price}
-								</p>
-								<p>
-									<strong>{lang.components.products.info.sku}</strong> {currentProduct.product.sku}
-								</p>
-								{currentProduct.product.extras &&
-									currentProduct.product.extras.map((extra: Extra, key: number) => (
-										<div
-											className={Styles.productExtraCounter}
-											key={`product_${currentProduct.product.title}_${key}`}>
-											<FormControlLabel
-												control={
-													<Checkbox
-														color='primary'
-														onChange={changeProductExtras(currentProduct, key, extra)}
-														inputProps={{ 'aria-label': `${extra.title} Q${extra.price}` }}
-														checked={Boolean(productsExtrasCount[currentProduct.index][key])}
-														name='checkedI'
-													/>
-												}
-												label={`${extra.title} Q${extra.price}`}
-											/>
-										</div>
-									))}
-							</div>
-						</div>
-					</>
-				)}
-			</Backdrop>
+			<ProductBackdrop
+				currentProduct={currentProduct}
+				productsExtrasCount={productsExtrasCount}
+				name={props.name}
+				changeProductExtras={changeProductExtras}
+				closeBackdropProduct={closeBackdropProduct}
+			/>
 		</>
 	)
 }
