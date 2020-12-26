@@ -67,7 +67,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 						if (countCopy[key] > 0)
 							return [
 								`${countCopy[key]} ${product.unitName} de ${product.title}`,
-								extras + product.price * countCopy[key],
+								extras + (product.promoPrice || product.price) * countCopy[key],
 							]
 						else return undefined
 					})

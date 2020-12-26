@@ -43,7 +43,14 @@ const ProductCard = (props: ProductCardProps) => {
 					<div className={Styles.productContent}>
 						<strong>{props.productSpace.title}</strong>
 						<span>{props.productSpace.description}</span>
-						<span>Q {props.productSpace.promoPrice || props.productSpace.price}</span>
+						{props.productSpace.promoPrice ? (
+							<span className={Styles.promoPrice}>
+								Q {props.productSpace.promoPrice}
+								<i>Q {props.productSpace.price}</i>
+							</span>
+						) : (
+							<span>Q {props.productSpace.price}</span>
+						)}
 					</div>
 					<ButtonGroup
 						className={Styles.productCounter}

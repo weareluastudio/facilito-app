@@ -8,6 +8,18 @@
 	overflow-x: hidden;
 	padding: 60px 20px;
 
+	.shoppingBadge {
+		position: fixed;
+		top: 20px;
+		right: 20px;
+		z-index: 2;
+	}
+
+	.shoppingButton {
+		box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+		color: #fff;
+	}
+
 	.viewContent {
 		width: 100%;
 		max-width: 650px;
@@ -115,4 +127,10 @@
 	margin-top: 10px;
 	padding-top: 10px;
 	border-top: 2px dashed #333;
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		padding: 45px 20px;
+	}
 }

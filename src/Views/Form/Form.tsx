@@ -2,6 +2,8 @@
 import React, { useState } from 'react'
 
 // HOOKS
+import { useFormSchemaLoader, useFormID, useBackground } from './Helpers/Hooks'
+import { useAnonymous, useCompany, useStrings, useUser } from 'Hooks/Context'
 import { useMetaTheme } from 'Hooks/Fx'
 
 // ESTILOS
@@ -11,20 +13,17 @@ import Styles from './Form.module.scss'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormikForm from './FormikForm'
 
-// HOOKS
-import { useAnonymous, useCompany, useStrings, useUser } from 'Hooks/Context'
-
 // UTILS
 import { generateTheme, splitBackgroundColors } from 'Utils/Tools'
+import { sendForm } from './Helpers/Send'
 
 // MATERIAL
+import IconButton from '@material-ui/core/IconButton/IconButton'
 import { ThemeProvider } from '@material-ui/core/styles'
+import Badge from '@material-ui/core/Badge'
 
-// HOOKS
-import { useFormSchemaLoader, useFormID, useBackground } from './Helpers/Hooks'
-
-// TOOLS
-import { sendForm } from './Helpers/Send'
+// ICONOS
+import ShoppingCart from '@material-ui/icons/ShoppingCart'
 
 // PROPIEDADES
 interface FormProps {
@@ -42,8 +41,14 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// DATOS DEL FORMULARIO
 	const [formData, setFormData] = useState<Form | undefined>()
 
+	// DRAWER DE CARRITO
+	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
+
 	// BUSCAR ID DE FORMULARIO
 	const [formId, setFormId] = useState<string>('')
+
+	// ABRIR O CERRAR DRAWER
+	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
 
 	// CARGAR FORMULARIO
 	useFormSchemaLoader(formId, setFormData, companyURL, user, isAnonymous)
@@ -65,6 +70,24 @@ const FormView = ({ url, companyURL }: FormProps) => {
 		return (
 			<ThemeProvider theme={generateTheme(defColors)}>
 				<div className={Styles.container}>
+					{/* SHOPPING CART */}
+					{formData.components.some((component: BlockComponent) =>
+						component.name.startsWith('product')
+					) && (
+						<Badge
+							color='secondary'
+							badgeContent={8}
+							overlap='circle'
+							className={Styles.shoppingBadge}>
+							<IconButton
+								onClick={handleDrawer(true)}
+								className={Styles.shoppingButton}
+								style={{ backgroundColor: defColors[0] }}>
+								<ShoppingCart />
+							</IconButton>
+						</Badge>
+					)}
+
 					<div className={Styles.viewContent}>
 						{/* HEADER */}
 						<FormHeader
@@ -77,7 +100,12 @@ const FormView = ({ url, companyURL }: FormProps) => {
 						/>
 
 						{/* FORMULARIO */}
-						<FormikForm formData={formData} sendFormEvent={sendFormEvent} />
+						<FormikForm
+							formData={formData}
+							sendFormEvent={sendFormEvent}
+							openDrawer={openDrawer}
+							handleDrawer={handleDrawer}
+						/>
 					</div>
 				</div>
 			</ThemeProvider>

@@ -88,6 +88,13 @@
 				"total": "Total",
 				"payMethod": "Pago en efectivo"
 			},
+			"cart": {
+				"title": "Carrito de compras",
+				"name": "De ",
+				"desc": "Resumen de compra:",
+				"payTitle": "Métodos de pago",
+				"pay": ["Pago en efectivo"]
+			},
 			"submit": "Enviar información",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
@@ -382,8 +389,8 @@
 			"forms-desc": "formulario(s) en",
 			"filter": "Filtrar por fechas de creación",
 			"create-form": "Crear un formulario",
-			"public": "PUBLICADO",
-			"answers": "Respuestas"
+			"answers": "Respuestas",
+			"public": "PUBLICADO"
 		},
 		"summary": {
 			"title": "Resumen de respuestas",

@@ -222,9 +222,18 @@ export interface Customize {
 
 export interface Form {
     summary:   FormSummary;
+    cart:      Cart;
     submit:    string;
     sendAlert: Wait;
     success:   Wait;
+}
+
+export interface Cart {
+    title:    string;
+    name:     string;
+    desc:     string;
+    payTitle: string;
+    pay:      string[];
 }
 
 export interface FormSummary {
@@ -252,8 +261,8 @@ export interface Forms {
     "forms-desc":       string;
     filter:             string;
     "create-form":      string;
-    public:             string;
     answers:            string;
+    public:             string;
 }
 
 export interface Login {

@@ -9,6 +9,7 @@ import ExpandMore from '@material-ui/icons/ExpandMore'
 import ChevronRight from '@material-ui/icons/ChevronRight'
 
 // MATERIAL
+import SwipeableDrawer from '@material-ui/core/SwipeableDrawer'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
 import Button from '@material-ui/core/Button'
@@ -25,11 +26,18 @@ import { useStrings } from 'Hooks/Context'
 
 // SCHEMA
 import { getInitialValues, getValidation } from './ValidationSchema'
+import FormLabel from '@material-ui/core/FormLabel'
+import FormControl from '@material-ui/core/FormControl'
+import RadioGroup from '@material-ui/core/RadioGroup'
+import FormControlLabel from '@material-ui/core/FormControlLabel'
+import Radio from '@material-ui/core/Radio'
 
 // PROPIEDADES
 interface FormikFormProps {
 	formData: Form | undefined
 	sendFormEvent: (data: any) => any
+	openDrawer: boolean
+	handleDrawer: (open: boolean) => any
 }
 
 const FormikForm = (props: FormikFormProps) => {
@@ -103,6 +111,42 @@ const FormikForm = (props: FormikFormProps) => {
 					return (
 						<Form className={Styles.form}>
 							<div>
+								<SwipeableDrawer
+									anchor='right'
+									open={props.openDrawer}
+									onClose={props.handleDrawer(false)}
+									onOpen={props.handleDrawer(true)}>
+									<div className={Styles.shopDrawer}>
+										<strong>{lang.form.cart.title}</strong>
+										<p>
+											{lang.form.cart.name} {values['personal_name_0']}
+										</p>
+										<p>{lang.form.cart.desc}</p>
+										<div>
+											{totalPrice > 0 &&
+												Object.keys(values).map((resp: string, key: number) => {
+													if (resp.startsWith('product')) {
+														return values[resp].map((product: string[], index: number) => (
+															<p key={`product_cart_${key}_${index}`}>
+																<span>{product[0]}</span>
+																<span>Q {product[1]}</span>
+															</p>
+														))
+													} else return null
+												})}
+										</div>
+										<div>
+											<FormControl component='fieldset'>
+												<FormLabel component='legend'>{lang.form.cart.payTitle}</FormLabel>
+												<RadioGroup aria-label='methods' name='methods'>
+													{lang.form.cart.pay.map((pMethod: string) => (
+														<FormControlLabel control={<Radio />} label={pMethod} />
+													))}
+												</RadioGroup>
+											</FormControl>
+										</div>
+									</div>
+								</SwipeableDrawer>
 								{componentsList}
 								{totalPrice > 0 && (
 									<div className={Styles.jagged}>
