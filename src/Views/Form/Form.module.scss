@@ -6,13 +6,12 @@
 	height: auto;
 	overflow-y: auto;
 	overflow-x: hidden;
-	padding: 20px;
+	padding: 60px 20px;
 
 	.viewContent {
 		width: 100%;
 		max-width: 650px;
 		margin: 0 auto;
-		margin-bottom: 30px;
 
 		.jagged {
 			background: #eee;
@@ -93,7 +92,6 @@
 		.submit {
 			display: block;
 			margin: 0 auto;
-			margin-bottom: 30px;
 			margin-top: 30px;
 			height: 50px;
 
