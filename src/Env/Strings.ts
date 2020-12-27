@@ -231,6 +231,7 @@ export interface Form {
 export interface Cart {
     title:    string;
     name:     string;
+    guest:    string;
     desc:     string;
     payTitle: string;
     pay:      string[];

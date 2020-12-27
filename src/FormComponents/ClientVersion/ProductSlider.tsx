@@ -67,7 +67,9 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 						if (countCopy[key] > 0)
 							return [
 								`${countCopy[key]} ${product.unitName} de ${product.title}`,
-								extras + (product.promoPrice || product.price) * countCopy[key],
+								extras +
+									(product.isPromo ? product.promoPrice || 0 : product.price) * countCopy[key],
+								product.picture,
 							]
 						else return undefined
 					})
@@ -84,7 +86,10 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 							.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
 
 						if (countCopy[key] > 0)
-							return extras + (product.promoPrice || product.price) * countCopy[key]
+							return (
+								extras +
+								(product.isPromo ? product.promoPrice || 0 : product.price) * countCopy[key]
+							)
 						else return 0
 					})
 					.reduce((price: number, nextPrice: number) => price + nextPrice)

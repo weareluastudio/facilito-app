@@ -5,14 +5,21 @@ import React from 'react'
 import Styles from './Form.module.scss'
 
 // ICONS
-import ExpandMore from '@material-ui/icons/ExpandMore'
 import ChevronRight from '@material-ui/icons/ChevronRight'
+import ExpandMore from '@material-ui/icons/ExpandMore'
+import ShoppingCart from '@material-ui/icons/ShoppingCart'
 
 // MATERIAL
+import FormControlLabel from '@material-ui/core/FormControlLabel'
 import SwipeableDrawer from '@material-ui/core/SwipeableDrawer'
+import FormControl from '@material-ui/core/FormControl'
+import RadioGroup from '@material-ui/core/RadioGroup'
+import FormLabel from '@material-ui/core/FormLabel'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
 import Button from '@material-ui/core/Button'
+import { useTheme } from '@material-ui/core'
+import Radio from '@material-ui/core/Radio'
 
 // COMPONENTES
 import FormComponent from 'FormComponents/ClientVersion/FormComponent'
@@ -26,11 +33,6 @@ import { useStrings } from 'Hooks/Context'
 
 // SCHEMA
 import { getInitialValues, getValidation } from './ValidationSchema'
-import FormLabel from '@material-ui/core/FormLabel'
-import FormControl from '@material-ui/core/FormControl'
-import RadioGroup from '@material-ui/core/RadioGroup'
-import FormControlLabel from '@material-ui/core/FormControlLabel'
-import Radio from '@material-ui/core/Radio'
 
 // PROPIEDADES
 interface FormikFormProps {
@@ -43,6 +45,7 @@ interface FormikFormProps {
 const FormikForm = (props: FormikFormProps) => {
 	// STRINGS
 	const lang = useStrings()
+	const theme = useTheme()
 
 	if (props.formData)
 		return (
@@ -117,34 +120,53 @@ const FormikForm = (props: FormikFormProps) => {
 									onClose={props.handleDrawer(false)}
 									onOpen={props.handleDrawer(true)}>
 									<div className={Styles.shopDrawer}>
-										<strong>{lang.form.cart.title}</strong>
-										<p>
-											{lang.form.cart.name} {values['personal_name_0']}
-										</p>
+										{/* HEADER */}
+										<div className={Styles.shopHeader}>
+											<ShoppingCart color='primary' />
+											<div>
+												<strong style={{ color: theme.palette.primary.main }}>
+													{lang.form.cart.title}
+												</strong>
+												<p style={{ color: theme.palette.primary.main }}>
+													{lang.form.cart.name} {values['personal_name_0'] || lang.form.cart.guest}
+												</p>
+											</div>
+										</div>
+
+										{/* RESUMEN DE PRODUCTOS */}
 										<p>{lang.form.cart.desc}</p>
-										<div>
+										<div className={Styles.shopProductList}>
 											{totalPrice > 0 &&
 												Object.keys(values).map((resp: string, key: number) => {
 													if (resp.startsWith('product')) {
 														return values[resp].map((product: string[], index: number) => (
-															<p key={`product_cart_${key}_${index}`}>
-																<span>{product[0]}</span>
-																<span>Q {product[1]}</span>
-															</p>
+															<div
+																className={Styles.shopProductRow}
+																key={`product_cart_${key}_${index}`}>
+																<img src={product[2]} alt='Product' />
+																<div>
+																	<span>{product[0]}</span>
+																	<strong>Q {product[1]}</strong>
+																</div>
+															</div>
 														))
 													} else return null
 												})}
 										</div>
-										<div>
-											<FormControl component='fieldset'>
-												<FormLabel component='legend'>{lang.form.cart.payTitle}</FormLabel>
-												<RadioGroup aria-label='methods' name='methods'>
-													{lang.form.cart.pay.map((pMethod: string) => (
-														<FormControlLabel control={<Radio />} label={pMethod} />
-													))}
-												</RadioGroup>
-											</FormControl>
-										</div>
+
+										{/* MÉTODOS DE PAGO */}
+										<FormControl component='fieldset' className={Styles.shopPayMethods}>
+											<FormLabel component='legend'>{lang.form.cart.payTitle}</FormLabel>
+											<RadioGroup aria-label='methods' name='methods'>
+												{lang.form.cart.pay.map((pMethod: string, key: number) => (
+													<FormControlLabel
+														key={`product_cart_method_${key}`}
+														control={<Radio color='primary' />}
+														label={pMethod}
+													/>
+												))}
+											</RadioGroup>
+										</FormControl>
 									</div>
 								</SwipeableDrawer>
 								{componentsList}
