@@ -1,5 +1,5 @@
 {
-"is": {
+"en": {
 "admission": {
 "title": "New application for admission",
 "text": "The user {{name}} wants to join your team, you can assign a role to the user as administrator or collaborator, if you consider that this user does not belong to your company press 'Deny'. Here you have more information about him : ",
