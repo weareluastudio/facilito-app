@@ -13,6 +13,7 @@ import Button from '@material-ui/core/Button'
 interface ProductCardProps {
 	productSpace: Product | null
 	productsCount: number[]
+	badge: string
 	index: number
 	name: string
 	id: number
@@ -45,11 +46,15 @@ const ProductCard = (props: ProductCardProps) => {
 						<span>{props.productSpace.description}</span>
 						{props.productSpace.promoPrice ? (
 							<span className={Styles.promoPrice}>
-								Q {props.productSpace.promoPrice}
-								<i>Q {props.productSpace.price}</i>
+								{props.badge} {props.productSpace.promoPrice}
+								<i>
+									{props.badge} {props.productSpace.price}
+								</i>
 							</span>
 						) : (
-							<span>Q {props.productSpace.price}</span>
+							<span>
+								{props.badge} {props.productSpace.price}
+							</span>
 						)}
 					</div>
 					<ButtonGroup

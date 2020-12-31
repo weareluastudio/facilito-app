@@ -1,5 +1,5 @@
 // UTILS
-import { Es } from 'Env/Strings'
+import { En } from 'Env/Strings'
 import saveFormSchema from 'Utils/Forms'
 
 // GUARDAR FORMULARIO EN CLOUD
@@ -8,7 +8,7 @@ export const saveFormOnCloud = async (
 	componentsList: React.MutableRefObject<BlockComponent[]>,
 	formData: React.MutableRefObject<Form>,
 	company: Business | null,
-	lang: Es
+	lang: En
 ) => {
 	// BUSCAR ERRORES
 	if (ctrl) {

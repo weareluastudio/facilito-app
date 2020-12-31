@@ -21,12 +21,9 @@ export const useCloudForm = (
 		// ASIGNAR DATOS NORMALES
 		formData.current.id = id
 		formData.current.url = id
-		formData.current.company = {
-			name: company?.name || '',
-			picture: company?.picture || null,
-			user: user?.email || '',
-		}
+
 		if (formTitle) formData.current.title = formTitle
+		formData.current.badge = company?.badge || 'Q'
 
 		// CREAR
 		const setQRCode = () =>
@@ -41,6 +38,12 @@ export const useCloudForm = (
 					// GUARDAR EN REFERENCIAS
 					formData.current = form
 					componentsList.current = form.components
+					formData.current.company = {
+						name: company?.name || '',
+						picture: company?.picture || null,
+						user: user?.email || '',
+					}
+					formData.current.badge = company?.badge || 'Q'
 
 					// CREAR CÓDIGO QR
 					if (!form.qr.length) setQRCode()

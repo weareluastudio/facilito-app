@@ -14,7 +14,7 @@ import Input from 'Components/Inputs/Text'
 import Button from '@material-ui/core/Button'
 
 // HOOKS
-import { useStrings, useUser, useSetCompanyCtx } from 'Hooks/Context'
+import { useStrings, useUser } from 'Hooks/Context'
 
 // ICONOS
 import AlternateEmail from '@material-ui/icons/AlternateEmail'
@@ -26,9 +26,7 @@ import Person from '@material-ui/icons/Person'
 import Phone from '@material-ui/icons/Phone'
 
 // UTILS
-import newBusiness, { sendAdmissionRequest, setUserRole } from 'Utils/Business'
-import { useHistory } from 'react-router-dom'
-import ROUTES from 'Env/Routes'
+import { sendAdmissionRequest, sendAdmissionRequestCompany } from 'Utils/Business'
 
 // INICIALES
 const defBusiness: Business = {
@@ -50,10 +48,6 @@ const CompanyView = () => {
 	// LENGUAJE Y AUTH
 	const lang = useStrings()
 	const user = useUser()
-	const setCompany = useSetCompanyCtx()
-
-	// HISTORY
-	const history = useHistory()
 
 	// ESTADO
 	const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(null)
@@ -80,21 +74,9 @@ const CompanyView = () => {
 
 				// NUEVA EMPRESA
 				if (isNewCompany && user) {
-					newBusiness(businessData, user.email)
-						.then(() => {
-							setUserRole(businessData.url, user?.email, 'admin').then(() => {
-								window.hideAlert()
-								setCompany(businessData)
-								history.push(ROUTES.forms)
-							})
-						})
-						.catch((err: string) =>
-							window.Alert({
-								title: lang.business.errors,
-								body: err.toString(),
-								type: 'error',
-							})
-						)
+					sendAdmissionRequestCompany(user.name, businessData).then(() =>
+						window.Alert({ ...lang.business.newBrand.onSend, type: 'window' })
+					)
 				}
 			} else {
 				// ALERTA DE INICIO
@@ -113,11 +95,9 @@ const CompanyView = () => {
 			selectedBusiness,
 			user,
 			businessData,
-			lang.business.errors,
 			lang.business.wait,
-			history,
 			lang.business.yetBrand.onSend,
-			setCompany,
+			lang.business.newBrand.onSend,
 		]
 	)
 

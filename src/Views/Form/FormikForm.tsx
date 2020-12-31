@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { RefObject, useRef } from 'react'
 
 // ESTILOS
 import Styles from './Form.module.scss'
@@ -18,7 +18,6 @@ import FormLabel from '@material-ui/core/FormLabel'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
 import Button from '@material-ui/core/Button'
-import { useTheme } from '@material-ui/core'
 import Radio from '@material-ui/core/Radio'
 
 // COMPONENTES
@@ -45,7 +44,14 @@ interface FormikFormProps {
 const FormikForm = (props: FormikFormProps) => {
 	// STRINGS
 	const lang = useStrings()
-	const theme = useTheme()
+
+	// REFERENCIAS
+	const submitButton: RefObject<HTMLButtonElement> = useRef(null)
+
+	// SUBMIT 2
+	const clickOnSubmit = () => {
+		if (submitButton.current) submitButton.current.click()
+	}
 
 	if (props.formData)
 		return (
@@ -95,6 +101,7 @@ const FormikForm = (props: FormikFormProps) => {
 									onBlur={handleBlur}
 									value={values[id]}
 									key={id}
+									badge={props.formData?.badge}
 								/>
 							)
 						else if (props.formData)
@@ -122,12 +129,10 @@ const FormikForm = (props: FormikFormProps) => {
 									<div className={Styles.shopDrawer}>
 										{/* HEADER */}
 										<div className={Styles.shopHeader}>
-											<ShoppingCart color='primary' />
+											<ShoppingCart />
 											<div>
-												<strong style={{ color: theme.palette.primary.main }}>
-													{lang.form.cart.title}
-												</strong>
-												<p style={{ color: theme.palette.primary.main }}>
+												<strong>{lang.form.cart.title}</strong>
+												<p>
 													{lang.form.cart.name} {values['personal_name_0'] || lang.form.cart.guest}
 												</p>
 											</div>
@@ -146,7 +151,9 @@ const FormikForm = (props: FormikFormProps) => {
 																<img src={product[2]} alt='Product' />
 																<div>
 																	<span>{product[0]}</span>
-																	<strong>Q {product[1]}</strong>
+																	<strong>
+																		{props.formData?.badge} {product[1]}
+																	</strong>
 																</div>
 															</div>
 														))
@@ -167,6 +174,26 @@ const FormikForm = (props: FormikFormProps) => {
 												))}
 											</RadioGroup>
 										</FormControl>
+
+										{/* TOTAL */}
+										<h2 className={Styles.totalPrice}>
+											<span>{lang.form.summary.total}</span>
+											<span>
+												{props.formData?.badge}
+												{totalPrice}
+											</span>
+										</h2>
+
+										{/* BOTÓN DE ENVIAR */}
+										<Button
+											type='submit'
+											variant='contained'
+											color='primary'
+											disabled={isSubmitting}
+											onClick={clickOnSubmit}
+											className={Styles.shopSubmit}>
+											{lang.form.submit}
+										</Button>
 									</div>
 								</SwipeableDrawer>
 								{componentsList}
@@ -193,7 +220,10 @@ const FormikForm = (props: FormikFormProps) => {
 															label={
 																<div className={Styles.summaryLabel}>
 																	<strong>{`Total de ${slider?.label}`}</strong>
-																	<span>Q{values[resp]}</span>
+																	<span>
+																		{props.formData?.badge}
+																		{values[resp]}
+																	</span>
 																</div>
 															}>
 															{values[`${slider?.name}_${slider?.id}`].map(
@@ -204,7 +234,10 @@ const FormikForm = (props: FormikFormProps) => {
 																		label={
 																			<div className={Styles.summaryLabel}>
 																				<span>{label[0]}</span>
-																				<span>Q{label[1]}</span>
+																				<span>
+																					{props.formData?.badge}
+																					{label[1]}
+																				</span>
 																			</div>
 																		}>
 																		{values[`extras_${slider?.name}_${slider?.id}`] &&
@@ -218,7 +251,10 @@ const FormikForm = (props: FormikFormProps) => {
 																							label={
 																								<div className={Styles.summaryLabel}>
 																									<span>{extra.title}</span>
-																									<span>Q{extra.price}</span>
+																									<span>
+																										{props.formData?.badge}
+																										{extra.price}
+																									</span>
 																								</div>
 																							}
 																						/>
@@ -233,7 +269,11 @@ const FormikForm = (props: FormikFormProps) => {
 											} else return null
 										})}
 										<h2 className={Styles.totalPrice}>
-											<span>{lang.form.summary.total}</span> <span>Q{totalPrice}</span>
+											<span>{lang.form.summary.total}</span>{' '}
+											<span>
+												{props.formData?.badge}
+												{totalPrice}
+											</span>
 										</h2>
 									</div>
 								)}
@@ -242,6 +282,7 @@ const FormikForm = (props: FormikFormProps) => {
 								type='submit'
 								variant='contained'
 								color='primary'
+								ref={submitButton}
 								disabled={isSubmitting}
 								className={Styles.submit}>
 								{lang.form.submit}

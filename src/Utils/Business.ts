@@ -12,21 +12,6 @@ const getBusinessDoc = async (url: string) => {
 	return businessDoc
 }
 
-// GUARDAR NUEVA EMPRESA
-const newBusiness = async (data: Business, userEmail: string) => {
-	// COLECCIÓN DE EMPRESA
-	const businessCol = await getCollection('business')
-	const businessDoc = businessCol.doc(data.url)
-
-	// VALIDAR NOMBRE
-	const businessData = await businessDoc.get()
-	if (!businessData.exists) return businessDoc.set({ ...data, users: [userEmail] })
-	else
-		throw new Error(
-			'El nombre de usuario no esta disponible, recuerda que este sera el único identificador de tus formularios, intenta nuevamente.'
-		)
-}
-
 // OBTENER TODAS LAS EMPRESAS
 export const getBusiness = async () => {
 	// COLECCIÓN DE EMPRESA
@@ -73,7 +58,6 @@ export const setUserRole = async (business: string, email: string, role: 'admin'
 		true
 	)
 }
-export default newBusiness
 
 // ACTUALIZAR EMPRESA
 export const updateBusiness = async (data: Business, url: string) => {
@@ -177,6 +161,15 @@ export const removeBusinessForm = async (id: string, companyURL: string) => {
 export const sendAdmissionRequest = async (userName: string, business: Business) => {
 	const userAdmission = await getCallable('userAdmission')
 	return userAdmission({
+		userName,
+		business,
+	})
+}
+
+// ENVIAR SOLICITUD DE ADMISIÓN (EMPRESA)
+export const sendAdmissionRequestCompany = async (userName: string, business: Business) => {
+	const companyAdmission = await getCallable('companyAdmission')
+	return companyAdmission({
 		userName,
 		business,
 	})

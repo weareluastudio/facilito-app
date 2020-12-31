@@ -19,6 +19,7 @@ import { useStrings } from 'Hooks/Context'
 interface ProductBackdropProps {
 	currentProduct: CurrentProduct | null
 	productsExtrasCount: (Extra | undefined)[][]
+	badge: string
 	name: string
 	changeProductExtras: (
 		currentProduct: CurrentProduct,
@@ -54,7 +55,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 								</p>
 							)}
 							<p>
-								<strong>{lang.components.products.info.price}</strong> Q
+								<strong>{lang.components.products.info.price}</strong> {props.badge}
 								{props.currentProduct.product.promoPrice || props.currentProduct.product.price}
 							</p>
 							<p>
@@ -72,14 +73,17 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 													<Checkbox
 														color='primary'
 														onChange={props.changeProductExtras(props.currentProduct, key, extra)}
-														inputProps={{ 'aria-label': `${extra.title} Q${extra.price}` }}
+														inputProps={{
+															'aria-label': `${extra.title} ${props.badge}${extra.price}`,
+														}}
 														checked={Boolean(
 															props.productsExtrasCount[props.currentProduct.index][key]
 														)}
 														name='checkedI'
 													/>
 												}
-												label={`${extra.title} Q${extra.price}`}
+												label={`${extra.title} ${props.badge}${extra.price}`}
+												className={Styles.productExtra}
 											/>
 										</div>
 									) : null

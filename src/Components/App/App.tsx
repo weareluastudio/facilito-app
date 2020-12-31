@@ -1,14 +1,8 @@
 // REACT
-import React, { useState } from 'react'
+import React from 'react'
 
 // ROUTER
 import { BrowserRouter, Switch, Route } from 'react-router-dom'
-
-// STRINGS
-import Strings from 'Lang/Strings.json'
-
-// CONTEXTO
-import MainContext from 'Context/MainContext'
 
 // PAGINAS
 import Admission from 'Pages/Admission/Admission'
@@ -22,11 +16,8 @@ import Products from 'Pages/Products/Products'
 import NewProduct from 'Pages/NewProduct/NewProduct'
 import EditProduct from './../../Pages/EditProduct/EditProduct'
 
-// INTERFACE
-import { Es } from 'Env/Strings'
-
 // HOOKS
-import { useDarkmode, useUpdate } from 'Hooks/Fx'
+import { useUpdate } from 'Hooks/Fx'
 
 // PROVIDERS
 import { ThemeProvider } from '@material-ui/core'
@@ -44,34 +35,16 @@ import AppBar from 'Components/AppBar/AppBar'
 import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
 import Edit from 'Views/Forms/Edit'
-
-// ESTADO
-interface AppState {
-	darkMode: boolean
-	langCode: string
-	lang: Es
-}
-
-// ESTADO POR DEFECTO
-const DefState: AppState = {
-	langCode: 'ES',
-	darkMode: false,
-	lang: Strings.es,
-}
+import MainProvider from 'Providers/Main'
 
 const App: React.FC = () => {
-	// ESTADO
-	const [darkMode, setDarkmode] = useState<boolean>(false)
-
-	// HOOKS
-	useDarkmode(setDarkmode)
 	useUpdate()
 
 	return (
-		<MainContext.Provider value={{ ...DefState, darkMode }}>
-			<ThemeProvider theme={theme}>
-				<BrowserRouter>
-					<AuthProvider>
+		<ThemeProvider theme={theme}>
+			<BrowserRouter>
+				<AuthProvider>
+					<MainProvider>
 						<AppBar />
 						<Switch>
 							<Route exact path='/' component={Index} />
@@ -88,10 +61,10 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.editProduct} component={EditProduct} />
 							<Route exact path={ROUTES.admission} component={Admission} />
 						</Switch>
-					</AuthProvider>
-				</BrowserRouter>
-			</ThemeProvider>
-		</MainContext.Provider>
+					</MainProvider>
+				</AuthProvider>
+			</BrowserRouter>
+		</ThemeProvider>
 	)
 }
 

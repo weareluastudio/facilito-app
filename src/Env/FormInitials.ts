@@ -13,6 +13,7 @@ export const initialFormData: Form = {
 	},
 	qr: '',
 	banner: '',
+	badge: 'Q',
 	title: 'Formulario sin titulo',
 	description: '',
 	public: false,

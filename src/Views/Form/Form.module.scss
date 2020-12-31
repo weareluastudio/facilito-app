@@ -130,8 +130,10 @@
 }
 
 .shopDrawer {
+	position: relative;
 	padding: 20px;
 	width: 90vw;
+	height: 100vh;
 	max-width: 380px;
 	color: #333;
 
@@ -220,6 +222,24 @@
 		legend {
 			font-size: 1.2em;
 			color: #333;
+		}
+	}
+
+	.totalPrice {
+		position: absolute;
+		bottom: 80px;
+		width: calc(100% - 40px);
+	}
+
+	.shopSubmit {
+		position: absolute;
+		display: block;
+		height: 50px;
+		width: calc(100% - 40px);
+		bottom: 20px;
+
+		span {
+			text-transform: none;
 		}
 	}
 }

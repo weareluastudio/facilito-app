@@ -1,8 +1,9 @@
 export interface Strings {
-    es: Es;
+    es: En;
+    en: En;
 }
 
-export interface Es {
+export interface En {
     admission:      Admission;
     components:     Components;
     form:           Form;
@@ -15,11 +16,11 @@ export interface Es {
     business:       Business;
     login:          Login;
     forms:          Forms;
-    summary:        EsSummary;
+    summary:        EnSummary;
     answers:        Answers;
     visitor:        Visitor;
     form_edit:      FormEdit;
-    products:       EsProducts;
+    products:       EnProducts;
     create_product: CreateProduct;
 }
 
@@ -60,16 +61,18 @@ export interface Business {
     errors:   string;
     steps:    string[];
     next:     string;
-    yetBrand: YetBrand;
-    newBrand: NewBrand;
+    yetBrand: Brand;
+    newBrand: Brand;
 }
 
-export interface NewBrand {
-    altBtn:   string;
-    title:    string;
-    info:     string;
-    inputs:   Category[];
-    category: Category;
+export interface Brand {
+    altBtn:    string;
+    title:     string;
+    info:      string;
+    onSend:    Wait;
+    inputs:    Category[];
+    category:  Category;
+    emailMsg?: string[];
 }
 
 export interface Category {
@@ -79,16 +82,6 @@ export interface Category {
     data?:         string[];
     field:         string;
     autocomplete?: string;
-}
-
-export interface YetBrand {
-    onSend:   Wait;
-    emailMsg: string[];
-    altBtn:   string;
-    title:    string;
-    info:     string;
-    inputs:   Category[];
-    category: Category;
 }
 
 export interface Calendar {
@@ -122,7 +115,7 @@ export interface DateClass {
 
 export interface FormInput {
     required: string;
-    nuevo:    string;
+    new:      string;
 }
 
 export interface Media {
@@ -150,8 +143,8 @@ export interface Placeholder {
 
 export interface ComponentsProducts {
     alert: Wait;
-    wait:  Wait;
     info:  Info;
+    wait:  Wait;
 }
 
 export interface Info {
@@ -262,8 +255,8 @@ export interface Forms {
     "forms-desc":       string;
     filter:             string;
     "create-form":      string;
-    answers:            string;
     public:             string;
+    answers:            string;
 }
 
 export interface Login {
@@ -345,7 +338,7 @@ export interface ShareMenu {
     qr:     string;
 }
 
-export interface EsProducts {
+export interface EnProducts {
     cat_products: string;
     product_1:    string;
     categoris:    string;
@@ -372,7 +365,7 @@ export interface Signing {
     create:    string;
 }
 
-export interface EsSummary {
+export interface EnSummary {
     title: string;
     desc:  string;
 }

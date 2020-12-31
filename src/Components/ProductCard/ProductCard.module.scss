@@ -140,6 +140,12 @@
 			.productCounter {
 				border: none;
 			}
+
+			.productExtra {
+				& * {
+					font-family: 'Orkney';
+				}
+			}
 		}
 	}
 }

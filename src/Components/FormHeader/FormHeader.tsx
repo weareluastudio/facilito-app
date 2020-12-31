@@ -4,6 +4,9 @@ import React, { ChangeEvent } from 'react'
 // ESTILOS
 import Styles from './FormHeader.module.scss'
 
+// ASSETS
+import FormBanner from 'Assets/form/form_banner.jpeg'
+
 // ICONS
 import Business from '@material-ui/icons/Business'
 
@@ -43,7 +46,7 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 
 	return (
 		<div className={Styles.container}>
-			<img src={props.banner} alt='Banner' className={Styles.banner} />
+			<img src={props.banner || FormBanner} alt='Banner' className={Styles.banner} />
 			<div className={Styles.content}>
 				{props.company?.picture || company?.picture ? (
 					<img src={props.company?.picture || company?.picture} alt='Company Pic' />

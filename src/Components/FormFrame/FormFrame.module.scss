@@ -1,4 +1,8 @@
 .container {
+	& * {
+		font-family: 'Orkney';
+	}
+
 	.sizes {
 		flex-direction: row;
 		display: flex;

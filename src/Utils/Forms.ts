@@ -267,7 +267,9 @@ export const sendAnswersToEmail = async (
 		dataAnswers
 			.map(
 				(reqAnswer: FormAnswerItem) =>
-					`<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer}</p>\n`
+					`<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
+						.replace(/\n/g, '<br/>')
+						.replace(/\s\s\s\s\+\s/g, '&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;')}</p>\n`
 			)
 			.join('\n')
 

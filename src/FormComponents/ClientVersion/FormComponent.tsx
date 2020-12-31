@@ -22,6 +22,7 @@ interface FormWriteComponentProps extends WriteFormComponent {
 	onChange?: (ev: ChangeEvent) => any
 	onDate?: (ev: Date | null) => any
 	onBlur?: (ev: FocusEvent) => any
+	badge?: string
 }
 
 const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteComponentProps) => {
@@ -49,7 +50,7 @@ const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteCompon
 				) : props.name === 'video' ? (
 					<FormMedia {...props} isVideo />
 				) : props.name === 'products' ? (
-					<ProductSlider {...props} />
+					<ProductSlider {...props} badge={props.badge || 'Q'} />
 				) : (
 					<TextInput {...props} />
 				)}

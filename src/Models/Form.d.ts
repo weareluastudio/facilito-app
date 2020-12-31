@@ -16,6 +16,7 @@ interface Form {
 	payMethod?: 'cash' | 'card'
 	answersConnection?: ConnectionMethods
 	id: string
+	badge: string
 }
 
 interface FormContainer {

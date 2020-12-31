@@ -19,6 +19,7 @@ import ProductBackdrop from 'Components/ProductCard/ProductBackdrop'
 
 interface ProductComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
+	badge: string
 }
 
 const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
@@ -128,6 +129,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 				<div className={Styles.slider}>
 					{props.products?.map((productSpace: Product | null, key: number) => (
 						<ProductCard
+							badge={props.badge}
 							productSpace={productSpace}
 							index={key}
 							key={`product_card_${props.name}_${props.id}_${key}`}
@@ -144,6 +146,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
 			<ProductBackdrop
+				badge={props.badge}
 				currentProduct={currentProduct}
 				productsExtrasCount={productsExtrasCount}
 				name={props.name}

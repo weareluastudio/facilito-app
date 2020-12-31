@@ -105,6 +105,7 @@ export function extractFormComponent(original: FormContainerProps) {
 		'onFile',
 		'active',
 		'range',
+		'badge',
 	]
 
 	// BORRAR

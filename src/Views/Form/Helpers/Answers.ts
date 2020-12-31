@@ -2,7 +2,7 @@
 import { parseDate } from 'Utils/Tools'
 
 // REDUCIR RESPUESTAS
-export const reduceAnswers = (data: any, dataCopy: any) => {
+export const reduceAnswers = (data: any, dataCopy: any, badge: string) => {
 	const tmpData = {
 		...dataCopy,
 		personal_name_0: {
@@ -39,11 +39,22 @@ export const reduceAnswers = (data: any, dataCopy: any) => {
 	Object.keys(tmpData).forEach((key: string) => {
 		if (tmpData[key] === undefined) delete tmpData[key]
 		if (key.startsWith('multiple')) delete tmpData[key]
-		if (key.startsWith('extras')) delete tmpData[key]
-		if (key.startsWith('products'))
+		if (key.startsWith('extras'))
 			tmpData[key].answer = tmpData[key].answer
-				.map((resp: (string | number)[]) => `${resp[0]} - Q${resp[1]}`)
+				.map((resp: Extra[]) =>
+					resp.map((ex: Extra) => `${ex.title} - ${badge} ${ex.price}`).join(', ')
+				)
 				.join('\n')
+		if (key.startsWith('products')) {
+			tmpData[key].answer = tmpData[key].answer
+				.map(
+					(resp: (string | number)[], productIndex: number) =>
+						`${resp[0]} - ${badge}${resp[1]} ${tmpData[`extras_${key}`].answer[productIndex]
+							.map((ex: Extra) => `\n    + ${ex.title} - ${badge} ${ex.price}`)
+							.join('')}`
+				)
+				.join('\n\n')
+		}
 	})
 
 	// RETORNO
@@ -66,6 +77,9 @@ export const reduceDates = (filteredData: any) => {
 		else if (key.startsWith('checkboxes')) customDates[key].quest = '☑️ ' + customDates[key].quest
 		else if (key.startsWith('select')) customDates[key].quest = '🗂 ' + customDates[key].quest
 		else if (key.startsWith('products')) customDates[key].quest = '🛒 ' + customDates[key].quest
+		else if (key.startsWith('extras')) {
+			customDates[key].quest = '📦 Extras de ' + customDates[key].quest
+		}
 	})
 
 	// RETORNO

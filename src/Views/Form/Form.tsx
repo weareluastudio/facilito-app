@@ -74,11 +74,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 					{formData.components.some((component: BlockComponent) =>
 						component.name.startsWith('product')
 					) && (
-						<Badge
-							color='secondary'
-							badgeContent={8}
-							overlap='circle'
-							className={Styles.shoppingBadge}>
+						<Badge color='secondary' overlap='circle' className={Styles.shoppingBadge}>
 							<IconButton
 								onClick={handleDrawer(true)}
 								className={Styles.shoppingButton}

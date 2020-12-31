@@ -1,4 +1,4 @@
-import { Es } from 'Env/Strings'
+import { En } from 'Env/Strings'
 
 // UTILS
 import { saveFormAnswer, sendAnswersToEmail, sendAnswersToWhatsapp } from 'Utils/Forms'
@@ -10,7 +10,7 @@ import { reduceAnswers, reduceDates } from './Answers'
 
 export const sendForm = (
 	data: any,
-	lang: Es,
+	lang: En,
 	formData: Form | undefined,
 	defColors: string[],
 	companyURL: string,
@@ -38,13 +38,13 @@ export const sendForm = (
 
 		// CREAR OBJETO
 		dataCopy[id] = {
-			answer: id.startsWith('summary') ? 'Q ' + data[id] : data[id],
+			answer: id.startsWith('summary') ? `${formData?.badge} ` + data[id] : data[id],
 			quest: compQuest ? productsSummary + compQuest?.label : '',
 		}
 	})
 
 	// ELIMINAR DATOS PERSONALES
-	const filterData: any = reduceAnswers(data, dataCopy)
+	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q')
 
 	// GUARDAR CITA
 	let isDatesPresent: boolean = false
