@@ -14,6 +14,7 @@ export const useCloudForm = (
 	componentsList: React.MutableRefObject<BlockComponent[]>,
 	setComponents: React.Dispatch<React.SetStateAction<FormContainerProps[]>>,
 	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
+	setOpenSplash: React.Dispatch<React.SetStateAction<boolean>>,
 	formTitle?: string
 ) => {
 	// GUARDAR EN CLOUD
@@ -56,6 +57,7 @@ export const useCloudForm = (
 						background: form.background,
 						banner: form.banner,
 					})
+					setOpenSplash(false)
 				} else {
 					setQRCode().then(() => {
 						setFormProps({
@@ -64,8 +66,19 @@ export const useCloudForm = (
 							background: formData.current.background,
 							banner: formData.current.banner,
 						})
+						setOpenSplash(false)
 					})
 				}
 			})
-	}, [company, id, user, formTitle, componentsList, setComponents, setFormProps, formData])
+	}, [
+		company,
+		id,
+		user,
+		formTitle,
+		componentsList,
+		setComponents,
+		setFormProps,
+		formData,
+		setOpenSplash,
+	])
 }

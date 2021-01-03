@@ -4,6 +4,9 @@ import React, { MutableRefObject, RefObject, useMemo, useRef, useState } from 'r
 // ESTILOS
 import Styles from './NewForm.module.scss'
 
+// ASSETS
+import Logo from 'Assets/brand/logo.png'
+
 // COMPONENTES
 import ComponentsViewer from 'Components/ComponentsViewer/ComponentsViewer'
 import ComponentList from 'Components/ComponentList/ComponentList'
@@ -21,8 +24,12 @@ import { formComponentsList, initialFormData } from 'Env/FormInitials'
 // HOOKS
 import { useUser, useCompany, useStrings } from 'Hooks/Context'
 
-// UTILS
+// MATERIAL
+import CircularProgress from '@material-ui/core/CircularProgress/CircularProgress'
 import { ThemeProvider } from '@material-ui/core'
+
+// UTILS
+import { generateTheme } from 'Utils/Tools'
 import { onDragEnd } from './Helpers/DnD'
 import {
 	copyComponent,
@@ -34,7 +41,6 @@ import { initialCustomFormState } from './Helpers/Initials'
 import { saveFormOnCloud } from './Helpers/Cloud'
 import { updatePersonalInputs, updateUrl } from './Helpers/FormProps'
 import { useCloudForm } from './Helpers/Hooks'
-import { generateTheme } from 'Utils/Tools'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -50,6 +56,9 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// LISTA DE COMPONENTES
 	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[10]])
+
+	// SPLASH
+	const [openSplash, setOpenSplash] = useState<boolean>(true)
 
 	// PROPIEDADES DEL FORMULARIO
 	const [formProps, setFormProps] = useState<CustomFormState>(initialCustomFormState)
@@ -103,7 +112,17 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 		saveFormOnCloud(ctrl, componentsList, formData, company, lang)
 
 	// GUARDAR EN CLOUD
-	useCloudForm(formData, company, id, user, componentsList, setComponents, setFormProps, formTitle)
+	useCloudForm(
+		formData,
+		company,
+		id,
+		user,
+		componentsList,
+		setComponents,
+		setFormProps,
+		setOpenSplash,
+		formTitle
+	)
 
 	// OBTENER COLORES
 	const { background } = formProps
@@ -152,80 +171,88 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	}
 
 	return (
-		<div className={Styles.container}>
-			<ThemeProvider theme={theme}>
-				{/* TOPBAR */}
-				<FormTopbar
-					url={formData.current.url}
-					id={formData.current.id}
-					onChangeURL={setUrl}
-					onTitle={setTitle}
-					onPublish={onPublish}
-					onSave={saveCurrentForm}
-					formQR={formData.current.qr}
-					onCustomize={handleCustomizeMenu(true)}
-					public={formData.current.public}
-					onAnswersConnection={saveSendMethods}
-					answersConnection={formData.current.answersConnection}
-					defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
-				/>
+		<>
+			<div className={Styles.container}>
+				<ThemeProvider theme={theme}>
+					{/* TOPBAR */}
+					<FormTopbar
+						url={formData.current.url}
+						id={formData.current.id}
+						onChangeURL={setUrl}
+						onTitle={setTitle}
+						onPublish={onPublish}
+						onSave={saveCurrentForm}
+						formQR={formData.current.qr}
+						onCustomize={handleCustomizeMenu(true)}
+						public={formData.current.public}
+						onAnswersConnection={saveSendMethods}
+						answersConnection={formData.current.answersConnection}
+						defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
+					/>
 
-				{/* LISTA DRAG A DROP */}
-				<DragDropContext onDragEnd={reOrderComponents}>
-					<div className={Styles.editor}>
-						<div className={Styles.components}>
-							{/* MENU DE PERSONALIZACIÓN */}
+					{/* LISTA DRAG A DROP */}
+					<DragDropContext onDragEnd={reOrderComponents}>
+						<div className={Styles.editor}>
+							<div className={Styles.components}>
+								{/* MENU DE PERSONALIZACIÓN */}
+								<div
+									className={Styles.compsContent}
+									style={{ left: `${openCustomized ? '-100%' : '0'}` }}>
+									<ComponentList onSelfComponent={addSelfComp} />
+									<CustomizeMenu
+										id={id}
+										onBack={handleCustomizeMenu(false)}
+										onBanner={changeBanner}
+										defaultBanner={formProps.banner}
+										onColor={changeBackground}
+										defaultBackground={formProps.background}
+									/>
+								</div>
+							</div>
+
+							{/* VIEWER DE COMPONENTES */}
 							<div
-								className={Styles.compsContent}
-								style={{ left: `${openCustomized ? '-100%' : '0'}` }}>
-								<ComponentList onSelfComponent={addSelfComp} />
-								<CustomizeMenu
-									id={id}
-									onBack={handleCustomizeMenu(false)}
-									onBanner={changeBanner}
-									defaultBanner={formProps.banner}
-									onColor={changeBackground}
-									defaultBackground={formProps.background}
-								/>
+								className={Styles.viewer}
+								ref={viewerRef}
+								style={{
+									background: formProps.background.startsWith('transparent linear-gradient')
+										? formProps.background
+										: `url(${formProps.background}) center center/cover no-repeat fixed`,
+								}}>
+								<div className={Styles.viewContent}>
+									{/* HEADER */}
+									<FormHeader
+										banner={formProps.banner}
+										formTitle={formProps.title}
+										formDescription={formProps.description}
+										onChangeDescription={saveDescription}
+									/>
+
+									{/* LISTA DE COMPONENTES */}
+									<ComponentsViewer
+										personalOptions={formData.current.includePersonalData}
+										onChangePersonalOptions={setPersonalInputs}
+										onRequired={changeRequiredComponent}
+										onChange={saveCompProps}
+										onDelete={deleteComp}
+										onFile={saveSrcComponent}
+										components={components}
+										onCopy={copyComp}
+										formId={id}
+									/>
+								</div>
 							</div>
 						</div>
-
-						{/* VIEWER DE COMPONENTES */}
-						<div
-							className={Styles.viewer}
-							ref={viewerRef}
-							style={{
-								background: formProps.background.startsWith('transparent linear-gradient')
-									? formProps.background
-									: `url(${formProps.background}) center center/cover no-repeat fixed`,
-							}}>
-							<div className={Styles.viewContent}>
-								{/* HEADER */}
-								<FormHeader
-									banner={formProps.banner}
-									formTitle={formProps.title}
-									formDescription={formProps.description}
-									onChangeDescription={saveDescription}
-								/>
-
-								{/* LISTA DE COMPONENTES */}
-								<ComponentsViewer
-									personalOptions={formData.current.includePersonalData}
-									onChangePersonalOptions={setPersonalInputs}
-									onRequired={changeRequiredComponent}
-									onChange={saveCompProps}
-									onDelete={deleteComp}
-									onFile={saveSrcComponent}
-									components={components}
-									onCopy={copyComp}
-									formId={id}
-								/>
-							</div>
-						</div>
-					</div>
-				</DragDropContext>
-			</ThemeProvider>
-		</div>
+					</DragDropContext>
+				</ThemeProvider>
+			</div>
+			<div className={`${Styles.splash} ${openSplash ? '' : Styles.hideSplash}`}>
+				<img src={Logo} alt='Logo' />
+				<div className={Styles.splashLoad}>
+					{lang.newForm.splash} <CircularProgress />
+				</div>
+			</div>
+		</>
 	)
 }
 

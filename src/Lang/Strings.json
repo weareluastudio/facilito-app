@@ -125,6 +125,7 @@
 		"customize": {
 			"title": "Personalizar formulario",
 			"back": "Cambiar fondo",
+			"bannerTitle": "Cambiar portada",
 			"imageHelp": "Esta imagen remplazara el fondo degradado.",
 			"bannerHelp": "Sube una imagen de 650px x 250px",
 			"gradient": "Selecciona dos colores para el degradado",
@@ -133,6 +134,7 @@
 			"banner": "Sube una imagen de portada"
 		},
 		"newForm": {
+			"splash": "Cargando formulario ...",
 			"iFrame": {
 				"title": "Insertar formulario",
 				"sizesLbl": "Selecciona un tamaño",
@@ -601,6 +603,7 @@
 		"customize": {
 			"title": "Customize form",
 			"back": "Change background",
+			"bannerTitle": "Change banner",
 			"imageHelp": "This image will replace the gradient background.",
 			"bannerHelp": "Upload a 650px x 250px image",
 			"gradient": "Select two colors for the gradient",
@@ -609,6 +612,7 @@
 			"banner": "Upload a cover image"
 		},
 		"newForm": {
+			"splash": "Cargando formulario ...",
 			"iFrame": {
 				"title": "Insert form",
 				"sizesLbl": "Select a size",

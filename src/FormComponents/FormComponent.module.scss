@@ -34,6 +34,7 @@
 
 		.sliderContainer {
 			position: relative;
+			margin-left: 40px;
 			width: 100%;
 			overflow-x: auto;
 		}
@@ -104,14 +105,19 @@
 			justify-content: space-between;
 			padding: 0 20px;
 			margin-top: 10px;
+			width: 100%;
 
 			& * {
 				font-family: 'Orkney';
 			}
+
+			fieldset {
+				width: 250px;
+			}
 		}
 
 		.gridInputs {
-			width: 100%;
+			width: 250px;
 
 			h3 {
 				color: rgba(0, 0, 0, 0.54);

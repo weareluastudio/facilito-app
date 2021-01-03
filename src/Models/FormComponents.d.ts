@@ -12,7 +12,7 @@ interface BlockComponent extends FormComponent {
 	duration?: number
 	values?: string[]
 	time?: (Date | null)[]
-	products?: Product[]
+	products?: string[]
 	helper: string
 	label: string
 	href?: string

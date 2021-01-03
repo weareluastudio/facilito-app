@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, useState } from 'react'
+import React, { ChangeEvent, useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -16,6 +16,7 @@ import InfoOutlined from '@material-ui/icons/InfoOutlined'
 // COMPONENTES
 import ProductCard from 'Components/ProductCard/ProductCard'
 import ProductBackdrop from 'Components/ProductCard/ProductBackdrop'
+import { getProducts } from 'Utils/Products'
 
 interface ProductComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
@@ -30,6 +31,9 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	const [productsExtrasCount, setProductsExtrasCount] = useState<(Extra | undefined)[][]>(
 		props.products ? props.products?.map(() => []) : []
 	)
+
+	// PRODUCTOS
+	const [productList, setProductList] = useState<Product[]>([])
 
 	// BACKDROP
 	const [currentProduct, setCurrentProduct] = useState<CurrentProduct | null>(null)
@@ -46,7 +50,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		extrasCopy?: (Extra | undefined)[][]
 	) => () => {
 		// STOCK
-		const stock = props.products ? props.products[index].count : 0
+		const stock = productList ? productList[index].count : 0
 
 		// SUMAR
 		const countCopy = [...productsCount]
@@ -57,8 +61,8 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		setProductsCount(countCopy)
 
 		// STRING DE PRODUCTOS
-		const productsStr = props.products
-			? props.products
+		const productsStr = productList
+			? productList
 					.map((product: Product, key: number) => {
 						const selectedExtras = extrasCopy || productsExtrasCount
 						const extras: number = selectedExtras[key]
@@ -78,8 +82,8 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 			: ''
 
 		// CANTIDAD TOTAL
-		const totalPrice = props.products
-			? props.products
+		const totalPrice = productList
+			? productList
 					?.map((product: Product, key: number) => {
 						const selectedExtras = extrasCopy || productsExtrasCount
 						const extras: number = selectedExtras[key]
@@ -122,12 +126,23 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		props.setFieldValue && props.setFieldValue(`extras_${props.name}_${props.id}`, extrasCopy)
 	}
 
+	// OBTENER PRODUCTOS
+	const productsProps = props.products
+	useEffect(() => {
+		getProducts().then((products: Product[]) => {
+			const productsFilter: Product[] = products.filter((product: Product) =>
+				productsProps?.includes(product.sku)
+			)
+			setProductList(productsFilter)
+		})
+	}, [productsProps])
+
 	return (
 		<>
 			<h2 className={Styles.title}>{props.label || lang.newForm.defValues.title}</h2>
 			<div className={Styles.sliderContainer}>
 				<div className={Styles.slider}>
-					{props.products?.map((productSpace: Product | null, key: number) => (
+					{productList.map((productSpace: Product | null, key: number) => (
 						<ProductCard
 							badge={props.badge}
 							productSpace={productSpace}

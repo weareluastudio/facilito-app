@@ -203,14 +203,15 @@ export interface CreateProduct {
 }
 
 export interface Customize {
-    title:      string;
-    back:       string;
-    imageHelp:  string;
-    bannerHelp: string;
-    gradient:   string;
-    degrees:    string;
-    image:      string;
-    banner:     string;
+    title:       string;
+    back:        string;
+    bannerTitle: string;
+    imageHelp:   string;
+    bannerHelp:  string;
+    gradient:    string;
+    degrees:     string;
+    image:       string;
+    banner:      string;
 }
 
 export interface Form {
@@ -271,6 +272,7 @@ export interface Login {
 }
 
 export interface NewForm {
+    splash:          string;
     iFrame:          IFrame;
     personalOptions: PersonalOptions;
     cloudLoad:       string;
