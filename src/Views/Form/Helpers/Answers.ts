@@ -46,6 +46,7 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string) => {
 				)
 				.join('\n')
 		if (key.startsWith('products')) {
+			console.log(tmpData[key].answer)
 			tmpData[key].answer = tmpData[key].answer
 				.map(
 					(resp: (string | number)[], productIndex: number) =>

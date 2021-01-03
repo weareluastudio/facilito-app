@@ -312,3 +312,38 @@ export const deleteFormFromStorage = async (companyUrl: string, id: string) => {
 	// BORRAR
 	await Promise.all(deleteReq)
 }
+
+// CAMBIAR RESERVACIONES
+export const changeReservations = async (dateKeys: string[], companyUrl: string, id: string) => {
+	// LEER
+	const formDoc = await getFormDoc(companyUrl)
+	const formsCols = (await formDoc.get()).data()
+
+	if (formsCols) {
+		const currentForm = formsCols[id] as Form
+
+		// CAMBIAR RESERVACIONES
+		dateKeys.forEach((key: string) => {
+			// BUSCAR
+			let index: number = 0
+			const component: BlockComponent | undefined = currentForm.components.find(
+				(cp: BlockComponent, cIndex: number) => {
+					if (`${cp.name}_${cp.id}` === key) {
+						index = cIndex
+						return true
+					} else return false
+				}
+			)
+
+			// CAMBIAR
+			if (component) {
+				component.reservations = (component.reservations || 1) - 1
+				currentForm.components[index] = component
+			}
+		})
+
+		// ASIGNAR
+		formsCols[id] = currentForm
+		await formDoc.set(formsCols)
+	}
+}

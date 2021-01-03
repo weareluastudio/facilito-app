@@ -1,7 +1,12 @@
 import { En } from 'Env/Strings'
 
 // UTILS
-import { saveFormAnswer, sendAnswersToEmail, sendAnswersToWhatsapp } from 'Utils/Forms'
+import {
+	changeReservations,
+	saveFormAnswer,
+	sendAnswersToEmail,
+	sendAnswersToWhatsapp,
+} from 'Utils/Forms'
 import { saveEvents } from 'Utils/Events'
 import { parseDate } from 'Utils/Tools'
 
@@ -48,10 +53,13 @@ export const sendForm = (
 
 	// GUARDAR CITA
 	let isDatesPresent: boolean = false
+	const dateKeys: string[] = []
 	const appointments = Object.keys(filterData)
 		.map((formKey: string) => {
 			if (formKey.startsWith('date')) {
 				isDatesPresent = true
+				dateKeys.push(formKey)
+
 				// BUSCAR DOCUMENTO
 				const component:
 					| BlockComponent
@@ -95,8 +103,10 @@ export const sendForm = (
 		}
 
 		// GUARDAR EVENTOS
-		if (isDatesPresent)
+		if (isDatesPresent) {
 			if (formData?.title && companyURL) await saveEvents(companyURL, formId, appointments)
+			await changeReservations(dateKeys, companyURL, formId)
+		}
 
 		// ENVIAR A WHATSAPP
 		if (formData?.answersConnection?.methods.includes('whatsapp'))

@@ -34,8 +34,10 @@
 
 		.sliderContainer {
 			position: relative;
-			margin-left: 40px;
-			width: 100%;
+			left: 20px;
+			margin-left: 0;
+			width: calc(100% - 40px);
+			align-self: flex-start;
 			overflow-x: auto;
 		}
 
@@ -128,6 +130,18 @@
 
 			.dateField:nth-child(2) {
 				margin-bottom: 15px;
+			}
+		}
+
+		.dateRow {
+			margin-top: 20px;
+			width: calc(100% - 40px);
+
+			h3 {
+				color: rgba(0, 0, 0, 0.54);
+				font-size: 1rem;
+				font-weight: normal;
+				margin-bottom: 5px;
 			}
 		}
 
@@ -393,4 +407,23 @@
 
 .deleteAnim {
 	animation: deleteFrames 0.5s var(--transition) 1;
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		.content {
+			.daysRange {
+				flex-direction: column;
+
+				fieldset {
+					width: 100%;
+				}
+			}
+
+			.gridInputs {
+				width: 100%;
+				margin-top: 20px;
+			}
+		}
+	}
 }

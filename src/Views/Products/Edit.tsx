@@ -257,7 +257,7 @@ const Edit = () => {
 				break
 			case 'price':
 				setExtras((state) => {
-					state[key].price = parseInt(val)
+					state[key].price = parseFloat(val)
 					return state
 				})
 				break

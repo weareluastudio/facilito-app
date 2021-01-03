@@ -53,9 +53,10 @@
 				"title": "Selecciona los dias de la semana disponibles:",
 				"days": ["Todos", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
 				"range": "También puedes seleccionar un rango de dias disponibles:",
-				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (minutos)"],
+				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (minutos)", "Ocupaciones"],
 				"time": "Selecciona las horas disponibles:",
 				"label": "Seleccionar fecha",
+				"reservation": "Selecciona una cantidad de ocupaciones:",
 				"buttons": ["Cancelar", "Aceptar"]
 			},
 			"option": {
@@ -190,6 +191,7 @@
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
+			"publishConfig": "Ajustes",
 			"publish": "Publicar",
 			"unPublish": "Ocultar",
 			"emptyAlert": {
@@ -531,8 +533,9 @@
 					"Saturday"
 				],
 				"range": "You can also select a range of available days:",
-				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (minutes)"],
+				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (minutes)", "Reservations"],
 				"time": "Select the available hours:",
+				"reservation": "Select the number of reservations:",
 				"label": "Select date",
 				"buttons": ["Cancel", "OK"]
 			},
@@ -667,7 +670,8 @@
 			"loadedImage": "File uploaded successfully",
 			"cloud": "Your changes have been saved correctly",
 			"title": "Title of the form",
-			"topbarBtns": ["Personalize", "View", "Share"],
+			"topbarBtns": ["Customize", "View", "Share"],
+			"publishConfig": "Settings",
 			"publish": "Publish",
 			"unPublish": "Hide",
 			"emptyAlert": {

@@ -144,19 +144,21 @@ const FormikForm = (props: FormikFormProps) => {
 											{totalPrice > 0 &&
 												Object.keys(values).map((resp: string, key: number) => {
 													if (resp.startsWith('product')) {
-														return values[resp].map((product: string[], index: number) => (
-															<div
-																className={Styles.shopProductRow}
-																key={`product_cart_${key}_${index}`}>
-																<img src={product[2]} alt='Product' />
-																<div>
-																	<span>{product[0]}</span>
-																	<strong>
-																		{props.formData?.badge} {product[1]}
-																	</strong>
+														if (typeof values[resp] === 'object')
+															return values[resp].map((product: string[], index: number) => (
+																<div
+																	className={Styles.shopProductRow}
+																	key={`product_cart_${key}_${index}`}>
+																	<img src={product[2]} alt='Product' />
+																	<div>
+																		<span>{product[0]}</span>
+																		<strong>
+																			{props.formData?.badge} {product[1]}
+																		</strong>
+																	</div>
 																</div>
-															</div>
-														))
+															))
+														else return null
 													} else return null
 												})}
 										</div>
@@ -222,7 +224,7 @@ const FormikForm = (props: FormikFormProps) => {
 																	<strong>{`Total de ${slider?.label}`}</strong>
 																	<span>
 																		{props.formData?.badge}
-																		{values[resp]}
+																		{values[resp].toFixed(2)}
 																	</span>
 																</div>
 															}>
@@ -272,7 +274,7 @@ const FormikForm = (props: FormikFormProps) => {
 											<span>{lang.form.summary.total}</span>{' '}
 											<span>
 												{props.formData?.badge}
-												{totalPrice}
+												{totalPrice.toFixed(2)}
 											</span>
 										</h2>
 									</div>

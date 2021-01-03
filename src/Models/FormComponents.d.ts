@@ -9,10 +9,11 @@ interface FormComponent {
 interface BlockComponent extends FormComponent {
 	[index: keyof BlockComponent]: any
 	daysOfWeek?: boolean[]
+	time?: (Date | null)[]
+	reservations?: number
+	products?: string[]
 	duration?: number
 	values?: string[]
-	time?: (Date | null)[]
-	products?: string[]
 	helper: string
 	label: string
 	href?: string

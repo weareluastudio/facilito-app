@@ -12,6 +12,16 @@
 	z-index: 5001;
 	box-shadow: 4px 4px 20px #0000001a;
 
+	.menuBtn {
+		margin-right: -15px;
+
+		svg {
+			width: 30px;
+			height: 30px;
+			color: #333;
+		}
+	}
+
 	.actions {
 		display: flex;
 		align-items: center;
@@ -130,6 +140,34 @@
 	}
 }
 
+.drawerContainer {
+	position: relative;
+	z-index: 5001 !important;
+
+	ul {
+		li {
+			button {
+				display: flex;
+				align-items: center;
+				justify-content: flex-start;
+				padding: 15px 20px 10px 20px;
+				width: 100%;
+				color: #333;
+
+				span {
+					text-transform: none;
+					font-size: 1.15em;
+				}
+
+				svg {
+					margin-right: 10px;
+					margin-top: -5px;
+				}
+			}
+		}
+	}
+}
+
 .publishAnimation {
 	display: flex;
 	align-items: center;
@@ -206,6 +244,27 @@
 					border: none;
 				}
 			}
+		}
+	}
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		padding: 20px;
+
+		.title {
+			img {
+				margin-right: 5px;
+				margin-left: -12px;
+			}
+
+			input {
+				width: 150px;
+			}
+		}
+
+		.actions {
+			display: none;
 		}
 	}
 }

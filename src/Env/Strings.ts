@@ -109,6 +109,7 @@ export interface DateClass {
     range:       string;
     rangeTitles: string[];
     time:        string;
+    reservation: string;
     label:       string;
     buttons:     string[];
 }
@@ -289,6 +290,7 @@ export interface NewForm {
     cloud:           string;
     title:           string;
     topbarBtns:      string[];
+    publishConfig:   string;
     publish:         string;
     unPublish:       string;
     emptyAlert:      Wait;

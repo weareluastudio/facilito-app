@@ -17,11 +17,14 @@ import Visibility from '@material-ui/icons/Visibility'
 import MoreVert from '@material-ui/icons/MoreVert'
 import Settings from '@material-ui/icons/Settings'
 import Palette from '@material-ui/icons/Palette'
+import Publish from '@material-ui/icons/Publish'
 import Send from '@material-ui/icons/Send'
+import Menu from '@material-ui/icons/Menu'
 
 // MATERIAL
 import ClickAwayListener from '@material-ui/core/ClickAwayListener'
 import CircularProgress from '@material-ui/core/CircularProgress'
+import SwipeableDrawer from '@material-ui/core/SwipeableDrawer'
 import IconButton from '@material-ui/core/IconButton'
 import Button from '@material-ui/core/Button'
 
@@ -33,12 +36,12 @@ import { useCompany, useStrings, useUser } from 'Hooks/Context'
 
 // COMPONENTES
 import FormSendMethods from 'Components/FormSendMethods/FormSendMethods'
-import SaveOnCloud from 'Components/SaveOnCloud/SaveOnCloud'
 import SettingsMenu from 'Components/SettingsMenu/SettingsMenu'
+import SaveOnCloud from 'Components/SaveOnCloud/SaveOnCloud'
+import ShareMenu from 'Components/ShareMenu/ShareMenu'
 
 // UTILS
 import { publishForm, unPublishForm } from 'Utils/Forms'
-import ShareMenu from 'Components/ShareMenu/ShareMenu'
 import ROUTES from 'Env/Routes'
 
 // ICONOS
@@ -78,6 +81,9 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const [openTools, setOpenTools] = useState<boolean>(false)
 	const openPublishOptions = Boolean(publishOptions)
 
+	// DRAWER
+	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
+
 	// MÉTODOS DE CONEXIÓN
 	const [connectionMethods, setConnectionMethods] = useState<ConnectionMethods | undefined>(
 		props.answersConnection
@@ -95,6 +101,9 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 		formUrl.current = newUrl
 		return props.onChangeURL(newUrl)
 	}
+
+	// ABRIR/CERRAR DRAWER
+	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
 
 	// ABRIR OPCIONES
 	const handleTools = (open: boolean) => () => setOpenTools(open)
@@ -201,6 +210,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 				})
 			}
 		}
+		setOpenDrawer(false)
 	}
 
 	// ACTUALIZAR ESTADO DE PUBLICACIÓN
@@ -215,6 +225,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const handlePublishOptionsOpen = (event: MouseEvent<HTMLElement>) => {
 		setPublishOptions(event.currentTarget)
 		handleTools(false)()
+		setOpenDrawer(false)
 	}
 
 	// ABRIR/CERRAR MENU DE COMPARTIR
@@ -230,6 +241,10 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 
 	// BOTONES DE ACCIÓN
 	const actionsList = [props.onCustomize, openPreview, handleShareOptionsOpen]
+	const actionsExtendedList = actionsList.map((cb) => (event?: MouseEvent<HTMLElement>) => {
+		cb(event!)
+		setOpenDrawer(false)
+	})
 
 	return (
 		<div className={Styles.container}>
@@ -304,6 +319,44 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 					{user?.picture && <img src={user.picture} alt='User Pic' />}
 				</div>
 			</ClickAwayListener>
+			{width <= 850 && (
+				<IconButton className={Styles.menuBtn} onClick={handleDrawer(true)}>
+					<Menu />
+				</IconButton>
+			)}
+			{width <= 850 && (
+				<SwipeableDrawer
+					anchor='right'
+					onClose={handleDrawer(false)}
+					onOpen={handleDrawer(true)}
+					open={openDrawer}
+					className={Styles.drawerContainer}>
+					<ul className={Styles.menuDrawer}>
+						{icons.map((icon: JSX.Element, key: number) => (
+							<li key={`drawer_item_action_${key}`}>
+								<Button onClick={actionsExtendedList[key]}>
+									{icon}
+									{lang.newForm.topbarBtns[key]}
+								</Button>
+							</li>
+						))}
+						<li>
+							<Button onClick={handlePublishOptionsOpen}>
+								<Settings />
+								{lang.newForm.publishConfig}
+							</Button>
+						</li>
+						<li>
+							<Button
+								className={published ? Styles.unPublish : Styles.publish}
+								onClick={publishFormEvent}>
+								<Publish />
+								{published ? lang.newForm.unPublish : lang.newForm.publish}
+							</Button>
+						</li>
+					</ul>
+				</SwipeableDrawer>
+			)}
 		</div>
 	)
 }
