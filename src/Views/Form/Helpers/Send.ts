@@ -104,8 +104,10 @@ export const sendForm = (
 
 		// GUARDAR EVENTOS
 		if (isDatesPresent) {
-			if (formData?.title && companyURL) await saveEvents(companyURL, formId, appointments)
-			await changeReservations(dateKeys, companyURL, formId)
+			if (formData?.title && companyURL) {
+				await saveEvents(companyURL, formId, appointments)
+				await changeReservations(dateKeys, companyURL, formId)
+			}
 		}
 
 		// ENVIAR A WHATSAPP

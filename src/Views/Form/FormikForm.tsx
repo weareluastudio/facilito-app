@@ -100,6 +100,7 @@ const FormikForm = (props: FormikFormProps) => {
 									onChange={handleChange}
 									onBlur={handleBlur}
 									value={values[id]}
+									values={values}
 									key={id}
 									badge={props.formData?.badge}
 								/>
@@ -182,7 +183,7 @@ const FormikForm = (props: FormikFormProps) => {
 											<span>{lang.form.summary.total}</span>
 											<span>
 												{props.formData?.badge}
-												{totalPrice}
+												{totalPrice.toFixed(2)}
 											</span>
 										</h2>
 

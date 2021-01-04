@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -24,14 +24,6 @@ interface ProductComponent extends WriteFormComponent {
 }
 
 const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
-	// ESTADO
-	const [productsCount, setProductsCount] = useState<number[]>(
-		props.products ? props.products?.map(() => 0) : [0]
-	)
-	const [productsExtrasCount, setProductsExtrasCount] = useState<(Extra | undefined)[][]>(
-		props.products ? props.products?.map(() => []) : []
-	)
-
 	// PRODUCTOS
 	const [productList, setProductList] = useState<Product[]>([])
 
@@ -43,87 +35,31 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	// STRINGS
 	const lang = useStrings()
 
-	// AUMENTAR/DISMINUIR CONTADOR
-	const changeProductCount = (
-		index: number,
-		add: number,
-		extrasCopy?: (Extra | undefined)[][]
-	) => () => {
-		// STOCK
-		const stock = productList ? productList[index].count : 0
+	// ENVIAR A FORMULARIO
+	const sendProduct = (product: ProductSelected) => {
+		// AGREGAR PRODUCTO
+		const products = props.value || []
 
-		// SUMAR
-		const countCopy = [...productsCount]
-		countCopy[index] = Math.max(0, countCopy[index] + add)
-		countCopy[index] = Math.min(countCopy[index], stock)
+		// @ts-ignore
+		const extras = props.values ? props.values[`extras_${props.name}_${props.id}`] || [] : []
 
-		// ACTUALIZAR
-		setProductsCount(countCopy)
+		// AGREGAR
+		products.push([
+			`${product.count} ${product.product.title}`,
+			product.totalPrice,
+			product.product.picture,
+		])
+		extras.push(product.extras)
 
-		// STRING DE PRODUCTOS
-		const productsStr = productList
-			? productList
-					.map((product: Product, key: number) => {
-						const selectedExtras = extrasCopy || productsExtrasCount
-						const extras: number = selectedExtras[key]
-							.map((firstExtra: Extra | undefined) => (firstExtra ? firstExtra.price : 0))
-							.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
-
-						if (countCopy[key] > 0)
-							return [
-								`${countCopy[key]} ${product.unitName} de ${product.title}`,
-								extras +
-									(product.isPromo ? product.promoPrice || 0 : product.price) * countCopy[key],
-								product.picture,
-							]
-						else return undefined
-					})
-					.filter(Boolean)
-			: ''
-
-		// CANTIDAD TOTAL
-		const totalPrice = productList
-			? productList
-					?.map((product: Product, key: number) => {
-						const selectedExtras = extrasCopy || productsExtrasCount
-						const extras: number = selectedExtras[key]
-							.map((firstExtra: Extra | undefined) => (firstExtra ? firstExtra.price : 0))
-							.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
-
-						if (countCopy[key] > 0)
-							return (
-								extras +
-								(product.isPromo ? product.promoPrice || 0 : product.price) * countCopy[key]
-							)
-						else return 0
-					})
-					.reduce((price: number, nextPrice: number) => price + nextPrice)
-			: 0
+		// PRECIO TOTAL
+		const totalPrice = products
+			.map((productVal: number[]) => productVal[1])
+			.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
 
 		// ENVIAR
-		props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, productsStr)
+		props.setFieldValue && props.setFieldValue(`${props.name}_${props.id}`, products)
 		props.setFieldValue && props.setFieldValue(`summary_${props.name}_${props.id}`, totalPrice)
-	}
-
-	// AUMENTAR/DISMINUIR CONTADOR DE EXTRAS
-	const changeProductExtras = (currentProduct: CurrentProduct, index: number, extra: Extra) => (
-		ev: ChangeEvent<HTMLInputElement>
-	) => {
-		// ASIGNAR EXTRA
-		const checked = ev.target.checked
-		const extrasCopy = [...productsExtrasCount]
-
-		if (checked) extrasCopy[currentProduct.index][index] = extra
-		else {
-			const currentExtra: (Extra | undefined)[] = [...extrasCopy[currentProduct.index]]
-			currentExtra[index] = undefined
-			extrasCopy[currentProduct.index] = currentExtra
-		}
-
-		// ACTUALIZAR
-		setProductsExtrasCount(extrasCopy)
-		changeProductCount(currentProduct.index, 0, extrasCopy)()
-		props.setFieldValue && props.setFieldValue(`extras_${props.name}_${props.id}`, extrasCopy)
+		props.setFieldValue && props.setFieldValue(`extras_${props.name}_${props.id}`, extras)
 	}
 
 	// OBTENER PRODUCTOS
@@ -139,7 +75,9 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 
 	return (
 		<>
-			<h2 className={Styles.title}>{props.label || lang.newForm.defValues.title}</h2>
+			<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
+				{props.label || lang.newForm.defValues.title}
+			</h3>
 			<div className={Styles.sliderContainer}>
 				<div className={Styles.slider}>
 					{productList.map((productSpace: Product | null, key: number) => (
@@ -148,11 +86,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 							productSpace={productSpace}
 							index={key}
 							key={`product_card_${props.name}_${props.id}_${key}`}
-							productsCount={productsCount}
-							name={props.name}
-							id={props.id}
 							openBackdropProduct={openBackdropProduct}
-							changeProductCount={changeProductCount}
 						/>
 					))}
 				</div>
@@ -163,10 +97,10 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 			<ProductBackdrop
 				badge={props.badge}
 				currentProduct={currentProduct}
-				productsExtrasCount={productsExtrasCount}
-				name={props.name}
-				changeProductExtras={changeProductExtras}
 				closeBackdropProduct={closeBackdropProduct}
+				name={props.name}
+				onAddProduct={sendProduct}
+				id={props.id}
 			/>
 		</>
 	)

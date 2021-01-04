@@ -320,30 +320,34 @@ export const changeReservations = async (dateKeys: string[], companyUrl: string,
 	const formsCols = (await formDoc.get()).data()
 
 	if (formsCols) {
-		const currentForm = formsCols[id] as Form
+		const currentForm = formsCols[id].schema as Form
 
 		// CAMBIAR RESERVACIONES
 		dateKeys.forEach((key: string) => {
-			// BUSCAR
+			// INDEX
 			let index: number = 0
-			const component: BlockComponent | undefined = currentForm.components.find(
-				(cp: BlockComponent, cIndex: number) => {
-					if (`${cp.name}_${cp.id}` === key) {
-						index = cIndex
-						return true
-					} else return false
-				}
-			)
 
-			// CAMBIAR
-			if (component) {
-				component.reservations = (component.reservations || 1) - 1
-				currentForm.components[index] = component
+			// BUSCAR COMPONENTE
+			if (currentForm && currentForm.components) {
+				const component: BlockComponent | undefined = currentForm.components.find(
+					(cp: BlockComponent, cIndex: number) => {
+						if (`${cp.name}_${cp.id}` === key) {
+							index = cIndex
+							return true
+						} else return false
+					}
+				)
+
+				// CAMBIAR
+				if (component) {
+					component.reservations = (component.reservations || 1) - 1
+					currentForm.components[index] = component
+				}
 			}
 		})
 
 		// ASIGNAR
-		formsCols[id] = currentForm
+		formsCols[id].schema = currentForm
 		await formDoc.set(formsCols)
 	}
 }

@@ -40,12 +40,15 @@ const DatePicker = (props: DateComponent) => {
 			const minutes = date?.getMinutes() || 0
 
 			// CONDICIONES DE TIEMPO
-			if (currentSeconds > 0) {
-				if (minutes === 0 || minutes === 30) {
-					if (currentSeconds > maxSeconds[0] && currentSeconds < maxSeconds[1])
-						props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, date)
-					else sendNull()
-				} else sendNull()
+			if (
+				currentSeconds > 0 &&
+				(minutes === 0 || minutes === 30) &&
+				currentSeconds > maxSeconds[0] &&
+				currentSeconds < maxSeconds[1]
+			) {
+				if (props.reservations)
+					props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, date)
+				else window.Alert({ ...lang.components.date.errorReservation, type: 'error' })
 			} else sendNull()
 		} else sendNull()
 	}

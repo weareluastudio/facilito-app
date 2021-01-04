@@ -104,14 +104,15 @@ export interface Components {
 }
 
 export interface DateClass {
-    title:       string;
-    days:        string[];
-    range:       string;
-    rangeTitles: string[];
-    time:        string;
-    reservation: string;
-    label:       string;
-    buttons:     string[];
+    title:            string;
+    days:             string[];
+    range:            string;
+    rangeTitles:      string[];
+    time:             string;
+    reservation:      string;
+    errorReservation: Wait;
+    label:            string;
+    buttons:          string[];
 }
 
 export interface FormInput {
@@ -146,6 +147,7 @@ export interface ComponentsProducts {
     alert: Wait;
     info:  Info;
     wait:  Wait;
+    cart:  string;
 }
 
 export interface Info {
