@@ -1,5 +1,6 @@
+// TOOLS
 import { getCollection } from './DB'
-import { getCallable } from './Functions'
+import { sendMail } from './Tools'
 
 // LEER FORMULARIO
 const getFormDoc = async (companyUrl: string) => {
@@ -266,17 +267,14 @@ export const sendAnswersToEmail = async (
 		dataAnswers
 			.map(
 				(reqAnswer: FormAnswerItem) =>
-					`<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer}</p>\n`
+					`<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
+						.replace(/\n/g, '<br/>')
+						.replace(/\s\s\s\s\+\s/g, '&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;')}</p>\n`
 			)
 			.join('\n')
 
-	// QUERY STRING
-	const sendEmail = await getCallable('sendEmail')
-
-	return await sendEmail({
-		email,
-		content: stringAns,
-	})
+	// ENVIAR CORREO
+	sendMail(stringAns, 'Nueva respuesta', email)
 }
 
 // BORRAR FORMULARIO
@@ -313,4 +311,43 @@ export const deleteFormFromStorage = async (companyUrl: string, id: string) => {
 
 	// BORRAR
 	await Promise.all(deleteReq)
+}
+
+// CAMBIAR RESERVACIONES
+export const changeReservations = async (dateKeys: string[], companyUrl: string, id: string) => {
+	// LEER
+	const formDoc = await getFormDoc(companyUrl)
+	const formsCols = (await formDoc.get()).data()
+
+	if (formsCols) {
+		const currentForm = formsCols[id].schema as Form
+
+		// CAMBIAR RESERVACIONES
+		dateKeys.forEach((key: string) => {
+			// INDEX
+			let index: number = 0
+
+			// BUSCAR COMPONENTE
+			if (currentForm && currentForm.components) {
+				const component: BlockComponent | undefined = currentForm.components.find(
+					(cp: BlockComponent, cIndex: number) => {
+						if (`${cp.name}_${cp.id}` === key) {
+							index = cIndex
+							return true
+						} else return false
+					}
+				)
+
+				// CAMBIAR
+				if (component) {
+					component.reservations = (component.reservations || 1) - 1
+					currentForm.components[index] = component
+				}
+			}
+		})
+
+		// ASIGNAR
+		formsCols[id].schema = currentForm
+		await formDoc.set(formsCols)
+	}
 }

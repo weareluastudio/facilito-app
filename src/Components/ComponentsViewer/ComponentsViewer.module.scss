@@ -33,3 +33,11 @@
 		}
 	}
 }
+
+@media screen and (max-width: 850px) {
+	.container {
+		.componentList {
+			padding-bottom: 0;
+		}
+	}
+}

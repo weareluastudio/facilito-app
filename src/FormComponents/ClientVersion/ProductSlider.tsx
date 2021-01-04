@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -9,108 +9,99 @@ import { useStrings } from 'Hooks/Context'
 
 // MATERIAL
 import FormHelperText from '@material-ui/core/FormHelperText/FormHelperText'
-import ButtonGroup from '@material-ui/core/ButtonGroup/ButtonGroup'
-import Button from '@material-ui/core/Button/Button'
-import { useTheme } from '@material-ui/core'
 
 // ICONOS
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
 
+// COMPONENTES
+import ProductCard from 'Components/ProductCard/ProductCard'
+import ProductBackdrop from 'Components/ProductCard/ProductBackdrop'
+import { getProducts } from 'Utils/Products'
+
 interface ProductComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
+	badge: string
 }
 
 const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
-	// ESTADO
-	const [productsCount, setProductsCount] = useState<number[]>(
-		props.products ? props.products?.map(() => 0) : [0]
-	)
+	// PRODUCTOS
+	const [productList, setProductList] = useState<Product[]>([])
+
+	// BACKDROP
+	const [currentProduct, setCurrentProduct] = useState<CurrentProduct | null>(null)
+	const openBackdropProduct = (product: CurrentProduct) => () => setCurrentProduct(product)
+	const closeBackdropProduct = () => setCurrentProduct(null)
 
 	// STRINGS
 	const lang = useStrings()
 
-	// TEMA
-	const theme = useTheme()
+	// ENVIAR A FORMULARIO
+	const sendProduct = (product: ProductSelected) => {
+		// AGREGAR PRODUCTO
+		const products = props.value || []
 
-	// AUMENTAR/DISMINUIR CONTADOR
-	const changeProductCount = (index: number, add: number) => () => {
-		// STOCK
-		const stock = props.products ? props.products[index].count : 0
+		// @ts-ignore
+		const extras = props.values ? props.values[`extras_${props.name}_${props.id}`] || [] : []
 
-		// SUMAR
-		const countCopy = [...productsCount]
-		countCopy[index] = Math.max(0, countCopy[index] + add)
-		countCopy[index] = Math.min(countCopy[index], stock)
+		// AGREGAR
+		products.push([
+			`${product.count} ${product.product.title}`,
+			product.totalPrice,
+			product.product.picture,
+		])
+		extras.push(product.extras)
 
-		// ACTUALIZAR
-		setProductsCount(countCopy)
-
-		// STRING DE PRODUCTOS
-		const productsStr = props.products
-			? props.products
-					.map((product: Product, key: number) => {
-						if (countCopy[key] > 0)
-							return [
-								`${countCopy[key]} ${product.unitName} de ${product.title} (${product.sku})`,
-								product.price * countCopy[key],
-							]
-						else return undefined
-					})
-					.filter(Boolean)
-			: ''
-
-		// CANTIDAD TOTAL
-		const totalPrice = props.products
-			? props.products
-					?.map((product: Product, key: number) => {
-						if (countCopy[key] > 0) return (product.promoPrice || product.price) * countCopy[key]
-						else return 0
-					})
-					.reduce((price: number, nextPrice: number) => price + nextPrice)
-			: 0
+		// PRECIO TOTAL
+		const totalPrice = products
+			.map((productVal: number[]) => productVal[1])
+			.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
 
 		// ENVIAR
-		props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, productsStr)
+		props.setFieldValue && props.setFieldValue(`${props.name}_${props.id}`, products)
 		props.setFieldValue && props.setFieldValue(`summary_${props.name}_${props.id}`, totalPrice)
+		props.setFieldValue && props.setFieldValue(`extras_${props.name}_${props.id}`, extras)
 	}
+
+	// OBTENER PRODUCTOS
+	const productsProps = props.products
+	useEffect(() => {
+		getProducts().then((products: Product[]) => {
+			const productsFilter: Product[] = products.filter((product: Product) =>
+				productsProps?.includes(product.sku)
+			)
+			setProductList(productsFilter)
+		})
+	}, [productsProps])
 
 	return (
 		<>
-			<h2 className={Styles.title}>{props.label || lang.newForm.defValues.title}</h2>
+			<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
+				{props.label || lang.newForm.defValues.title}
+			</h3>
 			<div className={Styles.sliderContainer}>
 				<div className={Styles.slider}>
-					{props.products?.map((productSpace: Product | null, key: number) =>
-						productSpace ? (
-							<div
-								className={Styles.product}
-								style={{ borderColor: theme.palette.primary.main }}
-								key={`${props.name}_${props.id}_product_${key}`}>
-								<img src={productSpace.picture} alt={productSpace.title} />
-								<div className={Styles.productContent}>
-									<strong>{productSpace.title}</strong>
-									<span>{productSpace.description}</span>
-									<span>Q {productSpace.promoPrice || productSpace.price}</span>
-								</div>
-								<ButtonGroup
-									className={Styles.productCounter}
-									color='primary'
-									aria-label='primary button group'>
-									<Button variant='contained' onClick={changeProductCount(key, -1)}>
-										-
-									</Button>
-									<Button>{productsCount[key]}</Button>
-									<Button variant='contained' onClick={changeProductCount(key, 1)}>
-										+
-									</Button>
-								</ButtonGroup>
-							</div>
-						) : null
-					)}
+					{productList.map((productSpace: Product | null, key: number) => (
+						<ProductCard
+							badge={props.badge}
+							productSpace={productSpace}
+							index={key}
+							key={`product_card_${props.name}_${props.id}_${key}`}
+							openBackdropProduct={openBackdropProduct}
+						/>
+					))}
 				</div>
 			</div>
 			<FormHelperText error={props.error} className={Styles.helperOrError}>
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
+			<ProductBackdrop
+				badge={props.badge}
+				currentProduct={currentProduct}
+				closeBackdropProduct={closeBackdropProduct}
+				name={props.name}
+				onAddProduct={sendProduct}
+				id={props.id}
+			/>
 		</>
 	)
 }

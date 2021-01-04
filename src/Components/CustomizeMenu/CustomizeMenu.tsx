@@ -183,6 +183,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 					<span>{lang.customize.imageHelp}</span>
 				</div>
 			</div>
+			<h3>{lang.customize.bannerTitle}</h3>
 			<div className={Styles.image}>
 				<p>{lang.customize.banner}</p>
 				<div>

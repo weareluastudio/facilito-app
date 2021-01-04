@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useRef, MutableRefObject } from 'react'
+import React, { useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -18,7 +18,8 @@ import Close from '@material-ui/icons/Close'
 import Add from '@material-ui/icons/Add'
 
 // UTILS
-import { getProduct } from 'Utils/Products'
+import { getProducts } from 'Utils/Products'
+import Skeleton from '@material-ui/lab/Skeleton/Skeleton'
 
 const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
@@ -26,40 +27,31 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 	const company = useCompany()
 
 	// PRODUCTOS
-	const companyProducts: MutableRefObject<Product[]> = useRef([])
-	const [productsList, setProductList] = useState<(Product | null)[]>(
-		props.products ? [...props.products, null] : [null]
+	const [companyProducts, setCompanyProducts] = useState<Product[] | null>([])
+	const [productsList, setProductList] = useState<string[]>(
+		props.products ? [...props.products] : ['']
 	)
 
 	// REMOVER PRODUCTOS
 	const removeProduct = (index: number) => () => {
 		// ELIMINAR
 		const productsCopy = [...productsList]
-		const filtered = productsCopy.filter((_product: Product | null, key: number) => index !== key)
+		const filteredProducts = productsCopy.filter((_product: string, key: number) => index !== key)
 
 		// ACTUALIZAR
-		setProductList(filtered)
+		setProductList(filteredProducts)
+		props.onChange && props.onChange('products', filteredProducts)
 	}
 
 	// ALERTA DE PRODUCTOS
 	const productsAlert = async () => {
-		// ALERTA DE INICIO
-		if (companyProducts.current.length === 0)
-			window.Alert({ ...lang.components.products.wait, type: 'window', fixed: true })
-
 		// LEER PRODUCTOS
 		const listCopy = [...productsList]
-		const productsSKU = company?.products || []
-		const productsRequest = productsSKU.map((sku: string) => getProduct(sku))
-		companyProducts.current =
-			companyProducts.current.length > 0
-				? companyProducts.current
-				: await Promise.all(productsRequest)
 
 		// GUARDAR PRODUCTO
-		const saveProduct = (_ev: any, product: Product | null | string) => {
+		const saveProduct = (_ev: any, product: string | Product | null) => {
 			// AGREGAR
-			if (product && typeof product !== 'string') listCopy.unshift(product)
+			if (product && typeof product !== 'string') listCopy.unshift(product.sku)
 		}
 
 		// MOSTRAR
@@ -69,16 +61,15 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 			onConfirm: () => {
 				setProductList(listCopy)
 				// ENVIAR
-				const products = listCopy.filter((product: Product | null) => product !== null) as Product[]
-				props.onChange && props.onChange('products', products)
+				props.onChange && props.onChange('products', listCopy)
 			},
 			customElements: (
-				<div style={{ position: 'relative' }}>
+				<div style={{ position: 'relative', marginTop: '10px' }}>
 					<Autocomplete
 						freeSolo
 						id='product-search'
-						options={companyProducts.current}
-						getOptionLabel={(option) => option.title}
+						options={companyProducts || []}
+						getOptionLabel={(option) => (option ? option.title : '')}
 						onChange={saveProduct}
 						noOptionsText='Sin productos'
 						renderInput={(params) => (
@@ -96,6 +87,22 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 			),
 		})
 	}
+
+	const compProducts: string[] | undefined = company?.products
+	useEffect(() => {
+		const readProducts = async () => {
+			// LEER PRODUCTOS
+			const productsSKU = compProducts || []
+			const allProducts = await getProducts()
+
+			// ASIGNAR PRODUCTOS
+			const reqProducts: Product[] = allProducts.filter((product: Product) =>
+				product ? productsSKU.includes(product.sku) : false
+			)
+			setCompanyProducts(reqProducts)
+		}
+		readProducts()
+	}, [compProducts])
 
 	return (
 		<>
@@ -118,25 +125,43 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 				defaultValue={props.helper}
 				id={`${props.name}_helper_${props.id}`}
 			/>
-			<div className={Styles.sliderContainer}>
+			<div
+				className={Styles.sliderContainer}
+				style={props.preview ? { marginBottom: '25px' } : undefined}>
 				<div className={Styles.slider}>
-					{productsList.map((productSpace: Product | null, key: number) => (
-						<div
-							className={Styles.product}
-							onClick={productSpace === null ? productsAlert : undefined}
-							key={`product_${props.id}_${key}`}>
-							{productSpace !== null && (
-								<IconButton onClick={removeProduct(key)} className={Styles.productClose}>
-									<Close />
-								</IconButton>
-							)}
-							{productSpace?.picture ? (
-								<img src={productSpace.picture} alt={productSpace.sku} />
-							) : (
-								<Add />
-							)}
-						</div>
-					))}
+					{productsList.map((productSKU: string, key: number) => {
+						// PRODUCTO
+						let currentProduct: Product | undefined = companyProducts?.find((product: Product) =>
+							product ? product.sku === productSKU : false
+						)
+
+						// CARGANDO
+						if (companyProducts === null)
+							return (
+								<div className={Styles.product} key={`product_${props.id}_${key}`}>
+									<Skeleton variant='rect' width={210} height={118} />
+								</div>
+							)
+						// PRODUCTOS
+						else
+							return (
+								<div
+									className={Styles.product}
+									onClick={currentProduct ? undefined : productsAlert}
+									key={`product_${props.id}_${key}`}>
+									{currentProduct && (
+										<IconButton onClick={removeProduct(key)} className={Styles.productClose}>
+											<Close />
+										</IconButton>
+									)}
+									{productSKU ? (
+										<img src={currentProduct?.picture} alt={currentProduct?.picture} />
+									) : (
+										<Add />
+									)}
+								</div>
+							)
+					})}
 				</div>
 			</div>
 		</>

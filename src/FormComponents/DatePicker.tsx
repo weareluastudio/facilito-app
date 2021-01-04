@@ -68,8 +68,8 @@ const DatePicker = (props: FormInputProps) => {
 		props.onChange && props.onChange(index, date)
 
 	// ENVIAR DURACIÓN
-	const sendDuration = (ev: ChangeEvent<HTMLInputElement>) =>
-		props.onChange && props.onChange('duration', ev.target.valueAsNumber)
+	const sendComponentField = (field: keyof BlockComponent) => (ev: ChangeEvent<HTMLInputElement>) =>
+		props.onChange && props.onChange(field, ev.target.valueAsNumber)
 
 	// ESTADO INICIAL
 	const defDates: (Date | null)[] = props.time
@@ -104,57 +104,77 @@ const DatePicker = (props: FormInputProps) => {
 				onChange={props.onWrite && props.onWrite(props.isAnchor ? 'href' : 'helper')}
 			/>
 			{props.active && (
-				<div className={Styles.daysRange}>
-					<FormControl component='fieldset'>
-						<FormLabel component='legend'>{lang.components.date.title}</FormLabel>
-						<FormGroup className={Styles.gridChecks}>
-							{lang.components.date.days.map((day: string, key: number) => (
-								<FormControlLabel
-									key={`days_${key}`}
-									control={
-										<Checkbox
-											checked={days[key]}
-											onChange={key === 0 ? setAllDays : setSelectedDay(key)}
-											name={day}
-											color='primary'
-										/>
-									}
-									label={day}
+				<>
+					<div className={Styles.daysRange}>
+						<FormControl component='fieldset'>
+							<FormLabel component='legend'>{lang.components.date.title}</FormLabel>
+							<FormGroup className={Styles.gridChecks}>
+								{lang.components.date.days.map((day: string, key: number) => (
+									<FormControlLabel
+										key={`days_${key}`}
+										control={
+											<Checkbox
+												checked={days[key]}
+												onChange={key === 0 ? setAllDays : setSelectedDay(key)}
+												name={day}
+												color='primary'
+											/>
+										}
+										label={day}
+									/>
+								))}
+							</FormGroup>
+						</FormControl>
+						<div className={Styles.gridInputs}>
+							<h3>{lang.components.date.time}</h3>
+							<MuiPickersUtilsProvider utils={DateFnsUtils} locale={esLocale}>
+								<TimeInput
+									minutesStep={30}
+									fullWidth
+									onDates={sendTime('time')}
+									def={defDates}
+									className={Styles.dateField}
+									InputLabelProps={{
+										shrink: true,
+									}}
+									range
 								/>
-							))}
-						</FormGroup>
-					</FormControl>
-					<div className={Styles.gridInputs}>
-						<h3>{lang.components.date.time}</h3>
-						<MuiPickersUtilsProvider utils={DateFnsUtils} locale={esLocale}>
-							<TimeInput
-								fullWidth
-								onDates={sendTime('time')}
-								def={defDates}
-								className={Styles.dateField}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								range
-							/>
 
-							<TextField
-								id={`${props.name}_duration_${props.id}`}
-								label={lang.components.date.rangeTitles[2]}
-								type='number'
-								fullWidth
-								placeholder='00.00'
-								defaultValue={props.duration}
-								onChange={sendDuration}
-								style={{ marginTop: '15px' }}
-								className={Styles.dateField}
-								InputLabelProps={{
-									shrink: true,
-								}}
-							/>
-						</MuiPickersUtilsProvider>
+								<TextField
+									id={`${props.name}_duration_${props.id}`}
+									label={lang.components.date.rangeTitles[2]}
+									type='number'
+									fullWidth
+									placeholder='00.00'
+									defaultValue={props.duration}
+									onChange={sendComponentField('duration')}
+									style={{ marginTop: '15px' }}
+									className={Styles.dateField}
+									InputLabelProps={{
+										shrink: true,
+									}}
+								/>
+							</MuiPickersUtilsProvider>
+						</div>
 					</div>
-				</div>
+					<div className={Styles.dateRow}>
+						<h3>{lang.components.date.reservation}</h3>
+						<TextField
+							id={`${props.name}_reservations_${props.id}`}
+							label={lang.components.date.rangeTitles[3]}
+							type='number'
+							fullWidth
+							placeholder='0'
+							defaultValue={props.reservations}
+							onChange={sendComponentField('reservations')}
+							style={{ marginTop: '5px' }}
+							className={Styles.dateField}
+							InputLabelProps={{
+								shrink: true,
+							}}
+						/>
+					</div>
+				</>
 			)}
 		</>
 	)

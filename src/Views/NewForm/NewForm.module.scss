@@ -37,7 +37,8 @@
 			align-items: center;
 			overflow-y: auto;
 			width: 100%;
-			padding: 30px;
+			padding: 0 30px;
+			padding-top: 70px;
 			height: 100%;
 			background: transparent linear-gradient(42deg, var(--blue) 0%, var(--purple) 100%) 0% 0%
 				no-repeat padding-box;
@@ -47,6 +48,108 @@
 				width: 100%;
 				height: 100%;
 				max-width: 650px;
+			}
+		}
+	}
+}
+
+@keyframes hideSplash {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+.splash {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: transparent linear-gradient(42deg, var(--blue) 0%, var(--purple) 100%) 0% 0% no-repeat
+		padding-box;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+	z-index: 5001;
+
+	img {
+		background: #fff;
+		padding: 20px 30px;
+		max-width: 350px;
+		object-fit: contain;
+		width: calc(100% - 60px);
+		border-radius: 15px;
+	}
+
+	.splashLoad {
+		color: #fff;
+		font-weight: bold;
+		font-size: 1.3em;
+		display: flex;
+		align-items: center;
+		margin-top: 20px;
+
+		div {
+			color: #fff;
+			width: 30px !important;
+			height: 30px !important;
+			margin-left: 20px;
+
+			svg {
+				width: 30px;
+				height: 30px;
+			}
+		}
+	}
+}
+
+.hideSplash {
+	animation: hideSplash 0.4s forwards;
+	animation-delay: 0.5s;
+}
+
+@media screen and (max-width: 1100px) {
+	.container {
+		.editor {
+			.components {
+				width: 520px;
+			}
+		}
+	}
+}
+
+@media screen and (max-width: 1000px) {
+	.container {
+		.editor {
+			.components {
+				width: 230px;
+			}
+		}
+	}
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		.editor {
+			.components {
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				height: 80px;
+				box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+			}
+
+			.viewer {
+				margin-top: -80px;
+				height: calc(100% - 80px);
+				padding: 25px 20px;
 			}
 		}
 	}

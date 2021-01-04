@@ -40,7 +40,29 @@ interface ComponentListProps {
 }
 
 // LISTA DE COMPONENTES
-const componentsItems: FormComponentItemProps[] = [
+const componentsExtended: FormComponentItemProps[] = [
+	{
+		icon: <Link />,
+		text: '',
+	},
+	{
+		icon: <TextFields />,
+		text: '',
+	},
+	{
+		icon: <ImageOutlined />,
+		text: '',
+	},
+	{
+		icon: <SlideshowRounded />,
+		text: '',
+	},
+	{
+		icon: <ShoppingCartOutlined />,
+		text: '',
+	},
+]
+let componentsItems: FormComponentItemProps[] = [
 	{
 		icon: <ShortText />,
 		text: 'Respuesta corta',
@@ -78,13 +100,15 @@ const selfComponentsIcons: JSX.Element[] = [
 ]
 const selfComponents: FormContainerProps[] = [
 	formComponentsList[0],
-	formComponentsList[9],
 	formComponentsList[6],
 	formComponentsList[7],
 	formComponentsList[8],
-	formComponentsList[11],
+	formComponentsList[9],
+	formComponentsList[10],
 ]
 
+const width: number = window.innerWidth
+componentsItems = width >= 850 ? componentsItems : [...componentsItems, ...componentsExtended]
 const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) => {
 	// STRINGS
 	const lang = useStrings()
@@ -123,6 +147,14 @@ const ComponentList: React.FC<ComponentListProps> = (props: ComponentListProps) 
 			<h2>{lang.newForm.dnd}</h2>
 			<div className={Styles.sidebar}>
 				<div className={Styles.selfComps}>{selfComponentButtons}</div>
+				{width <= 850 && (
+					<IconButton
+						className={Styles.addBtnResponsive}
+						style={{ background: theme.palette.primary.main }}
+						onClick={sendComponent(0)}>
+						<AddCircleOutline />
+					</IconButton>
+				)}
 				<Droppable droppableId='components' isDropDisabled>
 					{(provided: DroppableProvided) => (
 						<ul

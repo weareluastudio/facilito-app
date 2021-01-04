@@ -31,6 +31,9 @@ import { hourToString } from 'Utils/Tools'
 // ICONOS
 import AccessTime from '@material-ui/icons/AccessTime'
 import Person from '@material-ui/icons/Person'
+import Email from '@material-ui/icons/Email'
+
+// TOOLS
 import { deleteAppointment } from 'Utils/Events'
 
 // COMPONENTE DE APPOINTMENT
@@ -64,10 +67,20 @@ const Content = ({ children, appointmentData, ...restProps }: AppointmentTooltip
 				<span>{appointmentData?.name}</span>
 			</Grid>
 		</Grid>
+		{appointmentData?.email && (
+			<Grid container alignItems='center' className='calendar-tooltip-userName'>
+				<Grid item xs={2}>
+					<Email />
+				</Grid>
+				<Grid item xs={10}>
+					<span>{appointmentData?.email}</span>
+				</Grid>
+			</Grid>
+		)}
 	</AppointmentTooltip.Content>
 )
 
-const Header = (companyURL?: string) => ({
+const Header = (companyName?: string, companyEmail?: string, companyURL?: string) => ({
 	children,
 	appointmentData,
 	onHide,
@@ -75,9 +88,15 @@ const Header = (companyURL?: string) => ({
 }: AppointmentTooltip.HeaderProps) => {
 	// BORRAR EVENTO
 	const deleteAppoint = () => {
-		if (appointmentData?.id && companyURL) {
+		if (appointmentData?.id && companyURL && companyName && companyEmail) {
 			onHide && onHide()
-			deleteAppointment(companyURL, appointmentData?.id.toString(), appointmentData)
+			deleteAppointment(
+				companyName,
+				companyEmail,
+				companyURL,
+				appointmentData?.id.toString(),
+				appointmentData
+			)
 		}
 	}
 
@@ -85,6 +104,7 @@ const Header = (companyURL?: string) => ({
 	return (
 		<AppointmentTooltip.Header
 			{...restProps}
+			onHide={onHide}
 			onDeleteButtonClick={deleteAppoint}
 			appointmentData={appointmentData}></AppointmentTooltip.Header>
 	)
@@ -120,7 +140,11 @@ const Calendar: React.FC = () => {
 						showCloseButton
 						showDeleteButton
 						contentComponent={Content}
-						headerComponent={Header(company?.url)}
+						headerComponent={Header(
+							company?.name,
+							company?.users ? company?.users[0] : undefined,
+							company?.url
+						)}
 					/>
 				</Scheduler>
 			</Paper>

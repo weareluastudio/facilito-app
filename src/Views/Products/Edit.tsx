@@ -112,13 +112,13 @@ const Edit = () => {
 				break
 			case 'price':
 				setProducto((state) => {
-					if (state) state.price = parseInt(val)
+					if (state) state.price = parseFloat(val)
 					return state
 				})
 				break
 			case 'promoPrice':
 				setProducto((state) => {
-					if (state) state.promoPrice = parseInt(val)
+					if (state) state.promoPrice = parseFloat(val)
 					return state
 				})
 				break
@@ -257,7 +257,7 @@ const Edit = () => {
 				break
 			case 'price':
 				setExtras((state) => {
-					state[key].price = parseInt(val)
+					state[key].price = parseFloat(val)
 					return state
 				})
 				break

@@ -13,6 +13,7 @@ export const initialFormData: Form = {
 	},
 	qr: '',
 	banner: '',
+	badge: 'Q',
 	title: 'Formulario sin titulo',
 	description: '',
 	public: false,
@@ -78,6 +79,14 @@ export const formComponentsList: FormContainerProps[] = [
 		id: Math.round(Math.random() * 100000),
 	},
 
+	// VINCULO
+	{
+		...defFormComponent,
+		name: 'link',
+		href: '',
+		id: Math.round(Math.random() * 100000),
+	},
+
 	// TITULO
 	{
 		...defFormComponent,
@@ -102,11 +111,10 @@ export const formComponentsList: FormContainerProps[] = [
 		id: Math.round(Math.random() * 100000),
 	},
 
-	// VINCULO
+	// PRODUCTOS
 	{
 		...defFormComponent,
-		name: 'link',
-		href: '',
+		name: 'products',
 		id: Math.round(Math.random() * 100000),
 	},
 
@@ -114,13 +122,6 @@ export const formComponentsList: FormContainerProps[] = [
 	{
 		...defFormComponent,
 		name: 'multiple',
-		id: Math.round(Math.random() * 100000),
-	},
-
-	// PRODUCTOS
-	{
-		...defFormComponent,
-		name: 'products',
 		id: Math.round(Math.random() * 100000),
 	},
 ]

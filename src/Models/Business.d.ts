@@ -11,8 +11,9 @@ interface Business {
 	users?: string[] // lista de emails de usuarios
 	products?: string[]
 	picture?: string
-	categories?: string[] // Listado de categorias personales
-	products?: string[]
+	categories?: string[] // Listado de categorías personales
+	badge: string
+	lang: 'es' | 'en'
 }
 
 interface Admission {
@@ -22,5 +23,5 @@ interface Admission {
 		picture: string | null
 		name: string
 	}
-	business: string
+	business: Business
 }

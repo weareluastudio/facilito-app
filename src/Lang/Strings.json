@@ -38,19 +38,30 @@
 				"wait": {
 					"title": "Cargando productos...",
 					"body": "Espera un momento se están cargando todos tus productos, esto no suele tardar mucho."
-				}
+				},
+				"info": {
+					"category": "Categoría: ",
+					"price": "Precio: ",
+					"sku": "SKU"
+				},
+				"cart": "Agregar a carrito"
 			},
 			"formInput": {
 				"required": "Obligatorio",
-				"nuevo": "texto"
+				"new": "texto"
 			},
 			"date": {
 				"title": "Selecciona los dias de la semana disponibles:",
 				"days": ["Todos", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
 				"range": "También puedes seleccionar un rango de dias disponibles:",
-				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (minutos)"],
+				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (minutos)", "Ocupaciones"],
 				"time": "Selecciona las horas disponibles:",
 				"label": "Seleccionar fecha",
+				"reservation": "Selecciona una cantidad de ocupaciones:",
+				"errorReservation": {
+					"title": "Ocurrió un error",
+					"body": "Ya no hay ocupaciones disponibles en este horario, intenta de nuevo mas tarde."
+				},
 				"buttons": ["Cancelar", "Aceptar"]
 			},
 			"option": {
@@ -83,6 +94,14 @@
 				"total": "Total",
 				"payMethod": "Pago en efectivo"
 			},
+			"cart": {
+				"title": "Carrito de compras",
+				"name": "De ",
+				"guest": "Invitado",
+				"desc": "Resumen de compra:",
+				"payTitle": "Método de pago:",
+				"pay": ["Pago en efectivo"]
+			},
 			"submit": "Enviar información",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
@@ -112,6 +131,7 @@
 		"customize": {
 			"title": "Personalizar formulario",
 			"back": "Cambiar fondo",
+			"bannerTitle": "Cambiar portada",
 			"imageHelp": "Esta imagen remplazara el fondo degradado.",
 			"bannerHelp": "Sube una imagen de 650px x 250px",
 			"gradient": "Selecciona dos colores para el degradado",
@@ -120,6 +140,7 @@
 			"banner": "Sube una imagen de portada"
 		},
 		"newForm": {
+			"splash": "Cargando formulario ...",
 			"iFrame": {
 				"title": "Insertar formulario",
 				"sizesLbl": "Selecciona un tamaño",
@@ -128,11 +149,11 @@
 				"copy": "Copiar código"
 			},
 			"personalOptions": {
-				"name": "Nombre completo",
-				"nameHelper": "Escribe tu nombre completo",
-				"helper": "El nombre y el correo es obligatorio",
+				"name": "Nombre",
+				"nameHelper": "Escribe tu nombre",
+				"helper": "El nombre es obligatorio",
 				"title": "Preguntar datos personales",
-				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección exacta", "Observaciones"],
+				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección", "Observaciones"],
 				"helpers": [
 					"Recuerda agregar la extension",
 					"Verifica que tenga un formato correcto",
@@ -175,6 +196,7 @@
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
 			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
+			"publishConfig": "Ajustes",
 			"publish": "Publicar",
 			"unPublish": "Ocultar",
 			"emptyAlert": {
@@ -247,6 +269,10 @@
 			"newBrand": {
 				"altBtn": "Registrar nueva empresa",
 				"title": "Registra tu empresa",
+				"onSend": {
+					"title": "Solicitud enviada",
+					"body": "Ya se envió tu solicitud de empresa, de momento no podrás acceder hasta que se conceda tu acceso en Facilito APP."
+				},
 				"info": "Si eres nuevo en Facilito crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información: ",
 				"inputs": [
 					{
@@ -377,8 +403,8 @@
 			"forms-desc": "formulario(s) en",
 			"filter": "Filtrar por fechas de creación",
 			"create-form": "Crear un formulario",
-			"public": "PUBLICADO",
-			"answers": "Respuestas"
+			"answers": "Respuestas",
+			"public": "PUBLICADO"
 		},
 		"summary": {
 			"title": "Resumen de respuestas",
@@ -447,6 +473,491 @@
 			"product_desta": "Producto destacado",
 			"desta": "Destacado",
 			"the_products_desta": "Los productos destacados se mostrarán automáticamente si añades un campo de destacado en tu formulario"
+		}
+	},
+	"en": {
+		"admission": {
+			"title": "New application for admission",
+			"text": "The user {{ name }} wants to join your team, you can assign a role to the user as administrator or collaborator, if you consider that this user does not belong to your company press 'Deny'. Here you have more information about him : ",
+			"buttons": ["Deny", "Admit"],
+			"role": {
+				"label": "Select position",
+				"roles": ["Administrator", "Contributor"]
+			},
+			"wait": {
+				"title": "Wait ...",
+				"body": "A new user is being added to your company, this does not usually take long."
+			}
+		},
+		"components": {
+			"tooltips": {
+				"new": "Response",
+				"link": "Link",
+				"title": "Title",
+				"image": "Image",
+				"video": "Video",
+				"drag": "Move",
+				"delete": "Delete",
+				"copy": "Duplicate",
+				"required": "Obligatorio",
+				"products": "Products"
+			},
+			"stepper": {
+				"next": "Next",
+				"back": "Back"
+			},
+			"products": {
+				"alert": {
+					"title": "Search products",
+					"body": "Use the following search engine to select a product and add it to your product block, you can only select one product at a time."
+				},
+				"info": {
+					"category": "Categories: ",
+					"price": "Price: ",
+					"sku": "SKU"
+				},
+				"wait": {
+					"title": "Loading products ...",
+					"body": "Wait a minute, all your products are loading, this usually doesn't take long."
+				},
+				"cart": "Add to cart"
+			},
+			"formInput": {
+				"required": "Required",
+				"new": "text"
+			},
+			"date": {
+				"title": "Select the days of the week available:",
+				"days": [
+					"All",
+					"Sunday",
+					"Monday",
+					"Tuesday",
+					"Wednesday",
+					"Thursday",
+					"Friday",
+					"Saturday"
+				],
+				"range": "You can also select a range of available days:",
+				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (minutes)", "Reservations"],
+				"time": "Select the available hours:",
+				"reservation": "Select the number of reservations:",
+				"errorReservation": {
+					"title": "An error occurred",
+					"body": "There are no occupations available at this time, please try again later."
+				},
+				"label": "Select date",
+				"buttons": ["Cancel", "OK"]
+			},
+			"option": {
+				"label": "Option text",
+				"btn": "Add option"
+			},
+			"media": {
+				"label": "Select a file, or drag it here"
+			},
+			"placeholder": {
+				"short": "Describe your question here, (Answer with maximum 60 characters)",
+				"long": "Describe your question here, (Answer with unlimited characters)",
+				"products": "Describe the title of these products",
+				"options": "Describe the title or question for the options",
+				"checkbox": "Describe the title or question for the boxes",
+				"link": "Describe the title of the link",
+				"title": "Describe the title of this section.",
+				"image": "Add a description to the image",
+				"imageHref": "Add a link to the image",
+				"video": "Add a description to the video",
+				"videoHref": "Add a link to the video"
+			},
+			"linkHelper": "Write your link here (ex: https://example.com)",
+			"titleHelper": "Add a description",
+			"helper": "Add a help text"
+		},
+		"form": {
+			"summary": {
+				"title": "Summary",
+				"total": "total",
+				"payMethod": "Payment in cash"
+			},
+			"cart": {
+				"title": "Shopping Cart",
+				"name": "From ",
+				"guest": "Guest",
+				"desc": "Your summary:",
+				"payTitle": "Pay method:",
+				"pay": ["Cash"]
+			},
+			"submit": "Send information",
+			"sendAlert": {
+				"title": "Sending responses ...",
+				"body": "Thanks for answering, your answers are being sent, wait a minute this doesn't usually take long, please don't leave the form."
+			},
+			"success": {
+				"title": "Answers sent",
+				"body": "Thanks for answering, your answers were saved correctly, you can close this form if you want"
+			}
+		},
+		"calendar": {
+			"title": "Calendar",
+			"text": "How does it work? Add an advanced appointment schedule field in your forms and all scheduled appointments will appear in this calendar. Important: All appointments requested through the forms will appear."
+		},
+		"appBar": {
+			"search": "Search",
+			"routes": ["Forms", "Product catalog", "Calendar"]
+		},
+		"sendMethods": {
+			"whts": "WhatsApp number",
+			"wError": "Invalid phone number",
+			"wEmail": "Invalid email",
+			"email": "Email",
+			"btn": "Connect",
+			"cancel": "Cancel"
+		},
+		"customize": {
+			"title": "Customize form",
+			"back": "Change background",
+			"bannerTitle": "Change banner",
+			"imageHelp": "This image will replace the gradient background.",
+			"bannerHelp": "Upload a 650px x 250px image",
+			"gradient": "Select two colors for the gradient",
+			"degrees": "Degree of inclination",
+			"image": "Upload an image as a background",
+			"banner": "Upload a cover image"
+		},
+		"newForm": {
+			"splash": "Cargando formulario ...",
+			"iFrame": {
+				"title": "Insert form",
+				"sizesLbl": "Select a size",
+				"sizes": ["Small", "Medium", "Long"],
+				"preview": "Preview",
+				"copy": "Copy code"
+			},
+			"personalOptions": {
+				"name": "Name",
+				"nameHelper": "Write your name",
+				"helper": "The name is required",
+				"title": "Ask for personal information",
+				"fields": ["Telephone number", "E-mail", "Address", "Observations"],
+				"helpers": [
+					"Remember to add the extension",
+					"Verify that it has a correct format",
+					"The address must include the country",
+					"Indicates instructions, and opinions"
+				]
+			},
+			"cloudLoad": "Saving changes ...",
+			"shareMenu": {
+				"link": "Share link",
+				"insert": "Insert form",
+				"qr": "Download QR code"
+			},
+			"idField": "URL of the form",
+			"options": ["Connected to WhatsApp", "Connected to Email", "Connected to Cloud"],
+			"optionsAlert": {
+				"title": "Connect form",
+				"body": "Before publishing connect your form so that you receive your answers by WhatsApp or Email:"
+			},
+			"publishAlert": {
+				"title": "Wait a minute",
+				"body": "Your form is being published, this does not usually take long, please do not exit the application."
+			},
+			"share": {
+				"title": "Share form",
+				"body": "Wait a minute, your form link is loading ..."
+			},
+			"publishSuccess": {
+				"title": "Form published",
+				"body": "Now your form will be visible to everyone, you can share the following link for them to respond",
+				"see": "Would you like to see your form now?",
+				"seeBtn": "See now"
+			},
+			"publishMsg": "Publishing",
+			"loadImage": {
+				"title": "Wait ...",
+				"body": "Your file is being uploaded, this will depend on your speed, please do not exit the application."
+			},
+			"loadedImage": "File uploaded successfully",
+			"cloud": "Your changes have been saved correctly",
+			"title": "Title of the form",
+			"topbarBtns": ["Customize", "View", "Share"],
+			"publishConfig": "Settings",
+			"publish": "Publish",
+			"unPublish": "Hide",
+			"emptyAlert": {
+				"title": "Empty fields",
+				"body": "Some blocks have empty fields, some blocks may not display as you want."
+			},
+			"defValues": {
+				"short": "Short question",
+				"multiple": "Multiple option",
+				"long": "Long question",
+				"helper": "Help text",
+				"link": "Link text",
+				"title": "Section title",
+				"description": "Description",
+				"select": "Select an option"
+			},
+			"unPublishAlert": {
+				"title": "Cancel publication",
+				"body": "If you cancel the publication, this form will only be visible to your company and you will not be able to receive responses until you publish it again."
+			},
+			"dnd": "Drag and drop blocks to your form",
+			"description": "Description of the form",
+			"emptyList": "Drop your first block here"
+		},
+		"signing": {
+			"nameInput": "User name",
+			"create": "Create an account"
+		},
+		"business": {
+			"wait": {
+				"title": "Wait ...",
+				"body": "Your company is being registered, this does not usually take too long."
+			},
+			"waitYet": {
+				"title": "Wait ...",
+				"body": "Your request is being sent, this usually doesn't take too long."
+			},
+			"errors": "An error occurred",
+			"steps": ["User", "Company", "My Forms"],
+			"next": "Continue",
+			"yetBrand": {
+				"onSend": {
+					"title": "Request sent",
+					"body": "Your request has already been sent to the company, at the moment you will not be able to access until your access is granted by the administrator."
+				},
+				"emailMsg": [
+					"Now press the button",
+					"and we will send an email to",
+					"With your data, when they accept your request you can continue."
+				],
+				"altBtn": "I belong to a company",
+				"title": "Search your company",
+				"info": "If you already belong to a company registered in Facilito, you can search for it and request your admission to the administrator.",
+				"inputs": [
+					{
+						"label": "Company name",
+						"name": "business",
+						"type": "search",
+						"field": "business"
+					}
+				],
+				"category": {
+					"label": "",
+					"name": "",
+					"type": "",
+					"data": [""],
+					"field": ""
+				}
+			},
+			"newBrand": {
+				"altBtn": "Request sent",
+				"title": "Register your company",
+				"info": "If you are new to Facilito create your company, it is totally free and you will have unlimited forms. We only need the following information:",
+				"onSend": {
+					"title": "Solicitud enviada",
+					"body": "Your request has already been sent, at the moment you will not be able to access until your access is granted by Facilito APP."
+				},
+				"inputs": [
+					{
+						"label": "Name of your company",
+						"name": "name",
+						"type": "text",
+						"field": "name"
+					},
+					{
+						"label": "Username",
+						"name": "url",
+						"type": "text",
+						"field": "url"
+					},
+					{
+						"label": "Telephone number",
+						"name": "phone",
+						"type": "number",
+						"field": "phone"
+					}
+				],
+				"category": {
+					"label": "Category",
+					"name": "category",
+					"type": "text",
+					"data": [
+						"Select category",
+						"Food and drinks",
+						"Animals and Pets",
+						"Art",
+						"Insurers",
+						"Automotive",
+						"Pub",
+						"Babies and Maternity",
+						"Beauty and Personal Care",
+						"Coffee shop",
+						"Butchery and Fishmonger",
+						"Carpentry",
+						"Cell Phones and Telephony",
+						"Locksmith and Hardware",
+						"Cinema",
+						"Coaching",
+						"Computing and Information",
+						"Concessionaire",
+						"Delivery",
+						"Dentist",
+						"Sports and Fitness",
+						"Graphic design",
+						"Education",
+						"Home appliances",
+						"Electronics, Audio and Video",
+						"Entertainment",
+						"Events",
+						"Pharmacy",
+						"Finance",
+						"Freight and Removals",
+						"Photography and video",
+						"Gym",
+						"Tools and Construction",
+						"Home and Furniture",
+						"Lodging",
+						"Hostelry",
+						"Printing",
+						"Real Estate",
+						"Games and toys",
+						"Kiosk",
+						"Laundry",
+						"Books, Magazines and Comics",
+						"Personal brand",
+						"Marketing and publicity",
+						"Doctor",
+						"Music",
+						"Optics",
+						"Others",
+						"Bakery and cake shop",
+						"Films",
+						"Social networks",
+						"Watches and Jewelry",
+						"Restaurant",
+						"Underwear and Accessories",
+						"Clothing for women, men and children",
+						"Health and Medical Equipment",
+						"Messenger Service",
+						"Technical service",
+						"Professional services",
+						"Supermarket",
+						"Cab",
+						"Technology",
+						"Online store",
+						"Transport",
+						"Universities",
+						"Clothing and Footwear",
+						"Veterinary",
+						"Travels and tourism"
+					],
+					"field": "category"
+				}
+			}
+		},
+		"login": {
+			"facebook": "Start with Facebook",
+			"google": "Start with Google",
+			"welcome": "Welcome!",
+			"forgot": "Forgot your password?",
+			"signing": "Register",
+			"remember": "Remember me",
+			"cta": "Login",
+			"formInputs": [
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"field": "email",
+					"autocomplete": "email"
+				},
+				{
+					"label": "Password",
+					"name": "password",
+					"type": "password",
+					"field": "pass",
+					"autocomplete": "new-password"
+				}
+			]
+		},
+		"forms": {
+			"accountMenuOptions": ["Close session", "Settings"],
+			"forms": "Forms",
+			"forms-desc": "form (s) in",
+			"filter": "Filter by creation dates",
+			"create-form": "Create a form",
+			"public": "PUBLISHED",
+			"answers": "Answers"
+		},
+		"summary": {
+			"title": "Summary of responses",
+			"desc": "Period"
+		},
+		"answers": {
+			"list": "List of responses",
+			"name": "Name",
+			"send": "Sending",
+			"state": "State",
+			"actions": "Actions"
+		},
+		"visitor": {
+			"edit": "Edit profile"
+		},
+		"form_edit": {
+			"change_perfil": "Change profile picture",
+			"select_tema": "Select topic",
+			"edit_info": "Edit information",
+			"name_business": "Name of the business or brand",
+			"descript_business": "Description of the company (100 characters max.)",
+			"cat_business": "Business category (*)",
+			"url_business1": "Custom URL",
+			"url_business2": "empty spaces are not allowed",
+			"saving_business": "Apply and save changes",
+			"view_visitor": "View as visitor"
+		},
+		"products": {
+			"cat_products": "Product catalog",
+			"product_1": "product (s) in",
+			"categoris": "Categories",
+			"new_product": "Create product",
+			"title": "Title",
+			"categori": "Category",
+			"price": "Price",
+			"state": "State",
+			"actions": "Actions",
+			"edith": "Edit"
+		},
+		"create_product": {
+			"create": "Create new product",
+			"back": "Return",
+			"save_product": "Save product",
+			"title": "Product title",
+			"description": "Product description",
+			"categori": "Category",
+			"add": "Add",
+			"new_categori": "Create a new category",
+			"save": "Save",
+			"picture_product": "Product photo",
+			"recomendate_picture": "Recommended measures: 800 x 800px",
+			"size_max": "Maximum size: 2Mb",
+			"replace_picture": "Replace image",
+			"price_product": "Product price",
+			"price_promo": "Promotional price",
+			"united": "Unit",
+			"united_name": "Unit name",
+			"active": "Activate",
+			"SKU": "SKU (unique product code)",
+			"stock": "Stock",
+			"stock_infinite": "Infinite stock",
+			"stock_limited": "Stock limited to availability",
+			"stock_no": "Continue selling without stock",
+			"state": "State",
+			"the_products": "Inactive products will not be displayed in any form",
+			"product_desta": "Featured product",
+			"desta": "Featured",
+			"the_products_desta": "Featured products will be displayed automatically if you add a featured field to your form"
 		}
 	}
 }

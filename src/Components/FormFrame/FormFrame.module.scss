@@ -1,7 +1,19 @@
 .container {
+	& * {
+		font-family: 'Orkney';
+	}
+
+	legend {
+		font-family: 'Orkney';
+	}
+
 	.sizes {
 		flex-direction: row;
 		display: flex;
+
+		& * {
+			font-family: 'Orkney';
+		}
 	}
 
 	.frameContainer {

@@ -1,8 +1,9 @@
 export interface Strings {
-    es: Es;
+    es: En;
+    en: En;
 }
 
-export interface Es {
+export interface En {
     admission:      Admission;
     components:     Components;
     form:           Form;
@@ -15,11 +16,11 @@ export interface Es {
     business:       Business;
     login:          Login;
     forms:          Forms;
-    summary:        EsSummary;
+    summary:        EnSummary;
     answers:        Answers;
     visitor:        Visitor;
     form_edit:      FormEdit;
-    products:       EsProducts;
+    products:       EnProducts;
     create_product: CreateProduct;
 }
 
@@ -60,16 +61,18 @@ export interface Business {
     errors:   string;
     steps:    string[];
     next:     string;
-    yetBrand: YetBrand;
-    newBrand: NewBrand;
+    yetBrand: Brand;
+    newBrand: Brand;
 }
 
-export interface NewBrand {
-    altBtn:   string;
-    title:    string;
-    info:     string;
-    inputs:   Category[];
-    category: Category;
+export interface Brand {
+    altBtn:    string;
+    title:     string;
+    info:      string;
+    onSend:    Wait;
+    inputs:    Category[];
+    category:  Category;
+    emailMsg?: string[];
 }
 
 export interface Category {
@@ -79,16 +82,6 @@ export interface Category {
     data?:         string[];
     field:         string;
     autocomplete?: string;
-}
-
-export interface YetBrand {
-    onSend:   Wait;
-    emailMsg: string[];
-    altBtn:   string;
-    title:    string;
-    info:     string;
-    inputs:   Category[];
-    category: Category;
 }
 
 export interface Calendar {
@@ -111,18 +104,20 @@ export interface Components {
 }
 
 export interface DateClass {
-    title:       string;
-    days:        string[];
-    range:       string;
-    rangeTitles: string[];
-    time:        string;
-    label:       string;
-    buttons:     string[];
+    title:            string;
+    days:             string[];
+    range:            string;
+    rangeTitles:      string[];
+    time:             string;
+    reservation:      string;
+    errorReservation: Wait;
+    label:            string;
+    buttons:          string[];
 }
 
 export interface FormInput {
     required: string;
-    nuevo:    string;
+    new:      string;
 }
 
 export interface Media {
@@ -150,7 +145,15 @@ export interface Placeholder {
 
 export interface ComponentsProducts {
     alert: Wait;
+    info:  Info;
     wait:  Wait;
+    cart:  string;
+}
+
+export interface Info {
+    category: string;
+    price:    string;
+    sku:      string;
 }
 
 export interface Stepper {
@@ -203,21 +206,32 @@ export interface CreateProduct {
 }
 
 export interface Customize {
-    title:      string;
-    back:       string;
-    imageHelp:  string;
-    bannerHelp: string;
-    gradient:   string;
-    degrees:    string;
-    image:      string;
-    banner:     string;
+    title:       string;
+    back:        string;
+    bannerTitle: string;
+    imageHelp:   string;
+    bannerHelp:  string;
+    gradient:    string;
+    degrees:     string;
+    image:       string;
+    banner:      string;
 }
 
 export interface Form {
     summary:   FormSummary;
+    cart:      Cart;
     submit:    string;
     sendAlert: Wait;
     success:   Wait;
+}
+
+export interface Cart {
+    title:    string;
+    name:     string;
+    guest:    string;
+    desc:     string;
+    payTitle: string;
+    pay:      string[];
 }
 
 export interface FormSummary {
@@ -261,6 +275,7 @@ export interface Login {
 }
 
 export interface NewForm {
+    splash:          string;
     iFrame:          IFrame;
     personalOptions: PersonalOptions;
     cloudLoad:       string;
@@ -277,6 +292,7 @@ export interface NewForm {
     cloud:           string;
     title:           string;
     topbarBtns:      string[];
+    publishConfig:   string;
     publish:         string;
     unPublish:       string;
     emptyAlert:      Wait;
@@ -328,7 +344,7 @@ export interface ShareMenu {
     qr:     string;
 }
 
-export interface EsProducts {
+export interface EnProducts {
     cat_products: string;
     product_1:    string;
     categoris:    string;
@@ -355,7 +371,7 @@ export interface Signing {
     create:    string;
 }
 
-export interface EsSummary {
+export interface EnSummary {
     title: string;
     desc:  string;
 }

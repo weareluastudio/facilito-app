@@ -1,0 +1,181 @@
+// REACT
+import React, { ChangeEvent, useEffect, useState } from 'react'
+
+// ESTILOS
+import Styles from './ProductCard.module.scss'
+
+// MATERIAL
+import ClickAwayListener from '@material-ui/core/ClickAwayListener'
+import FormControlLabel from '@material-ui/core/FormControlLabel'
+import ButtonGroup from '@material-ui/core/ButtonGroup'
+import IconButton from '@material-ui/core/IconButton'
+import Backdrop from '@material-ui/core/Backdrop'
+import Checkbox from '@material-ui/core/Checkbox'
+import Button from '@material-ui/core/Button'
+
+// ICONOS
+import ShoppingCart from '@material-ui/icons/ShoppingCart'
+import Close from '@material-ui/icons/Close'
+
+// HOOKS
+import { useStrings } from 'Hooks/Context'
+
+interface ProductBackdropProps {
+	onAddProduct: (product: ProductSelected) => any
+	currentProduct: CurrentProduct | null
+	closeBackdropProduct: () => any
+	badge: string
+	name: string
+	id: number
+}
+
+const ProductBackdrop = (props: ProductBackdropProps) => {
+	// STRINGS
+	const lang = useStrings()
+
+	// CONTADOR DE PRODUCTOS
+	const [productsCounter, setProductsCounter] = useState<number>(0)
+	const [extrasCounter, setExtrasCounter] = useState<(Extra | null)[]>(
+		props.currentProduct?.product.extras
+			? props.currentProduct?.product.extras?.map(() => null)
+			: []
+	)
+
+	// AGREGAR A CONTADOR
+	const handleProductCounter = (add: number) => () => {
+		const added = Math.min(
+			Math.max(0, productsCounter + add),
+			props.currentProduct?.product.count || 0
+		)
+		setProductsCounter(added)
+	}
+
+	// ENVIAR PRODUCTO
+	const sendProduct = () => {
+		if (props.currentProduct?.product) {
+			// CREAR PRODUCTO A ENVIAR
+			const extras = extrasCounter.filter(Boolean) as Extra[]
+			const cartProduct: ProductSelected = {
+				product: props.currentProduct?.product,
+				count: productsCounter,
+				extras,
+				totalPrice:
+					props.currentProduct?.product.price * productsCounter +
+					extras
+						.map((extra: Extra) => extra.price * productsCounter)
+						.reduce((price: number, nextPrice: number) => price + nextPrice, 0),
+			}
+
+			// ENVIAR
+			props.onAddProduct(cartProduct)
+			props.closeBackdropProduct()
+			setProductsCounter(0)
+			setExtrasCounter([])
+		}
+	}
+
+	// AGREGAR UN EXTRA
+	const handleProductExtra = (index: number, extra: Extra) => (
+		_ev: ChangeEvent<HTMLInputElement>,
+		checked: boolean
+	) => {
+		// AGREGAR
+		const extrasCounterCopy = [...extrasCounter]
+		extrasCounterCopy[index] = checked ? extra : null
+
+		// ACTUALIZAR
+		setExtrasCounter(extrasCounterCopy)
+	}
+
+	// ASIGNAR EXTRAS
+	const extras = props.currentProduct?.product.extras
+	useEffect(() => {
+		setExtrasCounter(extras ? extras.map(() => null) : [])
+	}, [extras])
+
+	return (
+		<Backdrop className={Styles.productBackdrop} open={Boolean(props.currentProduct)}>
+			{props.currentProduct?.product && (
+				<>
+					<IconButton onClick={props.closeBackdropProduct} className={Styles.backdropClose}>
+						<Close />
+					</IconButton>
+
+					<div className={Styles.productContentBack}>
+						<img
+							src={props.currentProduct.product.picture}
+							alt={props.currentProduct.product.title}
+						/>
+						<ClickAwayListener onClickAway={props.closeBackdropProduct}>
+							<div className={Styles.productInfo}>
+								<h3>{props.currentProduct.product.title}</h3>
+								<p>{props.currentProduct.product.description}</p>
+								{props.currentProduct.product.category && (
+									<p>
+										<strong>{lang.components.products.info.category}</strong>{' '}
+										{props.currentProduct.product.category}
+									</p>
+								)}
+								<p>
+									<strong>{lang.components.products.info.price}</strong> {props.badge}
+									{props.currentProduct.product.promoPrice || props.currentProduct.product.price}
+								</p>
+								<p>
+									<strong>{lang.components.products.info.sku}</strong>{' '}
+									{props.currentProduct.product.sku}
+								</p>
+								<ButtonGroup
+									className={Styles.productCounter}
+									color='primary'
+									aria-label='primary button group'>
+									<Button variant='contained' onClick={handleProductCounter(-1)}>
+										-
+									</Button>
+									<Button>{productsCounter}</Button>
+									<Button variant='contained' onClick={handleProductCounter(1)}>
+										+
+									</Button>
+								</ButtonGroup>
+								{props.currentProduct.product.extras &&
+									props.currentProduct.product.extras.map((extra: Extra, key: number) =>
+										props.currentProduct ? (
+											<div
+												className={Styles.productExtraCounter}
+												key={`product_${props.currentProduct.product.title}_${key}`}>
+												<FormControlLabel
+													control={
+														<Checkbox
+															color='primary'
+															onChange={handleProductExtra(key, extra)}
+															checked={extrasCounter[key] !== null}
+															name={`checkedI_${props.id}_${key}`}
+															inputProps={{
+																'aria-label': `${extra.title} ${props.badge}${extra.price}`,
+															}}
+														/>
+													}
+													label={`${extra.title} ${props.badge}${extra.price}`}
+													className={Styles.productExtra}
+												/>
+											</div>
+										) : null
+									)}
+								<Button
+									type='button'
+									variant='contained'
+									color='primary'
+									className={Styles.addToCart}
+									onClick={sendProduct}>
+									<ShoppingCart style={{ marginRight: '10px' }} />
+									Agregar a carrito
+								</Button>
+							</div>
+						</ClickAwayListener>
+					</div>
+				</>
+			)}
+		</Backdrop>
+	)
+}
+
+export default ProductBackdrop

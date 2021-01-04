@@ -20,3 +20,15 @@ interface Extra {
 	title: string
 	price: number
 }
+
+interface CurrentProduct {
+	index: number
+	product: Product
+}
+
+interface ProductSelected {
+	product: Product
+	count: number
+	extras: Extra[]
+	totalPrice: number
+}

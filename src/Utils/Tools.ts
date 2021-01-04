@@ -1,5 +1,7 @@
 // IMPORTACIONES
+import { createMuiTheme } from '@material-ui/core/styles'
 import { colors } from 'Env/Globals'
+import { getCallable } from './Functions'
 
 // CAMBIAR UN COLOR
 export const changeColor = (selectedColor: IColor, dark: boolean) => {
@@ -103,6 +105,7 @@ export function extractFormComponent(original: FormContainerProps) {
 		'onFile',
 		'active',
 		'range',
+		'badge',
 	]
 
 	// BORRAR
@@ -256,4 +259,33 @@ export const hourToString = (date: Date | null | string | number) => {
 			minute: '2-digit',
 		})
 	} else return ''
+}
+
+// TEMA
+export const generateTheme = (defColors: string[]) =>
+	createMuiTheme({
+		palette: {
+			primary: {
+				main: defColors[0],
+			},
+			secondary: {
+				main: defColors[1],
+			},
+			info: {
+				main: defColors[1],
+			},
+		},
+	})
+
+// ENVIAR CORREO ELECTRÓNICO
+export const sendMail = async (html: string, subject: string, email?: string | string[]) => {
+	// QUERY STRING
+	const sendEmail = await getCallable('sendEmail')
+
+	// ENVIAR CORREO
+	return await sendEmail({
+		email,
+		subject,
+		content: html,
+	})
 }

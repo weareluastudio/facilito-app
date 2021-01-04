@@ -4,6 +4,9 @@ import React, { ChangeEvent } from 'react'
 // ESTILOS
 import Styles from './FormHeader.module.scss'
 
+// ASSETS
+import FormBanner from 'Assets/form/form_banner.jpeg'
+
 // ICONS
 import Business from '@material-ui/icons/Business'
 
@@ -43,27 +46,29 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 
 	return (
 		<div className={Styles.container}>
-			<img src={props.banner} alt='Banner' className={Styles.banner} />
-			{props.company?.picture || company?.picture ? (
-				<img src={props.company?.picture || company?.picture} alt='Company Pic' />
-			) : (
-				<Business />
-			)}
-			<h1>{props.company?.name || company?.name}</h1>
-			<h2>{props.formTitle || lang.newForm.title}</h2>
-			{props.clientMode ? (
-				<p>{props.formDescription}</p>
-			) : (
-				<textarea
-					readOnly={props.previewMode}
-					defaultValue={props.formDescription}
-					rows={3}
-					id='description'
-					placeholder={lang.newForm.description}
-					onChange={sendDescription}
-					className={props.previewMode ? Styles.previewDescription : undefined}
-				/>
-			)}
+			<img src={props.banner || FormBanner} alt='Banner' className={Styles.banner} />
+			<div className={Styles.content}>
+				{props.company?.picture || company?.picture ? (
+					<img src={props.company?.picture || company?.picture} alt='Company Pic' />
+				) : (
+					<Business />
+				)}
+				<h1>{props.company?.name || company?.name}</h1>
+				<h2>{props.formTitle || lang.newForm.title}</h2>
+				{props.clientMode ? (
+					<p>{props.formDescription}</p>
+				) : (
+					<textarea
+						readOnly={props.previewMode}
+						defaultValue={props.formDescription}
+						rows={3}
+						id='description'
+						placeholder={lang.newForm.description}
+						onChange={sendDescription}
+						className={props.previewMode ? Styles.previewDescription : undefined}
+					/>
+				)}
+			</div>
 		</div>
 	)
 }

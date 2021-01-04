@@ -1,0 +1,65 @@
+// REACT
+import React from 'react'
+
+// ESTILOS
+import Styles from './ProductCard.module.scss'
+
+// MATERIAL
+import { useTheme } from '@material-ui/core/styles'
+import Button from '@material-ui/core/Button'
+
+// ICONS
+import ShoppingCart from '@material-ui/icons/ShoppingCart'
+
+// PROPIEDADES
+interface ProductCardProps {
+	productSpace: Product | null
+	badge: string
+	index: number
+	openBackdropProduct: (product: CurrentProduct) => () => any
+}
+
+const ProductCard = (props: ProductCardProps) => {
+	// TEMA
+	const theme = useTheme()
+
+	return (
+		<div className={Styles.container}>
+			{props.productSpace && (
+				<div className={Styles.product} style={{ borderColor: theme.palette.primary.main }}>
+					<img src={props.productSpace.picture} alt={props.productSpace.title} />
+					<div className={Styles.productContent}>
+						<strong>{props.productSpace.title}</strong>
+						<span>{props.productSpace.description}</span>
+						{props.productSpace.promoPrice ? (
+							<span className={Styles.promoPrice}>
+								{props.badge} {props.productSpace.promoPrice}
+								<i>
+									{props.badge} {props.productSpace.price}
+								</i>
+							</span>
+						) : (
+							<span>
+								{props.badge} {props.productSpace.price}
+							</span>
+						)}
+						<Button
+							type='button'
+							variant='contained'
+							color='primary'
+							className={Styles.addToCart}
+							onClick={props.openBackdropProduct({
+								index: props.index,
+								product: props.productSpace,
+							})}>
+							<ShoppingCart />
+							Agregar a carrito
+						</Button>
+					</div>
+				</div>
+			)}
+		</div>
+	)
+}
+
+export default ProductCard
