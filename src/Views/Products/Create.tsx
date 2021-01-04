@@ -402,7 +402,7 @@ const Create = () => {
 						</div>
 						{extras.map((extra: Extra, i: number) => {
 							return (
-								<div className={Styles.cont_extra} key={i + 1}>
+								<div className={Styles.cont_extra} key={`${i + 1}`}>
 									<InputForm
 										name='Extra / Opcional'
 										placeholder='Añade el titulo a tu extra'
