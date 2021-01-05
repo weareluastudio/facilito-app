@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect } from 'react' // useState
+import React, { useState, useEffect, useRef, MutableRefObject } from 'react' // useState
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -56,6 +56,9 @@ const Create = () => {
 	const [categories, setCategories] = useState<string[]>([])
 	const [extras, setExtras] = useState<Extra[]>([])
 
+	// REFERENCIAS
+	const loading: MutableRefObject<boolean> = useRef(false)
+
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
 	const history = useHistory()
@@ -67,6 +70,17 @@ const Create = () => {
 			setCategories(company.categories)
 		}
 	}, [company, categories])
+
+	useEffect(() => {
+		let time: any = null
+		if (loading.current === true)
+			time = setTimeout(() => {
+				history.push(ROUTES.products)
+			}, 500)
+		return () => {
+			if (time) clearTimeout(time)
+		}
+	}, [company, history])
 
 	// ENVIAR A VISITOR
 	const sendCreate = () => {
@@ -103,23 +117,25 @@ const Create = () => {
 				break
 			case 'picture':
 				const numberFiles: number = value.target.files.length
-				const values = value.target.files
+				const files = value.target.files
+
 				for (let i: number = 0; i < numberFiles; i++) {
-					console.log('Archivo encontrado: ', values[i].name)
+					console.log('Archivo encontrado: ', files[i].name)
+
 					if (company && company.url)
-						await savePicture(values[i], company.url, producto.sku, 'products').then(
+						await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
 							(url: string) => {
 								console.log('URL a guardar', url)
 								const urls: string[] = images
 								urls.push(url)
 								setImages([...urls])
-								setProducto((state) => {
-									state.picture.push(url)
-									return state
-								})
 							}
 						)
 				}
+				setProducto((state) => {
+					state.picture = images
+					return state
+				})
 				break
 			case 'price':
 				setProducto((state) => {
@@ -240,6 +256,8 @@ const Create = () => {
 			return state
 		})
 
+		const companyTmp: Business | null = company ? { ...company } : null
+
 		// VALIDAR EL PRODUCTO
 		if (producto.title === '' || producto.sku === '') {
 			window.Alert({
@@ -268,12 +286,13 @@ const Create = () => {
 					console.log('Producto:--', producto)
 					saveProduct(producto.sku, producto)
 					addBusinessProducts(producto.sku, company?.url || '')
-					const companyTmp: Business | null = company ? { ...company } : null
 					if (companyTmp) {
 						companyTmp.products?.push(producto.sku)
-						history.push(ROUTES.products)
-						setCompany(companyTmp)
+						loading.current = true
 					}
+				},
+				onHide: () => {
+					if (company) setCompany(companyTmp)
 				},
 			})
 		}
@@ -289,10 +308,10 @@ const Create = () => {
 	}
 
 	// ELIMINAR UNA EXTRA
-	const deleteExtra = (i: number) => () => {
+	const deleteExtra = (key: string) => () => {
 		// @ts-ignore
 		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
-			return index !== i
+			return `${e.title}_${e.price}_${index}` !== key 
 		})
 		setExtras([...extrasTMP])
 		console.log(extrasTMP)
@@ -410,7 +429,7 @@ const Create = () => {
 						</div>
 						{extras.map((extra: Extra, i: number) => {
 							return (
-								<div className={Styles.cont_extra} key={`${i + 1}`}>
+								<div className={Styles.cont_extra} key={`${extra.title}_${extra.price}_${i}`}>
 									<InputForm
 										name='Extra / Opcional'
 										placeholder='Añade el titulo a tu extra'
@@ -423,14 +442,14 @@ const Create = () => {
 										type='number'
 										placeholder='Añade precio a tu extra'
 										onChange={(e: any) => computeDataExtras(e, 'price', i)}
-										defaultValue={0}
+										defaultValue={extra.price}
 										width='40%'
 									/>
 									<ButtonFA
 										name='Borrar'
 										background='red'
 										color='#fff'
-										onClick={deleteExtra(i)}
+										onClick={deleteExtra(`${extra.title}_${extra.price}_${i}`)}
 										className={Styles.button_extra_styles}
 										icon={<Delete />}
 									/>

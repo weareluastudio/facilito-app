@@ -477,27 +477,29 @@ const Edit = () => {
 								{lang.create_product.picture_product}
 							</div>
 							<div className={Styles.cont_images}>
-								{images.map((image: string, index: number) => {
-									return (
-										<img
-											key={index}
-											src={image}
-											alt={`photo_product_${index}`}
-											style={{
-												width:
-													images.length === 1
-														? '100%'
-														: images.length === 2 && (index === 0 || index === 1)
-														? '100%'
-														: images.length === 3 && index === 0
-														? '100%'
-														: '48%',
-												height: images.length === 1 ? '100%' : '48%',
-												borderRadius: '8px'
-											}}
-										/>
-									)
-								})}
+								{producto
+									? producto.picture.map((image: string, index: number) => {
+											return (
+												<img
+													key={index}
+													src={image}
+													alt={`photo_product_${index}`}
+													style={{
+														width:
+															images.length === 1
+																? '100%'
+																: images.length === 2 && (index === 0 || index === 1)
+																? '100%'
+																: images.length === 3 && index === 0
+																? '100%'
+																: '48%',
+														height: images.length === 1 ? '100%' : '48%',
+														borderRadius: '8px',
+													}}
+												/>
+											)
+									  })
+									: ''}
 							</div>
 							<p>{lang.create_product.recomendate_picture}</p>
 							<p>{lang.create_product.size_max}</p>
