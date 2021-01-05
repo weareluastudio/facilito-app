@@ -45,7 +45,9 @@ export const sendForm = (
 
 		// CREAR OBJETO
 		dataCopy[id] = {
-			answer: id.startsWith('summary') ? `${formData?.badge} ` + data[id] : data[id],
+			answer: id.startsWith('summary')
+				? `${formData?.badge} ` + parseFloat(data[id]).toFixed(2)
+				: data[id],
 			quest: compQuest ? productsSummary + compQuest?.label : '',
 		}
 	})
@@ -118,6 +120,7 @@ export const sendForm = (
 				filterData,
 				formData.company.name,
 				formData.title,
+				lang,
 				formData.answersConnection.whatsapp
 			).then((text: string) => {
 				window.open(`https://api.whatsapp.com/send?${text}`)
@@ -130,6 +133,7 @@ export const sendForm = (
 				filterData,
 				formData.company.name,
 				formData.title,
+				lang,
 				[
 					formData.answersConnection?.email,
 					filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,

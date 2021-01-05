@@ -213,9 +213,13 @@ const FormikForm = (props: FormikFormProps) => {
 																			{props.formData?.badge} {product[1]}
 																		</strong>
 																		<div className={Styles.shopProductExtra}>
-																			{values[`extras_${resp}`][index].map((extra?: Extra) => (
-																				<span>+ {extra?.title}</span>
-																			))}
+																			{values[`extras_${resp}`][index].map(
+																				(extra: Extra, extraIndex: number) => (
+																					<span key={`extra_${resp}_${extraIndex}`}>
+																						+ {extra?.title}
+																					</span>
+																				)
+																			)}
 																		</div>
 																	</div>
 																	<IconButton

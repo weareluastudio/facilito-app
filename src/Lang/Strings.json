@@ -112,6 +112,7 @@
 				"name": "El nombre es obligatorio"
 			},
 			"submit": "Enviar información",
+			"submitTitle": "Formulario: ",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
 				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
@@ -559,7 +560,7 @@
 					"body": "There are no occupations available at this time, please try again later."
 				},
 				"label": "Select date",
-				"buttons": ["Cancel", "OK"]
+				"buttons": ["Cancel", "Ok"]
 			},
 			"option": {
 				"label": "Option text",
@@ -606,6 +607,7 @@
 				"pay": ["Cash"]
 			},
 			"submit": "Send information",
+			"submitTitle": "Form: ",
 			"sendAlert": {
 				"title": "Sending responses ...",
 				"body": "Thanks for answering, your answers are being sent, wait a minute this doesn't usually take long, please don't leave the form."

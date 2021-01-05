@@ -221,12 +221,13 @@ export interface Customize {
 }
 
 export interface Form {
-    summary:    FormSummary;
-    validation: Validation;
-    cart:       Cart;
-    submit:     string;
-    sendAlert:  Wait;
-    success:    Wait;
+    summary:     FormSummary;
+    validation:  Validation;
+    cart:        Cart;
+    submit:      string;
+    submitTitle: string;
+    sendAlert:   Wait;
+    success:     Wait;
 }
 
 export interface Cart {

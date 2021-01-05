@@ -14,6 +14,17 @@ export const theme = createMuiTheme({
 				fontFamily: 'Orkney',
 			},
 		},
+		MuiPickersModal: {
+			dialogRootWider: {
+				minWidth: '340px',
+			},
+		},
+		// @ts-ignore
+		MuiPickersBasePicker: {
+			pickerView: {
+				minWidth: '340px',
+			},
+		},
 	},
 	palette: {
 		primary: {

@@ -276,6 +276,17 @@ export const generateTheme = (defColors: string[]) =>
 					borderRadius: '10px',
 				},
 			},
+			MuiPickersModal: {
+				dialogRootWider: {
+					minWidth: '340px',
+				},
+			},
+			// @ts-ignore
+			MuiPickersBasePicker: {
+				pickerView: {
+					minWidth: '340px',
+				},
+			},
 		},
 		palette: {
 			primary: {
