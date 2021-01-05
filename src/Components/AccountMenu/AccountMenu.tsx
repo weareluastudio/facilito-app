@@ -56,13 +56,13 @@ const AccountMenu: React.FC<AccountMenuProps> = (props: AccountMenuProps) => {
 			onClose={props.onClose}
 			id='account-menu'
 			className={Styles.container}>
-			<MenuItem onClick={logoutEv}>
-				<ExitToApp style={{ marginRight: '10px' }} />
-				{lang.forms.accountMenuOptions[0]}
-			</MenuItem>
 			<MenuItem onClick={goToSettings}>
 				<Settings style={{ marginRight: '10px' }} />
 				{lang.forms.accountMenuOptions[1]}
+			</MenuItem>
+			<MenuItem onClick={logoutEv}>
+				<ExitToApp style={{ marginRight: '10px' }} />
+				{lang.forms.accountMenuOptions[0]}
 			</MenuItem>
 		</Menu>
 	)

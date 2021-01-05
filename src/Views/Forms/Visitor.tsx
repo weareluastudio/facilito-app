@@ -72,7 +72,7 @@ const Visitor = (props: RouteComponentProps) => {
 	// ABRIR FORMULARIO PUBLICO
 	const openForm = (id: string) => () => {
 		if (company?.url) {
-			const tmpRoute = ROUTES.form.replace(':companyURL', company?.url).replace(':formID', id)
+			const tmpRoute = ROUTES.form.replace(':companyURL', company?.url).replace(':formURL', id)
 			history.push(tmpRoute)
 		}
 	}

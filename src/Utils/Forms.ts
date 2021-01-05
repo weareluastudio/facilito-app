@@ -265,12 +265,14 @@ export const sendAnswersToEmail = async (
 	const stringAns: string =
 		`<h1>${companyName}</h1><h2>📝Formulario: ${formTitle}</h2><hr/>` +
 		dataAnswers
-			.map(
-				(reqAnswer: FormAnswerItem) =>
-					`<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
+			.map((reqAnswer: FormAnswerItem) => {
+				const answer = reqAnswer.answer
+				if (typeof answer === 'string') {
+					return `<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
 						.replace(/\n/g, '<br/>')
 						.replace(/\s\s\s\s\+\s/g, '&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;')}</p>\n`
-			)
+				} else return ''
+			})
 			.join('\n')
 
 	// ENVIAR CORREO

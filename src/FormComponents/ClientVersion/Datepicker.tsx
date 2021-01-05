@@ -69,16 +69,16 @@ const DatePicker = (props: DateComponent) => {
 						(props.required ? '*' : '')
 					}
 					value={props.value}
-					format={`'El' dd/MM/yyyy 'a las' hh:mm a`}
+					format={`dd/MM/yyyy ',' hh:mm a`}
 					className={Styles.datepicker}
 					disablePast
 					error={props.error}
 					helperText={
 						props.error
 							? props.time
-								? `Ingresa una fecha valida entre ${hourToString(props.time[0])} a ${hourToString(
-										props.time[1]
-								  )}`
+								? lang.components.date.validation
+										.replace('{{ from }}', hourToString(props.time[0]))
+										.replace('{{ to }}', hourToString(props.time[1]))
 								: props.helper
 							: props.helper || undefined
 					}

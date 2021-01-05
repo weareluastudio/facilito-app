@@ -264,6 +264,19 @@ export const hourToString = (date: Date | null | string | number) => {
 // TEMA
 export const generateTheme = (defColors: string[]) =>
 	createMuiTheme({
+		typography: {
+			fontFamily: 'Orkney',
+		},
+		overrides: {
+			MuiPaper: {
+				rounded: {
+					borderRadius: '10px',
+				},
+				root: {
+					borderRadius: '10px',
+				},
+			},
+		},
 		palette: {
 			primary: {
 				main: defColors[0],

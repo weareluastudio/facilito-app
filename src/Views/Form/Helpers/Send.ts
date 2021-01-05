@@ -39,7 +39,9 @@ export const sendForm = (
 		)
 
 		// RESUMEN DE PRODUCTOS
-		const productsSummary: string = id.startsWith('summary') ? '💰 Total de ' : ''
+		const productsSummary: string = id.startsWith('summary')
+			? `💰 ${lang.form.summary.totalOf} `
+			: ''
 
 		// CREAR OBJETO
 		dataCopy[id] = {
@@ -49,7 +51,7 @@ export const sendForm = (
 	})
 
 	// ELIMINAR DATOS PERSONALES
-	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q')
+	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q', lang)
 
 	// GUARDAR CITA
 	let isDatesPresent: boolean = false

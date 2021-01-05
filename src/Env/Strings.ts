@@ -105,6 +105,7 @@ export interface Components {
 
 export interface DateClass {
     title:            string;
+    validation:       string;
     days:             string[];
     range:            string;
     rangeTitles:      string[];
@@ -144,10 +145,12 @@ export interface Placeholder {
 }
 
 export interface ComponentsProducts {
-    alert: Wait;
-    info:  Info;
-    wait:  Wait;
-    cart:  string;
+    add:           string[];
+    alert:         Wait;
+    info:          Info;
+    wait:          Wait;
+    cart:          string;
+    cartConfirmed: string;
 }
 
 export interface Info {
@@ -218,11 +221,12 @@ export interface Customize {
 }
 
 export interface Form {
-    summary:   FormSummary;
-    cart:      Cart;
-    submit:    string;
-    sendAlert: Wait;
-    success:   Wait;
+    summary:    FormSummary;
+    validation: Validation;
+    cart:       Cart;
+    submit:     string;
+    sendAlert:  Wait;
+    success:    Wait;
 }
 
 export interface Cart {
@@ -237,7 +241,14 @@ export interface Cart {
 export interface FormSummary {
     title:     string;
     total:     string;
+    totalOf:   string;
     payMethod: string;
+}
+
+export interface Validation {
+    required: string;
+    date:     string;
+    name:     string;
 }
 
 export interface FormEdit {

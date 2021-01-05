@@ -14,8 +14,8 @@ import Checkbox from '@material-ui/core/Checkbox'
 import Button from '@material-ui/core/Button'
 
 // ICONOS
-import ShoppingCart from '@material-ui/icons/ShoppingCart'
 import Close from '@material-ui/icons/Close'
+import Check from '@material-ui/icons/Check'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
@@ -150,11 +150,15 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 															checked={extrasCounter[key] !== null}
 															name={`checkedI_${props.id}_${key}`}
 															inputProps={{
-																'aria-label': `${extra.title} ${props.badge}${extra.price}`,
+																'aria-label': `${extra.title}${extra.price > 0 ? ' - ' : ''}${
+																	extra.price > 0 ? props.badge : ''
+																}${extra.price > 0 ? extra.price : ''}`,
 															}}
 														/>
 													}
-													label={`${extra.title} ${props.badge}${extra.price}`}
+													label={`${extra.title}${extra.price > 0 ? ' - ' : ''}${
+														extra.price > 0 ? props.badge : ''
+													}${extra.price > 0 ? extra.price : ''}`}
 													className={Styles.productExtra}
 												/>
 											</div>
@@ -166,8 +170,8 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 									color='primary'
 									className={Styles.addToCart}
 									onClick={sendProduct}>
-									<ShoppingCart style={{ marginRight: '10px' }} />
-									Agregar a carrito
+									<Check style={{ marginRight: '10px' }} />
+									{lang.components.products.cartConfirmed}
 								</Button>
 							</div>
 						</ClickAwayListener>

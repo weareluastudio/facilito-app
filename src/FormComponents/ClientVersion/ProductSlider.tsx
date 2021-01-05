@@ -20,6 +20,7 @@ import { getProducts } from 'Utils/Products'
 
 interface ProductComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
+	formValues?: any
 	badge: string
 }
 
@@ -41,11 +42,13 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		const products = props.value || []
 
 		// @ts-ignore
-		const extras = props.values ? props.values[`extras_${props.name}_${props.id}`] || [] : []
+		const extras = props.formValues
+			? props.formValues[`extras_${props.name}_${props.id}`] || []
+			: []
 
 		// AGREGAR
 		products.push([
-			`${product.count} ${product.product.title}`,
+			`${product.count} x ${product.product.title}`,
 			product.totalPrice,
 			product.product.picture,
 		])

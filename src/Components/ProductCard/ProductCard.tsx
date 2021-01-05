@@ -10,6 +10,7 @@ import Button from '@material-ui/core/Button'
 
 // ICONS
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
+import { useStrings } from 'Hooks/Context'
 
 // PROPIEDADES
 interface ProductCardProps {
@@ -20,13 +21,20 @@ interface ProductCardProps {
 }
 
 const ProductCard = (props: ProductCardProps) => {
-	// TEMA
+	// TEMA Y STRINGS
 	const theme = useTheme()
+	const lang = useStrings()
 
 	return (
 		<div className={Styles.container}>
 			{props.productSpace && (
-				<div className={Styles.product} style={{ borderColor: theme.palette.primary.main }}>
+				<div
+					className={Styles.product}
+					style={{ borderColor: theme.palette.primary.main }}
+					onClick={props.openBackdropProduct({
+						index: props.index,
+						product: props.productSpace,
+					})}>
 					<img src={props.productSpace.picture} alt={props.productSpace.title} />
 					<div className={Styles.productContent}>
 						<strong>{props.productSpace.title}</strong>
@@ -43,17 +51,9 @@ const ProductCard = (props: ProductCardProps) => {
 								{props.badge} {props.productSpace.price}
 							</span>
 						)}
-						<Button
-							type='button'
-							variant='contained'
-							color='primary'
-							className={Styles.addToCart}
-							onClick={props.openBackdropProduct({
-								index: props.index,
-								product: props.productSpace,
-							})}>
+						<Button type='button' variant='contained' color='primary' className={Styles.addToCart}>
 							<ShoppingCart />
-							Agregar a carrito
+							{lang.components.products.cart}
 						</Button>
 					</div>
 				</div>

@@ -31,6 +31,7 @@
 				"back": "Atrás"
 			},
 			"products": {
+				"add": ["Seleccionar categoría", "Buscar producto"],
 				"alert": {
 					"title": "Buscar productos",
 					"body": "Utiliza el siguiente buscador para seleccionar un producto y agregarlo a tu bloque de productos, solo puedes seleccionar un producto a la vez."
@@ -44,7 +45,8 @@
 					"price": "Precio: ",
 					"sku": "SKU"
 				},
-				"cart": "Agregar a carrito"
+				"cart": "Agregar a carrito",
+				"cartConfirmed": "Confirmar"
 			},
 			"formInput": {
 				"required": "Obligatorio",
@@ -52,6 +54,7 @@
 			},
 			"date": {
 				"title": "Selecciona los dias de la semana disponibles:",
+				"validation": "Ingresa una fecha valida entre {{ from }} a {{ to }}",
 				"days": ["Todos", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
 				"range": "También puedes seleccionar un rango de dias disponibles:",
 				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (minutos)", "Ocupaciones"],
@@ -92,6 +95,7 @@
 			"summary": {
 				"title": "Resumen",
 				"total": "Total",
+				"totalOf": "Total de",
 				"payMethod": "Pago en efectivo"
 			},
 			"cart": {
@@ -101,6 +105,11 @@
 				"desc": "Resumen de compra:",
 				"payTitle": "Método de pago:",
 				"pay": ["Pago en efectivo"]
+			},
+			"validation": {
+				"required": "Este campo es obligatorio",
+				"date": "Fecha invalida",
+				"name": "El nombre es obligatorio"
 			},
 			"submit": "Enviar información",
 			"sendAlert": {
@@ -499,7 +508,7 @@
 				"drag": "Move",
 				"delete": "Delete",
 				"copy": "Duplicate",
-				"required": "Obligatorio",
+				"required": "Required",
 				"products": "Products"
 			},
 			"stepper": {
@@ -507,6 +516,7 @@
 				"back": "Back"
 			},
 			"products": {
+				"add": ["Select category", "Search products"],
 				"alert": {
 					"title": "Search products",
 					"body": "Use the following search engine to select a product and add it to your product block, you can only select one product at a time."
@@ -520,7 +530,8 @@
 					"title": "Loading products ...",
 					"body": "Wait a minute, all your products are loading, this usually doesn't take long."
 				},
-				"cart": "Add to cart"
+				"cart": "Add to cart",
+				"cartConfirmed": "Confirm"
 			},
 			"formInput": {
 				"required": "Required",
@@ -528,6 +539,7 @@
 			},
 			"date": {
 				"title": "Select the days of the week available:",
+				"validation": "Select a valid date between {{ from }} and {{ to }}",
 				"days": [
 					"All",
 					"Sunday",
@@ -576,8 +588,14 @@
 		"form": {
 			"summary": {
 				"title": "Summary",
-				"total": "total",
+				"total": "Total",
+				"totalOf": "Total of",
 				"payMethod": "Payment in cash"
+			},
+			"validation": {
+				"required": "This field is required",
+				"date": "Invalid date",
+				"name": "The name is required"
 			},
 			"cart": {
 				"title": "Shopping Cart",
@@ -883,7 +901,7 @@
 			]
 		},
 		"forms": {
-			"accountMenuOptions": ["Close session", "Settings"],
+			"accountMenuOptions": ["Logout", "Settings"],
 			"forms": "Forms",
 			"forms-desc": "form (s) in",
 			"filter": "Filter by creation dates",
