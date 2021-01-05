@@ -210,7 +210,7 @@ const FormikForm = (props: FormikFormProps) => {
 																	<div>
 																		<span>{product[0]}</span>
 																		<strong>
-																			{props.formData?.badge} {product[1]}
+																			{props.formData?.badge} {parseFloat(product[1]).toFixed(2)}
 																		</strong>
 																		<div className={Styles.shopProductExtra}>
 																			{values[`extras_${resp}`][index].map(

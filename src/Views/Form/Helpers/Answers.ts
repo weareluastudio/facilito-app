@@ -48,11 +48,13 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 				tmpData[key].answer = answer
 					.map(
 						(resp: (string | number)[], productIndex: number) =>
-							`${resp[0]} - ${badge}${resp[1]} ${tmpData[`extras_${key}`].answer[productIndex]
+							`${resp[0]} - ${badge}${parseFloat(resp[1].toString()).toFixed(2)} ${tmpData[
+								`extras_${key}`
+							].answer[productIndex]
 								.map(
 									(ex: Extra) =>
-										`\n    + ${ex.title} - ${ex.price > 0 ? badge : ''} ${
-											ex.price > 0 ? ex.price : ''
+										`\n    + ${ex.title}${ex.price > 0 ? ' - ' : ''}${ex.price > 0 ? badge : ''} ${
+											ex.price > 0 ? ex.price.toFixed(2) : ''
 										}`
 								)
 								.join('')}`
