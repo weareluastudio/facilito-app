@@ -206,11 +206,14 @@ const Index = () => {
 							return (
 								<tr key={index} className={Styles.row_info}>
 									<td>
-										<img src={product.picture} alt={product.title} />
+										<img src={product.picture[0]} alt={product.title} />
 									</td>
 									<td>{product.title}</td>
 									<td>{product.category || 'Sin categoria'}</td>
-									<td>Q{product.price}</td>
+									<td>
+										{company?.badge}
+										{product.price}
+									</td>
 									<td
 										className={Styles.state}
 										style={{ color: product.active ? '#2ecc71' : 'red' }}>

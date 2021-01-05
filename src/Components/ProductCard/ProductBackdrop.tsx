@@ -20,6 +20,9 @@ import Check from '@material-ui/icons/Check'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
+// VIEWER
+import SwipeViewer from 'Components/SwipeViewer/SwipeViewer'
+
 interface ProductBackdropProps {
 	onAddProduct: (product: ProductSelected) => any
 	currentProduct: CurrentProduct | null
@@ -101,12 +104,14 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 						<Close />
 					</IconButton>
 
-					<div className={Styles.productContentBack}>
-						<img
-							src={props.currentProduct.product.picture}
-							alt={props.currentProduct.product.title}
-						/>
-						<ClickAwayListener onClickAway={props.closeBackdropProduct}>
+					<ClickAwayListener onClickAway={props.closeBackdropProduct}>
+						<div className={Styles.productContentBack}>
+							<SwipeViewer
+								images={props.currentProduct.product.picture}
+								alts={props.currentProduct.product.picture.map(
+									(_pic: string, index: number) => `${props.name}_${props.id}_pic_${index}`
+								)}
+							/>
 							<div className={Styles.productInfo}>
 								<h3>{props.currentProduct.product.title}</h3>
 								<p>{props.currentProduct.product.description}</p>
@@ -174,8 +179,8 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 									{lang.components.products.cartConfirmed}
 								</Button>
 							</div>
-						</ClickAwayListener>
-					</div>
+						</div>
+					</ClickAwayListener>
 				</>
 			)}
 		</Backdrop>

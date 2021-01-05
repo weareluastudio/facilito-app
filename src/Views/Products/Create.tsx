@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect } from 'react' // useState
+import React, { useState, useEffect, useRef, MutableRefObject } from 'react' // useState
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -38,7 +38,7 @@ const Create = () => {
 		title: '',
 		description: '',
 		category: '',
-		picture: '',
+		picture: [],
 		price: 0,
 		isPromo: false,
 		unit: 1,
@@ -51,12 +51,13 @@ const Create = () => {
 	})
 	const [category, setCategory] = useState<boolean>(false)
 	const [categoryName, setCategoryName] = useState<string>('')
-	const [image, setImage] = useState<string>(
-		'https://www.allianceplast.com/wp-content/uploads/2017/11/no-image.png'
-	)
+	const [images, setImages] = useState<string[]>([])
 	const [stock, setStock] = useState<string>('inf')
 	const [categories, setCategories] = useState<string[]>([])
 	const [extras, setExtras] = useState<Extra[]>([])
+
+	// REFERENCIAS
+	const loading: MutableRefObject<boolean> = useRef(false)
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -70,13 +71,24 @@ const Create = () => {
 		}
 	}, [company, categories])
 
+	useEffect(() => {
+		let time: any = null
+		if (loading.current === true)
+			time = setTimeout(() => {
+				history.push(ROUTES.products)
+			}, 500)
+		return () => {
+			if (time) clearTimeout(time)
+		}
+	}, [company, history])
+
 	// ENVIAR A VISITOR
 	const sendCreate = () => {
 		history.push(ROUTES.products)
 	}
 
 	// EVALUAR Y SETEAR LOS DATOS A GUARDAR
-	const computeProduct = (value: any, name: string) => {
+	const computeProduct = async (value: any, name: string) => {
 		let val: any = ''
 		if (value === 'inf' || value === 'lim' || value === 'ctn') {
 			val = value
@@ -104,13 +116,25 @@ const Create = () => {
 				})
 				break
 			case 'picture':
-				const file = value.target.files[0]
-				savePicture(file, company?.url || '', producto.sku, 'products').then((url: string) => {
-					setImage(url)
-					setProducto((state) => {
-						state.picture = url
-						return state
-					})
+				const numberFiles: number = value.target.files.length
+				const files = value.target.files
+
+				for (let i: number = 0; i < numberFiles; i++) {
+					console.log('Archivo encontrado: ', files[i].name)
+
+					if (company && company.url)
+						await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
+							(url: string) => {
+								console.log('URL a guardar', url)
+								const urls: string[] = images
+								urls.push(url)
+								setImages([...urls])
+							}
+						)
+				}
+				setProducto((state) => {
+					state.picture = images
+					return state
 				})
 				break
 			case 'price':
@@ -232,6 +256,8 @@ const Create = () => {
 			return state
 		})
 
+		const companyTmp: Business | null = company ? { ...company } : null
+
 		// VALIDAR EL PRODUCTO
 		if (producto.title === '' || producto.sku === '') {
 			window.Alert({
@@ -260,12 +286,13 @@ const Create = () => {
 					console.log('Producto:--', producto)
 					saveProduct(producto.sku, producto)
 					addBusinessProducts(producto.sku, company?.url || '')
-					const companyTmp: Business | null = company ? { ...company } : null
 					if (companyTmp) {
 						companyTmp.products?.push(producto.sku)
-						history.push(ROUTES.products)
-						setCompany(companyTmp)
+						loading.current = true
 					}
+				},
+				onHide: () => {
+					if (company) setCompany(companyTmp)
 				},
 			})
 		}
@@ -281,10 +308,10 @@ const Create = () => {
 	}
 
 	// ELIMINAR UNA EXTRA
-	const deleteExtra = (i: number) => () => {
+	const deleteExtra = (key: string) => () => {
 		// @ts-ignore
 		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
-			return index !== i
+			return `${e.title}_${e.price}_${index}` !== key 
 		})
 		setExtras([...extrasTMP])
 		console.log(extrasTMP)
@@ -402,7 +429,7 @@ const Create = () => {
 						</div>
 						{extras.map((extra: Extra, i: number) => {
 							return (
-								<div className={Styles.cont_extra} key={i + 1}>
+								<div className={Styles.cont_extra} key={`${extra.title}_${extra.price}_${i}`}>
 									<InputForm
 										name='Extra / Opcional'
 										placeholder='Añade el titulo a tu extra'
@@ -415,14 +442,14 @@ const Create = () => {
 										type='number'
 										placeholder='Añade precio a tu extra'
 										onChange={(e: any) => computeDataExtras(e, 'price', i)}
-										defaultValue={0}
+										defaultValue={extra.price}
 										width='40%'
 									/>
 									<ButtonFA
 										name='Borrar'
 										background='red'
 										color='#fff'
-										onClick={deleteExtra(i)}
+										onClick={deleteExtra(`${extra.title}_${extra.price}_${i}`)}
 										className={Styles.button_extra_styles}
 										icon={<Delete />}
 									/>
@@ -522,14 +549,45 @@ const Create = () => {
 							<Image />
 							{lang.create_product.picture_product}
 						</div>
-						<img src={image} alt='photo_product' />
+						<div className={Styles.cont_images}>
+							{images.length > 0 ? (
+								images.map((image: string, index: number) => {
+									console.log('images', images)
+									return (
+										<img
+											key={index}
+											src={image}
+											alt={`photo_product_${index}`}
+											style={{
+												width:
+													images.length === 1
+														? '100%'
+														: images.length === 2 && (index === 0 || index === 1)
+														? '100%'
+														: images.length === 3 && index === 0
+														? '100%'
+														: '48%',
+												height: images.length === 1 ? '100%' : '48%',
+												borderRadius: '8px',
+											}}
+										/>
+									)
+								})
+							) : (
+								<img
+									src='https://www.allianceplast.com/wp-content/uploads/2017/11/no-image.png'
+									alt='sin_foto'
+									style={{ width: '100%', height: '100%' }}
+								/>
+							)}
+						</div>
 						<p>{lang.create_product.recomendate_picture}</p>
 						<p>{lang.create_product.size_max}</p>
 						<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>
 						<input
 							type='file'
 							accept='image/*'
-							multiple={false}
+							multiple={true}
 							id='user_image'
 							style={{ display: 'none' }}
 							onChange={(e: any) => computeProduct(e, 'picture')}

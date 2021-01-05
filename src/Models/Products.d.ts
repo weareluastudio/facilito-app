@@ -2,7 +2,7 @@ interface Product {
 	title: string
 	description: string
 	category: string
-	picture: string
+	picture: string[]
 	price: number
 	promoPrice?: number
 	isPromo: boolean

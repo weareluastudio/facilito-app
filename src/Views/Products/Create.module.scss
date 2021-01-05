@@ -278,9 +278,12 @@
 				}
 			}
 
-			img {
-				width: 213px;
-				height: 213px;
+			.cont_images {
+				width: 218px;
+				height: 218px;
+				padding: 10px;
+				@include flexPosition(row, space-between, center);
+				flex-wrap: wrap;
 				border-radius: 20px;
 			}
 

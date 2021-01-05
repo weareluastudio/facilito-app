@@ -35,7 +35,7 @@ const ProductCard = (props: ProductCardProps) => {
 						index: props.index,
 						product: props.productSpace,
 					})}>
-					<img src={props.productSpace.picture} alt={props.productSpace.title} />
+					<img src={props.productSpace.picture[0]} alt={props.productSpace.title} />
 					<div className={Styles.productContent}>
 						<strong>{props.productSpace.title}</strong>
 						<span>{props.productSpace.description}</span>

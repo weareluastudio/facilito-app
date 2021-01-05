@@ -1,0 +1,47 @@
+.container {
+	position: relative;
+
+	.slider {
+		width: 450px;
+		height: 450px;
+		border-radius: 15px;
+
+		div {
+			height: 100%;
+			width: 100%;
+
+			img {
+				margin-right: 0;
+				height: 100%;
+				width: 100%;
+				object-fit: cover;
+			}
+		}
+	}
+
+	.swipeControls {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		button {
+			background-color: rgba(0, 0, 0, 0.3);
+			color: #fff;
+		}
+	}
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		.slider {
+			width: 100%;
+			max-width: 450px;
+			max-height: 300px;
+			border-radius: 15px 15px 0 0;
+		}
+	}
+}
