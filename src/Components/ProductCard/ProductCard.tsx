@@ -27,7 +27,7 @@ const ProductCard = (props: ProductCardProps) => {
 		<div className={Styles.container}>
 			{props.productSpace && (
 				<div className={Styles.product} style={{ borderColor: theme.palette.primary.main }}>
-					<img src={props.productSpace.picture} alt={props.productSpace.title} />
+					<img src={props.productSpace.picture[0]} alt={props.productSpace.title} />
 					<div className={Styles.productContent}>
 						<strong>{props.productSpace.title}</strong>
 						<span>{props.productSpace.description}</span>

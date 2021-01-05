@@ -206,7 +206,7 @@ const Index = () => {
 							return (
 								<tr key={index} className={Styles.row_info}>
 									<td>
-										<img src={product.picture} alt={product.title} />
+										<img src={product.picture[0]} alt={product.title} />
 									</td>
 									<td>{product.title}</td>
 									<td>{product.category || 'Sin categoria'}</td>

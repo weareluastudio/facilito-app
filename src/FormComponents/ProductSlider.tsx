@@ -155,7 +155,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 										</IconButton>
 									)}
 									{productSKU ? (
-										<img src={currentProduct?.picture} alt={currentProduct?.picture} />
+										<img src={currentProduct?.picture[0]} alt={currentProduct?.picture[0]} />
 									) : (
 										<Add />
 									)}

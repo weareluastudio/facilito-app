@@ -103,7 +103,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 
 					<div className={Styles.productContentBack}>
 						<img
-							src={props.currentProduct.product.picture}
+							src={props.currentProduct.product.picture[0]}
 							alt={props.currentProduct.product.title}
 						/>
 						<ClickAwayListener onClickAway={props.closeBackdropProduct}>

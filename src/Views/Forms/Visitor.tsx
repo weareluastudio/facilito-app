@@ -15,7 +15,7 @@ import { readFormSchema } from 'Utils/Forms'
 import { useStrings } from 'Hooks/Context'
 
 // MATERIAL UI
-import { Business, Create } from '@material-ui/icons'
+import { Create } from '@material-ui/icons'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -83,36 +83,40 @@ const Visitor = (props: RouteComponentProps) => {
 		<div
 			className={`${Styles.container} ${Styles.background}`}
 			style={{ justifyContent: 'center' }}>
-			<div className={Styles.cont_company}>
-				{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
-				<h1>{company?.name}</h1>
-				<p>{company?.category}</p>
-				<p style={{ fontSize: '1.5em' }}>{company?.description || ''}</p>
-				<section className={Styles.cont_forms}>
-					{stateForm.map((form: Form, i: number) => {
-						if (form.public) {
-							return (
-								<div className={Styles.form_data} key={i} onClick={openForm(form.url)}>
-									<p>{form.title}</p>
-								</div>
-							)
-						} else {
-							return ''
-						}
-					})}
-				</section>
-				{user ? (
-					<ButtonFA
-						name={lang.visitor.edit}
-						background='#1AA5BB2b'
-						color='#346898'
-						onClick={redirectEdit}
-						icon={<Create />}
-					/>
-				) : (
-					''
-				)}
-			</div>
+			{company ? (
+				<div className={Styles.cont_company}>
+					<img src={company?.picture} alt={company?.name} />
+					<h1>{company?.name}</h1>
+					<p>{company?.category}</p>
+					<p style={{ fontSize: '1.5em' }}>{company?.description || ''}</p>
+					<section className={Styles.cont_forms}>
+						{stateForm.map((form: Form, i: number) => {
+							if (form.public) {
+								return (
+									<div className={Styles.form_data} key={i} onClick={openForm(form.url)}>
+										<p>{form.title}</p>
+									</div>
+								)
+							} else {
+								return ''
+							}
+						})}
+					</section>
+					{user ? (
+						<ButtonFA
+							name={lang.visitor.edit}
+							background='#1AA5BB2b'
+							color='#346898'
+							onClick={redirectEdit}
+							icon={<Create />}
+						/>
+					) : (
+						''
+					)}
+				</div>
+			) : (
+				<div className={Styles.loading}>Cargando...</div>
+			)}
 			<div className={Styles.facilito_app}>Facilito app ©</div>
 		</div>
 	)

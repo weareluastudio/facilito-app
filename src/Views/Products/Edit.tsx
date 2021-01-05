@@ -36,7 +36,7 @@ const Edit = () => {
 	const [producto, setProducto] = useState<Product | null>(null)
 	const [category, setCategory] = useState<boolean>(false)
 	const [categoryName, setCategoryName] = useState<string>('')
-	const [image, setImage] = useState<string>('')
+	const [images, setImages] = useState<string[]>([])
 	const [stock, setStock] = useState<string>('')
 	const [extras, setExtras] = useState<Extra[]>([])
 
@@ -51,7 +51,7 @@ const Edit = () => {
 		if (sku !== '/') {
 			getProduct(sku).then((res: Product) => {
 				setProducto(res)
-				setImage(res.picture)
+				setImages(res.picture)
 				setStock(res.stockOption)
 				if (res.extras) setExtras(res.extras)
 				console.log('Producto recibido', res)
@@ -100,15 +100,22 @@ const Edit = () => {
 				})
 				break
 			case 'picture':
-				const file = value.target.files[0]
-				if (producto)
-					savePicture(file, company?.url || '', producto.sku, 'products').then((url: string) => {
-						setImage(url)
-						setProducto((state) => {
-							if (state) state.picture = url
-							return state
-						})
-					})
+				const numberFiles: number = value.target.files.length
+				const files: string[] = []
+				for (let i: number = 0; i < numberFiles; i++) {
+					console.log('Archivo encontrado: ', value.target.files[i])
+					files.push(value.target.files[i])
+					savePicture(value.target.files[i], company?.url || '', producto!.sku, 'products').then(
+						(url: string) => {
+							setImages([...images, url])
+							setProducto((state) => {
+								state!.picture.push(url)
+								return state
+							})
+						}
+					)
+				}
+				setImages(files)
 				break
 			case 'price':
 				setProducto((state) => {
@@ -469,7 +476,29 @@ const Edit = () => {
 								<Image />
 								{lang.create_product.picture_product}
 							</div>
-							<img src={image} alt='photo_product' />
+							<div className={Styles.cont_images}>
+								{images.map((image: string, index: number) => {
+									return (
+										<img
+											key={index}
+											src={image}
+											alt={`photo_product_${index}`}
+											style={{
+												width:
+													images.length === 1
+														? '100%'
+														: images.length === 2 && (index === 0 || index === 1)
+														? '100%'
+														: images.length === 3 && index === 0
+														? '100%'
+														: '48%',
+												height: images.length === 1 ? '100%' : '48%',
+												borderRadius: '8px'
+											}}
+										/>
+									)
+								})}
+							</div>
 							<p>{lang.create_product.recomendate_picture}</p>
 							<p>{lang.create_product.size_max}</p>
 							<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>

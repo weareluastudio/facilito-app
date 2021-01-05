@@ -38,7 +38,7 @@ const Create = () => {
 		title: '',
 		description: '',
 		category: '',
-		picture: '',
+		picture: [],
 		price: 0,
 		isPromo: false,
 		unit: 1,
@@ -51,9 +51,7 @@ const Create = () => {
 	})
 	const [category, setCategory] = useState<boolean>(false)
 	const [categoryName, setCategoryName] = useState<string>('')
-	const [image, setImage] = useState<string>(
-		'https://www.allianceplast.com/wp-content/uploads/2017/11/no-image.png'
-	)
+	const [images, setImages] = useState<string[]>([])
 	const [stock, setStock] = useState<string>('inf')
 	const [categories, setCategories] = useState<string[]>([])
 	const [extras, setExtras] = useState<Extra[]>([])
@@ -76,7 +74,7 @@ const Create = () => {
 	}
 
 	// EVALUAR Y SETEAR LOS DATOS A GUARDAR
-	const computeProduct = (value: any, name: string) => {
+	const computeProduct = async (value: any, name: string) => {
 		let val: any = ''
 		if (value === 'inf' || value === 'lim' || value === 'ctn') {
 			val = value
@@ -104,14 +102,24 @@ const Create = () => {
 				})
 				break
 			case 'picture':
-				const file = value.target.files[0]
-				savePicture(file, company?.url || '', producto.sku, 'products').then((url: string) => {
-					setImage(url)
-					setProducto((state) => {
-						state.picture = url
-						return state
-					})
-				})
+				const numberFiles: number = value.target.files.length
+				const values = value.target.files
+				for (let i: number = 0; i < numberFiles; i++) {
+					console.log('Archivo encontrado: ', values[i].name)
+					if (company && company.url)
+						await savePicture(values[i], company.url, producto.sku, 'products').then(
+							(url: string) => {
+								console.log('URL a guardar', url)
+								const urls: string[] = images
+								urls.push(url)
+								setImages([...urls])
+								setProducto((state) => {
+									state.picture.push(url)
+									return state
+								})
+							}
+						)
+				}
 				break
 			case 'price':
 				setProducto((state) => {
@@ -522,14 +530,45 @@ const Create = () => {
 							<Image />
 							{lang.create_product.picture_product}
 						</div>
-						<img src={image} alt='photo_product' />
+						<div className={Styles.cont_images}>
+							{images.length > 0 ? (
+								images.map((image: string, index: number) => {
+									console.log('images', images)
+									return (
+										<img
+											key={index}
+											src={image}
+											alt={`photo_product_${index}`}
+											style={{
+												width:
+													images.length === 1
+														? '100%'
+														: images.length === 2 && (index === 0 || index === 1)
+														? '100%'
+														: images.length === 3 && index === 0
+														? '100%'
+														: '48%',
+												height: images.length === 1 ? '100%' : '48%',
+												borderRadius: '8px',
+											}}
+										/>
+									)
+								})
+							) : (
+								<img
+									src='https://www.allianceplast.com/wp-content/uploads/2017/11/no-image.png'
+									alt='sin_foto'
+									style={{ width: '100%', height: '100%' }}
+								/>
+							)}
+						</div>
 						<p>{lang.create_product.recomendate_picture}</p>
 						<p>{lang.create_product.size_max}</p>
 						<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>
 						<input
 							type='file'
 							accept='image/*'
-							multiple={false}
+							multiple={true}
 							id='user_image'
 							style={{ display: 'none' }}
 							onChange={(e: any) => computeProduct(e, 'picture')}
