@@ -1,4 +1,5 @@
 // YUP
+import { En } from 'Env/Strings'
 import * as Yup from 'yup'
 
 export const getPersonalStrings: (personalData: FormPersonalData) => [boolean[], string[]] = (
@@ -49,7 +50,11 @@ export const getInitialValues = (components: BlockComponent[], personalData: For
 	return out
 }
 
-export const getValidation = (components: BlockComponent[], personalData: FormPersonalData) => {
+export const getValidation = (
+	components: BlockComponent[],
+	personalData: FormPersonalData,
+	lang: En
+) => {
 	// MAPA DE IDS
 	const personalOptionsList = getPersonalStrings(personalData)
 	const personalOptions: [string, any][] = personalOptionsList[0].map(
@@ -61,7 +66,7 @@ export const getValidation = (components: BlockComponent[], personalData: FormPe
 			if (key === 0) yupCondition = Yup.number()
 
 			// OBLIGATORIO
-			if (option) yupCondition = yupCondition.required('Este campo es obligatorio')
+			if (option) yupCondition = yupCondition.required(lang.form.validation.required)
 
 			// VALIDACIÓN
 			return [personalOptionsList[1][key], yupCondition]
@@ -81,11 +86,12 @@ export const getValidation = (components: BlockComponent[], personalData: FormPe
 				yupCondition = Yup.string()
 			else if (component.name === 'checkboxes' || component.name === 'products') {
 				yupCondition = Yup.array()
-				if (component.required) yupCondition = yupCondition.min(1, 'Este campo es obligatorio')
-			} else if (component.name === 'date') yupCondition = Yup.date().typeError('Fecha invalida')
+				if (component.required) yupCondition = yupCondition.min(1, lang.form.validation.required)
+			} else if (component.name === 'date')
+				yupCondition = Yup.date().typeError(lang.form.validation.date)
 
 			// OBLIGATORIO
-			if (component.required) yupCondition = yupCondition?.required('Este campo es obligatorio')
+			if (component.required) yupCondition = yupCondition?.required(lang.form.validation.required)
 
 			// KEYS
 			if (component.name !== 'video' && component.name !== 'image' && component.name !== 'title')
@@ -99,7 +105,7 @@ export const getValidation = (components: BlockComponent[], personalData: FormPe
 	const validation: any = Object.fromEntries(entries)
 
 	const yup = Yup.object().shape({
-		personal_name_0: Yup.string().required('El nombre es obligatorio'),
+		personal_name_0: Yup.string().required(lang.form.validation.name),
 		...validation,
 	})
 

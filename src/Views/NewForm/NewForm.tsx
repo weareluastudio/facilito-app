@@ -55,7 +55,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	const user = useUser()
 
 	// LISTA DE COMPONENTES
-	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[10]])
+	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[11]])
 
 	// SPLASH
 	const [openSplash, setOpenSplash] = useState<boolean>(true)

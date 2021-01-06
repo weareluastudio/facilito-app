@@ -24,6 +24,9 @@ import esLocale from 'date-fns/locale/es'
 
 // TOOLS
 import { parseDate } from 'Utils/Tools'
+import InputLabel from '@material-ui/core/InputLabel'
+import Select from '@material-ui/core/Select'
+import MenuItem from '@material-ui/core/MenuItem'
 
 const DatePicker = (props: FormInputProps) => {
 	// ESTADOS
@@ -32,6 +35,7 @@ const DatePicker = (props: FormInputProps) => {
 			? [props.daysOfWeek.every((day: boolean) => day === true), ...props.daysOfWeek]
 			: Array(8).fill(false)
 	)
+	const [duration, setDuration] = useState<number>(props.duration || 0)
 
 	// STRINGS
 	const lang = useStrings()
@@ -40,6 +44,18 @@ const DatePicker = (props: FormInputProps) => {
 	const setAllDays = (ev: ChangeEvent<HTMLInputElement>) => {
 		setDays(Array(8).fill(ev.target.checked))
 		props.onChange && props.onChange('daysOfWeek', Array(7).fill(ev.target.checked))
+	}
+
+	// ENVIAR DURACIÓN
+	const handleDuration = (
+		ev: ChangeEvent<{
+			name?: string | undefined
+			value: unknown
+		}>
+	) => {
+		const time: number = ev.target.value as number
+		props.onChange && props.onChange('duration', time)
+		setDuration(time)
 	}
 
 	// SELECCIONAR DIA
@@ -139,21 +155,26 @@ const DatePicker = (props: FormInputProps) => {
 									}}
 									range
 								/>
-
-								<TextField
-									id={`${props.name}_duration_${props.id}`}
-									label={lang.components.date.rangeTitles[2]}
-									type='number'
-									fullWidth
-									placeholder='00.00'
-									defaultValue={props.duration}
-									onChange={sendComponentField('duration')}
-									style={{ marginTop: '15px' }}
-									className={Styles.dateField}
-									InputLabelProps={{
-										shrink: true,
-									}}
-								/>
+								<FormControl fullWidth style={{ marginTop: '15px' }}>
+									<InputLabel id='label-duration-select'>
+										{lang.components.date.rangeTitles[2]}
+									</InputLabel>
+									<Select
+										fullWidth
+										labelId='duration-select'
+										id='duration-select'
+										onChange={handleDuration}
+										defaultValue={props.duration}
+										value={duration}>
+										{Array(8)
+											.fill({})
+											.map((_s, index: number) => (
+												<MenuItem key={`duration_${index}`} value={60 * (index + 1)}>
+													{60 * (index + 1)}
+												</MenuItem>
+											))}
+									</Select>
+								</FormControl>
 							</MuiPickersUtilsProvider>
 						</div>
 					</div>

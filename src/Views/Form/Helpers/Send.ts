@@ -39,17 +39,21 @@ export const sendForm = (
 		)
 
 		// RESUMEN DE PRODUCTOS
-		const productsSummary: string = id.startsWith('summary') ? '💰 Total de ' : ''
+		const productsSummary: string = id.startsWith('summary')
+			? `💰 ${lang.form.summary.totalOf} `
+			: ''
 
 		// CREAR OBJETO
 		dataCopy[id] = {
-			answer: id.startsWith('summary') ? `${formData?.badge} ` + data[id] : data[id],
+			answer: id.startsWith('summary')
+				? `${formData?.badge} ` + parseFloat(data[id]).toFixed(2)
+				: data[id],
 			quest: compQuest ? productsSummary + compQuest?.label : '',
 		}
 	})
 
 	// ELIMINAR DATOS PERSONALES
-	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q')
+	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q', lang)
 
 	// GUARDAR CITA
 	let isDatesPresent: boolean = false
@@ -116,6 +120,7 @@ export const sendForm = (
 				filterData,
 				formData.company.name,
 				formData.title,
+				lang,
 				formData.answersConnection.whatsapp
 			).then((text: string) => {
 				window.open(`https://api.whatsapp.com/send?${text}`)
@@ -128,6 +133,7 @@ export const sendForm = (
 				filterData,
 				formData.company.name,
 				formData.title,
+				lang,
 				[
 					formData.answersConnection?.email,
 					filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,

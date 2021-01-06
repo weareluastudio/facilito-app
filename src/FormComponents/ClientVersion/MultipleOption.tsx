@@ -55,7 +55,7 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 	return (
 		<>
 			<FormControl variant={!props.InputElement ? 'outlined' : undefined}>
-				<h2 className={Styles.optionsLabel}>{props.label || lang.newForm.defValues.multiple}</h2>
+				<h3 className={Styles.optionsLabel}>{props.label || lang.newForm.defValues.multiple}</h3>
 				{props.isRadio ? (
 					<Field name={id} value={props.value}>
 						{({ form }: FieldProps) => (

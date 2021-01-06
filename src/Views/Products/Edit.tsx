@@ -45,11 +45,11 @@ const Edit = () => {
 	const history = useHistory()
 	const company = useCompany()
 
-	const sku = history.location.pathname.replace('/p/', '').replaceAll('/editar', '')
+	const id = history.location.pathname.replace('/p/', '').replaceAll('/editar', '')
 
 	useEffect(() => {
-		if (sku !== '/') {
-			getProduct(sku).then((res: Product) => {
+		if (id !== '/') {
+			getProduct(id).then((res: Product) => {
 				setProducto(res)
 				setImages(res.picture)
 				setStock(res.stockOption)
@@ -57,7 +57,7 @@ const Edit = () => {
 				console.log('Producto recibido', res)
 			})
 		}
-	}, [sku])
+	}, [id])
 
 	// ENVIAR A VISITOR
 	const sendCreate = () => {

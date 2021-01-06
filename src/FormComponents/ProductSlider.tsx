@@ -1,5 +1,5 @@
 // REACT
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, MouseEvent, ChangeEvent } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -16,10 +16,17 @@ import { useCompany, useStrings } from 'Hooks/Context'
 // ICONOS
 import Close from '@material-ui/icons/Close'
 import Add from '@material-ui/icons/Add'
+//import Category from '@material-ui/icons/Category'
+import Search from '@material-ui/icons/Search'
 
 // UTILS
 import { getProducts } from 'Utils/Products'
 import Skeleton from '@material-ui/lab/Skeleton/Skeleton'
+import Menu from '@material-ui/core/Menu'
+import MenuItem from '@material-ui/core/MenuItem'
+import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
+import Select from '@material-ui/core/Select'
 
 const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
@@ -32,6 +39,17 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		props.products ? [...props.products] : ['']
 	)
 
+	// CATEGORÍAS
+	const [selectedCategory, setSelectedCategory] = useState<string>('')
+
+	// MENU DE BÚSQUEDA
+	const [openSearchProducts, setOpenSearchProducts] = useState<HTMLInputElement | null>(null)
+
+	// ABRIR MENU DE BÚSQUEDA
+	const handleSearchProducts = (ev: MouseEvent<HTMLInputElement>) =>
+		setOpenSearchProducts(ev.currentTarget)
+	const closeSearchProducts = () => setOpenSearchProducts(null)
+
 	// REMOVER PRODUCTOS
 	const removeProduct = (index: number) => () => {
 		// ELIMINAR
@@ -43,8 +61,36 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		props.onChange && props.onChange('products', filteredProducts)
 	}
 
+	// CARGAR CATEGORÍA
+	const setCategory = (ev: ChangeEvent<{ name?: string | undefined; value: unknown }>) => {
+		// CERRAR
+		closeSearchProducts()
+
+		// SELECCIONAR
+		const category: string = ev.target.value as string
+		setSelectedCategory(category)
+
+		// ASIGNAR A SLIDER
+		const companyCategories: string[] | undefined = company?.categories
+
+		if (companyCategories) {
+			const products: string[] = companyProducts
+				?.map((product: Product) => (product.category === category ? product.sku : false))
+				.filter(Boolean) as string[]
+
+			// ACTUALIZAR
+			products.push('')
+			setProductList(products)
+
+			// ENVIAR
+			props.onChange && props.onChange('products', products)
+		}
+	}
+
 	// ALERTA DE PRODUCTOS
 	const productsAlert = async () => {
+		closeSearchProducts()
+
 		// LEER PRODUCTOS
 		const listCopy = [...productsList]
 
@@ -147,7 +193,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 							return (
 								<div
 									className={Styles.product}
-									onClick={currentProduct ? undefined : productsAlert}
+									onClick={currentProduct ? undefined : handleSearchProducts}
 									key={`product_${props.id}_${key}`}>
 									{currentProduct && (
 										<IconButton onClick={removeProduct(key)} className={Styles.productClose}>
@@ -164,6 +210,34 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 					})}
 				</div>
 			</div>
+			<Menu
+				keepMounted
+				anchorEl={openSearchProducts}
+				open={Boolean(openSearchProducts)}
+				onClose={closeSearchProducts}
+				id='products-menu'>
+				<MenuItem>
+					<FormControl fullWidth>
+						<InputLabel id='category-select'>{lang.components.products.add[0]}</InputLabel>
+						<Select
+							fullWidth
+							labelId='category-select'
+							id='category-select'
+							onChange={setCategory}
+							value={selectedCategory}>
+							{company?.categories?.map((category: string, key: number) => (
+								<MenuItem key={`product_select_${key}`} value={category}>
+									{category}
+								</MenuItem>
+							))}
+						</Select>
+					</FormControl>
+				</MenuItem>
+				<MenuItem onClick={productsAlert}>
+					<Search style={{ marginRight: '10px' }} />
+					{lang.components.products.add[1]}
+				</MenuItem>
+			</Menu>
 		</>
 	)
 }

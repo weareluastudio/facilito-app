@@ -1,4 +1,5 @@
 // TOOLS
+import { En } from 'Env/Strings'
 import { getCollection } from './DB'
 import { sendMail } from './Tools'
 
@@ -229,13 +230,14 @@ export const sendAnswersToWhatsapp = async (
 	data: any,
 	companyName: string,
 	formTitle: string,
+	lang: En,
 	phone?: number
 ) => {
 	// CREAR TEXTO
 	const dataAnswers = Object.values(data) as FormAnswerItem[]
 
 	const stringAns: string =
-		`*${companyName}*\n📝 Formulario: ${formTitle}\n--------------------\n` +
+		`*${companyName}*\n📝 ${lang.form.submitTitle}${formTitle}\n--------------------\n` +
 		dataAnswers
 			.map((reqAnswer: FormAnswerItem) => `*${reqAnswer.quest}*:\n${reqAnswer.answer}\n`)
 			.join('\n')
@@ -257,20 +259,23 @@ export const sendAnswersToEmail = async (
 	data: any,
 	companyName: string,
 	formTitle: string,
+	lang: En,
 	email?: string[]
 ) => {
 	// CREAR TEXTO
 	const dataAnswers = Object.values(data) as FormAnswerItem[]
 
 	const stringAns: string =
-		`<h1>${companyName}</h1><h2>📝Formulario: ${formTitle}</h2><hr/>` +
+		`<h1>${companyName}</h1><h2>📝 ${lang.form.submitTitle}${formTitle}</h2><hr/>` +
 		dataAnswers
-			.map(
-				(reqAnswer: FormAnswerItem) =>
-					`<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
+			.map((reqAnswer: FormAnswerItem) => {
+				const answer = reqAnswer.answer
+				if (typeof answer === 'string') {
+					return `<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
 						.replace(/\n/g, '<br/>')
 						.replace(/\s\s\s\s\+\s/g, '&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;')}</p>\n`
-			)
+				} else return ''
+			})
 			.join('\n')
 
 	// ENVIAR CORREO

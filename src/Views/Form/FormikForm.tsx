@@ -8,12 +8,14 @@ import Styles from './Form.module.scss'
 import ChevronRight from '@material-ui/icons/ChevronRight'
 import ExpandMore from '@material-ui/icons/ExpandMore'
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
+import Remove from '@material-ui/icons/Remove'
 
 // MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
 import SwipeableDrawer from '@material-ui/core/SwipeableDrawer'
 import FormControl from '@material-ui/core/FormControl'
 import RadioGroup from '@material-ui/core/RadioGroup'
+import IconButton from '@material-ui/core/IconButton'
 import FormLabel from '@material-ui/core/FormLabel'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
@@ -41,6 +43,37 @@ interface FormikFormProps {
 	handleDrawer: (open: boolean) => any
 }
 
+// REMOVER PRODUCTO
+const removeProducts = (
+	values: any,
+	index: number,
+	key: string,
+	setFieldValue: (name: string, value: any) => any
+) => () => {
+	// PRODUCTOS
+	let products = values[key]
+
+	if (typeof products === 'object') {
+		// FILTRAR PRODUCTOS
+		products = products.filter((_pr: string, pIndex: number) => pIndex !== index)
+
+		// PRECIO TOTAL
+		const totalPrice = products
+			.map((productVal: number[]) => productVal[1])
+			.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
+
+		// EXTRAS
+		let extras = values[`extras_${key}`]
+		if (extras && typeof extras === 'object') {
+			extras = extras.filter((_ex: string, pIndex: number) => pIndex !== index)
+		}
+
+		setFieldValue(key, products)
+		setFieldValue(`summary_${key}`, totalPrice)
+		setFieldValue(`extras_${key}`, extras)
+	}
+}
+
 const FormikForm = (props: FormikFormProps) => {
 	// STRINGS
 	const lang = useStrings()
@@ -62,7 +95,8 @@ const FormikForm = (props: FormikFormProps) => {
 				)}
 				validationSchema={getValidation(
 					props.formData?.components,
-					props.formData?.includePersonalData
+					props.formData?.includePersonalData,
+					lang
 				)}
 				onSubmit={props.sendFormEvent}>
 				{(formikProps: FormikProps<any>) => {
@@ -100,7 +134,7 @@ const FormikForm = (props: FormikFormProps) => {
 									onChange={handleChange}
 									onBlur={handleBlur}
 									value={values[id]}
-									values={values}
+									formValues={values}
 									key={id}
 									badge={props.formData?.badge}
 								/>
@@ -118,6 +152,26 @@ const FormikForm = (props: FormikFormProps) => {
 								/>
 							)
 					})
+
+					// CONTADOR DE PRODUCTOS
+					const productsCounterMap: number[] = Object.keys(values)
+						.map((resp: string) => {
+							if (resp.startsWith('product')) {
+								if (typeof values[resp] === 'object') {
+									const counts = [...values[resp]].map((product: string[]) =>
+										parseInt(product[0].substr(0, product[0].indexOf('x') - 1))
+									)
+									return counts
+								} else return false
+							} else return false
+						})
+						.filter(Boolean)
+						.flat() as number[]
+
+					const productsCounter = productsCounterMap.reduce(
+						(prevCount: number, nextCount: number) => prevCount + nextCount,
+						0
+					)
 
 					return (
 						<Form className={Styles.form}>
@@ -140,7 +194,9 @@ const FormikForm = (props: FormikFormProps) => {
 										</div>
 
 										{/* RESUMEN DE PRODUCTOS */}
-										<p>{lang.form.cart.desc}</p>
+										<p>
+											{lang.form.cart.desc} ({productsCounter})
+										</p>
 										<div className={Styles.shopProductList}>
 											{totalPrice > 0 &&
 												Object.keys(values).map((resp: string, key: number) => {
@@ -154,9 +210,22 @@ const FormikForm = (props: FormikFormProps) => {
 																	<div>
 																		<span>{product[0]}</span>
 																		<strong>
-																			{props.formData?.badge} {product[1]}
+																			{props.formData?.badge} {parseFloat(product[1]).toFixed(2)}
 																		</strong>
+																		<div className={Styles.shopProductExtra}>
+																			{values[`extras_${resp}`][index].map(
+																				(extra: Extra, extraIndex: number) => (
+																					<span key={`extra_${resp}_${extraIndex}`}>
+																						+ {extra?.title}
+																					</span>
+																				)
+																			)}
+																		</div>
 																	</div>
+																	<IconButton
+																		onClick={removeProducts(values, index, resp, setFieldValue)}>
+																		<Remove />
+																	</IconButton>
 																</div>
 															))
 														else return null
@@ -239,7 +308,7 @@ const FormikForm = (props: FormikFormProps) => {
 																				<span>{label[0]}</span>
 																				<span>
 																					{props.formData?.badge}
-																					{label[1]}
+																					{parseFloat(label[1].toString()).toFixed(2)}
 																				</span>
 																			</div>
 																		}>
@@ -256,7 +325,7 @@ const FormikForm = (props: FormikFormProps) => {
 																									<span>{extra.title}</span>
 																									<span>
 																										{props.formData?.badge}
-																										{extra.price}
+																										{extra.price.toFixed(2)}
 																									</span>
 																								</div>
 																							}

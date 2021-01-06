@@ -150,6 +150,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					color='primary'
 					value={formURL}
 					onChange={updateFormURL}
+					className={Styles.connectionInput}
 					InputProps={{
 						startAdornment: (
 							<InputAdornment position='start'>
@@ -204,6 +205,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 							type={key === 0 ? 'number' : 'email'}
 							onChange={handleInput(key === 0 ? 'whatsapp' : 'email')}
 							color='primary'
+							className={Styles.connectionInput}
 							value={key === 0 ? whatsappNumber || '' : email || ''}
 							InputProps={{
 								startAdornment: (

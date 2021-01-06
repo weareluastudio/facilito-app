@@ -11,6 +11,12 @@ export const useStrings = () => {
 	return lang
 }
 
+// STRINGS
+export const useLangCode = () => {
+	const { langCode } = useContext(MainContext)
+	return langCode
+}
+
 // DARKMODE
 export const useDarkValue = () => {
 	const { darkMode } = useContext(MainContext)

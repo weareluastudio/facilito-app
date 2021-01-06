@@ -2,7 +2,7 @@
 import React, { FocusEvent } from 'react'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useStrings, useLangCode } from 'Hooks/Context'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -11,6 +11,7 @@ import Styles from './FormComponentClient.module.scss'
 import { DateTimePicker, MuiPickersUtilsProvider } from '@material-ui/pickers'
 import DateFnsUtils from '@date-io/date-fns'
 import esLocale from 'date-fns/locale/es'
+import enLocale from 'date-fns/locale/en-US'
 
 // TOOLS
 import { hoursToSeconds, hourToString, parseDate } from 'Utils/Tools'
@@ -24,6 +25,7 @@ interface DateComponent extends WriteFormComponent {
 const DatePicker = (props: DateComponent) => {
 	// STRINGS
 	const lang = useStrings()
+	const langCode = useLangCode()
 
 	// ENVIAR FECHA
 	const onChange = (date: Date | null) => {
@@ -61,7 +63,9 @@ const DatePicker = (props: DateComponent) => {
 
 	return (
 		<>
-			<MuiPickersUtilsProvider utils={DateFnsUtils} locale={esLocale}>
+			<MuiPickersUtilsProvider
+				utils={DateFnsUtils}
+				locale={langCode === 'es' ? esLocale : enLocale}>
 				<DateTimePicker
 					label={
 						(props.label ||
@@ -69,16 +73,16 @@ const DatePicker = (props: DateComponent) => {
 						(props.required ? '*' : '')
 					}
 					value={props.value}
-					format={`'El' dd/MM/yyyy 'a las' hh:mm a`}
+					format={`dd/MM/yyyy ',' hh:mm a`}
 					className={Styles.datepicker}
 					disablePast
 					error={props.error}
 					helperText={
 						props.error
 							? props.time
-								? `Ingresa una fecha valida entre ${hourToString(props.time[0])} a ${hourToString(
-										props.time[1]
-								  )}`
+								? lang.components.date.validation
+										.replace('{{ from }}', hourToString(props.time[0]))
+										.replace('{{ to }}', hourToString(props.time[1]))
 								: props.helper
 							: props.helper || undefined
 					}
@@ -87,8 +91,8 @@ const DatePicker = (props: DateComponent) => {
 					onBlur={props.onBlur}
 					onChange={onChange}
 					shouldDisableDate={disableDates}
-					cancelLabel='Cancelar'
-					okLabel='Aceptar'
+					cancelLabel={lang.components.date.buttons[0]}
+					okLabel={lang.components.date.buttons[1]}
 					minutesStep={30}
 					ampm
 				/>

@@ -25,6 +25,7 @@ export const useCloudForm = (
 
 		if (formTitle) formData.current.title = formTitle
 		formData.current.badge = company?.badge || 'Q'
+		formData.current.lang = company?.lang || 'es'
 
 		// CREAR
 		const setQRCode = () =>
@@ -45,6 +46,7 @@ export const useCloudForm = (
 						user: user?.email || '',
 					}
 					formData.current.badge = company?.badge || 'Q'
+					formData.current.lang = company?.lang || 'es'
 
 					// CREAR CÓDIGO QR
 					if (!form.qr.length) setQRCode()

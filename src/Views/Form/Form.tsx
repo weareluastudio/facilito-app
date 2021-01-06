@@ -1,9 +1,12 @@
 // REACT
 import React, { useState } from 'react'
 
+// PAQUETES DE LENGUAJES
+import Langs from 'Lang/Strings.json'
+
 // HOOKS
 import { useFormSchemaLoader, useFormID, useBackground } from './Helpers/Hooks'
-import { useAnonymous, useCompany, useStrings, useUser } from 'Hooks/Context'
+import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
 import { useMetaTheme } from 'Hooks/Fx'
 
 // ESTILOS
@@ -24,6 +27,7 @@ import Badge from '@material-ui/core/Badge'
 
 // ICONOS
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
+import MainContext from 'Context/MainContext'
 
 // PROPIEDADES
 interface FormProps {
@@ -35,7 +39,6 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// USER, EMPRESA Y STRINGS
 	const isAnonymous = useAnonymous()
 	const company = useCompany()
-	const lang = useStrings()
 	const user = useUser()
 
 	// DATOS DEL FORMULARIO
@@ -46,6 +49,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	// BUSCAR ID DE FORMULARIO
 	const [formId, setFormId] = useState<string>('')
+
+	// LENGUAJE
+	const lang = formData?.lang === 'es' ? Langs.es : Langs.en
 
 	// ABRIR O CERRAR DRAWER
 	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
@@ -68,43 +74,45 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	if (formData && (formData.public || company?.url === companyURL))
 		return (
-			<ThemeProvider theme={generateTheme(defColors)}>
-				<div className={Styles.container}>
-					{/* SHOPPING CART */}
-					{formData.components.some((component: BlockComponent) =>
-						component.name.startsWith('product')
-					) && (
-						<Badge color='secondary' overlap='circle' className={Styles.shoppingBadge}>
-							<IconButton
-								onClick={handleDrawer(true)}
-								className={Styles.shoppingButton}
-								style={{ backgroundColor: defColors[0] }}>
-								<ShoppingCart />
-							</IconButton>
-						</Badge>
-					)}
+			<MainContext.Provider value={{ darkMode: false, lang, langCode: formData.lang }}>
+				<ThemeProvider theme={generateTheme(defColors)}>
+					<div className={Styles.container}>
+						{/* SHOPPING CART */}
+						{formData.components.some((component: BlockComponent) =>
+							component.name.startsWith('product')
+						) && (
+							<Badge color='secondary' overlap='circle' className={Styles.shoppingBadge}>
+								<IconButton
+									onClick={handleDrawer(true)}
+									className={Styles.shoppingButton}
+									style={{ backgroundColor: defColors[0] }}>
+									<ShoppingCart />
+								</IconButton>
+							</Badge>
+						)}
 
-					<div className={Styles.viewContent}>
-						{/* HEADER */}
-						<FormHeader
-							formTitle={formData.title}
-							formDescription={formData.description}
-							banner={formData.banner}
-							company={formData.company}
-							previewMode
-							clientMode
-						/>
+						<div className={Styles.viewContent}>
+							{/* HEADER */}
+							<FormHeader
+								formTitle={formData.title}
+								formDescription={formData.description}
+								banner={formData.banner}
+								company={formData.company}
+								previewMode
+								clientMode
+							/>
 
-						{/* FORMULARIO */}
-						<FormikForm
-							formData={formData}
-							sendFormEvent={sendFormEvent}
-							openDrawer={openDrawer}
-							handleDrawer={handleDrawer}
-						/>
+							{/* FORMULARIO */}
+							<FormikForm
+								formData={formData}
+								sendFormEvent={sendFormEvent}
+								openDrawer={openDrawer}
+								handleDrawer={handleDrawer}
+							/>
+						</div>
 					</div>
-				</div>
-			</ThemeProvider>
+				</ThemeProvider>
+			</MainContext.Provider>
 		)
 	else return <></>
 }

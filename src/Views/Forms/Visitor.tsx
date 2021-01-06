@@ -17,12 +17,16 @@ import { useStrings } from 'Hooks/Context'
 // MATERIAL UI
 import { Create } from '@material-ui/icons'
 
+// IMAGENES
+import Logo from 'Assets/brand/logo.png'
+
 // HISTORY
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
 import { useUser } from 'Hooks/Context'
 import { getCompany } from 'Utils/Business'
 import { RouteComponentProps } from 'react-router-dom'
+import { CircularProgress } from '@material-ui/core'
 
 // COMPONENTE
 const Visitor = (props: RouteComponentProps) => {
@@ -72,7 +76,7 @@ const Visitor = (props: RouteComponentProps) => {
 	// ABRIR FORMULARIO PUBLICO
 	const openForm = (id: string) => () => {
 		if (company?.url) {
-			const tmpRoute = ROUTES.form.replace(':companyURL', company?.url).replace(':formID', id)
+			const tmpRoute = ROUTES.form.replace(':companyURL', company?.url).replace(':formURL', id)
 			history.push(tmpRoute)
 		}
 	}
@@ -115,7 +119,12 @@ const Visitor = (props: RouteComponentProps) => {
 					)}
 				</div>
 			) : (
-				<div className={Styles.loading}>Cargando...</div>
+				<div className={Styles.loading}>
+					<img src={Logo} alt='Logo' />
+					<div className={Styles.splashLoad}>
+						{lang.newForm.splash} <CircularProgress />
+					</div>
+				</div>
 			)}
 			<div className={Styles.facilito_app}>Facilito app ©</div>
 		</div>

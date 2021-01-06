@@ -22,6 +22,7 @@ export const initialFormData: Form = {
 	url: '',
 	id: '',
 	components: [],
+	lang: 'es',
 }
 
 // LISTA DE COMPONENTES ORDENADAS

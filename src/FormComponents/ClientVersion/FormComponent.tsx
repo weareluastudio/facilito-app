@@ -22,6 +22,7 @@ interface FormWriteComponentProps extends WriteFormComponent {
 	onChange?: (ev: ChangeEvent) => any
 	onDate?: (ev: Date | null) => any
 	onBlur?: (ev: FocusEvent) => any
+	formValues?: any
 	badge?: string
 }
 

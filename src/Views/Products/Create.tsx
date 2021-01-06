@@ -35,6 +35,7 @@ import { useSetCompanyCtx } from 'Hooks/Context'
 const Create = () => {
 	// ESTADO
 	const [producto, setProducto] = useState<Product>({
+		id: '',
 		title: '',
 		description: '',
 		category: '',
@@ -284,15 +285,14 @@ const Create = () => {
 				type: 'confirm',
 				onConfirm: () => {
 					console.log('Producto:--', producto)
-					saveProduct(producto.sku, producto)
-					addBusinessProducts(producto.sku, company?.url || '')
-					if (companyTmp) {
-						companyTmp.products?.push(producto.sku)
-						loading.current = true
-					}
-				},
-				onHide: () => {
-					if (company) setCompany(companyTmp)
+					saveProduct(producto).then((id: string) => {
+						addBusinessProducts(id, company?.url || '')
+						if (companyTmp) {
+							companyTmp.products?.push(id)
+							loading.current = true
+							setCompany(companyTmp)
+						}
+					})
 				},
 			})
 		}
@@ -311,7 +311,7 @@ const Create = () => {
 	const deleteExtra = (key: string) => () => {
 		// @ts-ignore
 		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
-			return `${e.title}_${e.price}_${index}` !== key 
+			return `${e.title}_${e.price}_${index}` !== key
 		})
 		setExtras([...extrasTMP])
 		console.log(extrasTMP)

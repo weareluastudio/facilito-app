@@ -17,6 +17,7 @@ interface Form {
 	answersConnection?: ConnectionMethods
 	id: string
 	badge: string
+	lang: 'es' | 'en'
 }
 
 interface FormContainer {
