@@ -311,7 +311,7 @@ const Create = () => {
 	const deleteExtra = (key: string) => () => {
 		// @ts-ignore
 		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
-			return `${e.title}_${e.price}_${index}` !== key 
+			return `${e.title}_${e.price}_${index}` !== key
 		})
 		setExtras([...extrasTMP])
 		console.log(extrasTMP)

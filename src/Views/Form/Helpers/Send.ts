@@ -30,6 +30,7 @@ export const sendForm = (
 	// ENVIAR
 	const dataCopy = { ...data }
 	const dataIDS: string[] = Object.keys(data)
+	let totalPrice: number = 0
 	dataIDS.forEach((id: string) => {
 		// BUSCAR PREGUNTA
 		const compQuest:
@@ -38,19 +39,21 @@ export const sendForm = (
 			id.includes(component.id.toString())
 		)
 
-		// RESUMEN DE PRODUCTOS
-		const productsSummary: string = id.startsWith('summary')
-			? `💰 ${lang.form.summary.totalOf} `
-			: ''
+		// PRODUCTOS
+		if (id.startsWith('summary')) totalPrice += data[id]
 
 		// CREAR OBJETO
 		dataCopy[id] = {
-			answer: id.startsWith('summary')
-				? `${formData?.badge} ` + parseFloat(data[id]).toFixed(2)
-				: data[id],
-			quest: compQuest ? productsSummary + compQuest?.label : '',
+			answer: data[id],
+			quest: compQuest ? compQuest?.label : '',
 		}
 	})
+
+	// AGREGAR TOTAL
+	dataCopy.total = {
+		quest: lang.form.summary.orderTotal,
+		answer: `${formData?.badge || 'Q'}${totalPrice}`,
+	}
 
 	// ELIMINAR DATOS PERSONALES
 	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q', lang)

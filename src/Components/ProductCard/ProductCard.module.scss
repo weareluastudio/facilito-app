@@ -133,12 +133,12 @@
 		.productInfo {
 			background-color: #fff;
 			padding: 30px;
-			border-radius: 15px;
+			border-radius: 0 15px 15px 0;
 			color: #333;
 			box-shadow: 4px 4px 20px #0000001a;
 			width: 300px;
 			min-width: 300px;
-			max-height: 400px;
+			max-height: 450px;
 			overflow-y: auto;
 			-ms-overflow-style: none;
 			scrollbar-width: none;

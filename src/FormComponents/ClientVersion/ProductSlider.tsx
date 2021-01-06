@@ -50,7 +50,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		products.push([
 			`${product.count} x ${product.product.title}`,
 			product.totalPrice,
-			product.product.picture,
+			product.product.picture[0],
 		])
 		extras.push(product.extras)
 

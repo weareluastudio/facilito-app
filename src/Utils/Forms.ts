@@ -279,7 +279,7 @@ export const sendAnswersToEmail = async (
 			.join('\n')
 
 	// ENVIAR CORREO
-	sendMail(stringAns, 'Nueva respuesta', email)
+	sendMail(stringAns, lang.form.submitSubject, email)
 }
 
 // BORRAR FORMULARIO

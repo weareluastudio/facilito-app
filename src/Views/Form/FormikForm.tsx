@@ -5,8 +5,6 @@ import React, { RefObject, useRef } from 'react'
 import Styles from './Form.module.scss'
 
 // ICONS
-import ChevronRight from '@material-ui/icons/ChevronRight'
-import ExpandMore from '@material-ui/icons/ExpandMore'
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
 import Remove from '@material-ui/icons/Remove'
 
@@ -17,8 +15,6 @@ import FormControl from '@material-ui/core/FormControl'
 import RadioGroup from '@material-ui/core/RadioGroup'
 import IconButton from '@material-ui/core/IconButton'
 import FormLabel from '@material-ui/core/FormLabel'
-import TreeView from '@material-ui/lab/TreeView'
-import TreeItem from '@material-ui/lab/TreeItem'
 import Button from '@material-ui/core/Button'
 import Radio from '@material-ui/core/Radio'
 
@@ -34,6 +30,8 @@ import { useStrings } from 'Hooks/Context'
 
 // SCHEMA
 import { getInitialValues, getValidation } from './ValidationSchema'
+import { useTheme } from '@material-ui/core/styles'
+import Badge from '@material-ui/core/Badge'
 
 // PROPIEDADES
 interface FormikFormProps {
@@ -77,6 +75,9 @@ const removeProducts = (
 const FormikForm = (props: FormikFormProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// TEMA
+	const theme = useTheme()
 
 	// REFERENCIAS
 	const submitButton: RefObject<HTMLButtonElement> = useRef(null)
@@ -154,11 +155,15 @@ const FormikForm = (props: FormikFormProps) => {
 					})
 
 					// CONTADOR DE PRODUCTOS
+					let cartItems = 0
 					const productsCounterMap: number[] = Object.keys(values)
 						.map((resp: string) => {
 							if (resp.startsWith('product')) {
 								if (typeof values[resp] === 'object') {
-									const counts = [...values[resp]].map((product: string[]) =>
+									// OBTENER CANTIDAD
+									const respVals = [...values[resp]]
+									cartItems += respVals.length
+									const counts = respVals.map((product: string[]) =>
 										parseInt(product[0].substr(0, product[0].indexOf('x') - 1))
 									)
 									return counts
@@ -176,6 +181,23 @@ const FormikForm = (props: FormikFormProps) => {
 					return (
 						<Form className={Styles.form}>
 							<div>
+								{/* SHOPPING CART */}
+								{props.formData?.components.some((component: BlockComponent) =>
+									component.name.startsWith('product')
+								) && (
+									<Badge
+										color='secondary'
+										badgeContent={productsCounter}
+										overlap='circle'
+										className={Styles.shoppingBadge}>
+										<IconButton
+											onClick={props.handleDrawer(true)}
+											className={Styles.shoppingButton}
+											style={{ backgroundColor: theme.palette.primary.main }}>
+											<ShoppingCart />
+										</IconButton>
+									</Badge>
+								)}
 								<SwipeableDrawer
 									anchor='right'
 									open={props.openDrawer}
@@ -248,13 +270,13 @@ const FormikForm = (props: FormikFormProps) => {
 										</FormControl>
 
 										{/* TOTAL */}
-										<h2 className={Styles.totalPrice}>
-											<span>{lang.form.summary.total}</span>
+										<div className={Styles.totalPrice}>
+											<span>{lang.form.summary.orderTotal}</span>
 											<span>
 												{props.formData?.badge}
 												{totalPrice.toFixed(2)}
 											</span>
-										</h2>
+										</div>
 
 										{/* BOTÓN DE ENVIAR */}
 										<Button
@@ -272,81 +294,26 @@ const FormikForm = (props: FormikFormProps) => {
 								{totalPrice > 0 && (
 									<div className={Styles.jagged}>
 										<h2>{lang.form.summary.title}</h2>
-										{Object.keys(values).map((resp: string, key: number) => {
-											if (resp.startsWith('summary')) {
-												// BUSCAR SLIDER
-												const slider:
-													| BlockComponent
-													| undefined = props.formData?.components.find(
-													(component: BlockComponent) =>
-														resp.includes(`${component.name}_${component.id}`)
-												)
+										<ul>
+											<li>
+												<span>{lang.form.summary.desc}</span>
+												<span>{lang.form.summary.products}</span>
+											</li>
+											<li>
+												<span onClick={props.handleDrawer(true)}>
+													{lang.form.summary.items} ({cartItems})
+												</span>
+												<span>{productsCounter}</span>
+											</li>
+										</ul>
 
-												return (
-													<TreeView
-														key={`summary_${slider?.id}_${key}`}
-														defaultCollapseIcon={<ExpandMore />}
-														defaultExpandIcon={<ChevronRight />}>
-														<TreeItem
-															nodeId={`total_${slider?.id}_${key}`}
-															label={
-																<div className={Styles.summaryLabel}>
-																	<strong>{`Total de ${slider?.label}`}</strong>
-																	<span>
-																		{props.formData?.badge}
-																		{values[resp].toFixed(2)}
-																	</span>
-																</div>
-															}>
-															{values[`${slider?.name}_${slider?.id}`].map(
-																(label: (string | number)[], index: number) => (
-																	<TreeItem
-																		key={`${slider?.id}_${index}`}
-																		nodeId={`${slider?.id}_${index}`}
-																		label={
-																			<div className={Styles.summaryLabel}>
-																				<span>{label[0]}</span>
-																				<span>
-																					{props.formData?.badge}
-																					{parseFloat(label[1].toString()).toFixed(2)}
-																				</span>
-																			</div>
-																		}>
-																		{values[`extras_${slider?.name}_${slider?.id}`] &&
-																			values[`extras_${slider?.name}_${slider?.id}`][index] &&
-																			values[`extras_${slider?.name}_${slider?.id}`][index].map(
-																				(extra: Extra | undefined, extraInd: number) =>
-																					extra && (
-																						<TreeItem
-																							key={`extra_${slider?.id}_${index}_${extraInd}`}
-																							nodeId={`extra_${slider?.id}_${index}_${extraInd}`}
-																							label={
-																								<div className={Styles.summaryLabel}>
-																									<span>{extra.title}</span>
-																									<span>
-																										{props.formData?.badge}
-																										{extra.price.toFixed(2)}
-																									</span>
-																								</div>
-																							}
-																						/>
-																					)
-																			)}
-																	</TreeItem>
-																)
-															)}
-														</TreeItem>
-													</TreeView>
-												)
-											} else return null
-										})}
-										<h2 className={Styles.totalPrice}>
-											<span>{lang.form.summary.total}</span>{' '}
+										<div className={Styles.totalPrice}>
+											<span>{lang.form.summary.orderTotal}</span>
 											<span>
 												{props.formData?.badge}
 												{totalPrice.toFixed(2)}
 											</span>
-										</h2>
+										</div>
 									</div>
 								)}
 							</div>

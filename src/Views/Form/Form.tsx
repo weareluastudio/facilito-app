@@ -21,12 +21,9 @@ import { generateTheme, splitBackgroundColors } from 'Utils/Tools'
 import { sendForm } from './Helpers/Send'
 
 // MATERIAL
-import IconButton from '@material-ui/core/IconButton/IconButton'
 import { ThemeProvider } from '@material-ui/core/styles'
-import Badge from '@material-ui/core/Badge'
 
 // ICONOS
-import ShoppingCart from '@material-ui/icons/ShoppingCart'
 import MainContext from 'Context/MainContext'
 
 // PROPIEDADES
@@ -77,20 +74,6 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			<MainContext.Provider value={{ darkMode: false, lang, langCode: formData.lang }}>
 				<ThemeProvider theme={generateTheme(defColors)}>
 					<div className={Styles.container}>
-						{/* SHOPPING CART */}
-						{formData.components.some((component: BlockComponent) =>
-							component.name.startsWith('product')
-						) && (
-							<Badge color='secondary' overlap='circle' className={Styles.shoppingBadge}>
-								<IconButton
-									onClick={handleDrawer(true)}
-									className={Styles.shoppingButton}
-									style={{ backgroundColor: defColors[0] }}>
-									<ShoppingCart />
-								</IconButton>
-							</Badge>
-						)}
-
 						<div className={Styles.viewContent}>
 							{/* HEADER */}
 							<FormHeader
