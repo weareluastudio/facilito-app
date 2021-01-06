@@ -4,6 +4,7 @@ export interface Strings {
 }
 
 export interface En {
+    general:        General;
     admission:      Admission;
     components:     Components;
     form:           Form;
@@ -277,6 +278,10 @@ export interface Forms {
     "create-form":      string;
     public:             string;
     answers:            string;
+}
+
+export interface General {
+    title: string;
 }
 
 export interface Login {

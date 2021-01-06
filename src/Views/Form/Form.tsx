@@ -7,7 +7,7 @@ import Langs from 'Lang/Strings.json'
 // HOOKS
 import { useFormSchemaLoader, useFormID, useBackground } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
-import { useMetaTheme } from 'Hooks/Fx'
+import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 
 // ESTILOS
 import Styles from './Form.module.scss'
@@ -68,6 +68,13 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	// COLOR DE FONDO
 	useBackground(formData)
+
+	// TITULO
+	useMetaTitle(
+		formData
+			? `📝${formData?.title || ''} - ${formData?.company.name} | Facilito`
+			: lang.general.title
+	)
 
 	if (formData && (formData.public || company?.url === companyURL))
 		return (

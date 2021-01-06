@@ -37,9 +37,9 @@ export const useMetaTheme = (color: string) => {
 }
 
 // USAR TITULO Y DESCRIPCIÓN
-export const useMetaTitle = (title: string, description: string) => {
+export const useMetaTitle = (title: string) => {
 	useEffect(() => {
 		// ASIGNAR
 		document.title = title
-	}, [title, description])
+	}, [title])
 }

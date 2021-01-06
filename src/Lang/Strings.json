@@ -1,5 +1,8 @@
 {
 	"es": {
+		"general": {
+			"title": "Crea formularios avanzados, e-commerce y mucho más | Facilito"
+		},
 		"admission": {
 			"title": "Nueva solicitud de admisión",
 			"text": "El usuario {{ name }} desea unirse a tu equipo, puedes asignarle un rol al usuario como administrador o colaborador, si consideras que este usuario no pertenece a tu empresa presiona 'Denegar'. Aquí tienes mas información sobre el:",
@@ -490,6 +493,9 @@
 		}
 	},
 	"en": {
+		"general": {
+			"title": "Create advanced forms, e-commerce and much more | Facilito"
+		},
 		"admission": {
 			"title": "New application for admission",
 			"text": "The user {{ name }} wants to join your team, you can assign a role to the user as administrator or collaborator, if you consider that this user does not belong to your company press 'Deny'. Here you have more information about him : ",

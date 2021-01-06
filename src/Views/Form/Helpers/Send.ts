@@ -52,7 +52,7 @@ export const sendForm = (
 	// AGREGAR TOTAL
 	dataCopy.total = {
 		quest: lang.form.summary.orderTotal,
-		answer: `${formData?.badge || 'Q'}${totalPrice}`,
+		answer: `${formData?.badge || 'Q'}${totalPrice.toFixed(2)}`,
 	}
 
 	// ELIMINAR DATOS PERSONALES
