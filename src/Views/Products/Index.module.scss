@@ -133,7 +133,7 @@
 	}
 
 	.cont_buttons {
-		width: 360px;
+		width: 300px;
 		@include flexPosition(row, space-between, center);
 	}
 }
@@ -172,11 +172,17 @@
 			height: 50px;
 			position: relative;
 			box-sizing: border-box;
+			padding: 10px;
 
+			* {
+				width: 16%;
+			}
+			
 			img {
 				width: 35px;
 				height: 35px;
 				border-radius: 18px;
+				margin-left: 20px;
 			}
 
 			.state {

@@ -1,9 +1,11 @@
 .container {
 	width: 100%;
 	height: auto;
+	max-height: 500px;
 	display: flex;
 	flex-direction: column;
 	color: #333333;
+	overflow-y: auto;
 
 	.cont_info {
 		margin: 5px 0px;
