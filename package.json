@@ -19,6 +19,7 @@
 		"@types/react-dom": "^16.9.0",
 		"@types/react-router-dom": "^5.1.5",
 		"@types/react-swipeable-views": "^0.13.0",
+		"@types/react-window": "^1.8.2",
 		"@types/yup": "^0.29.9",
 		"@weareluastudio/lualert": "1.4.1",
 		"date-fns": "^2.0.0-beta.5",
@@ -34,6 +35,7 @@
 		"react-router-dom": "^5.2.0",
 		"react-scripts": "3.4.1",
 		"react-swipeable-views": "^0.13.9",
+		"react-window": "^1.8.6",
 		"typescript": "~3.9.7",
 		"yup": "^0.31.0"
 	},

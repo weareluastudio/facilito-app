@@ -265,6 +265,9 @@ export const hourToString = (date: Date | null | string | number) => {
 export const generateTheme = (defColors: string[]) =>
 	createMuiTheme({
 		typography: {
+			button: {
+				textTransform: 'none'
+			},
 			fontFamily: 'Orkney',
 		},
 		overrides: {

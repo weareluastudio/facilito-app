@@ -1,12 +1,15 @@
 import { getCollection } from 'Utils/DB'
 
-export const saveProduct = async (id: string, product: Product) => {
+export const saveProduct = async ( product: Product) => {
 	const collection = await getCollection('products')
-	const doc = collection.doc(id)
+	const doc = collection.doc()
+	const id = doc.id
+	product.id = id
 	if ((await doc.get()).exists) {
 		throw new Error('Ya existe el producto')
 	} else {
-		return doc.set(product)
+		await doc.set(product)
+		return id
 	}
 }
 

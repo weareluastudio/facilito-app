@@ -298,6 +298,7 @@ export interface Login {
 export interface NewForm {
     splash:          string;
     iFrame:          IFrame;
+    banner:          Calendar;
     personalOptions: PersonalOptions;
     cloudLoad:       string;
     shareMenu:       ShareMenu;

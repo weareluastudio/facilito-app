@@ -165,6 +165,10 @@
 				"preview": "Previsualizar",
 				"copy": "Copiar código"
 			},
+			"banner": {
+				"title": "Agrega una portada a tu formulario",
+				"text": "Has click en 'Personalizar'"
+			},
 			"personalOptions": {
 				"name": "Nombre",
 				"nameHelper": "Escribe tu nombre",
@@ -666,6 +670,10 @@
 				"sizes": ["Small", "Medium", "Long"],
 				"preview": "Preview",
 				"copy": "Copy code"
+			},
+			"banner": {
+				"title": "Add a cover to your form",
+				"text": "Click on 'Customize'"
 			},
 			"personalOptions": {
 				"name": "Name",

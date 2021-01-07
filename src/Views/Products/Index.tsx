@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, MouseEvent, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -19,6 +19,9 @@ import Styles from './Index.module.scss'
 // MATERIAL UI
 import Business from '@material-ui/icons/Business'
 
+// REACT WINDOW
+import { FixedSizeList as List } from 'react-window'
+
 // HOOKS
 import Visibility from '@material-ui/icons/Visibility'
 import {
@@ -35,7 +38,9 @@ import {
 import { Button, Drawer, Menu, MenuItem, TextField } from '@material-ui/core'
 import { MoreVert } from '@material-ui/icons'
 import { deleteProduct, getProduct } from 'Utils/Products'
-import { deleteBusinessCategory } from './../../Utils/Business'
+import { deleteBusinessCategory, removeProductBusiness } from './../../Utils/Business'
+
+const windowWidth = window.innerWidth * 0.82
 
 // COMPONENTE
 const Index = () => {
@@ -49,6 +54,9 @@ const Index = () => {
 	const lang = useStrings()
 	const history = useHistory()
 	const company = useCompany()
+
+	// REFERENCIA
+	const list = useRef<HTMLElement | null>(null)
 
 	// ENVIAR A CREATE
 	const sendCreate = () => {
@@ -81,8 +89,8 @@ const Index = () => {
 	// CERRAR
 	const toggleDrawer = () => setOpenDrawer(false)
 	// ABRIR MENU
-	const openEditMenuEv = (ev: MouseEvent<HTMLElement>, i: number) => {
-		setEditMenu([ev.currentTarget, i])
+	const openEditMenuEv = (ev: HTMLElement | null, i: number) => () => {
+		setEditMenu([ev, i])
 	}
 	// CERRAR
 	const closeEditMenu = () => setEditMenu([null, 0])
@@ -127,7 +135,7 @@ const Index = () => {
 
 	// EDITAR EL PRODUCTO
 	const sendEdit = () => {
-		history.push(ROUTES.editProduct.replace(':product', products[editMenu[1]].sku))
+		history.push(ROUTES.editProduct.replace(':product', products[editMenu[1]].id))
 	}
 
 	// ELIMINAR PRODUCTO
@@ -140,6 +148,7 @@ const Index = () => {
 			type: 'confirm',
 			onConfirm: () => {
 				deleteProduct(products[editMenu[1]].sku)
+				removeProductBusiness(products[editMenu[1]].id, company?.url || '')
 				setProducts(productTmp.filter((pro: Product) => pro.sku !== products[editMenu[1]].sku))
 			},
 		})
@@ -189,44 +198,44 @@ const Index = () => {
 					</div>
 				</div>
 				<section className={Styles.products}>
-					<table cellSpacing='0'>
-						<thead>
-							<tr>
-								<th style={{ borderTopLeftRadius: '5px', borderBottomLeftRadius: '5px' }}>#</th>
-								<th>{lang.products.title}</th>
-								<th>{lang.products.categori}</th>
-								<th>{lang.products.price}</th>
-								<th>{lang.products.state}</th>
-								<th style={{ borderTopRightRadius: '5px', borderBottomRightRadius: '5px' }}>
-									{lang.answers.actions}
-								</th>
-							</tr>
-						</thead>
-						{products.map((product: Product, index: number) => {
-							return (
-								<tr key={index} className={Styles.row_info}>
-									<td>
+					<ul>
+						<li className={Styles.header_table}>
+							<p style={{ borderTopLeftRadius: '5px', borderBottomLeftRadius: '5px' }}>#</p>
+							<p>{lang.products.title}</p>
+							<p>{lang.products.categori}</p>
+							<p>{lang.products.price}</p>
+							<p>{lang.products.state}</p>
+							<p style={{ borderTopRightRadius: '5px', borderBottomRightRadius: '5px' }}>
+								{lang.answers.actions}
+							</p>
+						</li>
+
+						<List
+							height={150}
+							itemCount={products.length}
+							itemSize={50}
+							width={windowWidth}
+							innerRef={list}>
+							{({ index, style }) => {
+								const product = products[index]
+								return (
+									<li style={style} className={Styles.row_info}>
 										<img src={product.picture[0]} alt={product.title} />
-									</td>
-									<td>{product.title}</td>
-									<td>{product.category || 'Sin categoria'}</td>
-									<td>
-										{company?.badge}
-										{product.price}
-									</td>
-									<td
-										className={Styles.state}
-										style={{ color: product.active ? '#2ecc71' : 'red' }}>
-										{product.active ? <CheckCircle /> : <Cancel />}
-										{product.active ? 'Activo' : 'Inactivo'}
-									</td>
-									<td className={Styles.edit}>
-										<MoreVert onClick={(e: any) => openEditMenuEv(e, index)} />
-									</td>
-								</tr>
-							)
-						})}
-					</table>
+										<p>{product.title}</p>
+										<p>{product.category || 'Sin categoria'}</p>
+										<p>Q{product.price}</p>
+										<p
+											className={Styles.state}
+											style={{ color: product.active ? '#2ecc71' : 'red' }}>
+											{product.active ? <CheckCircle /> : <Cancel />}
+											{product.active ? 'Activo' : 'Inactivo'}
+										</p>
+										<MoreVert onClick={openEditMenuEv(list.current, index)} />
+									</li>
+								)
+							}}
+						</List>
+					</ul>
 				</section>
 			</div>
 			<Drawer anchor='right' open={openDrawer} onClose={toggleDrawer}>
@@ -259,7 +268,15 @@ const Index = () => {
 				anchorEl={editMenu[0]}
 				open={openEditMenu}
 				onClose={closeEditMenu}
-				id='close-menu'>
+				id='close-menu'
+				anchorOrigin={{
+					vertical: 'center',
+					horizontal: 'right',
+				}}
+				transformOrigin={{
+					vertical: 'top',
+					horizontal: 'right',
+				}}>
 				<MenuItem onClick={sendEdit}>
 					<Create style={{ marginRight: '10px', color: '#1AA5BB', fontWeight: 'bold' }} />
 					Editar

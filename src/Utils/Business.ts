@@ -140,6 +140,23 @@ export const addBusinessProducts = async (url: string, companyURL: string) => {
 	return businessDoc.set(businessData)
 }
 
+// REMOVER LA URL A LA LISTA DE PRODUCTOS
+export const removeProductBusiness = async (id: string, companyURL: string) => {
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+
+	// LISTA
+	const businessData = (await businessDoc.get()).data() as Business
+	const products = businessData.products || []
+
+	// REMOVER
+	const productsFiltered = products.filter((productID: string) => productID !== id)
+	businessData.products = productsFiltered
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}
+
 // REMOVER LA URL A LA LISTA DE FORMULARIOS
 export const removeBusinessForm = async (id: string, companyURL: string) => {
 	// COLECCIÓN DE EMPRESA
