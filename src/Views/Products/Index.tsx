@@ -17,13 +17,6 @@ import ROUTES from 'Env/Routes'
 import Styles from './Index.module.scss'
 
 // MATERIAL UI
-import Business from '@material-ui/icons/Business'
-
-// REACT WINDOW
-import { FixedSizeList as List } from 'react-window'
-
-// HOOKS
-import Visibility from '@material-ui/icons/Visibility'
 import {
 	Add,
 	BorderColor,
@@ -35,10 +28,20 @@ import {
 	Delete,
 	HighlightOff,
 } from '@material-ui/icons'
+import Business from '@material-ui/icons/Business'
+import Visibility from '@material-ui/icons/Visibility'
 import { Button, Drawer, Menu, MenuItem, TextField } from '@material-ui/core'
 import { MoreVert } from '@material-ui/icons'
+
+// REACT WINDOW
+import { FixedSizeList as List } from 'react-window'
+
+// HOOKS
+import { useSetCompanyCtx } from 'Hooks/Context'
+
+// UTILS
 import { deleteProduct, getProduct } from 'Utils/Products'
-import { deleteBusinessCategory, removeProductBusiness } from './../../Utils/Business'
+import { deleteBusinessCategory, removeProductBusiness } from 'Utils/Business'
 
 const windowWidth = window.innerWidth * 0.82
 
@@ -49,6 +52,7 @@ const Index = () => {
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 	const [editMenu, setEditMenu] = useState<[HTMLElement | null, number]>([null, 0])
 	const openEditMenu = Boolean(editMenu[0])
+	const [categories, setCategories] = useState<string[]>([])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -57,6 +61,9 @@ const Index = () => {
 
 	// REFERENCIA
 	const list = useRef<HTMLElement | null>(null)
+
+	// CONTEX COMPANY
+	const setCompany = useSetCompanyCtx()
 
 	// ENVIAR A CREATE
 	const sendCreate = () => {
@@ -82,6 +89,8 @@ const Index = () => {
 				setProducts(newList)
 			})
 		}
+
+		if (company && company.categories) setCategories([...company.categories])
 	}, [company])
 
 	// ABRIR SIDE
@@ -121,14 +130,21 @@ const Index = () => {
 	}
 
 	// ELIMINAR CATEGORIA
-	const deleteCategory = (i: number) => () => {
+	const deleteCategory = (i: number, key: string) => () => {
+		const categoriesTMP: string[] = categories.filter(function (name: string, index: number) {
+			return `${name}_${index}` !== key
+		})
+		setCategories([...categoriesTMP])
+
 		window.Alert({
 			title: 'Eliminar categoria',
 			body: '¿Seguro que quieres eliminar esta categoria?',
 			type: 'confirm',
 			onConfirm: () => {
-				if (company && company.categories)
+				if (company && company.categories) {
 					deleteBusinessCategory(company.url, company.categories[i])
+					setCompany(company)
+				}
 			},
 		})
 	}
@@ -248,19 +264,17 @@ const Index = () => {
 							<Close />
 						</Button>
 					</div>
-					{company?.categories
-						? company.categories.map((cat: string, i: number) => {
-								return (
-									<div key={i} className={Styles.cont_categoris_draw}>
-										<div className={Styles.info}>
-											<BorderColor onClick={editCategory(i)} />
-											{cat}
-										</div>
-										<Delete onClick={deleteCategory(i)} />
-									</div>
-								)
-						  })
-						: ''}
+					{categories.map((cat: string, i: number) => {
+						return (
+							<div key={`${cat}_${i}`} className={Styles.cont_categoris_draw}>
+								<div className={Styles.info}>
+									<BorderColor onClick={editCategory(i)} />
+									{cat}
+								</div>
+								<Delete onClick={deleteCategory(i, `${cat}_${i}`)} />
+							</div>
+						)
+					})}
 				</div>
 			</Drawer>
 			<Menu

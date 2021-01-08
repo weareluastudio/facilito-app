@@ -153,6 +153,45 @@
 				.button_extra_styles {
 					padding: 10px 15px;
 				}
+
+				.button_save_category {
+					@include flexPosition(row, center, center);
+					background-color: #511f73;
+					color: white;
+					height: 50px;
+					width: 50px;
+					border-radius: 25px;
+
+					&:hover {
+						animation-name: hover_button;
+						animation-duration: 0.5s;
+						animation-fill-mode: forwards;
+					}
+				}
+
+				.button_delete_category {
+					@include flexPosition(row, center, center);
+					background-color: red;
+					color: white;
+					height: 50px;
+					width: 50px;
+					border-radius: 25px;
+
+					&:hover {
+						animation-name: hover_button;
+						animation-duration: 0.5s;
+						animation-fill-mode: forwards;
+					}
+
+					@keyframes hover_button {
+						form {
+							opacity: 0.8;
+						}
+						to {
+							opacity: 1;
+						}
+					}
+				}
 			}
 
 			.cont_input_info_add {
