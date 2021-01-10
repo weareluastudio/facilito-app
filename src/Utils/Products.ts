@@ -1,6 +1,6 @@
 import { getCollection } from 'Utils/DB'
 
-export const saveProduct = async ( product: Product) => {
+export const saveProduct = async (product: Product) => {
 	const collection = await getCollection('products')
 	const doc = collection.doc()
 	const id = doc.id
@@ -37,8 +37,8 @@ export const deleteProduct = async (sku: string) => {
 }
 
 // ACTUALIZAR UN PRODUCTO
-export const updateProduct = async (sku: string, data: Product)=>{
+export const updateProduct = async (sku: string, data: Product, merge: boolean = true) => {
 	const col = await getCollection('products')
 	const product = col.doc(sku)
-	return product.set(data, {merge: true})
+	return product.set(data, { merge })
 }

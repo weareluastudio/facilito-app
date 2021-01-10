@@ -8,7 +8,7 @@ import Styles from './Forms.module.scss'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // HOOKS
-import { useCompany, useSetCompanyCtx } from 'Hooks/Context'
+import { useCompany, useLangCode, useSetCompanyCtx } from 'Hooks/Context'
 
 // LENGUAJE
 import { useStrings } from 'Hooks/Context'
@@ -22,6 +22,8 @@ import { updateBusiness } from 'Utils/Business'
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
 import savePicture from 'Utils/Storage'
+import Button from '@material-ui/core/Button'
+import Print from '@material-ui/icons/Print'
 
 // COMPONENTE
 const Edit = () => {
@@ -43,6 +45,7 @@ const Edit = () => {
 
 	// LENGUAJE
 	const lang = useStrings()
+	const langCode = useLangCode()
 
 	// CONTEXT
 	const ctx = useSetCompanyCtx()
@@ -115,6 +118,14 @@ const Edit = () => {
 	// ENVIAR A "VER COMO VISITANTE"
 	const sendVisitor = () => {
 		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+	}
+
+	// SERVICIO DE IMPRESIÓN
+	const openPrintService = () => {
+		window.postMessage({
+			action: 'print',
+			data: langCode,
+		})
 	}
 
 	// CAMBIAR FOTO DE PERFIL
@@ -259,6 +270,14 @@ const Edit = () => {
 						width='25%'
 						defautlValue={company?.lang}
 					/>
+					<Button
+						onClick={openPrintService}
+						color='primary'
+						variant='contained'
+						className={Styles.printBtn}>
+						<Print />
+						{lang.settings.print}
+					</Button>
 				</section>
 				<div className={Styles.cont_button}>
 					<ButtonFA

@@ -205,13 +205,18 @@ const Index = () => {
 							<p>{lang.products.categori}</p>
 							<p>{lang.products.price}</p>
 							<p>{lang.products.state}</p>
-							<p style={{ borderTopRightRadius: '5px', borderBottomRightRadius: '5px' }}>
+							<p
+								style={{
+									borderTopRightRadius: '5px',
+									borderBottomRightRadius: '5px',
+									textAlign: 'right',
+								}}>
 								{lang.answers.actions}
 							</p>
 						</li>
 
 						<List
-							height={150}
+							height={250}
 							itemCount={products.length}
 							itemSize={50}
 							width={windowWidth}
@@ -220,7 +225,7 @@ const Index = () => {
 								const product = products[index]
 								return (
 									<li style={style} className={Styles.row_info}>
-										<img src={product.picture[0]} alt={product.title} />
+										<img src={product.picture ? product.picture[0] : ''} alt={product.title} />
 										<p>{product.title}</p>
 										<p>{product.category || 'Sin categoria'}</p>
 										<p>Q{product.price}</p>

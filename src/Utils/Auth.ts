@@ -59,6 +59,10 @@ export const facebookSigning = async (onError?: (error: string) => any) => {
 				// @ts-ignore
 				window.localStorage.setItem('fbToken', res.credential.accessToken)
 				if (res.credential && res.additionalUserInfo?.isNewUser) saveUser()(res)
+				window.postMessage({
+					action: 'auth',
+					data: res.credential,
+				})
 			})
 			.catch(authErrorHandler(onError))
 }
@@ -76,6 +80,10 @@ export const googleSigning = async (onError?: (error: string) => any) => {
 				// @ts-ignore
 				window.localStorage.setItem('gToken', res.credential.accessToken)
 				if (res.credential && res.additionalUserInfo?.isNewUser) saveUser()(res)
+				window.postMessage({
+					action: 'auth',
+					data: res.credential,
+				})
 			})
 			.catch(authErrorHandler(onError))
 }
@@ -119,15 +127,34 @@ export const signingUser = async (
 
 		// CREACIÓN/LOGIN
 		if (name)
-			auth()
+			await auth()
 				.createUserWithEmailAndPassword(email, pass)
 				.then((cred: firebase.default.auth.UserCredential) => {
 					// ACTUALIZAR OBJETO EN AUTH Y FIRESTORE
 					saveUser(name)(cred)
 					updateUserName(name, cred)
+					window.postMessage({
+						action: 'auth',
+						data: {
+							email,
+							pass,
+						},
+					})
 				})
 				.catch(authErrorHandler(onError))
-		else auth().signInWithEmailAndPassword(email, pass).catch(authErrorHandler(onError))
+		else
+			await auth()
+				.signInWithEmailAndPassword(email, pass)
+				.then(() => {
+					window.postMessage({
+						action: 'auth',
+						data: {
+							email,
+							pass,
+						},
+					})
+				})
+				.catch(authErrorHandler(onError))
 	} else {
 		// MOSTRAR ERROR EN VERIFICACIÓN DE CAMPOS
 		if (onError) onError(handler.msg)
@@ -138,6 +165,9 @@ export const signingUser = async (
 // CERRAR SESIÓN
 export const logout = async () => {
 	const auth = await getAuth()
+	window.postMessage({
+		action: 'logout',
+	})
 	return auth().signOut()
 }
 

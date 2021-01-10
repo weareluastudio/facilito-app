@@ -1,12 +1,16 @@
 .container {
 	position: relative;
+	width: 100%;
+	border-radius: 15px 0 0 15px;
+	overflow: hidden;
 
 	.slider {
 		width: 450px;
 		height: 450px;
-		border-radius: 15px 0 0 15px;
 
 		div {
+			border-radius: 15px 0 0 15px;
+			overflow: hidden;
 			height: 100%;
 			width: 100%;
 
@@ -37,11 +41,16 @@
 
 @media screen and (max-width: 850px) {
 	.container {
+		border-radius: 15px 15px 0 0;
+
 		.slider {
 			width: 100%;
 			max-width: 450px;
 			max-height: 300px;
-			border-radius: 15px 15px 0 0;
+
+			div {
+				border-radius: 15px 15px 0 0;
+			}
 		}
 	}
 }

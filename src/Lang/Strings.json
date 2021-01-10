@@ -441,6 +441,9 @@
 		"visitor": {
 			"edit": "Editar perfil"
 		},
+		"settings": {
+			"print": "Servicio de impresión"
+		},
 		"form_edit": {
 			"change_perfil": "Cambiar foto de perfil",
 			"select_tema": "Seleccionar tema",
@@ -970,6 +973,9 @@
 			"state": "State",
 			"actions": "Actions",
 			"edith": "Edit"
+		},
+		"settings": {
+			"print": "Print service"
 		},
 		"create_product": {
 			"create": "Create new product",

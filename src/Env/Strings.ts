@@ -22,6 +22,7 @@ export interface En {
     visitor:        Visitor;
     form_edit:      FormEdit;
     products:       EnProducts;
+    settings:       Settings;
     create_product: CreateProduct;
 }
 
@@ -386,6 +387,10 @@ export interface SendMethods {
     email:  string;
     btn:    string;
     cancel: string;
+}
+
+export interface Settings {
+    print: string;
 }
 
 export interface Signing {
