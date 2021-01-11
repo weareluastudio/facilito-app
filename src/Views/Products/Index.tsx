@@ -143,7 +143,9 @@ const Index = () => {
 			onConfirm: () => {
 				if (company && company.categories) {
 					deleteBusinessCategory(company.url, company.categories[i])
-					setCompany(company)
+					setTimeout(() => {
+						setCompany(company)
+					}, 500)
 				}
 			},
 		})
