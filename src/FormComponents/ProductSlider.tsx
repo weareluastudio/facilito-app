@@ -72,7 +72,6 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 
 		// ASIGNAR A SLIDER
 		const companyCategories: string[] | undefined = company?.categories
-
 		if (companyCategories) {
 			const products: string[] = companyProducts
 				?.map((product: Product) => (product.category === category ? product.sku : false))
@@ -143,7 +142,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 
 			// ASIGNAR PRODUCTOS
 			const reqProducts: Product[] = allProducts.filter((product: Product) =>
-				product ? productsSKU.includes(product.sku) : false
+				product ? productsSKU.includes(product.id) : false
 			)
 			setCompanyProducts(reqProducts)
 		}

@@ -121,7 +121,7 @@ const CompanyView = () => {
 				businessData.name.length > 0 &&
 				businessData.url.length > 0 &&
 				businessData.category.length > 0 &&
-				businessData.phone.length === 8
+				businessData.phone.length > 0
 			)
 				return false
 			else return true
