@@ -9,7 +9,7 @@ import { En } from 'Env/Strings'
 import Strs from 'Lang/Strings.json'
 
 // HOOKS
-import { useDarkmode } from 'Hooks/Fx'
+import { useDarkmode, useMetaTitle } from 'Hooks/Fx'
 import { useCompany } from 'Hooks/Context'
 
 // VALOR POR DEFECTO
@@ -38,6 +38,9 @@ const MainProvider: React.FC = (props: ComponentProps<'div'>) => {
 	defMainValues.langCode = company?.lang || 'es'
 	if (company?.lang === 'es') defMainValues.lang = Strs.es
 	else if (company?.lang === 'en') defMainValues.lang = Strs.en
+
+	// TITULO
+	useMetaTitle(defMainValues.lang.general.title)
 
 	return (
 		<MainContext.Provider value={{ ...defMainValues, darkMode }}>

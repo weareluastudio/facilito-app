@@ -152,19 +152,35 @@
 		position: relative;
 
 		.header_table {
-			@include flexPosition(row, space-between, center);
 			background: #511f731a;
 			height: 40px;
 			border-radius: 10px;
-			padding: 10px;
 		}
 
 		li {
-			@include flexPosition(row, space-between, center);
+			display: grid;
+			grid-template-columns: 50px 1fr 1fr 1fr 150px 100px;
+			align-items: center;
+			justify-content: flex-start;
+			column-gap: 10px;
+			padding: 0 20px;
 			width: 100%;
 			text-align: center;
 			height: 50px;
 			position: relative;
+
+			& > * {
+				width: 100%;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				text-align: left;
+				overflow: hidden;
+			}
+
+			& > svg:last-child {
+				width: auto;
+				justify-self: flex-end;
+			}
 		}
 
 		.row_info {
@@ -186,7 +202,7 @@
 			}
 
 			.state {
-				@include flexPosition(row, center, center);
+				@include flexPosition(row, flex-start, center);
 
 				& > * {
 					margin-right: 5px;

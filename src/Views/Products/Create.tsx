@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect, useRef, MutableRefObject } from 'react' // useState
+import React, { useState, useEffect, useRef, MutableRefObject } from 'react'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'

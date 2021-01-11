@@ -242,6 +242,18 @@
 		& > * {
 			margin-top: 14px;
 		}
+
+		.printBtn {
+			display: flex;
+			align-content: center;
+			height: 45px;
+			position: relative;
+			top: 27px;
+
+			svg {
+				margin-right: 5px;
+			}
+		}
 	}
 
 	.cont_button {

@@ -1,5 +1,8 @@
 {
 	"es": {
+		"general": {
+			"title": "Crea formularios avanzados, e-commerce y mucho más | Facilito"
+		},
 		"admission": {
 			"title": "Nueva solicitud de admisión",
 			"text": "El usuario {{ name }} desea unirse a tu equipo, puedes asignarle un rol al usuario como administrador o colaborador, si consideras que este usuario no pertenece a tu empresa presiona 'Denegar'. Aquí tienes mas información sobre el:",
@@ -93,9 +96,12 @@
 		},
 		"form": {
 			"summary": {
-				"title": "Resumen",
-				"total": "Total",
-				"totalOf": "Total de",
+				"title": "Resumen de orden",
+				"items": "Items en carrito",
+				"desc": "Descripción",
+				"products": "Productos",
+				"totalOf": "Total {{ badge }}",
+				"orderTotal": "Total de tu orden",
 				"payMethod": "Pago en efectivo"
 			},
 			"cart": {
@@ -112,6 +118,7 @@
 				"name": "El nombre es obligatorio"
 			},
 			"submit": "Enviar información",
+			"submitSubject": "Nueva respuesta",
 			"submitTitle": "Formulario: ",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
@@ -157,6 +164,10 @@
 				"sizes": ["Pequeño", "Mediano", "Largo"],
 				"preview": "Previsualizar",
 				"copy": "Copiar código"
+			},
+			"banner": {
+				"title": "Agrega una portada a tu formulario",
+				"text": "Has click en 'Personalizar'"
 			},
 			"personalOptions": {
 				"name": "Nombre",
@@ -430,6 +441,9 @@
 		"visitor": {
 			"edit": "Editar perfil"
 		},
+		"settings": {
+			"print": "Servicio de impresión"
+		},
 		"form_edit": {
 			"change_perfil": "Cambiar foto de perfil",
 			"select_tema": "Seleccionar tema",
@@ -486,6 +500,9 @@
 		}
 	},
 	"en": {
+		"general": {
+			"title": "Create advanced forms, e-commerce and much more | Facilito"
+		},
 		"admission": {
 			"title": "New application for admission",
 			"text": "The user {{ name }} wants to join your team, you can assign a role to the user as administrator or collaborator, if you consider that this user does not belong to your company press 'Deny'. Here you have more information about him : ",
@@ -588,9 +605,12 @@
 		},
 		"form": {
 			"summary": {
-				"title": "Summary",
-				"total": "Total",
-				"totalOf": "Total of",
+				"title": "Order summary",
+				"items": "Items on cart",
+				"desc": "Description",
+				"products": "Products",
+				"totalOf": "Total {{ badge }}",
+				"orderTotal": "Order total",
 				"payMethod": "Payment in cash"
 			},
 			"validation": {
@@ -607,6 +627,7 @@
 				"pay": ["Cash"]
 			},
 			"submit": "Send information",
+			"submitSubject": "New answer",
 			"submitTitle": "Form: ",
 			"sendAlert": {
 				"title": "Sending responses ...",
@@ -652,6 +673,10 @@
 				"sizes": ["Small", "Medium", "Long"],
 				"preview": "Preview",
 				"copy": "Copy code"
+			},
+			"banner": {
+				"title": "Add a cover to your form",
+				"text": "Click on 'Customize'"
 			},
 			"personalOptions": {
 				"name": "Name",
@@ -948,6 +973,9 @@
 			"state": "State",
 			"actions": "Actions",
 			"edith": "Edit"
+		},
+		"settings": {
+			"print": "Print service"
 		},
 		"create_product": {
 			"create": "Create new product",

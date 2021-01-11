@@ -7,7 +7,7 @@ import Langs from 'Lang/Strings.json'
 // HOOKS
 import { useFormSchemaLoader, useFormID, useBackground } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
-import { useMetaTheme } from 'Hooks/Fx'
+import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 
 // ESTILOS
 import Styles from './Form.module.scss'
@@ -21,12 +21,9 @@ import { generateTheme, splitBackgroundColors } from 'Utils/Tools'
 import { sendForm } from './Helpers/Send'
 
 // MATERIAL
-import IconButton from '@material-ui/core/IconButton/IconButton'
 import { ThemeProvider } from '@material-ui/core/styles'
-import Badge from '@material-ui/core/Badge'
 
 // ICONOS
-import ShoppingCart from '@material-ui/icons/ShoppingCart'
 import MainContext from 'Context/MainContext'
 
 // PROPIEDADES
@@ -72,25 +69,18 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// COLOR DE FONDO
 	useBackground(formData)
 
+	// TITULO
+	useMetaTitle(
+		formData
+			? `📝${formData?.title || ''} - ${formData?.company.name} | Facilito`
+			: lang.general.title
+	)
+
 	if (formData && (formData.public || company?.url === companyURL))
 		return (
 			<MainContext.Provider value={{ darkMode: false, lang, langCode: formData.lang }}>
 				<ThemeProvider theme={generateTheme(defColors)}>
 					<div className={Styles.container}>
-						{/* SHOPPING CART */}
-						{formData.components.some((component: BlockComponent) =>
-							component.name.startsWith('product')
-						) && (
-							<Badge color='secondary' overlap='circle' className={Styles.shoppingBadge}>
-								<IconButton
-									onClick={handleDrawer(true)}
-									className={Styles.shoppingButton}
-									style={{ backgroundColor: defColors[0] }}>
-									<ShoppingCart />
-								</IconButton>
-							</Badge>
-						)}
-
 						<div className={Styles.viewContent}>
 							{/* HEADER */}
 							<FormHeader

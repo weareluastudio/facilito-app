@@ -4,6 +4,7 @@ export interface Strings {
 }
 
 export interface En {
+    general:        General;
     admission:      Admission;
     components:     Components;
     form:           Form;
@@ -21,6 +22,7 @@ export interface En {
     visitor:        Visitor;
     form_edit:      FormEdit;
     products:       EnProducts;
+    settings:       Settings;
     create_product: CreateProduct;
 }
 
@@ -221,13 +223,14 @@ export interface Customize {
 }
 
 export interface Form {
-    summary:     FormSummary;
-    validation:  Validation;
-    cart:        Cart;
-    submit:      string;
-    submitTitle: string;
-    sendAlert:   Wait;
-    success:     Wait;
+    summary:       FormSummary;
+    validation:    Validation;
+    cart:          Cart;
+    submit:        string;
+    submitSubject: string;
+    submitTitle:   string;
+    sendAlert:     Wait;
+    success:       Wait;
 }
 
 export interface Cart {
@@ -240,10 +243,13 @@ export interface Cart {
 }
 
 export interface FormSummary {
-    title:     string;
-    total:     string;
-    totalOf:   string;
-    payMethod: string;
+    title:      string;
+    items:      string;
+    desc:       string;
+    products:   string;
+    totalOf:    string;
+    orderTotal: string;
+    payMethod:  string;
 }
 
 export interface Validation {
@@ -275,6 +281,10 @@ export interface Forms {
     answers:            string;
 }
 
+export interface General {
+    title: string;
+}
+
 export interface Login {
     facebook:   string;
     google:     string;
@@ -289,6 +299,7 @@ export interface Login {
 export interface NewForm {
     splash:          string;
     iFrame:          IFrame;
+    banner:          Calendar;
     personalOptions: PersonalOptions;
     cloudLoad:       string;
     shareMenu:       ShareMenu;
@@ -376,6 +387,10 @@ export interface SendMethods {
     email:  string;
     btn:    string;
     cancel: string;
+}
+
+export interface Settings {
+    print: string;
 }
 
 export interface Signing {

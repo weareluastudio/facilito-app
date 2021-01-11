@@ -8,22 +8,22 @@
 	overflow-x: hidden;
 	padding: 60px 20px;
 
-	.shoppingBadge {
-		position: fixed;
-		top: 20px;
-		right: 20px;
-		z-index: 2;
-	}
-
-	.shoppingButton {
-		box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
-		color: #fff;
-	}
-
 	.viewContent {
 		width: 100%;
 		max-width: 650px;
 		margin: 0 auto;
+
+		.shoppingBadge {
+			position: fixed;
+			top: 20px;
+			right: 20px;
+			z-index: 2;
+		}
+
+		.shoppingButton {
+			box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+			color: #fff;
+		}
 
 		.jagged {
 			background: #eee;
@@ -33,6 +33,40 @@
 			margin-top: 30px;
 			margin-bottom: -20px;
 			color: #333;
+
+			h2 {
+				text-align: center;
+				font-size: 0.9em;
+				text-transform: uppercase;
+				margin-bottom: 10px;
+			}
+
+			ul {
+				li {
+					display: flex;
+					justify-content: space-between;
+					text-transform: uppercase;
+					font-size: 0.7em;
+					margin-bottom: 5px;
+				}
+
+				li:nth-child(1) {
+					span {
+						font-weight: 600;
+					}
+				}
+
+				li:nth-child(2) {
+					span:first-child {
+						text-decoration: underline;
+						cursor: pointer;
+					}
+
+					span {
+						font-size: 1.2em;
+					}
+				}
+			}
 		}
 
 		.jagged:after {
@@ -123,10 +157,24 @@
 .totalPrice {
 	display: flex;
 	align-items: center;
+	flex-direction: column;
 	justify-content: space-between;
 	margin-top: 10px;
-	padding-top: 10px;
-	border-top: 2px dashed #333;
+	padding: 15px;
+	background: rgba(0, 0, 0, 0.1);
+
+	span:first-child {
+		font-size: 0.8em;
+		text-transform: uppercase;
+		margin-bottom: 5px;
+	}
+
+	span:last-child {
+		font-size: 1.8em;
+		font-weight: bold;
+		display: block;
+		margin-bottom: -7px;
+	}
 }
 
 .shopDrawer {
@@ -169,7 +217,7 @@
 
 	.shopProductList {
 		position: relative;
-		max-height: calc(100% - 280px);
+		max-height: calc(100% - 330px);
 		width: calc(100% + 40px);
 		margin-left: -20px;
 		overflow-y: auto;
