@@ -1,15 +1,20 @@
 // REACT
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // ESTILOS
 import Styles from './Forms.module.scss'
-import { Delete, KeyboardBackspace, SaveAlt, ViewList, Visibility } from '@material-ui/icons'
+
+// REACT WINDOW
+import { FixedSizeList as List } from 'react-window'
 
 // LENGUAJE
 import { useHistory } from 'react-router-dom'
+
+// MATERIAL UI
+import { Delete, KeyboardBackspace, SaveAlt, ViewList, Visibility } from '@material-ui/icons'
 
 import { useAnswers } from 'Hooks/Form'
 import { useCompany, useStrings } from 'Hooks/Context'
@@ -18,10 +23,14 @@ import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
 import { parseDate } from 'Utils/Tools'
 
+// TAMAñO DE LA PANTALLA
+const windowWidth = window.innerWidth * 0.82
+
 // COMPONENTE
 const Answers = (props: RouteComponentProps) => {
 	const [answers, setAnswers] = useState<FormAnswer | null>(null)
 	const [form, setForm] = useState<Form | undefined>()
+
 	// LENGUAJE
 	const lang = useStrings()
 
@@ -30,6 +39,9 @@ const Answers = (props: RouteComponentProps) => {
 
 	// COMAPANY
 	const company = useCompany()
+
+	// REFERENCIA
+	const list = useRef<HTMLElement | null>(null)
 
 	// ID
 	// @ts-ignore
@@ -57,6 +69,8 @@ const Answers = (props: RouteComponentProps) => {
 			customElements: <ShowAnswer answer={answer} />,
 		})
 	}
+
+	console.log('Respuestas obtenidas: ', answers)
 
 	return (
 		<div className={Styles.container}>
@@ -88,36 +102,41 @@ const Answers = (props: RouteComponentProps) => {
 					<ViewList style={{ marginRight: '12px' }} />
 					<h1>{lang.answers.list}</h1>
 				</div>
-				<table cellSpacing='0'>
-					<thead>
-						<tr>
-							<th style={{ borderTopLeftRadius: '5px', borderBottomLeftRadius: '5px' }}>#</th>
-							<th>{lang.answers.send}</th>
-							<th>{lang.answers.state}</th>
-							<th style={{ borderTopRightRadius: '5px', borderBottomRightRadius: '5px' }}>
-								{lang.answers.actions}
-							</th>
-						</tr>
-					</thead>
-					{answers
-						? answers.data.map((answer: any, index: number) => {
-								console.log('ANSWER', answer)
+				<ul className={Styles.ul_header}>
+					<li className={Styles.list_top_header}>
+						<p>#</p>
+						<p>Nombre</p>
+						<p>{lang.answers.send}</p>
+						<p>{lang.answers.state}</p>
+						<p>{lang.answers.actions}</p>
+					</li>
+				</ul>
+				<ul className={Styles.ul_data}>
+					{answers ? (
+						<List
+							height={200}
+							itemCount={answers ? answers.data.length : 0}
+							itemSize={50}
+							width={windowWidth}
+							innerRef={list}>
+							{({ index, style }) => {
 								return (
-									<tr key={index}>
-										<td>{index + 1}</td>
-										<td>
+									<li key={index} style={style} className={Styles.data_answer}>
+										<p>{index + 1}</p>
+										<p>{answers.data[index].personal_name_0.answer}</p>
+										<p>
 											{answers.dates.length > 0
 												? parseDate(answers.dates[index]).toLocaleString('en-GB')
 												: ''}
-										</td>
-										<td>
+										</p>
+										<p>
 											{answers.states
 												? answers.states[index]
 													? 'Confirmado'
 													: 'Cancelado'
 												: 'No leido'}
-										</td>
-										<td>
+										</p>
+										<div className={Styles.cont_actions}>
 											<Visibility
 												style={{
 													height: '20px',
@@ -125,15 +144,18 @@ const Answers = (props: RouteComponentProps) => {
 													marginRight: '5px',
 													color: '#3C3C3C',
 												}}
-												onClick={showAnswers(answer)}
+												onClick={showAnswers(answers.data[index])}
 											/>
 											<Delete style={{ height: '20px', width: '20px', color: '#3C3C3C' }} />
-										</td>
-									</tr>
+										</div>
+									</li>
 								)
-						  })
-						: ''}
-				</table>
+							}}
+						</List>
+					) : (
+						''
+					)}
+				</ul>
 			</div>
 		</div>
 	)

@@ -3,6 +3,20 @@ import React, { useState, useEffect, useRef, MutableRefObject } from 'react'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+import InputForm from 'Components/InputForm/InputForm'
+import TextareaForm from 'Components/InputForm/TextareaForm'
+import SelectForm from 'Components/InputForm/SelectForm'
+
+// MATERIAL UI
+import Business from '@material-ui/icons/Business'
+import { Add, Clear, Delete, KeyboardBackspace, Save } from '@material-ui/icons'
+import { Switch } from '@material-ui/core'
+import { Image } from '@material-ui/icons'
+
+// UTILS
+import savePicture from 'Utils/Storage'
+import { saveProduct } from 'Utils/Products'
+import { addBusinessCategory, addBusinessProducts } from 'Utils/Business'
 
 // LENGUAJE
 import { useCompany, useStrings } from 'Hooks/Context'
@@ -16,19 +30,7 @@ import ROUTES from 'Env/Routes'
 // ESTILOS
 import Styles from './Create.module.scss'
 
-// MATERIAL UI
-import Business from '@material-ui/icons/Business'
-
 // HOOKS
-import { Add, Delete, KeyboardBackspace, Save } from '@material-ui/icons'
-import InputForm from 'Components/InputForm/InputForm'
-import TextareaForm from 'Components/InputForm/TextareaForm'
-import SelectForm from 'Components/InputForm/SelectForm'
-import { Image } from '@material-ui/icons'
-import { Switch } from '@material-ui/core'
-import savePicture from 'Utils/Storage'
-import { saveProduct } from 'Utils/Products'
-import { addBusinessCategory, addBusinessProducts } from 'Utils/Business'
 import { useSetCompanyCtx } from 'Hooks/Context'
 
 // COMPONENTE
@@ -51,7 +53,7 @@ const Create = () => {
 		featured: false,
 	})
 	const [category, setCategory] = useState<boolean>(false)
-	const [categoryName, setCategoryName] = useState<string>('')
+	const [categoryName, setCategoryName] = useState<any>({value: ''})
 	const [images, setImages] = useState<string[]>([])
 	const [stock, setStock] = useState<string>('inf')
 	const [categories, setCategories] = useState<string[]>([])
@@ -201,23 +203,30 @@ const Create = () => {
 
 	// Nueva categoria
 	const newCategory = (e: any) => {
-		setCategoryName(e.target.value)
+		console.log('Valores recibidos', e.target.value)
+		setCategoryName({value: e.target.value})
 	}
 
 	// SETEAR LA NUEVA CATEGORIA
 	const setNewCategory = () => {
 		const tmp = categories
-		categories.push(categoryName)
+		categories.push(categoryName.value)
 		setCategories(tmp)
-		addBusinessCategory(categoryName, company?.url || '')
+		addBusinessCategory(categoryName.value, company?.url || '')
 		window.Alert({
 			title: 'Categoria creada con exito',
-			body: `La categoria "${categoryName}" se creo correctamente`,
+			body: `La categoria "${categoryName.value}" se creo correctamente`,
 			type: 'confirm',
 			onConfirm: () => {
 				setCategory(false)
 			},
 		})
+	}
+
+	// QUITAR LA OPCION DE CATEGORIA
+	const unsetCategory = ()=>{
+		setCategory(false)
+		setCategoryName({value:''})
 	}
 
 	// Activar categoria
@@ -405,14 +414,12 @@ const Create = () => {
 								onChange={(e: any) => newCategory(e)}
 								width='70%'
 							/>
-							<ButtonFA
-								name={lang.create_product.save}
-								background='#511F73'
-								color='#fff'
-								icon={<Save />}
-								onClick={setNewCategory}
-								className={Styles.button_extra_styles}
-							/>
+							<div className={Styles.button_save_category} onClick={setNewCategory}>
+								<Save />
+							</div>
+							<div className={Styles.button_delete_category} onClick={unsetCategory}>
+								<Clear/>
+							</div>
 						</div>
 					</div>
 					<div className={Styles.cont_extras}>
