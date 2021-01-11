@@ -121,7 +121,7 @@
 	width: 87%;
 	height: auto;
 	@include flexPosition(row, space-between, flex-start);
-	margin: 0px 100px;
+	margin: 0px auto;
 	position: absolute;
 	top: 351px;
 	z-index: 2;

@@ -114,7 +114,7 @@
 	@include flexPosition(row, space-between, center);
 	background-color: #fff;
 	padding: 21px 30px;
-	margin: 0px 100px;
+	margin: 0 auto;
 	border-radius: 20px;
 	position: absolute;
 	top: 351px;
@@ -142,7 +142,7 @@
 	width: 87%;
 	height: auto;
 	padding: 21px 30px;
-	margin: 100px 100px;
+	margin: 100px auto;
 	border-radius: 20px;
 	box-shadow: 4px 4px 20px #0000001a;
 	position: relative;

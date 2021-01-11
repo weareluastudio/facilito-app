@@ -223,7 +223,8 @@ const Index = () => {
 							<p>{lang.products.categori}</p>
 							<p>{lang.products.price}</p>
 							<p>{lang.products.state}</p>
-							<p
+							<p	
+								className={Styles.active}
 								style={{
 									borderTopRightRadius: '5px',
 									borderBottomRightRadius: '5px',
