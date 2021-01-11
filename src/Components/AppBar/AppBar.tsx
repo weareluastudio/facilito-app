@@ -7,6 +7,8 @@ import Styles from './AppBar.module.scss'
 
 // ASSETS
 import Logo from 'Assets/brand/logo.png'
+import EsFlag from 'Assets/icons/es.png'
+import EnFlag from 'Assets/icons/us.png'
 
 // MATERIAL
 import ListItemText from '@material-ui/core/ListItemText'
@@ -35,7 +37,7 @@ import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
 import AccountMenu from 'Components/AccountMenu/AccountMenu'
 
 // STRINGS
-import { useCompany, useStrings, useUser } from 'Hooks/Context'
+import { useCompany, useLangCode, useSetLangCodeCtx, useStrings, useUser } from 'Hooks/Context'
 
 // RUTAS
 import ROUTES from 'Env/Routes'
@@ -108,6 +110,11 @@ const CustomAppBar = () => {
 		history.push(ROUTES.forms)
 	}
 
+	// CAMBIAR LENGUAJE
+	const langCode = useLangCode()
+	const setLangCode = useSetLangCodeCtx()
+	const changeLangCode = (langCode: 'es' | 'en') => () => setLangCode(langCode)
+
 	// OCULTAR O MOSTRAR
 	useEffect(() => {
 		// LISTENER
@@ -178,6 +185,13 @@ const CustomAppBar = () => {
 							)}
 
 							<div className={Styles.actions}>
+								<IconButton
+									value='langCode'
+									aria-label='langCode'
+									className={Styles.langCode}
+									onClick={changeLangCode(langCode === 'es' ? 'en' : 'es')}>
+									<img src={langCode === 'es' ? EsFlag : EnFlag} alt='Flag' />
+								</IconButton>
 								<IconButton
 									aria-label='notifications'
 									color='inherit'

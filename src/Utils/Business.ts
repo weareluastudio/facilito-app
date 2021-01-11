@@ -60,21 +60,14 @@ export const setUserRole = async (business: string, email: string, role: 'admin'
 }
 
 // ACTUALIZAR EMPRESA
-export const updateBusiness = async (data: Business, url: string) => {
+export const updateBusiness = async (data: Business | null, merge: boolean = false) => {
 	// COLECCIÓN DE EMPRESA
-	const businessCol = await getCollection('business')
-	const businessDoc = businessCol.doc(url)
+	if (data) {
+		const businessCol = await getCollection('business')
+		const businessDoc = businessCol.doc(data.id)
 
-	const newBusiness = businessCol.doc(data.url)
-	const newBusinessData = await newBusiness.get()
-
-	if (!newBusinessData.exists || url === data.url) {
-		await businessDoc.delete()
-		return businessDoc.set({ ...data })
-	} else {
-		throw new Error(
-			'El nombre de usuario no esta disponible, recuerda que este sera el único identificador de tus formularios, intenta nuevamente.'
-		)
+		// ACTUALIZAR
+		return businessDoc.set(data, { merge })
 	}
 }
 

@@ -19,6 +19,7 @@ import { TextField } from '@material-ui/core'
 // UTILS & HOOKS
 import { addBusinessFormURL } from 'Utils/Business'
 import { useCompany } from 'Hooks/Context'
+import { stringToUrl } from 'Utils/Tools'
 
 // COMPONENTE
 const CreateForm = () => {
@@ -40,7 +41,7 @@ const CreateForm = () => {
 			onConfirm: () => {
 				if (company && name && company.url) {
 					// GUARDAR NOMBRE
-					const parsedName = name.replace(/[^\w\s]/gi, '').replace(/ /g, '_')
+					const parsedName: string = stringToUrl(name)
 
 					addBusinessFormURL(parsedName, company.url).then(() => {
 						history.push(`${ROUTES.newForm}?title=${name}`.replace(':formID', parsedName))

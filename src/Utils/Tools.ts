@@ -266,7 +266,7 @@ export const generateTheme = (defColors: string[]) =>
 	createMuiTheme({
 		typography: {
 			button: {
-				textTransform: 'none'
+				textTransform: 'none',
 			},
 			fontFamily: 'Orkney',
 		},
@@ -315,4 +315,9 @@ export const sendMail = async (html: string, subject: string, email?: string | s
 		subject,
 		content: html,
 	})
+}
+
+// REMOVER ESPACIOS
+export const stringToUrl = (url: string) => {
+	return url.replace(/[^\w\s]/gi, '').replace(/ /g, '_')
 }

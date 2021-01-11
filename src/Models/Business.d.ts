@@ -3,6 +3,7 @@ interface Business {
 	name: string
 	category: 'Tecnología'
 	url: string
+	id: string
 	phone: string
 
 	// DATOS AGREGADOS

@@ -45,3 +45,8 @@ export const useSetCompanyCtx = () => {
 	const { setCompany } = useContext(AuthContext)
 	return setCompany
 }
+
+export const useSetLangCodeCtx = () => {
+	const { setLangCode } = useContext(MainContext)
+	return setLangCode
+}

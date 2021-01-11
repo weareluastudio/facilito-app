@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect, ChangeEvent } from 'react'
+import React, { useState, useEffect, ChangeEvent, MutableRefObject, useRef } from 'react'
 
 // ESTILOS
 import Styles from './Forms.module.scss'
@@ -34,6 +34,7 @@ const Edit = () => {
 		url: '',
 		phone: '',
 		badge: 'Q',
+		id: '',
 		lang: 'es',
 	})
 
@@ -49,6 +50,9 @@ const Edit = () => {
 
 	// CONTEXT
 	const ctx = useSetCompanyCtx()
+
+	// REFERENCIAS
+	const changeCompany: MutableRefObject<boolean> = useRef(false)
 
 	useEffect(() => {
 		if (company) setDataBusiness(company)
@@ -107,7 +111,7 @@ const Edit = () => {
 			body: '¿Estás seguro qué deseas guardar los cambios?',
 			type: 'confirm',
 			onConfirm: () => {
-				updateBusiness(dataBusiness, company?.url || '').then(() => {
+				updateBusiness(dataBusiness).then(() => {
 					ctx(dataBusiness)
 					history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 				})
@@ -141,8 +145,9 @@ const Edit = () => {
 						body: '¿Estás seguro qué deseas guardar los cambios?',
 						type: 'confirm',
 						onConfirm: () => {
-							updateBusiness(tmpBusiness, company?.url || '')
-							history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+							changeCompany.current = true
+							updateBusiness(tmpBusiness)
+							ctx(dataBusiness)
 						},
 					})
 				}
@@ -164,6 +169,20 @@ const Edit = () => {
 			customElements: <p>Personaliza tu color</p>,
 		})
 	}
+
+	useEffect(() => {
+		// TIMEOUT
+		let timeout: NodeJS.Timeout | null = null
+		if (changeCompany.current)
+			timeout = setTimeout(() => {
+				history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+			}, 500)
+
+		// LIMPIAR
+		return () => {
+			if (timeout) clearTimeout(timeout)
+		}
+	}, [company, history])
 
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
