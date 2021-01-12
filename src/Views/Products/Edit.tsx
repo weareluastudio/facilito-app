@@ -181,7 +181,7 @@ const Edit = () => {
 
 	// Nueva categoria
 	const newCategory = (e: any) => {
-		setCategoryName(e.target.value)
+		setCategoryName(e.target.value.trim())
 	}
 
 	// SETEAR LA NUEVA CATEGORIA

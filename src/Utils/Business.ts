@@ -233,3 +233,23 @@ export const replaceBusinessFormURL = async (oldID: string, newId: string, compa
 	// ACTUALIZAR
 	return businessDoc.set(businessData)
 }
+
+// EDITAR CATEGORIAS 
+export const updateBusinessCategories = async (name: string, newName: string, companyURL: string)=>{
+	// COLECCIÓN DE EMPRESA
+	const businessDoc = await getBusinessDoc(companyURL)
+
+	// LISTA
+	const businessData = (await businessDoc.get()).data() as Business
+	const categories = businessData.categories || []
+
+	// REMOVER
+	const categoriesReplaced: string[] = categories.map((catId: string) => {
+		if (catId === name) return newName
+		else return catId
+	})
+	businessData.categories = categoriesReplaced
+
+	// ACTUALIZAR
+	return businessDoc.set(businessData)
+}

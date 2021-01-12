@@ -204,7 +204,7 @@ const Create = () => {
 	// Nueva categoria
 	const newCategory = (e: any) => {
 		console.log('Valores recibidos', e.target.value)
-		setCategoryName({value: e.target.value})
+		setCategoryName({value: e.target.value.trim()})
 	}
 
 	// SETEAR LA NUEVA CATEGORIA
