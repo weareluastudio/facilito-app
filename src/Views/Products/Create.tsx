@@ -53,7 +53,7 @@ const Create = () => {
 		featured: false,
 	})
 	const [category, setCategory] = useState<boolean>(false)
-	const [categoryName, setCategoryName] = useState<any>({value: ''})
+	const [categoryName, setCategoryName] = useState<any>({ value: '' })
 	const [images, setImages] = useState<string[]>([])
 	const [stock, setStock] = useState<string>('inf')
 	const [categories, setCategories] = useState<string[]>([])
@@ -120,25 +120,31 @@ const Create = () => {
 				break
 			case 'picture':
 				const numberFiles: number = value.target.files.length
-				const files = value.target.files
+				if (numberFiles <= 4) {
+					const files = value.target.files
 
-				for (let i: number = 0; i < numberFiles; i++) {
-					console.log('Archivo encontrado: ', files[i].name)
-
-					if (company && company.url)
-						await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
-							(url: string) => {
-								console.log('URL a guardar', url)
-								const urls: string[] = images
-								urls.push(url)
-								setImages([...urls])
-							}
-						)
+					for (let i: number = 0; i < numberFiles; i++) {
+						if (company && company.url)
+							await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
+								(url: string) => {
+									const urls: string[] = images
+									urls.push(url)
+									setImages([...urls])
+								}
+							)
+					}
+					setProducto((state) => {
+						state.picture = images
+						return state
+					})
+				} else {
+					window.Alert({
+						title: 'Máximo de imagenes',
+						body: 'No puedes elegir mas de 4 imagenes.',
+						type: 'confirm',
+					})
+					return
 				}
-				setProducto((state) => {
-					state.picture = images
-					return state
-				})
 				break
 			case 'price':
 				setProducto((state) => {
@@ -204,7 +210,7 @@ const Create = () => {
 	// Nueva categoria
 	const newCategory = (e: any) => {
 		console.log('Valores recibidos', e.target.value)
-		setCategoryName({value: e.target.value.trim()})
+		setCategoryName({ value: e.target.value.trim() })
 	}
 
 	// SETEAR LA NUEVA CATEGORIA
@@ -224,9 +230,9 @@ const Create = () => {
 	}
 
 	// QUITAR LA OPCION DE CATEGORIA
-	const unsetCategory = ()=>{
+	const unsetCategory = () => {
 		setCategory(false)
-		setCategoryName({value:''})
+		setCategoryName({ value: '' })
 	}
 
 	// Activar categoria
@@ -346,6 +352,15 @@ const Create = () => {
 				break
 		}
 	}
+
+	// ELIMINAR UNA IMAGEN
+	const deleteImg = (id: string) => () => {
+		const imagesTmp: string[] = images.filter(function (img: string, index: number) {
+			return `${img}_${index}` !== id
+		})
+		setImages(imagesTmp)
+	}
+
 	return (
 		<div className={Styles.container}>
 			<section className={Styles.header}>
@@ -418,7 +433,7 @@ const Create = () => {
 								<Save />
 							</div>
 							<div className={Styles.button_delete_category} onClick={unsetCategory}>
-								<Clear/>
+								<Clear />
 							</div>
 						</div>
 					</div>
@@ -561,10 +576,9 @@ const Create = () => {
 								images.map((image: string, index: number) => {
 									console.log('images', images)
 									return (
-										<img
+										<div
 											key={index}
-											src={image}
-											alt={`photo_product_${index}`}
+											className={Styles.cont_img_delete}
 											style={{
 												width:
 													images.length === 1
@@ -576,8 +590,21 @@ const Create = () => {
 														: '48%',
 												height: images.length === 1 ? '100%' : '48%',
 												borderRadius: '8px',
-											}}
-										/>
+											}}>
+											<Clear
+												className={Styles.eliminar_img}
+												onClick={deleteImg(`${image}_${index}`)}
+											/>
+											<img
+												src={image}
+												alt={`photo_product_${index}`}
+												style={{
+													width: '100%',
+													height: '100%',
+													borderRadius: '8px',
+												}}
+											/>
+										</div>
 									)
 								})
 							) : (

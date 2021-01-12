@@ -324,6 +324,24 @@
 				@include flexPosition(row, space-between, center);
 				flex-wrap: wrap;
 				border-radius: 20px;
+
+				.cont_img_delete {
+					position: relative;
+				}
+
+				.eliminar_img{
+					position: absolute;
+					top: 2px;
+					right: 2px;
+					cursor: pointer;
+					background-color: #fff;
+					border-radius: 20px;
+					opacity: 0.5;
+
+					&:hover{
+						opacity: 0.9;
+					}
+				}
 			}
 
 			label {

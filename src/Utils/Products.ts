@@ -37,8 +37,8 @@ export const deleteProduct = async (sku: string) => {
 }
 
 // ACTUALIZAR UN PRODUCTO
-export const updateProduct = async (sku: string, data: Product, merge: boolean = true) => {
+export const updateProduct = async (id: string, data: Product, merge: boolean = true) => {
 	const col = await getCollection('products')
-	const product = col.doc(sku)
+	const product = col.doc(id)
 	return product.set(data, { merge })
 }
