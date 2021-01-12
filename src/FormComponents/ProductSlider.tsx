@@ -141,10 +141,19 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 
 			// ASIGNAR PRODUCTOS
 			const reqProducts: Product[] = productsIds
-				.map((id: string, index: number) =>
-					allProducts.some((product: Product) => (product.id = id)) ? allProducts[index] : undefined
-				)
+				.map((id: string) => {
+					// BUSCAR
+					let current: number = -1
+					allProducts.forEach((product: Product, pIndex: number) => {
+						if (product.id === id) current = pIndex
+					})
+
+					// RETORNAR
+					if (current >= 0) return allProducts[current]
+					else return undefined
+				})
 				.filter(Boolean) as Product[]
+
 			setCompanyProducts(reqProducts)
 		}
 		readProducts()

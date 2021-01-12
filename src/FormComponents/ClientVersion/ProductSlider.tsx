@@ -70,10 +70,19 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	useEffect(() => {
 		getProducts().then((products: Product[]) => {
 			const productsFilter: Product[] = productsProps
-				?.map((id: string, index: number) =>
-					products.some((product: Product) => product.id === id) ? products[index] : false
-				)
+				?.map((id: string) => {
+					// BUSCAR
+					let current: number = -1
+					products.forEach((product: Product, pIndex: number) => {
+						if (product.id === id) current = pIndex
+					})
+
+					// RETORNAR
+					if (current >= 0) return products[current]
+					else return undefined
+				})
 				.filter(Boolean) as Product[]
+
 			setProductList(productsFilter)
 		})
 	}, [productsProps])

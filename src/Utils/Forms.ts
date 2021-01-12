@@ -259,19 +259,20 @@ export const sendAnswersToWhatsapp = async (
 export const orderAnswers = (components: FormComponent[], data: any) => {
 	// CREAR TEXTO
 	let multiIndex: number = 0
-	const orderedAnswers: FormAnswerItem[] = Object.keys(data)
-		.filter((key: string, index: number) => {
-			// KEY
-			const compKey = components[index] ? components[index].id : ''
-			const compName = components[index] ? components[index].name : ''
+	let orderedAnswers: FormAnswerItem[] = []
+	const dataKeys: string[] = Object.keys(data)
 
-			// BUSCAR MULTI
-			if (compName.includes('multiple')) multiIndex = index
-			return key.includes(compKey.toString())
+	// RECORRER
+	components.forEach((component: FormComponent, index: number) => {
+		// COMPONENTE
+		const componentKey: string = `${component.name}_${component.id}`
+
+		// BUSCAR
+		if (component.name === 'multiple') multiIndex = index
+		dataKeys.forEach((key: string) => {
+			if (componentKey === key) orderedAnswers.push(data[key])
 		})
-		.map((key: string) => data[key])
-		.filter(Boolean)
-
+	})
 	// DATOS PERSONALES
 	const personalObj = [
 		data.personal_name_0,
@@ -280,9 +281,14 @@ export const orderAnswers = (components: FormComponent[], data: any) => {
 		data.personal_address_0,
 		data.personal_instructions_0,
 	].filter(Boolean) as FormAnswerItem[]
+
+	// AGREGAR DATOS EXTRA
 	// @ts-ignore
 	orderedAnswers.splice(multiIndex, 0, personalObj)
-	const dataAnswers = orderedAnswers.flat() as FormAnswerItem[]
+	orderedAnswers.push(data.total)
+
+	// RETORNAR
+	const dataAnswers = orderedAnswers.filter(Boolean).flat() as FormAnswerItem[]
 	return dataAnswers
 }
 
