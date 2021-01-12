@@ -46,14 +46,16 @@ const SwipeViewer = (props: SwipeViewerProps) => {
 					</div>
 				))}
 			</SwipeableViews>
-			<div className={Styles.swipeControls}>
-				<IconButton onClick={handleIndex(-1)}>
-					<ChevronLeft />
-				</IconButton>
-				<IconButton onClick={handleIndex(1)}>
-					<ChevronRight />
-				</IconButton>
-			</div>
+			{props.images.length > 1 && (
+				<div className={Styles.swipeControls}>
+					<IconButton onClick={handleIndex(-1)}>
+						<ChevronLeft />
+					</IconButton>
+					<IconButton onClick={handleIndex(1)}>
+						<ChevronRight />
+					</IconButton>
+				</div>
+			)}
 		</div>
 	)
 }

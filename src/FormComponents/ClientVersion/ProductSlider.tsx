@@ -69,9 +69,11 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	const productsProps = props.products
 	useEffect(() => {
 		getProducts().then((products: Product[]) => {
-			const productsFilter: Product[] = products.filter((product: Product) =>
-				productsProps?.includes(product.sku)
-			)
+			const productsFilter: Product[] = productsProps
+				?.map((id: string, index: number) =>
+					products.some((product: Product) => product.id === id) ? products[index] : false
+				)
+				.filter(Boolean) as Product[]
 			setProductList(productsFilter)
 		})
 	}, [productsProps])

@@ -230,15 +230,16 @@ export const sendAnswersToWhatsapp = async (
 	data: any,
 	companyName: string,
 	formTitle: string,
+	components: FormComponent[],
 	lang: En,
 	phone?: number
 ) => {
 	// CREAR TEXTO
-	const dataAnswers = Object.values(data) as FormAnswerItem[]
+	let orderAnswersData: FormAnswerItem[] = orderAnswers(components, data)
 
 	const stringAns: string =
 		`*${companyName}*\n📝 ${lang.form.submitTitle}${formTitle}\n--------------------\n` +
-		dataAnswers
+		orderAnswersData
 			.map((reqAnswer: FormAnswerItem) => `*${reqAnswer.quest}*:\n${reqAnswer.answer}\n`)
 			.join('\n')
 
@@ -254,20 +255,53 @@ export const sendAnswersToWhatsapp = async (
 	return queryString
 }
 
+// ORDENAR RESPUESTAS
+export const orderAnswers = (components: FormComponent[], data: any) => {
+	// CREAR TEXTO
+	let multiIndex: number = 0
+	const orderedAnswers: FormAnswerItem[] = Object.keys(data)
+		.filter((key: string, index: number) => {
+			// KEY
+			const compKey = components[index] ? components[index].id : ''
+			const compName = components[index] ? components[index].name : ''
+
+			// BUSCAR MULTI
+			if (compName.includes('multiple')) multiIndex = index
+			return key.includes(compKey.toString())
+		})
+		.map((key: string) => data[key])
+		.filter(Boolean)
+
+	// DATOS PERSONALES
+	const personalObj = [
+		data.personal_name_0,
+		data.personal_phone_0,
+		data.personal_email_0,
+		data.personal_address_0,
+		data.personal_instructions_0,
+	].filter(Boolean) as FormAnswerItem[]
+	// @ts-ignore
+	orderedAnswers.splice(multiIndex, 0, personalObj)
+	const dataAnswers = orderedAnswers.flat() as FormAnswerItem[]
+	return dataAnswers
+}
+
 // ENVIAR MENSAJE A CORREO
 export const sendAnswersToEmail = async (
 	data: any,
 	companyName: string,
 	formTitle: string,
+	components: FormComponent[],
 	lang: En,
 	email?: string[]
 ) => {
 	// CREAR TEXTO
-	const dataAnswers = Object.values(data) as FormAnswerItem[]
+	let orderAnswersData: FormAnswerItem[] = orderAnswers(components, data)
 
+	// STRINGS
 	const stringAns: string =
 		`<h1>${companyName}</h1><h2>📝 ${lang.form.submitTitle}${formTitle}</h2><hr/>` +
-		dataAnswers
+		orderAnswersData
 			.map((reqAnswer: FormAnswerItem) => {
 				const answer = reqAnswer.answer
 				if (typeof answer === 'string') {

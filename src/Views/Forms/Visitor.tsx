@@ -12,7 +12,7 @@ import { readFormSchema } from 'Utils/Forms'
 // import { useCompany } from 'Hooks/Context'
 
 // LENGUAJE
-import { useStrings } from 'Hooks/Context'
+import { useAnonymous, useStrings } from 'Hooks/Context'
 
 // MATERIAL UI
 import { Create } from '@material-ui/icons'
@@ -44,6 +44,7 @@ const Visitor = (props: RouteComponentProps) => {
 
 	// USUARIO
 	const user = useUser()
+	const isAnonymous = useAnonymous()
 
 	// COMPANI URL
 	// @ts-ignore
@@ -56,8 +57,8 @@ const Visitor = (props: RouteComponentProps) => {
 
 	// OBTENER LOS FORMULARIOS
 	useEffect(() => {
-		getCompany(url).then(setCompany)
-	}, [url])
+		if (user || isAnonymous) getCompany(url).then(setCompany)
+	}, [url, user, isAnonymous])
 
 	useEffect(() => {
 		// LISTADO DE PROMESAS

@@ -123,6 +123,7 @@ export const sendForm = (
 				filterData,
 				formData.company.name,
 				formData.title,
+				formData.components,
 				lang,
 				formData.answersConnection.whatsapp
 			).then((text: string) => {
@@ -136,6 +137,7 @@ export const sendForm = (
 				filterData,
 				formData.company.name,
 				formData.title,
+				formData.components,
 				lang,
 				[
 					formData.answersConnection?.email,
