@@ -267,28 +267,6 @@ const Edit = () => {
 					) : (
 						''
 					)}
-					<SelectForm
-						name='badge'
-						onChange={(e: any) => changeDataCompany(e, 'badge')}
-						options={[
-							{ value: 'Q', name: 'Quetzales' },
-							{ value: '$', name: 'Dolares' },
-							{ value: '€', name: 'Euro' },
-							{ value: '£', name: 'Libra esterlina' },
-						]}
-						width='25%'
-						defautlValue={company?.badge}
-					/>
-					<SelectForm
-						name='lang'
-						onChange={(e: any) => changeDataCompany(e, 'lang')}
-						options={[
-							{ value: 'es', name: 'Español' },
-							{ value: 'en', name: 'Ingles' },
-						]}
-						width='25%'
-						defautlValue={company?.lang}
-					/>
 					<Button
 						onClick={openPrintService}
 						color='primary'

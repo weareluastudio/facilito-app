@@ -79,7 +79,14 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	if (formData && (formData.public || company?.url === companyURL))
 		return (
 			<MainContext.Provider
-				value={{ darkMode: false, lang, langCode: formData.lang, setLangCode: () => {} }}>
+				value={{
+					darkMode: false,
+					badge: formData.badge,
+					setBadge: () => {},
+					lang,
+					langCode: formData.lang,
+					setLangCode: () => {},
+				}}>
 				<ThemeProvider theme={generateTheme(defColors)}>
 					<div className={Styles.container}>
 						<div className={Styles.viewContent}>

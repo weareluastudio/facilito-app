@@ -12,6 +12,7 @@ import { parseDate } from 'Utils/Tools'
 
 // RESPUESTAS
 import { reduceAnswers, reduceDates } from './Answers'
+import { updateProduct } from 'Utils/Products'
 
 export const sendForm = (
 	data: any,
@@ -29,6 +30,7 @@ export const sendForm = (
 
 	// ENVIAR
 	const dataCopy = { ...data }
+	const productIds: [string, number, string, number][] = []
 	const dataIDS: string[] = Object.keys(data)
 	let totalPrice: number = 0
 	dataIDS.forEach((id: string) => {
@@ -41,6 +43,8 @@ export const sendForm = (
 
 		// PRODUCTOS
 		if (id.startsWith('summary')) totalPrice += data[id]
+		if (id.startsWith('product'))
+			data[id].forEach((pData: any[]) => productIds.push([pData[4], pData[3], pData[5], pData[6]]))
 
 		// CREAR OBJETO
 		dataCopy[id] = {
@@ -107,6 +111,26 @@ export const sendForm = (
 				...lang.form.success,
 				type: 'window',
 			})
+		}
+
+		// ACTUALIZAR STOCK
+		if (productIds.length > 0) {
+			// ACTUALIZAR
+			const stocksReq = productIds.map(async (product: [string, number, string, number]) => {
+				if (product[2] === 'ctn') {
+					return updateProduct(product[0], {
+						count: product[3] - product[1],
+					})
+				} else if (product[2] === 'lim') {
+					if (product[3] >= product[1])
+						return updateProduct(product[0], {
+							count: product[3] - product[1],
+						})
+				}
+			})
+
+			// CAMBIAR PRODUCTOS
+			await Promise.all(stocksReq)
 		}
 
 		// GUARDAR EVENTOS

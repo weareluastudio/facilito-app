@@ -68,11 +68,14 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// REFERENCIA DE COMPONENTES
 	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
-		extractFormComponent(formComponentsList[10]),
+		extractFormComponent(formComponentsList[11]),
 	])
 
 	// REFERENCIA DE VIEWER DE COMPONENTES
 	const viewerRef: RefObject<HTMLDivElement> = useRef(null)
+
+	// REFERENCIA DE PRIMER GUARDADO
+	const enableUrl: React.MutableRefObject<boolean> = useRef(true)
 
 	// REFERENCIA DE FORMULARIO ACTUAL
 	const formData: MutableRefObject<Form> = useRef({ ...initialFormData })
@@ -109,20 +112,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// GUARDAR FORMULARIO EN CLOUD
 	const saveCurrentForm = (ctrl: boolean) =>
-		saveFormOnCloud(ctrl, componentsList, formData, company, lang)
-
-	// GUARDAR EN CLOUD
-	useCloudForm(
-		formData,
-		company,
-		id,
-		user,
-		componentsList,
-		setComponents,
-		setFormProps,
-		setOpenSplash,
-		formTitle
-	)
+		saveFormOnCloud(ctrl, componentsList, formData, company, lang, enableUrl)
 
 	// OBTENER COLORES
 	const { background } = formProps
@@ -159,7 +149,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// ACTUALIZAR ID DE FORMULARIO
 	const setUrl = (newUrl: string) =>
-		updateUrl(newUrl, formData, company, saveCurrentForm, setFormProps, formProps)
+		updateUrl(newUrl, formData, company, saveCurrentForm, setFormProps, formProps, enableUrl)
 
 	// PUBLICAR
 	const onPublish = (published: boolean) => (formData.current.public = published)
@@ -169,6 +159,19 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 		setOpenCustomized(open)
 		if (!open) saveCurrentForm(false)
 	}
+
+	// CARGAR DESDE CLOUD
+	useCloudForm(
+		formData,
+		company,
+		id,
+		user,
+		componentsList,
+		setComponents,
+		setFormProps,
+		setOpenSplash,
+		formTitle
+	)
 
 	return (
 		<>

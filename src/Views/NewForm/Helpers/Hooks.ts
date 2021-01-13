@@ -26,6 +26,11 @@ export const useCloudForm = (
 		if (formTitle) formData.current.title = formTitle
 		formData.current.badge = company?.badge || 'Q'
 		formData.current.lang = company?.lang || 'es'
+		formData.current.company = {
+			name: company?.name || '',
+			picture: company?.picture || null,
+			user: user?.email || '',
+		}
 
 		// CREAR
 		const setQRCode = () =>

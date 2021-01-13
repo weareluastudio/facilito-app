@@ -48,13 +48,17 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	const handleProductCounter = (add: number) => () => {
 		const added = Math.min(
 			Math.max(0, productsCounter + add),
-			props.currentProduct?.product.count || 0
+			props.currentProduct?.product.stockOption === 'inf'
+				? Infinity
+				: props.currentProduct?.product.stockOption === 'ctn'
+				? Infinity
+				: props.currentProduct?.product.count || 0
 		)
 		setProductsCounter(added)
 	}
 
 	// ENVIAR PRODUCTO
-	const sendProduct = () => {
+	const sendProduct = async () => {
 		if (props.currentProduct?.product) {
 			// CREAR PRODUCTO A ENVIAR
 			const extras = extrasCounter.filter(Boolean) as Extra[]
@@ -70,10 +74,17 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 			}
 
 			// ENVIAR
-			props.onAddProduct(cartProduct)
+			if (cartProduct.count > 0) {
+				// AGREGAR
+				props.onAddProduct(cartProduct)
+
+				// REINICIAR
+				setProductsCounter(0)
+				setExtrasCounter([])
+			}
+
+			// CERRAR
 			props.closeBackdropProduct()
-			setProductsCounter(0)
-			setExtrasCounter([])
 		}
 	}
 

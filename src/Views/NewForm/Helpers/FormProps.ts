@@ -9,7 +9,8 @@ export const updateUrl = async (
 	company: Business | null,
 	saveCurrentForm: (ctrl: boolean) => any,
 	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
-	formProps: CustomFormState
+	formProps: CustomFormState,
+	enableUrl: React.MutableRefObject<boolean>
 ) => {
 	// COPIAR Y ASIGNAR
 	const id: string = formData.current.id
@@ -17,6 +18,9 @@ export const updateUrl = async (
 
 	// REMPLAZAR
 	if (company?.url) {
+		// HABILITAR CAMBIO DE URL
+		enableUrl.current = true
+
 		// REMPLAZAR
 		await replaceFormID(company.url, id, newUrl)
 		// CREAR QR NUEVO

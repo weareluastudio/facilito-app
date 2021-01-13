@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react' // useState
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // LENGUAJE
-import { useCompany, useStrings } from 'Hooks/Context'
+import { useCompany, useStrings, useBadge } from 'Hooks/Context'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -20,7 +20,7 @@ import Styles from './Create.module.scss'
 import Business from '@material-ui/icons/Business'
 
 // HOOKS
-import { Add, KeyboardBackspace, Save } from '@material-ui/icons'
+import { Add, Clear, KeyboardBackspace, Save } from '@material-ui/icons'
 import InputForm from 'Components/InputForm/InputForm'
 import TextareaForm from 'Components/InputForm/TextareaForm'
 import SelectForm from 'Components/InputForm/SelectForm'
@@ -36,7 +36,7 @@ const Edit = () => {
 	const [producto, setProducto] = useState<Product | null>(null)
 	const [category, setCategory] = useState<boolean>(false)
 	const [categoryName, setCategoryName] = useState<string>('')
-	const [images, setImages] = useState<string[]>([])
+	const [images, setImages] = useState<string[] | null>(null)
 	const [stock, setStock] = useState<string>('')
 	const [extras, setExtras] = useState<Extra[]>([])
 
@@ -44,6 +44,7 @@ const Edit = () => {
 	const lang = useStrings()
 	const history = useHistory()
 	const company = useCompany()
+	const badge = useBadge()
 
 	const id = history.location.pathname.replace('/p/', '').replaceAll('/editar', '')
 
@@ -51,7 +52,7 @@ const Edit = () => {
 		if (id !== '/') {
 			getProduct(id).then((res: Product) => {
 				setProducto(res)
-				setImages(res.picture)
+				setImages([...res.picture])
 				setStock(res.stockOption)
 				if (res.extras) setExtras(res.extras)
 				console.log('Producto recibido', res)
@@ -72,7 +73,7 @@ const Edit = () => {
 	}
 
 	// EVALUAR Y SETEAR LOS DATOS A GUARDAR
-	const computeProduct = (value: any, name: string) => {
+	const computeProduct = async (value: any, name: string) => {
 		let val: any = ''
 		if (value === 'inf' || value === 'lim' || value === 'ctn') {
 			val = value
@@ -101,21 +102,31 @@ const Edit = () => {
 				break
 			case 'picture':
 				const numberFiles: number = value.target.files.length
-				const files: string[] = []
-				for (let i: number = 0; i < numberFiles; i++) {
-					console.log('Archivo encontrado: ', value.target.files[i])
-					files.push(value.target.files[i])
-					savePicture(value.target.files[i], company?.url || '', producto!.sku, 'products').then(
-						(url: string) => {
-							setImages([...images, url])
-							setProducto((state) => {
-								state!.picture.push(url)
-								return state
-							})
-						}
-					)
+				if (images && numberFiles + images.length <= 4 && producto !== null) {
+					const files = value.target.files
+
+					for (let i: number = 0; i < numberFiles; i++) {
+						if (company && company.url)
+							await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
+								(url: string) => {
+									const urls: string[] = images
+									urls.push(url)
+									setImages([...urls])
+								}
+							)
+					}
+					setProducto((state) => {
+						if (state) state.picture = images
+						return state
+					})
+				} else {
+					window.Alert({
+						title: 'Máximo de imagenes',
+						body: 'No puedes elegir mas de 4 imagenes.',
+						type: 'confirm',
+					})
+					return
 				}
-				setImages(files)
 				break
 			case 'price':
 				setProducto((state) => {
@@ -181,7 +192,7 @@ const Edit = () => {
 
 	// Nueva categoria
 	const newCategory = (e: any) => {
-		setCategoryName(e.target.value)
+		setCategoryName(e.target.value.trim())
 	}
 
 	// SETEAR LA NUEVA CATEGORIA
@@ -229,14 +240,18 @@ const Edit = () => {
 	// GUARDAR EL PRODUCTO
 	const saveDataProduct = () => {
 		if (producto) {
-			updateProduct(producto.sku, producto)
-			window.Alert({
-				title: 'Producto actualizado correctamente',
-				body: 'Tu producto se actualizo exitosamente',
-				type: 'confirm',
-				onConfirm: () => {
-					history.push(ROUTES.products)
-				},
+			console.log('Producto antes de actualizar', producto)
+			updateProduct(producto.id, producto).then(() => {
+				window.Alert({
+					title: 'Producto actualizado correctamente',
+					body: 'Tu producto se actualizo exitosamente',
+					type: 'confirm',
+					onConfirm: () => {
+						setTimeout(() => {
+							history.push(ROUTES.products)
+						}, 500)
+					},
+				})
 			})
 		}
 	}
@@ -268,6 +283,16 @@ const Edit = () => {
 					return state
 				})
 				break
+		}
+	}
+
+	// ELIMINAR UNA IMAGEN
+	const deleteImg = (id: string) => () => {
+		if (images) {
+			const imagesTmp: string[] = images.filter(function (img: string, index: number) {
+				return `${img}_${index}` !== id
+			})
+			setImages(imagesTmp)
 		}
 	}
 
@@ -385,14 +410,14 @@ const Edit = () => {
 							<InputForm
 								name={lang.create_product.price_product}
 								type='number'
-								placeholder='Q0.00'
+								placeholder={`${badge}0.00`}
 								onChange={(e: any) => computeProduct(e, 'price')}
 								width='38%'
 								defaultValue={producto.price}
 							/>
 							<InputForm
 								name={lang.create_product.price_promo}
-								placeholder='Q0.00'
+								placeholder={`${badge}0.00`}
 								onChange={(e: any) => computeProduct(e, 'pricePromo')}
 								width='38%'
 								defaultValue={producto.promoPrice}
@@ -477,13 +502,14 @@ const Edit = () => {
 								{lang.create_product.picture_product}
 							</div>
 							<div className={Styles.cont_images}>
-								{producto
-									? producto.picture.map((image: string, index: number) => {
+								{images === null
+									? ''
+									: images.map((image: string, index: number) => {
+											console.log('Imagen a pintar', image)
 											return (
-												<img
+												<div
 													key={index}
-													src={image}
-													alt={`photo_product_${index}`}
+													className={Styles.cont_img_delete}
 													style={{
 														width:
 															images.length === 1
@@ -495,11 +521,23 @@ const Edit = () => {
 																: '48%',
 														height: images.length === 1 ? '100%' : '48%',
 														borderRadius: '8px',
-													}}
-												/>
+													}}>
+													<Clear
+														className={Styles.eliminar_img}
+														onClick={deleteImg(`${image}_${index}`)}
+													/>
+													<img
+														src={image}
+														alt={`photo_product_${index}`}
+														style={{
+															width: '100%',
+															height: '100%',
+															borderRadius: '8px',
+														}}
+													/>
+												</div>
 											)
-									  })
-									: ''}
+									  })}
 							</div>
 							<p>{lang.create_product.recomendate_picture}</p>
 							<p>{lang.create_product.size_max}</p>
@@ -507,7 +545,7 @@ const Edit = () => {
 							<input
 								type='file'
 								accept='image/*'
-								multiple={false}
+								multiple={true}
 								id='user_image'
 								style={{ display: 'none' }}
 								onChange={(e: any) => computeProduct(e, 'picture')}

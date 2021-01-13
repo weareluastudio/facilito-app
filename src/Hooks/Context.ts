@@ -50,3 +50,13 @@ export const useSetLangCodeCtx = () => {
 	const { setLangCode } = useContext(MainContext)
 	return setLangCode
 }
+
+export const useBadge = () => {
+	const { badge } = useContext(MainContext)
+	return badge
+}
+
+export const useSetBadgeCtx = () => {
+	const { setBadge } = useContext(MainContext)
+	return setBadge
+}

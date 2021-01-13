@@ -9,6 +9,8 @@ import { En } from 'Env/Strings'
 // KEYS
 interface ContextProps {
 	lang: En
+	badge: string
+	setBadge: (badge: string) => any
 	langCode: string
 	setLangCode: (langCode: 'es' | 'en') => any
 	darkMode: boolean
@@ -18,6 +20,8 @@ interface ContextProps {
 const DefContext: ContextProps = {
 	lang: Strings.es,
 	langCode: 'es',
+	setBadge: () => {},
+	badge: 'Q',
 	darkMode: false,
 	setLangCode: () => {},
 }

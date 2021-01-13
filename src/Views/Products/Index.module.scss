@@ -117,6 +117,7 @@
 	margin: 0px 100px;
 	border-radius: 20px;
 	position: absolute;
+	margin: 0 auto;
 	top: 351px;
 	z-index: 2;
 	box-shadow: 4px 4px 20px #0000001a;
@@ -133,8 +134,12 @@
 	}
 
 	.cont_buttons {
-		width: 360px;
+		width: auto;
 		@include flexPosition(row, space-between, center);
+
+		& > *:last-child {
+			margin-left: 25px;
+		}
 	}
 }
 
@@ -188,16 +193,18 @@
 			height: 50px;
 			position: relative;
 			box-sizing: border-box;
+			padding: 10px 20px;
 
 			img {
 				width: 35px;
 				height: 35px;
 				border-radius: 18px;
+				object-fit: cover;
 			}
 
 			.state {
 				@include flexPosition(row, flex-start, center);
-
+				width: 100px;
 				& > * {
 					margin-right: 5px;
 				}

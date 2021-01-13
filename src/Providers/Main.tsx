@@ -30,6 +30,9 @@ const MainProvider: React.FC = (props: ComponentProps<'div'>) => {
 	// LENGUAJE
 	const [langCode, setLangCode] = useState<'es' | 'en'>('es')
 
+	// MONEDA
+	const [badge, setBadge] = useState<string>('Q')
+
 	// EMPRESA
 	const company = useCompany()
 	const setCompany = useSetCompanyCtx()
@@ -41,6 +44,18 @@ const MainProvider: React.FC = (props: ComponentProps<'div'>) => {
 
 		// ACTUALIZAR CONTEXTO Y FIREBASE
 		const tmpCompany: Business | null = company ? { ...company, lang: langCode } : null
+		updateBusiness(tmpCompany).then(() => {
+			setCompany(tmpCompany)
+		})
+	}
+
+	// ACTUALIZAR MONEDA
+	const handleBadge = (badge: string) => {
+		// ESTADO
+		setBadge(badge)
+
+		// ACTUALIZAR CONTEXTO Y FIREBASE
+		const tmpCompany: Business | null = company ? { ...company, badge } : null
 		updateBusiness(tmpCompany).then(() => {
 			setCompany(tmpCompany)
 		})
@@ -59,11 +74,19 @@ const MainProvider: React.FC = (props: ComponentProps<'div'>) => {
 	// ASIGNAR LENGUAJE
 	useEffect(() => {
 		setLangCode(company?.lang || 'es')
+		setBadge(company?.badge || 'Q')
 	}, [company])
 
 	return (
 		<MainContext.Provider
-			value={{ ...defMainValues, darkMode, langCode, setLangCode: handleLangCode }}>
+			value={{
+				...defMainValues,
+				darkMode,
+				langCode,
+				setLangCode: handleLangCode,
+				badge,
+				setBadge: handleBadge,
+			}}>
 			{props.children}
 		</MainContext.Provider>
 	)

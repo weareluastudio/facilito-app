@@ -20,6 +20,10 @@ interface Form {
 	lang: 'es' | 'en'
 }
 
+interface FormUrl {
+	url: string
+}
+
 interface FormContainer {
 	answers?: FormAnswer
 	schema: Form

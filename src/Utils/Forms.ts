@@ -11,6 +11,14 @@ const getFormDoc = async (companyUrl: string) => {
 	return companyDoc
 }
 
+// LEER URL
+const getFormURL = async (companyUrl: string, formId: string) => {
+	// LEER
+	const urlsCol = await getCollection('urls')
+	const urlDoc = urlsCol.doc(`${companyUrl}_${formId}`)
+	return urlDoc
+}
+
 // GUARDAR FORMULARIO
 const saveFormSchema = async (companyUrl: string, form: Form) => {
 	// LEER
@@ -395,4 +403,23 @@ export const changeReservations = async (dateKeys: string[], companyUrl: string,
 		formsCols[id].schema = currentForm
 		await formDoc.set(formsCols)
 	}
+}
+
+// GUARDAR URL
+export const saveUrl = async (company: string, formId: string, url: string) => {
+	// ASIGNAR
+	const urlDoc = await getFormURL(company, formId)
+	const urlData: FormUrl = { url }
+
+	// AGREGAR
+	return urlDoc.set(urlData)
+}
+
+// GUARDAR URL
+export const deleteUrl = async (company: string, formId: string) => {
+	// ASIGNAR
+	const urlDoc = await getFormURL(company, formId)
+
+	// AGREGAR
+	return urlDoc.delete()
 }

@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // LENGUAJE
-import { useCompany, useStrings } from 'Hooks/Context'
+import { useBadge, useCompany, useStrings } from 'Hooks/Context'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -41,9 +41,13 @@ import { useSetCompanyCtx } from 'Hooks/Context'
 
 // UTILS
 import { deleteProduct, getProduct } from 'Utils/Products'
-import { deleteBusinessCategory, removeProductBusiness } from 'Utils/Business'
+import {
+	deleteBusinessCategory,
+	removeProductBusiness,
+	updateBusinessCategories,
+} from 'Utils/Business'
 
-const windowWidth = window.innerWidth * 0.82
+const windowWidth = window.innerWidth * 0.87 - 60
 
 // COMPONENTE
 const Index = () => {
@@ -58,6 +62,7 @@ const Index = () => {
 	const lang = useStrings()
 	const history = useHistory()
 	const company = useCompany()
+	const badge = useBadge()
 
 	// REFERENCIA
 	const list = useRef<HTMLElement | null>(null)
@@ -105,7 +110,7 @@ const Index = () => {
 	const closeEditMenu = () => setEditMenu([null, 0])
 
 	// EDITAR LA CATEGORIA
-	const editCategory = (i: number) => () => {
+	const editCategory = (i: number, id: string) => () => {
 		let nameTmp: string = ''
 		toggleDrawer()
 
@@ -114,7 +119,17 @@ const Index = () => {
 			body: 'Renombra tu categoria',
 			type: 'confirm',
 			onConfirm: () => {
-				console.log('Categoria renombrada', nameTmp)
+				if (company) {
+					const catTMP = categories.map((cat: string, i: number) => {
+						if (`${cat}_${i}` === id) {
+							updateBusinessCategories(cat, nameTmp, company?.url)
+							return nameTmp
+						} else {
+							return cat
+						}
+					})
+					setCategories(catTMP)
+				}
 			},
 			customElements: (
 				<TextField
@@ -223,8 +238,7 @@ const Index = () => {
 							<p>{lang.products.categori}</p>
 							<p>{lang.products.price}</p>
 							<p>{lang.products.state}</p>
-							<p	
-								className={Styles.active}
+							<p
 								style={{
 									borderTopRightRadius: '5px',
 									borderBottomRightRadius: '5px',
@@ -247,7 +261,10 @@ const Index = () => {
 										<img src={product.picture ? product.picture[0] : ''} alt={product.title} />
 										<p>{product.title}</p>
 										<p>{product.category || 'Sin categoria'}</p>
-										<p>Q{product.price}</p>
+										<p>
+											{badge}
+											{product.price}
+										</p>
 										<p
 											className={Styles.state}
 											style={{ color: product.active ? '#2ecc71' : 'red' }}>
@@ -276,7 +293,7 @@ const Index = () => {
 						return (
 							<div key={`${cat}_${i}`} className={Styles.cont_categoris_draw}>
 								<div className={Styles.info}>
-									<BorderColor onClick={editCategory(i)} />
+									<BorderColor onClick={editCategory(i, `${cat}_${i}`)} />
 									{cat}
 								</div>
 								<Delete onClick={deleteCategory(i, `${cat}_${i}`)} />

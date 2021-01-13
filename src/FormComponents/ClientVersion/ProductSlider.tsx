@@ -51,6 +51,10 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 			`${product.count} x ${product.product.title}`,
 			product.totalPrice,
 			product.product.picture[0],
+			product.count,
+			product.product.id,
+			product.product.stockOption,
+			product.product.count,
 		])
 		extras.push(product.extras)
 
@@ -94,7 +98,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 			</h3>
 			<div className={Styles.sliderContainer}>
 				<div className={Styles.slider}>
-					{productList.map((productSpace: Product | null, key: number) => (
+					{productList?.map((productSpace: Product | null, key: number) => (
 						<ProductCard
 							badge={props.badge}
 							productSpace={productSpace}
