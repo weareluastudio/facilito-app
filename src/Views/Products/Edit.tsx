@@ -101,7 +101,7 @@ const Edit = () => {
 				break
 			case 'picture':
 				const numberFiles: number = value.target.files.length
-				if (images && (numberFiles + images.length) <= 4 && producto !== null ) {
+				if (images && numberFiles + images.length <= 4 && producto !== null) {
 					const files = value.target.files
 
 					for (let i: number = 0; i < numberFiles; i++) {
@@ -239,6 +239,14 @@ const Edit = () => {
 	// GUARDAR EL PRODUCTO
 	const saveDataProduct = () => {
 		if (producto) {
+			setProducto((state) => {
+				if (state && images) {
+					state.extras = extras
+					state.picture = images
+				}
+				return state
+			})
+
 			console.log('Producto antes de actualizar', producto)
 			updateProduct(producto.id, producto)
 			window.Alert({
