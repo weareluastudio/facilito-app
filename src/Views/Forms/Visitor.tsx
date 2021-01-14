@@ -93,19 +93,25 @@ const Visitor = (props: RouteComponentProps) => {
 					<img src={company?.picture} alt={company?.name} />
 					<h1>{company?.name}</h1>
 					<p>{company?.category}</p>
-					<p style={{ fontSize: '1.5em' }}>{company?.description || ''}</p>
+					<p style={{ fontSize: '1.2em' }}>{company?.description || ''}</p>
 					<section className={Styles.cont_forms}>
-						{stateForm.map((form: Form, i: number) => {
-							if (form.public) {
-								return (
-									<div className={Styles.form_data} key={i} onClick={openForm(form.url)}>
-										<p>{form.title}</p>
-									</div>
-								)
-							} else {
-								return ''
-							}
-						})}
+						<div className={Styles.slider}>
+							{stateForm.map((form: Form, i: number) => {
+								if (form.public) {
+									return (
+										<div
+											className={Styles.formCard}
+											key={`formCard_${i}`}
+											onClick={openForm(form.url)}>
+											<h2>{form.title}</h2>
+											<p>{form.description}</p>
+										</div>
+									)
+								} else {
+									return ''
+								}
+							})}
+						</div>
 					</section>
 					{user ? (
 						<ButtonFA

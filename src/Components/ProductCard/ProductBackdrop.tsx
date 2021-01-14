@@ -62,12 +62,18 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 		if (props.currentProduct?.product) {
 			// CREAR PRODUCTO A ENVIAR
 			const extras = extrasCounter.filter(Boolean) as Extra[]
+			const price: number =
+				(props.currentProduct?.product.isPromo
+					? props.currentProduct?.product.promoPrice
+					: props.currentProduct?.product.price) || 0
+
+			// PRODUCTO
 			const cartProduct: ProductSelected = {
 				product: props.currentProduct?.product,
 				count: productsCounter,
 				extras,
 				totalPrice:
-					props.currentProduct?.product.price * productsCounter +
+					price * productsCounter +
 					extras
 						.map((extra: Extra) => extra.price * productsCounter)
 						.reduce((price: number, nextPrice: number) => price + nextPrice, 0),
@@ -134,7 +140,9 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 								)}
 								<p>
 									<strong>{lang.components.products.info.price}</strong> {props.badge}
-									{props.currentProduct.product.promoPrice || props.currentProduct.product.price}
+									{props.currentProduct.product.isPromo
+										? props.currentProduct.product.promoPrice
+										: props.currentProduct.product.price}
 								</p>
 								<p>
 									<strong>{lang.components.products.info.sku}</strong>{' '}

@@ -425,6 +425,7 @@
 			"filter": "Filtrar por fechas de creación",
 			"create-form": "Crear un formulario",
 			"answers": "Respuestas",
+			"hidden": "OCULTO",
 			"public": "PUBLICADO"
 		},
 		"summary": {
@@ -934,6 +935,7 @@
 			"filter": "Filter by creation dates",
 			"create-form": "Create a form",
 			"public": "PUBLISHED",
+			"hidden": "HIDDEN",
 			"answers": "Answers"
 		},
 		"summary": {

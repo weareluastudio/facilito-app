@@ -83,6 +83,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	const productsProps = props.products
 	useEffect(() => {
 		getProducts().then((products: Product[]) => {
+			// PRODUCTOS
 			const productsFilter: Product[] = productsProps
 				?.map((id: string) => {
 					// BUSCAR
@@ -95,7 +96,8 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 					if (current >= 0) return products[current]
 					else return undefined
 				})
-				.filter(Boolean) as Product[]
+				.filter(Boolean)
+				.sort((prevProduct?: Product) => (prevProduct?.featured ? -1 : 0)) as Product[]
 
 			setProductList(productsFilter)
 		})

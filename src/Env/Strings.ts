@@ -278,6 +278,7 @@ export interface Forms {
     filter:             string;
     "create-form":      string;
     public:             string;
+    hidden:             string;
     answers:            string;
 }
 
