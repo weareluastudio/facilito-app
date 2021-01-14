@@ -24,7 +24,7 @@ import { useStrings } from 'Hooks/Context'
 import SwipeViewer from 'Components/SwipeViewer/SwipeViewer'
 
 interface ProductBackdropProps {
-	onAddProduct: (product: ProductSelected) => any
+	onAddProduct: (product: ProductSelected, index: number) => any
 	currentProduct: CurrentProduct | null
 	closeBackdropProduct: () => any
 	badge: string
@@ -76,7 +76,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 			// ENVIAR
 			if (cartProduct.count > 0) {
 				// AGREGAR
-				props.onAddProduct(cartProduct)
+				props.onAddProduct(cartProduct, props.currentProduct.index)
 
 				// REINICIAR
 				setProductsCounter(0)

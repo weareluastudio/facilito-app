@@ -26,6 +26,24 @@ const authErrorHandler = (cb?: (message: string) => any) => (
 	else if (cb) cb(err.message)
 }
 
+// ACTUALIZAR USUARIO
+const updateUserName = (displayName: string, credential: firebase.default.auth.UserCredential) =>
+	credential.user?.updateProfile({ displayName })
+
+// GUARDAR USUARIO
+const saveUser = (name?: string) => (credential: firebase.default.auth.UserCredential) => {
+	// VERIFICAR CREDENCIAL
+	if (credential.user?.uid && credential.user.email)
+		return setUserFirestore({
+			uid: credential.user?.uid,
+			name: name || credential.user.displayName || '',
+			email: credential.user.email,
+			provider: credential.additionalUserInfo?.providerId || 'password',
+			phone: credential.user?.phoneNumber || null,
+			picture: credential.user?.photoURL || null,
+		})
+}
+
 // INSTANCIA DE AUTH
 export const getAuth = async () => {
 	const firebase = await import('Keys/Firebase')
@@ -188,7 +206,7 @@ export const forgotPass = async (
 }
 
 // GUARDAR USUARIO EN FIRESTORE
-export const setUserFirestore = async (userData: any, merge?: boolean) => {
+const setUserFirestore = async (userData: any, merge?: boolean) => {
 	// REFERENCIA
 	const col: firebase.default.firestore.CollectionReference = await getCollection('users')
 
@@ -196,24 +214,4 @@ export const setUserFirestore = async (userData: any, merge?: boolean) => {
 	const doc = col.doc(userData.email)
 	if (merge) return doc.set(userData, { merge })
 	else return doc.set(userData)
-}
-
-// ACTUALIZAR USUARIO
-export const updateUserName = (
-	displayName: string,
-	credential: firebase.default.auth.UserCredential
-) => credential.user?.updateProfile({ displayName })
-
-// GUARDAR USUARIO
-export const saveUser = (name?: string) => (credential: firebase.default.auth.UserCredential) => {
-	// VERIFICAR CREDENCIAL
-	if (credential.user?.uid && credential.user.email)
-		return setUserFirestore({
-			uid: credential.user?.uid,
-			name: name || credential.user.displayName || '',
-			email: credential.user.email,
-			provider: credential.additionalUserInfo?.providerId || 'password',
-			phone: credential.user?.phoneNumber || null,
-			picture: credential.user?.photoURL || null,
-		})
 }

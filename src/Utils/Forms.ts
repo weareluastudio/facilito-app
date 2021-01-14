@@ -183,17 +183,6 @@ export const unPublishForm = async (companyUrl: string, id: string) => {
 	)
 }
 
-// LEER RESPUESTAS FORMULARIO
-export const readFormAnswer = async (companyUrl: string, id: string) => {
-	// LEER
-	const formDoc = await getFormDoc(companyUrl)
-	const formData = (await formDoc.get()).data()
-	const result: FormAnswer = { data: [], dates: [], states: [] }
-
-	// RETORNAR
-	return formData ? formData[id].answers : result
-}
-
 // LEER EL FORMULARIO EN TIEMPO REAL
 export const answersListener = async (
 	companyUrl: string,
@@ -264,7 +253,7 @@ export const sendAnswersToWhatsapp = async (
 }
 
 // ORDENAR RESPUESTAS
-export const orderAnswers = (components: FormComponent[], data: any) => {
+const orderAnswers = (components: FormComponent[], data: any) => {
 	// CREAR TEXTO
 	let multiIndex: number = 0
 	let orderedAnswers: FormAnswerItem[] = []

@@ -37,14 +37,21 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	const lang = useStrings()
 
 	// ENVIAR A FORMULARIO
-	const sendProduct = (product: ProductSelected) => {
+	const sendProduct = (product: ProductSelected, index: number) => {
 		// AGREGAR PRODUCTO
 		const products = props.value || []
+		const tmpProductList = [...productList]
 
 		// @ts-ignore
 		const extras = props.formValues
 			? props.formValues[`extras_${props.name}_${props.id}`] || []
 			: []
+
+		// ACTUALIZAR LISTA CON CONTADORES
+		tmpProductList[index] = {
+			...tmpProductList[index],
+			count: tmpProductList[index].count - product.count,
+		}
 
 		// AGREGAR
 		products.push([
@@ -67,6 +74,9 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		props.setFieldValue && props.setFieldValue(`${props.name}_${props.id}`, products)
 		props.setFieldValue && props.setFieldValue(`summary_${props.name}_${props.id}`, totalPrice)
 		props.setFieldValue && props.setFieldValue(`extras_${props.name}_${props.id}`, extras)
+
+		// ACTUALIZAR LISTA
+		setProductList(tmpProductList)
 	}
 
 	// OBTENER PRODUCTOS

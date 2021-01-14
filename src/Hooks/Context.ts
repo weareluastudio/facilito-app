@@ -17,12 +17,6 @@ export const useLangCode = () => {
 	return langCode
 }
 
-// DARKMODE
-export const useDarkValue = () => {
-	const { darkMode } = useContext(MainContext)
-	return darkMode
-}
-
 // AUTH
 export const useUser = () => {
 	const { user } = useContext(AuthContext)

@@ -4,7 +4,7 @@ import { colors } from 'Env/Globals'
 import { getCallable } from './Functions'
 
 // CAMBIAR UN COLOR
-export const changeColor = (selectedColor: IColor, dark: boolean) => {
+const changeColor = (selectedColor: IColor, dark: boolean) => {
 	// SELECCIONAR BODY
 	const body: HTMLElement = document.body
 
@@ -143,23 +143,6 @@ export const copyToClipboard = (e: any, text: string, str?: string) => {
 	if (navigator.clipboard && navigator.clipboard.writeText)
 		navigator.clipboard.writeText(str || window.location.href).then(() => window.Alert(text))
 }
-
-// LEER IMAGEN
-export const readMedia: (file: File) => Promise<string> = (file: File) =>
-	new Promise((resolve, reject) => {
-		// FILE READER
-		let reader = new FileReader()
-
-		// CARGAR
-		reader.onload = function (ev: ProgressEvent<FileReader>) {
-			const src: string | ArrayBuffer | null | undefined = ev.target?.result
-			if (src && typeof src === 'string') resolve(src)
-			else reject()
-		}
-
-		// LEER
-		reader.readAsDataURL(file)
-	})
 
 // GENERAR CÓDIGO QR
 export const getQRCode: (url: string) => Promise<string> = (url: string) =>

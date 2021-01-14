@@ -1,5 +1,4 @@
 // DB
-import { setUserFirestore } from './Auth'
 import { getCollection } from './DB'
 import { getCallable } from './Functions'
 import { getRealtimeRef } from './Realtime'
@@ -44,19 +43,6 @@ export const addUserToCompany = async (companyURL: string, userEmail: string) =>
 
 	// ACTUALIZAR
 	return businessDoc.set(businessData)
-}
-
-// CAMBIAR ROLE DE USUARIO
-export const setUserRole = async (business: string, email: string, role: 'admin' | 'user') => {
-	// ASIGNAR ROLE
-	setUserFirestore(
-		{
-			business,
-			email,
-			role,
-		},
-		true
-	)
 }
 
 // ACTUALIZAR EMPRESA
@@ -207,28 +193,12 @@ export const deleteAdmission = async (id: string) => {
 	return admissionDoc.remove()
 }
 
-// REMPLAZAR LA URL A LA LISTA DE FORMULARIOS
-export const replaceBusinessFormURL = async (oldID: string, newId: string, companyURL: string) => {
-	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
-
-	// LISTA
-	const businessData = (await businessDoc.get()).data() as Business
-	const forms = businessData.forms || []
-
-	// REMOVER
-	const formsReplaced: string[] = forms.map((formId: string) => {
-		if (formId === oldID) return newId
-		else return formId
-	})
-	businessData.forms = formsReplaced
-
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
-}
-
-// EDITAR CATEGORIAS 
-export const updateBusinessCategories = async (name: string, newName: string, companyURL: string)=>{
+// EDITAR CATEGORÍAS
+export const updateBusinessCategories = async (
+	name: string,
+	newName: string,
+	companyURL: string
+) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyURL)
 
