@@ -240,6 +240,14 @@ const Edit = () => {
 	// GUARDAR EL PRODUCTO
 	const saveDataProduct = () => {
 		if (producto) {
+			setProducto((state) => {
+				if (state && images) {
+					state.extras = extras
+					state.picture = images
+				}
+				return state
+			})
+
 			console.log('Producto antes de actualizar', producto)
 			updateProduct(producto.id, producto).then(() => {
 				window.Alert({

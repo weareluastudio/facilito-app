@@ -270,6 +270,7 @@ const Create = () => {
 	const saveDataProduct = () => {
 		setProducto((state) => {
 			state.extras = extras
+			state.picture = images
 			return state
 		})
 
