@@ -45,11 +45,12 @@ export interface Wait {
 }
 
 export interface Answers {
-    list:    string;
-    name:    string;
-    send:    string;
-    state:   string;
-    actions: string;
+    list:          string;
+    name:          string;
+    send:          string;
+    state:         string;
+    actions:       string;
+    download_data: string;
 }
 
 export interface AppBar {
@@ -186,6 +187,7 @@ export interface CreateProduct {
     title:               string;
     description:         string;
     categori:            string;
+    add_extras:          string;
     add:                 string;
     new_categori:        string;
     save:                string;
@@ -277,7 +279,9 @@ export interface Forms {
     "forms-desc":       string;
     filter:             string;
     "create-form":      string;
+    form_recent:        string;
     public:             string;
+    hidden:             string;
     answers:            string;
 }
 
@@ -308,6 +312,8 @@ export interface NewForm {
     optionsAlert:    Wait;
     publishAlert:    Wait;
     share:           Wait;
+    shareFrame:      Wait;
+    shareSuccess:    ShareSuccess;
     publishSuccess:  PublishSuccess;
     publishMsg:      string;
     loadImage:       Wait;
@@ -365,6 +371,12 @@ export interface ShareMenu {
     link:   string;
     insert: string;
     qr:     string;
+}
+
+export interface ShareSuccess {
+    title: string;
+    body:  string;
+    bit:   string;
 }
 
 export interface EnProducts {

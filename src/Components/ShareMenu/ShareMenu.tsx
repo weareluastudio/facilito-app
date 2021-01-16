@@ -24,6 +24,7 @@ import FormFrame from 'Components/FormFrame/FormFrame'
 interface ShareMenuProps {
 	shareOptions: HTMLElement | null
 	onClose: () => any
+	bitlyLink?: string
 	formQR: string
 	open: boolean
 	url?: string
@@ -47,7 +48,35 @@ const ShareMenu = (props: ShareMenuProps) => {
 		} else
 			copyToClipboard(
 				ev,
-				'Tu link del formulario se a copiado correctamente a tu portapapeles.',
+				lang.newForm.shareSuccess.title,
+				'',
+				<div>
+					<p>
+						{lang.newForm.shareSuccess.body}
+						<br />
+						<a
+							style={{ display: 'block', marginTop: '10px', color: 'var(--lightblue)' }}
+							target='_blank'
+							rel='noopener noreferrer'
+							href={`https://appfacilito.com/f/${props.url}/${props.id}`}
+							title='FormURL'>{`https://appfacilito.com/f/${props.url}/${props.id}`}</a>
+						<br />
+					</p>
+					{props.bitlyLink && (
+						<p>
+							{lang.newForm.shareSuccess.bit}
+							<br />
+							<a
+								style={{ display: 'block', marginTop: '10px', color: 'var(--lightblue)' }}
+								target='_blank'
+								rel='noopener noreferrer'
+								href={props.bitlyLink}
+								title='Bitly'>
+								{props.bitlyLink}
+							</a>
+						</p>
+					)}
+				</div>,
 				`${window.location.origin}/f/${props.url}/${props.id}`
 			)
 
@@ -70,10 +99,13 @@ const ShareMenu = (props: ShareMenuProps) => {
 			confirmText: lang.newForm.iFrame.copy,
 			onHide: props.onClose,
 			onConfirm: () => {
+				// CREAR Y COPIAR IFRAME
 				const iframeCode: string = `<iframe src='${url}' ${iFrameSize} title='${props.id}'/>`
 				copyToClipboard(
 					ev,
-					'El código de tu formulario para insertar se ha copiado correctamente a tu portapapeles.',
+					lang.newForm.shareFrame.title,
+					lang.newForm.shareFrame.body,
+					undefined,
 					iframeCode
 				)
 			},

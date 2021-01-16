@@ -108,6 +108,24 @@
 					height: 34px;
 				}
 			}
+
+			.langCode {
+				img {
+					border-radius: 0;
+				}
+			}
+
+			.badge {
+				width: 58px;
+				height: 58px;
+				position: relative;
+
+				span {
+					position: relative;
+					top: 3px;
+					font-weight: bold;
+				}
+			}
 		}
 	}
 }

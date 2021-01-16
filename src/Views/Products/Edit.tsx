@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react' // useState
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // LENGUAJE
-import { useCompany, useStrings } from 'Hooks/Context'
+import { useCompany, useStrings, useBadge } from 'Hooks/Context'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -44,6 +44,7 @@ const Edit = () => {
 	const lang = useStrings()
 	const history = useHistory()
 	const company = useCompany()
+	const badge = useBadge()
 
 	const id = history.location.pathname.replace('/p/', '').replaceAll('/editar', '')
 
@@ -105,8 +106,8 @@ const Edit = () => {
 					const files = value.target.files
 
 					for (let i: number = 0; i < numberFiles; i++) {
-						if (company && company.url)
-							await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
+						if (company && company.id)
+							await savePicture(files[i], company.id, `${producto.sku}_${i}`, 'products').then(
 								(url: string) => {
 									const urls: string[] = images
 									urls.push(url)
@@ -196,7 +197,7 @@ const Edit = () => {
 
 	// SETEAR LA NUEVA CATEGORIA
 	const setNewCategory = () => {
-		addBusinessCategory(categoryName, company?.url || '')
+		addBusinessCategory(categoryName, company?.id || '')
 		window.Alert({
 			title: 'Categoria creada con exito',
 			body: `La categoria "${categoryName}" se creo correctamente`,
@@ -248,14 +249,17 @@ const Edit = () => {
 			})
 
 			console.log('Producto antes de actualizar', producto)
-			updateProduct(producto.id, producto)
-			window.Alert({
-				title: 'Producto actualizado correctamente',
-				body: 'Tu producto se actualizo exitosamente',
-				type: 'confirm',
-				onConfirm: () => {
-					history.push(ROUTES.products)
-				},
+			updateProduct(producto.id, producto).then(() => {
+				window.Alert({
+					title: 'Producto actualizado correctamente',
+					body: 'Tu producto se actualizo exitosamente',
+					type: 'confirm',
+					onConfirm: () => {
+						setTimeout(() => {
+							history.push(ROUTES.products)
+						}, 500)
+					},
+				})
 			})
 		}
 	}
@@ -384,7 +388,7 @@ const Edit = () => {
 						</div>
 						<div className={Styles.cont_extras}>
 							<div className={Styles.extra_title}>
-								<h3>Agrega todos los extras u opcionales que quieras</h3>
+								<h3>{lang.create_product.add_extras}</h3>
 								<ButtonFA
 									name={lang.create_product.add}
 									background='#1AA5BB'
@@ -419,14 +423,14 @@ const Edit = () => {
 							<InputForm
 								name={lang.create_product.price_product}
 								type='number'
-								placeholder='Q0.00'
+								placeholder={`${badge}0.00`}
 								onChange={(e: any) => computeProduct(e, 'price')}
 								width='38%'
 								defaultValue={producto.price}
 							/>
 							<InputForm
 								name={lang.create_product.price_promo}
-								placeholder='Q0.00'
+								placeholder={`${badge}0.00`}
 								onChange={(e: any) => computeProduct(e, 'pricePromo')}
 								width='38%'
 								defaultValue={producto.promoPrice}

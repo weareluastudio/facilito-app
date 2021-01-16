@@ -39,7 +39,7 @@ const ProductCard = (props: ProductCardProps) => {
 					<div className={Styles.productContent}>
 						<strong>{props.productSpace.title}</strong>
 						<span>{props.productSpace.description}</span>
-						{props.productSpace.promoPrice ? (
+						{props.productSpace.isPromo && props.productSpace.promoPrice ? (
 							<span className={Styles.promoPrice}>
 								{props.badge} {props.productSpace.promoPrice}
 								<i>

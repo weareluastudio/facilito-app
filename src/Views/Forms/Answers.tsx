@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useRef } from 'react'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -22,6 +22,7 @@ import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
 import { parseDate } from 'Utils/Tools'
+// import { updateAnswerState } from 'Utils/Forms'
 
 // TAMAñO DE LA PANTALLA
 const windowWidth = window.innerWidth * 0.82
@@ -37,7 +38,7 @@ const Answers = (props: RouteComponentProps) => {
 	// HISTORY
 	const history = useHistory()
 
-	// COMAPANY
+	// EMPRESA
 	const company = useCompany()
 
 	// REFERENCIA
@@ -48,17 +49,17 @@ const Answers = (props: RouteComponentProps) => {
 	const id = props.match.params.formID
 
 	// FORMULARIO
-	useFormSchema(id, setForm, true, company?.url)
+	useFormSchema(id, setForm, true, company?.id)
 
-	// SETEAR LAS RESPUESTAS
-	useAnswers(id, setAnswers, company?.url)
-
-	useEffect(() => {}, [id])
+	//  RESPUESTAS
+	useAnswers(id, setAnswers, company?.id)
 
 	// REGRESAR AL INICIO
-	const backRuta = () => {
-		history.goBack()
-	}
+	const backRuta = () => history.goBack()
+
+	// BORRAR RESPUESTAS
+	// const updateAnswer = (index: number, state: FormAnswerState) => () =>
+	// 	updateAnswerState(index, state, company?.id)
 
 	// MOSTRAR RESPUESTAS
 	const showAnswers = (answer: any) => () => {
@@ -69,8 +70,6 @@ const Answers = (props: RouteComponentProps) => {
 			customElements: <ShowAnswer answer={answer} />,
 		})
 	}
-
-	console.log('Respuestas obtenidas: ', answers)
 
 	return (
 		<div className={Styles.container}>
@@ -89,14 +88,14 @@ const Answers = (props: RouteComponentProps) => {
 						<p>{form?.description || ''}</p>
 					</div>
 					<ButtonFA
-						name='Regresar'
+						name={lang.create_product.back}
 						icon={<KeyboardBackspace />}
 						color='#FFFFFF'
 						background='#F0F0F01a'
 						onClick={backRuta}></ButtonFA>
 				</div>
 				<ButtonFA
-					name='Descargar datos'
+					name={lang.answers.download_data}
 					icon={<SaveAlt />}
 					color='#FFFFFF'
 					background='#1AA5BB80'
@@ -112,7 +111,7 @@ const Answers = (props: RouteComponentProps) => {
 				<ul className={Styles.ul_header}>
 					<li className={Styles.list_top_header}>
 						<p>#</p>
-						<p>Nombre</p>
+						<p>{lang.answers.name}</p>
 						<p>{lang.answers.send}</p>
 						<p>{lang.answers.state}</p>
 						<p>{lang.answers.actions}</p>
@@ -138,10 +137,12 @@ const Answers = (props: RouteComponentProps) => {
 										</p>
 										<p>
 											{answers.states
-												? answers.states[index]
-													? 'Confirmado'
-													: 'Cancelado'
-												: 'No leido'}
+												? answers.states[index] === 'new'
+													? 'Pendiente'
+													: answers.states[index] === 'canceled'
+													? 'Cancelado'
+													: 'Confirmado'
+												: 'Pendiente'}
 										</p>
 										<div className={Styles.cont_actions}>
 											<Visibility

@@ -2,6 +2,18 @@
 	z-index: 5001 !important;
 	backdrop-filter: blur(3px);
 
+	.bitly {
+		color: var(--blue);
+
+		svg {
+			margin-right: 5px;
+		}
+
+		a {
+			color: var(--blue);
+		}
+	}
+
 	.sendItem {
 		display: flex;
 		flex-direction: column;

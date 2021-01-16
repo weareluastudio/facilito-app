@@ -98,28 +98,26 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 			})
 
 			// SUBIR A CLOUD
-			if (company?.url)
-				savePicture(files[0], company?.url, `${props.id}_${prefix}`, 'forms').then(
-					(src: string) => {
-						if (src) {
-							// REGRESAR
-							window.hideAlert()
-							setOpenSnack(true)
+			if (company?.id)
+				savePicture(files[0], company?.id, `${props.id}_${prefix}`, 'forms').then((src: string) => {
+					if (src) {
+						// REGRESAR
+						window.hideAlert()
+						setOpenSnack(true)
 
-							// CAMBIAR FONDO
-							if (prefix === 'background') {
-								setCurrentImage(src)
-								props.onColor(src)
-							}
+						// CAMBIAR FONDO
+						if (prefix === 'background') {
+							setCurrentImage(src)
+							props.onColor(src)
+						}
 
-							// CAMBIAR BANNER
-							else if (prefix === 'banner') {
-								setCurrentBanner(src)
-								props.onBanner(src)
-							}
+						// CAMBIAR BANNER
+						else if (prefix === 'banner') {
+							setCurrentBanner(src)
+							props.onBanner(src)
 						}
 					}
-				)
+				})
 		}
 		inp.value = ''
 	}

@@ -21,6 +21,7 @@ import { useUpdate } from 'Hooks/Fx'
 
 // PROVIDERS
 import { ThemeProvider } from '@material-ui/core'
+import MainProvider from 'Providers/Main'
 import { theme } from 'Providers/Theme'
 import withAlerts from '@weareluastudio/lualert'
 import AuthProvider from 'Providers/Auth'
@@ -35,7 +36,6 @@ import AppBar from 'Components/AppBar/AppBar'
 import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
 import Edit from 'Views/Forms/Edit'
-import MainProvider from 'Providers/Main'
 
 const App: React.FC = () => {
 	useUpdate()

@@ -27,12 +27,14 @@ import Phone from '@material-ui/icons/Phone'
 
 // UTILS
 import { sendAdmissionRequest, sendAdmissionRequestCompany } from 'Utils/Business'
+import { stringToUrl } from 'Utils/Tools'
 
 // INICIALES
 const defBusiness: Business = {
 	name: '',
 	phone: '',
 	url: '',
+	id: '',
 	// @ts-ignore
 	category: '',
 }
@@ -55,11 +57,15 @@ const CompanyView = () => {
 	const [isNewCompany, setCompanyForm] = useState<boolean>(true)
 
 	// GUARDAR DATOS
-	const saveOnBusinessData = (data: InputData) =>
+	const saveOnBusinessData = (data: InputData) => {
 		setBusinessData((prevData: Business) => ({
 			...prevData,
-			[data.name]: data.value.toString(),
+			[data.name]:
+				data.name === 'url'
+					? stringToUrl(data.value.toString()).toLowerCase()
+					: data.value.toString(),
 		}))
+	}
 
 	// ENVIAR FORMULARIO
 	const preventReload = (ev: FormEvent) => ev.preventDefault()
@@ -74,6 +80,7 @@ const CompanyView = () => {
 
 				// NUEVA EMPRESA
 				if (isNewCompany && user) {
+					businessData.id = businessData.url
 					sendAdmissionRequestCompany(user.name, businessData).then(() =>
 						window.Alert({ ...lang.business.newBrand.onSend, type: 'window' })
 					)
@@ -114,7 +121,7 @@ const CompanyView = () => {
 				businessData.name.length > 0 &&
 				businessData.url.length > 0 &&
 				businessData.category.length > 0 &&
-				businessData.phone.length === 8
+				businessData.phone.length > 0
 			)
 				return false
 			else return true

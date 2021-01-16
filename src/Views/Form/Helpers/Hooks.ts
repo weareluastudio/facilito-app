@@ -2,35 +2,20 @@
 import { useEffect } from 'react'
 
 // HOOKS
-import useFormSchema from 'Hooks/Form'
-import { findFormIdByURL } from 'Utils/Forms'
+import { findFormByURL } from 'Utils/Forms'
 
 // FETCH
 export const useFormSchemaLoader = (
-	formId: string,
-	setFormData: React.Dispatch<React.SetStateAction<Form | undefined>>,
-	companyURL: string,
-	user: User | null,
-	isAnonymous: boolean
-) =>
-	useFormSchema(
-		formId,
-		setFormData,
-		formId.length > 0 && (user !== null || isAnonymous),
-		companyURL
-	)
-
-// BUSCAR ID
-export const useFormID = (
 	url: string,
-	setFormId: React.Dispatch<React.SetStateAction<string>>,
-	companyURL: string,
+	setFormData: React.Dispatch<React.SetStateAction<Form | undefined>>,
 	user: User | null,
-	isAnonymous: boolean
-) =>
+	isAnonymous: boolean,
+	companyID?: string
+) => {
 	useEffect(() => {
-		if (user !== null || isAnonymous) findFormIdByURL(companyURL, url).then(setFormId)
-	}, [companyURL, url, user, isAnonymous, setFormId])
+		if ((user !== null || isAnonymous) && companyID) findFormByURL(companyID, url).then(setFormData)
+	}, [companyID, url, user, isAnonymous, setFormData])
+}
 
 // COLOR DE FONDO
 export const useBackground = (formData: Form | undefined) => {

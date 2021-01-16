@@ -17,9 +17,9 @@ export const getUser = async (email: string) => {
 export const addCompanyToUser = async (
 	role: 'admin' | 'user',
 	email?: string,
-	companyURL?: string
+	companyID?: string
 ) => {
-	if (companyURL && email) {
+	if (companyID && email) {
 		// DOC
 		const userCol = await getCollection('users')
 		const userDoc = userCol.doc(email)
@@ -27,7 +27,7 @@ export const addCompanyToUser = async (
 		// USUARIO
 		return userDoc.set(
 			{
-				business: companyURL,
+				business: companyID,
 				role,
 			},
 			{ merge: true }

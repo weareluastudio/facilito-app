@@ -19,7 +19,7 @@ import { saveProduct } from 'Utils/Products'
 import { addBusinessCategory, addBusinessProducts } from 'Utils/Business'
 
 // LENGUAJE
-import { useCompany, useStrings } from 'Hooks/Context'
+import { useBadge, useCompany, useStrings } from 'Hooks/Context'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -67,6 +67,7 @@ const Create = () => {
 	const history = useHistory()
 	const company = useCompany()
 	const setCompany = useSetCompanyCtx()
+	const badge = useBadge()
 
 	useEffect(() => {
 		if (company && company.categories) {
@@ -124,8 +125,8 @@ const Create = () => {
 					const files = value.target.files
 
 					for (let i: number = 0; i < numberFiles; i++) {
-						if (company && company.url)
-							await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
+						if (company && company.id)
+							await savePicture(files[i], company.id, `${producto.sku}_${i}`, 'products').then(
 								(url: string) => {
 									const urls: string[] = images
 									urls.push(url)
@@ -218,7 +219,7 @@ const Create = () => {
 		const tmp = categories
 		categories.push(categoryName.value)
 		setCategories(tmp)
-		addBusinessCategory(categoryName.value, company?.url || '')
+		addBusinessCategory(categoryName.value, company?.id || '')
 		window.Alert({
 			title: 'Categoria creada con exito',
 			body: `La categoria "${categoryName.value}" se creo correctamente`,
@@ -302,7 +303,7 @@ const Create = () => {
 				onConfirm: () => {
 					console.log('Producto:--', producto)
 					saveProduct(producto).then((id: string) => {
-						addBusinessProducts(id, company?.url || '')
+						addBusinessProducts(id, company?.id || '')
 						if (companyTmp) {
 							companyTmp.products?.push(id)
 							loading.current = true
@@ -490,14 +491,14 @@ const Create = () => {
 					<div className={Styles.cont_price}>
 						<InputForm
 							name={lang.create_product.price_product}
-							placeholder='Q0.00'
+							placeholder={`${badge}0.00`}
 							onChange={(e: any) => computeProduct(e, 'price')}
 							type='number'
 							width='38%'
 						/>
 						<InputForm
 							name={lang.create_product.price_promo}
-							placeholder='Q0.00'
+							placeholder={`${badge}0.00`}
 							onChange={(e: any) => computeProduct(e, 'promoPrice')}
 							type='number'
 							width='38%'

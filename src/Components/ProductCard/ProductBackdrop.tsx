@@ -24,7 +24,7 @@ import { useStrings } from 'Hooks/Context'
 import SwipeViewer from 'Components/SwipeViewer/SwipeViewer'
 
 interface ProductBackdropProps {
-	onAddProduct: (product: ProductSelected) => any
+	onAddProduct: (product: ProductSelected, index: number) => any
 	currentProduct: CurrentProduct | null
 	closeBackdropProduct: () => any
 	badge: string
@@ -48,32 +48,49 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	const handleProductCounter = (add: number) => () => {
 		const added = Math.min(
 			Math.max(0, productsCounter + add),
-			props.currentProduct?.product.count || 0
+			props.currentProduct?.product.stockOption === 'inf'
+				? Infinity
+				: props.currentProduct?.product.stockOption === 'ctn'
+				? Infinity
+				: props.currentProduct?.product.count || 0
 		)
 		setProductsCounter(added)
 	}
 
 	// ENVIAR PRODUCTO
-	const sendProduct = () => {
+	const sendProduct = async () => {
 		if (props.currentProduct?.product) {
 			// CREAR PRODUCTO A ENVIAR
 			const extras = extrasCounter.filter(Boolean) as Extra[]
+			const price: number =
+				(props.currentProduct?.product.isPromo
+					? props.currentProduct?.product.promoPrice
+					: props.currentProduct?.product.price) || 0
+
+			// PRODUCTO
 			const cartProduct: ProductSelected = {
 				product: props.currentProduct?.product,
 				count: productsCounter,
 				extras,
 				totalPrice:
-					props.currentProduct?.product.price * productsCounter +
+					price * productsCounter +
 					extras
 						.map((extra: Extra) => extra.price * productsCounter)
 						.reduce((price: number, nextPrice: number) => price + nextPrice, 0),
 			}
 
 			// ENVIAR
-			props.onAddProduct(cartProduct)
+			if (cartProduct.count > 0) {
+				// AGREGAR
+				props.onAddProduct(cartProduct, props.currentProduct.index)
+
+				// REINICIAR
+				setProductsCounter(0)
+				setExtrasCounter([])
+			}
+
+			// CERRAR
 			props.closeBackdropProduct()
-			setProductsCounter(0)
-			setExtrasCounter([])
 		}
 	}
 
@@ -123,7 +140,9 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 								)}
 								<p>
 									<strong>{lang.components.products.info.price}</strong> {props.badge}
-									{props.currentProduct.product.promoPrice || props.currentProduct.product.price}
+									{props.currentProduct.product.isPromo
+										? props.currentProduct.product.promoPrice
+										: props.currentProduct.product.price}
 								</p>
 								<p>
 									<strong>{lang.components.products.info.sku}</strong>{' '}

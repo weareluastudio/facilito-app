@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, MouseEvent, useEffect, useCallback, SyntheticEvent } from 'react'
+import React, { useState, MouseEvent, useCallback } from 'react'
 import { useHistory, Link } from 'react-router-dom'
 
 // ESTILOS
@@ -7,6 +7,8 @@ import Styles from './AppBar.module.scss'
 
 // ASSETS
 import Logo from 'Assets/brand/logo.png'
+import EsFlag from 'Assets/icons/es.png'
+import EnFlag from 'Assets/icons/us.png'
 
 // MATERIAL
 import ListItemText from '@material-ui/core/ListItemText'
@@ -22,12 +24,9 @@ import List from '@material-ui/core/List'
 
 // ICONOS
 import NotificationsOutlined from '@material-ui/icons/NotificationsOutlined'
-import ShoppingCart from '@material-ui/icons/ShoppingCart'
-import Description from '@material-ui/icons/Description'
 import InputBase from '@material-ui/core/InputBase'
 import Search from '@material-ui/icons/Search'
 import Person from '@material-ui/icons/Person'
-import Event from '@material-ui/icons/Event'
 import Menu from '@material-ui/icons/Menu'
 
 // COMPONENTES
@@ -35,35 +34,47 @@ import NotificationsMenu from 'Components/NotificactionsMenu/NotificationsMenu'
 import AccountMenu from 'Components/AccountMenu/AccountMenu'
 
 // STRINGS
-import { useCompany, useStrings, useUser } from 'Hooks/Context'
+import {
+	useBadge,
+	useCompany,
+	useLangCode,
+	useSetBadgeCtx,
+	useSetLangCodeCtx,
+	useStrings,
+	useUser,
+} from 'Hooks/Context'
 
 // RUTAS
 import ROUTES from 'Env/Routes'
+
+// HOOKS
 import { useNotifications } from 'Hooks/Business'
 
-const evaluatePath: (path: string) => [boolean, boolean] = (path: string) => {
-	// MOSTRAR
-	if (/\/f\/.+\/respuestas/.test(path)) return [true, false]
-	else if (/\/f\/.+\/.+$/.test(path)) return [false, false]
-	else if (path === '/formularios') return [true, false]
-	else if (/\/f\/(.+)$/.test(path)) return [true, false]
-	else if (path === '/productos') return [true, false]
-	else if (/\/p\/(.+)$/.test(path)) return [true, false]
-	else if (/\/e\/editar/.test(path)) return [true, false]
-	else if (/\/calendario$/.test(path)) return [true, false]
-	else if (/\/productos$/.test(path)) return [true, false]
-	// OCULTAR
-	else return [false, true]
-}
-
-// ICONOS
-const drawerIcons = [<Description />, <ShoppingCart />, <Event />]
-const routes = [ROUTES.forms, ROUTES.products, ROUTES.calendar]
+// HELPERS
+import {
+	closeSnack,
+	evaluatePath,
+	handleBadge,
+	resetNotificationsMenu,
+	saveNotify,
+} from './Helper/Tools'
+import { drawerIcons, routes } from './Helper/Icons'
+import { useBadgeIndex, useToggleBar } from './Helper/Hooks'
 
 const CustomAppBar = () => {
-	// STRINGS Y USER
+	// EMPRESA
 	const company = useCompany()
+
+	// LENGUAJE
 	const lang = useStrings()
+	const langCode = useLangCode()
+	const setLangCode = useSetLangCodeCtx()
+
+	// MONEDA
+	const badge = useBadge()
+	const setBadgeCtx = useSetBadgeCtx()
+
+	// USUARIO
 	const user = useUser()
 
 	// HISTORIAL
@@ -72,9 +83,16 @@ const CustomAppBar = () => {
 
 	// ESTADO
 	const [notificationList, setNotificationList] = useState<FormNotification[]>([])
+
+	// TOPBAR
 	const [showTopbar, setShowTopbar] = useState<[boolean, boolean]>(
 		evaluatePath(history.location.pathname)
 	)
+
+	// BADGE
+	const [badgeIndex, setBadgeIndex] = useState<number>(0)
+
+	// DRAWER
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 
 	// SNACKS
@@ -88,59 +106,46 @@ const CustomAppBar = () => {
 	const [notificationsMenu, setNotificationsMenu] = useState<HTMLElement | null>(null)
 	const openNotificationsMenu = Boolean(notificationsMenu)
 
-	// CERRAR
+	// CERRAR MENU DE CUENTA
 	const closeAccountMenu = () => setAccountMenu(null)
-	const closeNotificationsMenu = () => {
-		setNotificationList([])
-		setNotificationsMenu(null)
-	}
+
+	// CERRAR MENU DE NOTIFICACIONES
+	const closeNotificationsMenu = () =>
+		resetNotificationsMenu(setNotificationList, setNotificationsMenu)
 
 	// ABRIR SIDE
 	const openDrawerEv = () => setOpenDrawer(true)
 
+	// CAMBIAR BADGE
+	const changeBadge = () => handleBadge(badgeIndex, setBadgeCtx)
+
 	// ABRIR MENU
 	const openAccountMenuEv = (ev: MouseEvent<HTMLButtonElement>) => setAccountMenu(ev.currentTarget)
+
+	// ABRIR MENU DE NOTIFICACIONES
 	const openNotificationsMenuEv = (ev: MouseEvent<HTMLButtonElement>) =>
 		setNotificationsMenu(ev.currentTarget)
 
 	// ENVIAR A HOME
-	const goToHome = () => {
-		history.push(ROUTES.forms)
-	}
+	const goToHome = () => history.push(ROUTES.forms)
+
+	// CAMBIAR LENGUAJE
+	const changeLangCode = (langCode: 'es' | 'en') => () => setLangCode(langCode)
 
 	// OCULTAR O MOSTRAR
-	useEffect(() => {
-		// LISTENER
-		let listener = history.listen((location) => {
-			const path: string = location.pathname
-			setShowTopbar(evaluatePath(path))
-		})
-
-		// LIMPIAR
-		return () => {
-			listener()
-		}
-	}, [history])
+	useToggleBar(setShowTopbar, history)
 
 	// CERRAR SNACK
-	const handleClose = (_event: SyntheticEvent | MouseEvent, reason?: string) => {
-		if (reason === 'clickaway') return
-		setOpenSnack(false)
-	}
+	const handleClose = closeSnack(setOpenSnack)
 
 	// GUARDAR NOTIFICACIONES
-	const saveNotifications = useCallback((notifications: FormNotification[]) => {
-		// ACTUALIZAR
-		setNotificationList((prevList: FormNotification[]) => {
-			const notifyListCopy = [...prevList]
-			notifications.forEach((not: FormNotification) => notifyListCopy.unshift(not))
-			if (notifyListCopy[0] && notifyListCopy[0].body) setOpenSnack(true)
-			return notifyListCopy
-		})
-	}, [])
+	const saveNotifications = useCallback(saveNotify(setNotificationList, setOpenSnack), [])
 
 	// HOOK DE NOTIFICACIONES
-	useNotifications(saveNotifications, company?.url)
+	useNotifications(saveNotifications, company?.id)
+
+	// HOOK DE BADGE
+	useBadgeIndex(badge, setBadgeIndex)
 
 	// CERRAR
 	const toggleDrawer = () => setOpenDrawer(false)
@@ -178,6 +183,15 @@ const CustomAppBar = () => {
 							)}
 
 							<div className={Styles.actions}>
+								<IconButton aria-label='badge' className={Styles.badge} onClick={changeBadge}>
+									{badge}
+								</IconButton>
+								<IconButton
+									aria-label='langCode'
+									className={Styles.langCode}
+									onClick={changeLangCode(langCode === 'es' ? 'en' : 'es')}>
+									<img src={langCode === 'es' ? EsFlag : EnFlag} alt='Flag' />
+								</IconButton>
 								<IconButton
 									aria-label='notifications'
 									color='inherit'

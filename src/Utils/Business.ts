@@ -1,5 +1,4 @@
 // DB
-import { setUserFirestore } from './Auth'
 import { getCollection } from './DB'
 import { getCallable } from './Functions'
 import { getRealtimeRef } from './Realtime'
@@ -21,6 +20,21 @@ export const getBusiness = async () => {
 	return businessDocs
 }
 
+// BUSCAR ID POR URL
+export const findCompanyIdByURL = async (url: string) => {
+	// LEER
+	const business: Business[] = await getBusiness()
+	let tmpBusiness: Business | undefined
+
+	// RECORRER
+	if (business)
+		for (let businessKey in business)
+			if (business[businessKey].url === url) tmpBusiness = business[businessKey]
+
+	// RETORNAR
+	return tmpBusiness
+}
+
 // OBTENER EMPRESA
 export const getCompany = async (url: string) => {
 	if (url) {
@@ -32,9 +46,9 @@ export const getCompany = async (url: string) => {
 }
 
 // AGREGAR USUARIO
-export const addUserToCompany = async (companyURL: string, userEmail: string) => {
+export const addUserToCompany = async (companyID: string, userEmail: string) => {
 	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
+	const businessDoc = await getBusinessDoc(companyID)
 	const businessData = (await businessDoc.get()).data() as Business
 	const users = businessData.users || []
 
@@ -46,42 +60,22 @@ export const addUserToCompany = async (companyURL: string, userEmail: string) =>
 	return businessDoc.set(businessData)
 }
 
-// CAMBIAR ROLE DE USUARIO
-export const setUserRole = async (business: string, email: string, role: 'admin' | 'user') => {
-	// ASIGNAR ROLE
-	setUserFirestore(
-		{
-			business,
-			email,
-			role,
-		},
-		true
-	)
-}
-
 // ACTUALIZAR EMPRESA
-export const updateBusiness = async (data: Business, url: string) => {
+export const updateBusiness = async (data: Business | null, merge: boolean = false) => {
 	// COLECCIÓN DE EMPRESA
-	const businessCol = await getCollection('business')
-	const businessDoc = businessCol.doc(url)
+	if (data) {
+		const businessCol = await getCollection('business')
+		const businessDoc = businessCol.doc(data.id)
 
-	const newBusiness = businessCol.doc(data.url)
-	const newBusinessData = await newBusiness.get()
-
-	if (!newBusinessData.exists || url === data.url) {
-		await businessDoc.delete()
-		return businessDoc.set({ ...data })
-	} else {
-		throw new Error(
-			'El nombre de usuario no esta disponible, recuerda que este sera el único identificador de tus formularios, intenta nuevamente.'
-		)
+		// ACTUALIZAR
+		return businessDoc.set(data, { merge })
 	}
 }
 
 // AGREGAR LA URL A LA LISTA DE FORMULARIOS
-export const addBusinessFormURL = async (id: string, companyURL: string) => {
+export const addBusinessFormURL = async (id: string, companyID: string) => {
 	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
+	const businessDoc = await getBusinessDoc(companyID)
 	const businessData = (await businessDoc.get()).data() as Business
 	const forms = businessData.forms || []
 
@@ -94,9 +88,9 @@ export const addBusinessFormURL = async (id: string, companyURL: string) => {
 }
 
 // AGREGAR LA URL A LA LISTA DE CATEGORÍAS
-export const addBusinessCategory = async (url: string, companyURL: string) => {
+export const addBusinessCategory = async (url: string, companyID: string) => {
 	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
+	const businessDoc = await getBusinessDoc(companyID)
 	const businessData = (await businessDoc.get()).data() as Business
 	const categories = businessData.categories || []
 
@@ -109,9 +103,9 @@ export const addBusinessCategory = async (url: string, companyURL: string) => {
 }
 
 // BORRAR UNA CATEGORÍA
-export const deleteBusinessCategory = async (companyURL: string, category: string) => {
+export const deleteBusinessCategory = async (companyID: string, category: string) => {
 	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
+	const businessDoc = await getBusinessDoc(companyID)
 
 	// LISTA
 	const businessData = (await businessDoc.get()).data() as Business
@@ -126,9 +120,9 @@ export const deleteBusinessCategory = async (companyURL: string, category: strin
 }
 
 // AGREGAR LA URL A LA LISTA DE CATEGORÍAS
-export const addBusinessProducts = async (url: string, companyURL: string) => {
+export const addBusinessProducts = async (url: string, companyID: string) => {
 	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
+	const businessDoc = await getBusinessDoc(companyID)
 	const businessData = (await businessDoc.get()).data() as Business
 	const products = businessData.products || []
 
@@ -141,9 +135,9 @@ export const addBusinessProducts = async (url: string, companyURL: string) => {
 }
 
 // REMOVER LA URL A LA LISTA DE PRODUCTOS
-export const removeProductBusiness = async (id: string, companyURL: string) => {
+export const removeProductBusiness = async (id: string, companyID: string) => {
 	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
+	const businessDoc = await getBusinessDoc(companyID)
 
 	// LISTA
 	const businessData = (await businessDoc.get()).data() as Business
@@ -158,9 +152,9 @@ export const removeProductBusiness = async (id: string, companyURL: string) => {
 }
 
 // REMOVER LA URL A LA LISTA DE FORMULARIOS
-export const removeBusinessForm = async (id: string, companyURL: string) => {
+export const removeBusinessForm = async (id: string, companyID: string) => {
 	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
+	const businessDoc = await getBusinessDoc(companyID)
 
 	// LISTA
 	const businessData = (await businessDoc.get()).data() as Business
@@ -214,30 +208,14 @@ export const deleteAdmission = async (id: string) => {
 	return admissionDoc.remove()
 }
 
-// REMPLAZAR LA URL A LA LISTA DE FORMULARIOS
-export const replaceBusinessFormURL = async (oldID: string, newId: string, companyURL: string) => {
+// EDITAR CATEGORÍAS
+export const updateBusinessCategories = async (
+	name: string,
+	newName: string,
+	companyID: string
+) => {
 	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
-
-	// LISTA
-	const businessData = (await businessDoc.get()).data() as Business
-	const forms = businessData.forms || []
-
-	// REMOVER
-	const formsReplaced: string[] = forms.map((formId: string) => {
-		if (formId === oldID) return newId
-		else return formId
-	})
-	businessData.forms = formsReplaced
-
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
-}
-
-// EDITAR CATEGORIAS 
-export const updateBusinessCategories = async (name: string, newName: string, companyURL: string)=>{
-	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyURL)
+	const businessDoc = await getBusinessDoc(companyID)
 
 	// LISTA
 	const businessData = (await businessDoc.get()).data() as Business

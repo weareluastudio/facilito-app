@@ -18,6 +18,7 @@ import WhatsApp from '@material-ui/icons/WhatsApp'
 import Create from '@material-ui/icons/Create'
 import Email from '@material-ui/icons/Email'
 import Cloud from '@material-ui/icons/Cloud'
+import Link from '@material-ui/icons/Link'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
@@ -32,6 +33,7 @@ interface SettingsMenuProps {
 	onChangeURL: (url: string) => Promise<void>
 	onSave: (ctrl: boolean) => any
 	onClose: () => any
+	bitlyLink?: string
 	open: boolean
 	url: string
 }
@@ -160,6 +162,18 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					}}
 				/>
 			</MenuItem>
+			{props.bitlyLink && (
+				<MenuItem className={Styles.bitly}>
+					<Link />
+					<a
+						target='_blank'
+						rel='noopener noreferrer'
+						href={props.bitlyLink}
+						title={props.bitlyLink || ''}>
+						{props.bitlyLink}
+					</a>
+				</MenuItem>
+			)}
 			{lang.newForm.options.map((option: string, key: number) => (
 				<MenuItem className={Styles.sendItem} key={`checkLabel_${key}`}>
 					<FormControlLabel

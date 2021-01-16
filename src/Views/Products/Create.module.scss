@@ -323,11 +323,15 @@
 				flex-wrap: wrap;
 				border-radius: 20px;
 
+				img {
+					object-fit: cover;
+				}
+
 				.cont_img_delete {
 					position: relative;
 				}
 
-				.eliminar_img{
+				.eliminar_img {
 					position: absolute;
 					top: 2px;
 					right: 2px;
@@ -336,7 +340,7 @@
 					border-radius: 20px;
 					opacity: 0.5;
 
-					&:hover{
+					&:hover {
 						opacity: 0.9;
 					}
 				}

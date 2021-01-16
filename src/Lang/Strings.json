@@ -202,6 +202,15 @@
 				"title": "Compartir formulario",
 				"body": "Espera un momento, se esta cargando el link de tu formulario..."
 			},
+			"shareFrame": {
+				"title": "Código copiado",
+				"body": "El código de tu formulario para insertar se ha copiado correctamente a tu portapapeles."
+			},
+			"shareSuccess": {
+				"title": "Compartir formulario",
+				"body": "Aquí esta la url completa de tu formulario.",
+				"bit": "También puedes compartir la url en un bitly."
+			},
 			"publishSuccess": {
 				"title": "Formulario publicado",
 				"body": "Ahora tu formulario sera visible para todos, puedes compartirles el siguiente link para que respondan",
@@ -424,7 +433,9 @@
 			"forms-desc": "formulario(s) en",
 			"filter": "Filtrar por fechas de creación",
 			"create-form": "Crear un formulario",
+			"form_recent": "Formularios recientes",
 			"answers": "Respuestas",
+			"hidden": "OCULTO",
 			"public": "PUBLICADO"
 		},
 		"summary": {
@@ -436,7 +447,8 @@
 			"name": "Nombre",
 			"send": "Enviando",
 			"state": "Estado",
-			"actions": "Acciones"
+			"actions": "Acciones",
+			"download_data": "Descargar datos"
 		},
 		"visitor": {
 			"edit": "Editar perfil"
@@ -475,6 +487,7 @@
 			"title": "Título del producto",
 			"description": "Descripción del producto",
 			"categori": "Categoría",
+			"add_extras": "Agrega todos los extras u opcionales que quieras",
 			"add": "Añadir",
 			"new_categori": "Crear una nueva categoría",
 			"save": "Guardar",
@@ -711,6 +724,15 @@
 				"title": "Share form",
 				"body": "Wait a minute, your form link is loading ..."
 			},
+			"shareFrame": {
+				"title": "Frame copied",
+				"body": "Your embed form code has been successfully copied to your clipboard."
+			},
+			"shareSuccess": {
+				"title": "Share form",
+				"body": "Here is the url of your complete form.",
+				"bit": "You can also share the url in a bitly."
+			},
 			"publishSuccess": {
 				"title": "Form published",
 				"body": "Now your form will be visible to everyone, you can share the following link for them to respond",
@@ -933,7 +955,9 @@
 			"forms-desc": "form (s) in",
 			"filter": "Filter by creation dates",
 			"create-form": "Create a form",
+			"form_recent": "Recent forms",
 			"public": "PUBLISHED",
+			"hidden": "HIDDEN",
 			"answers": "Answers"
 		},
 		"summary": {
@@ -945,7 +969,8 @@
 			"name": "Name",
 			"send": "Sending",
 			"state": "State",
-			"actions": "Actions"
+			"actions": "Actions",
+			"download_data": "Download data"
 		},
 		"visitor": {
 			"edit": "Edit profile"
@@ -984,6 +1009,7 @@
 			"title": "Product title",
 			"description": "Product description",
 			"categori": "Category",
+			"add_extras": "Add all the extras or options you want",
 			"add": "Add",
 			"new_categori": "Create a new category",
 			"save": "Save",

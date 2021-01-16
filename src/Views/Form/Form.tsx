@@ -5,7 +5,7 @@ import React, { useState } from 'react'
 import Langs from 'Lang/Strings.json'
 
 // HOOKS
-import { useFormSchemaLoader, useFormID, useBackground } from './Helpers/Hooks'
+import { useFormSchemaLoader, useBackground } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
 import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 
@@ -25,6 +25,7 @@ import { ThemeProvider } from '@material-ui/core/styles'
 
 // ICONOS
 import MainContext from 'Context/MainContext'
+import { useBusinessLoader } from 'Hooks/Business'
 
 // PROPIEDADES
 interface FormProps {
@@ -41,11 +42,11 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// DATOS DEL FORMULARIO
 	const [formData, setFormData] = useState<Form | undefined>()
 
+	// EMPRESA
+	const [formCompany, setFormCompany] = useState<Business | undefined>()
+
 	// DRAWER DE CARRITO
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
-
-	// BUSCAR ID DE FORMULARIO
-	const [formId, setFormId] = useState<string>('')
 
 	// LENGUAJE
 	const lang = formData?.lang === 'es' ? Langs.es : Langs.en
@@ -54,20 +55,21 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
 
 	// CARGAR FORMULARIO
-	useFormSchemaLoader(formId, setFormData, companyURL, user, isAnonymous)
-
-	// BUSCAR ID
-	useFormID(url, setFormId, companyURL, user, isAnonymous)
+	useFormSchemaLoader(url, setFormData, user, isAnonymous, formCompany?.id)
 
 	// COLORES
 	const defColors = splitBackgroundColors(formData?.background || '')
 	useMetaTheme(defColors[0])
 
 	// ENVIAR
-	const sendFormEvent = (data: any) => sendForm(data, lang, formData, defColors, companyURL, formId)
+	const sendFormEvent = (data: any) =>
+		sendForm(data, lang, formData, defColors, formCompany?.id, formData?.id)
 
 	// COLOR DE FONDO
 	useBackground(formData)
+
+	// LEER EMPRESA
+	useBusinessLoader(companyURL, setFormCompany, company !== null || isAnonymous)
 
 	// TITULO
 	useMetaTitle(
@@ -78,7 +80,15 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	if (formData && (formData.public || company?.url === companyURL))
 		return (
-			<MainContext.Provider value={{ darkMode: false, lang, langCode: formData.lang }}>
+			<MainContext.Provider
+				value={{
+					darkMode: false,
+					badge: formData.badge,
+					setBadge: () => {},
+					lang,
+					langCode: formData.lang,
+					setLangCode: () => {},
+				}}>
 				<ThemeProvider theme={generateTheme(defColors)}>
 					<div className={Styles.container}>
 						<div className={Styles.viewContent}>

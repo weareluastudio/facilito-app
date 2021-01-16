@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // LENGUAJE
-import { useCompany, useStrings } from 'Hooks/Context'
+import { useBadge, useCompany, useStrings } from 'Hooks/Context'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -47,7 +47,7 @@ import {
 	updateBusinessCategories,
 } from 'Utils/Business'
 
-const windowWidth = window.innerWidth * 0.81
+const windowWidth = window.innerWidth * 0.87 - 60
 
 // COMPONENTE
 const Index = () => {
@@ -62,6 +62,7 @@ const Index = () => {
 	const lang = useStrings()
 	const history = useHistory()
 	const company = useCompany()
+	const badge = useBadge()
 
 	// REFERENCIA
 	const list = useRef<HTMLElement | null>(null)
@@ -118,7 +119,7 @@ const Index = () => {
 				if (company) {
 					const catTMP = categories.map((cat: string, i: number) => {
 						if (`${cat}_${i}` === id) {
-							updateBusinessCategories(cat, nameTmp, company?.url)
+							updateBusinessCategories(cat, nameTmp, company?.id)
 							return nameTmp
 						} else {
 							return cat
@@ -153,7 +154,7 @@ const Index = () => {
 			type: 'confirm',
 			onConfirm: () => {
 				if (company && company.categories) {
-					deleteBusinessCategory(company.url, company.categories[i])
+					deleteBusinessCategory(company.id, company.categories[i])
 					setTimeout(() => {
 						setCompany(company)
 					}, 500)
@@ -177,7 +178,7 @@ const Index = () => {
 			type: 'confirm',
 			onConfirm: () => {
 				deleteProduct(products[editMenu[1]].sku)
-				removeProductBusiness(products[editMenu[1]].id, company?.url || '')
+				removeProductBusiness(products[editMenu[1]].id, company?.id || '')
 				setProducts(productTmp.filter((pro: Product) => pro.sku !== products[editMenu[1]].sku))
 			},
 		})
@@ -264,7 +265,10 @@ const Index = () => {
 										<img src={product.picture ? product.picture[0] : ''} alt={product.title} />
 										<p>{product.title}</p>
 										<p>{product.category || 'Sin categoria'}</p>
-										<p>Q{product.price}</p>
+										<p>
+											{badge}
+											{product.price}
+										</p>
 										<p
 											className={Styles.state}
 											style={{ color: product.active ? '#2ecc71' : 'red' }}>

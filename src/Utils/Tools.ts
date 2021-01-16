@@ -4,7 +4,7 @@ import { colors } from 'Env/Globals'
 import { getCallable } from './Functions'
 
 // CAMBIAR UN COLOR
-export const changeColor = (selectedColor: IColor, dark: boolean) => {
+const changeColor = (selectedColor: IColor, dark: boolean) => {
 	// SELECCIONAR BODY
 	const body: HTMLElement = document.body
 
@@ -135,31 +135,27 @@ export const shareLink = (ev: any, title: string, text: string) => {
 }
 
 // COPIAR AL PORTAPAPELES
-export const copyToClipboard = (e: any, text: string, str?: string) => {
+export const copyToClipboard = (
+	e: any,
+	title: string,
+	text: string,
+	customElements?: JSX.Element,
+	str?: string
+) => {
 	// EVITAR LINK
 	if (e.preventDefault) e.preventDefault()
 
 	// COPIAR
 	if (navigator.clipboard && navigator.clipboard.writeText)
-		navigator.clipboard.writeText(str || window.location.href).then(() => window.Alert(text))
+		navigator.clipboard.writeText(str || window.location.href).then(() =>
+			window.Alert({
+				title,
+				body: text,
+				type: 'confirm',
+				customElements,
+			})
+		)
 }
-
-// LEER IMAGEN
-export const readMedia: (file: File) => Promise<string> = (file: File) =>
-	new Promise((resolve, reject) => {
-		// FILE READER
-		let reader = new FileReader()
-
-		// CARGAR
-		reader.onload = function (ev: ProgressEvent<FileReader>) {
-			const src: string | ArrayBuffer | null | undefined = ev.target?.result
-			if (src && typeof src === 'string') resolve(src)
-			else reject()
-		}
-
-		// LEER
-		reader.readAsDataURL(file)
-	})
 
 // GENERAR CÓDIGO QR
 export const getQRCode: (url: string) => Promise<string> = (url: string) =>
@@ -266,7 +262,7 @@ export const generateTheme = (defColors: string[]) =>
 	createMuiTheme({
 		typography: {
 			button: {
-				textTransform: 'none'
+				textTransform: 'none',
 			},
 			fontFamily: 'Orkney',
 		},
@@ -315,4 +311,9 @@ export const sendMail = async (html: string, subject: string, email?: string | s
 		subject,
 		content: html,
 	})
+}
+
+// REMOVER ESPACIOS
+export const stringToUrl = (url: string) => {
+	return url.replace(/[^\w\s]/gi, '').replace(/ /g, '_')
 }

@@ -57,6 +57,7 @@ interface FormTopbarProps {
 	onSave: (ctrl: boolean) => any
 	onCustomize: () => any
 	defValue?: string
+	bitlyLink?: string
 	public: boolean
 	formQR: string
 	url: string
@@ -132,7 +133,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 		)
 
 		// PUBLICAR
-		if (company?.url) {
+		if (company?.id) {
 			if (!published) {
 				const publishMethod = (answersConnection?: ConnectionMethods) => {
 					// ALERT
@@ -145,7 +146,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 
 					// PUBLICAR
 					props.onAnswersConnection(answersConnection)
-					publishForm(company?.url, props.id).then(() =>
+					publishForm(company?.id, props.id).then(() =>
 						window.Alert({
 							title: lang.newForm.publishSuccess.title,
 							body: '',
@@ -188,7 +189,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 						fixed: true,
 						customElements: (
 							<FormSendMethods
-								companyURL={company.url}
+								companyID={company.id}
 								id={props.id}
 								cb={publishMethod}
 								upDateMethods={setConnectionMethods}
@@ -205,7 +206,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 					type: 'confirm',
 					onConfirm: () => {
 						props.onPublish(false)
-						unPublishForm(company?.url, props.id).then(() => setPublished(false))
+						unPublishForm(company?.id, props.id).then(() => setPublished(false))
 					},
 				})
 			}
@@ -293,10 +294,11 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 					{/* MENU DE COMPARTIR */}
 					<ShareMenu
 						onClose={handleShareOptionsClose}
+						bitlyLink={props.bitlyLink}
 						shareOptions={shareOptions}
 						open={openShareOptions}
 						formQR={props.formQR}
-						url={company?.url}
+						url={company?.id}
 						id={props.url}
 					/>
 
@@ -310,6 +312,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 						open={openPublishOptions}
 						onSave={props.onSave}
 						onChangeURL={onChangeURL}
+						bitlyLink={props.bitlyLink}
 						url={props.url}
 					/>
 

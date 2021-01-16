@@ -47,8 +47,8 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 			})
 
 			// SUBIR A CLOUD
-			if (company?.url)
-				savePicture(files[0], company?.url, `${props.formId}_${props.id}`, 'forms').then(
+			if (company?.id)
+				savePicture(files[0], company?.id, `${props.formId}_${props.id}`, 'forms').then(
 					(src: string) => {
 						if (src) {
 							window.hideAlert()

@@ -17,12 +17,6 @@ export const useLangCode = () => {
 	return langCode
 }
 
-// DARKMODE
-export const useDarkValue = () => {
-	const { darkMode } = useContext(MainContext)
-	return darkMode
-}
-
 // AUTH
 export const useUser = () => {
 	const { user } = useContext(AuthContext)
@@ -44,4 +38,19 @@ export const useCompany = () => {
 export const useSetCompanyCtx = () => {
 	const { setCompany } = useContext(AuthContext)
 	return setCompany
+}
+
+export const useSetLangCodeCtx = () => {
+	const { setLangCode } = useContext(MainContext)
+	return setLangCode
+}
+
+export const useBadge = () => {
+	const { badge } = useContext(MainContext)
+	return badge
+}
+
+export const useSetBadgeCtx = () => {
+	const { setBadge } = useContext(MainContext)
+	return setBadge
 }

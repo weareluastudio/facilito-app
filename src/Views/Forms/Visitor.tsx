@@ -12,7 +12,7 @@ import { readFormSchema } from 'Utils/Forms'
 // import { useCompany } from 'Hooks/Context'
 
 // LENGUAJE
-import { useStrings } from 'Hooks/Context'
+import { useAnonymous, useStrings } from 'Hooks/Context'
 
 // MATERIAL UI
 import { Create } from '@material-ui/icons'
@@ -24,14 +24,14 @@ import Logo from 'Assets/brand/logo.png'
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
 import { useUser } from 'Hooks/Context'
-import { getCompany } from 'Utils/Business'
 import { RouteComponentProps } from 'react-router-dom'
 import { CircularProgress } from '@material-ui/core'
+import { useBusinessLoader } from 'Hooks/Business'
 
 // COMPONENTE
 const Visitor = (props: RouteComponentProps) => {
 	const [stateForm, setStateForms] = useState<Form[]>([])
-	const [company, setCompany] = useState<Business | null>(null)
+	const [company, setCompany] = useState<Business | undefined>()
 
 	// LENGUAJE
 	const lang = useStrings()
@@ -44,6 +44,7 @@ const Visitor = (props: RouteComponentProps) => {
 
 	// USUARIO
 	const user = useUser()
+	const isAnonymous = useAnonymous()
 
 	// COMPANI URL
 	// @ts-ignore
@@ -55,15 +56,13 @@ const Visitor = (props: RouteComponentProps) => {
 	}
 
 	// OBTENER LOS FORMULARIOS
-	useEffect(() => {
-		getCompany(url).then(setCompany)
-	}, [url])
+	useBusinessLoader(url, setCompany, user !== null || isAnonymous)
 
 	useEffect(() => {
 		// LISTADO DE PROMESAS
-		if (company && company.forms && company.url) {
+		if (company && company.forms && company.id) {
 			const listPromises = company.forms.map((id: string) => {
-				return readFormSchema(company.url, id)
+				return readFormSchema(company.id, id)
 			})
 
 			Promise.all(listPromises).then((res: (Form | undefined)[]) => {
@@ -75,13 +74,11 @@ const Visitor = (props: RouteComponentProps) => {
 
 	// ABRIR FORMULARIO PUBLICO
 	const openForm = (id: string) => () => {
-		if (company?.url) {
+		if (company?.id) {
 			const tmpRoute = ROUTES.form.replace(':companyURL', company?.url).replace(':formURL', id)
 			history.push(tmpRoute)
 		}
 	}
-
-	console.log('company:', company, url)
 
 	return (
 		<div
@@ -98,19 +95,25 @@ const Visitor = (props: RouteComponentProps) => {
 					<img src={company?.picture} alt={company?.name} />
 					<h1>{company?.name}</h1>
 					<p>{company?.category}</p>
-					<p style={{ fontSize: '1.5em' }}>{company?.description || ''}</p>
+					<p style={{ fontSize: '1.2em' }}>{company?.description || ''}</p>
 					<section className={Styles.cont_forms}>
-						{stateForm.map((form: Form, i: number) => {
-							if (form.public) {
-								return (
-									<div className={Styles.form_data} key={i} onClick={openForm(form.url)}>
-										<p>{form.title}</p>
-									</div>
-								)
-							} else {
-								return ''
-							}
-						})}
+						<div className={Styles.slider}>
+							{stateForm.map((form: Form, i: number) => {
+								if (form.public) {
+									return (
+										<div
+											className={Styles.formCard}
+											key={`formCard_${i}`}
+											onClick={openForm(form.url)}>
+											<h2>{form.title}</h2>
+											<p>{form.description}</p>
+										</div>
+									)
+								} else {
+									return ''
+								}
+							})}
+						</div>
 					</section>
 					{user ? (
 						<ButtonFA

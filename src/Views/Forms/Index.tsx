@@ -27,6 +27,7 @@ import Business from '@material-ui/icons/Business'
 // HOOKS
 import { useForms } from 'Hooks/Form'
 import { parseDate } from 'Utils/Tools'
+import { usePush } from 'Hooks/FCM'
 
 // ESTADO
 
@@ -50,7 +51,8 @@ const Index = () => {
 	const company = useCompany()
 
 	// OBTENER EL LISTADO DE FORMULARIOS
-	useForms(setListForms, company?.url)
+	useForms(setListForms, company?.id)
+	usePush(company?.id)
 
 	const optionsSelect = [
 		{ name: 'De más antiguos a más recientes', value: 0 },
@@ -98,7 +100,7 @@ const Index = () => {
 						<p>{company?.category}</p>
 					</div>
 					<ButtonFA
-						name='Ver como visitantes'
+						name={lang.form_edit.view_visitor}
 						icon={<Visibility />}
 						onClick={sendVisitor}
 						color='#FFFFFF'
@@ -120,7 +122,7 @@ const Index = () => {
 			<section className={Styles.make_forms}>
 				<div className={Styles.make_forms_titles}>
 					<h1 style={{ fontWeight: 'normal' }}>{lang.forms['create-form']}</h1>
-					<h1>Formularios recientes</h1>
+					<h1>{lang.forms.form_recent}</h1>
 				</div>
 				<div className={Styles.make_forms_view}>
 					<CreateForm />

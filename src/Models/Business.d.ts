@@ -3,6 +3,7 @@ interface Business {
 	name: string
 	category: 'Tecnología'
 	url: string
+	id: string
 	phone: string
 
 	// DATOS AGREGADOS
@@ -12,6 +13,7 @@ interface Business {
 	products?: string[]
 	picture?: string
 	categories?: string[] // Listado de categorías personales
+	tokens?: string[] // listado de tokens push
 	badge: string
 	lang: 'es' | 'en'
 	background?: string 

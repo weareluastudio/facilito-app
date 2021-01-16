@@ -1,6 +1,6 @@
 // UTILS
 import { En } from 'Env/Strings'
-import saveFormSchema from 'Utils/Forms'
+import saveFormSchema, { saveUrl } from 'Utils/Forms'
 
 // GUARDAR FORMULARIO EN CLOUD
 export const saveFormOnCloud = async (
@@ -8,7 +8,8 @@ export const saveFormOnCloud = async (
 	componentsList: React.MutableRefObject<BlockComponent[]>,
 	formData: React.MutableRefObject<Form>,
 	company: Business | null,
-	lang: En
+	lang: En,
+	enableUrl: React.MutableRefObject<boolean>
 ) => {
 	// BUSCAR ERRORES
 	if (ctrl) {
@@ -38,7 +39,17 @@ export const saveFormOnCloud = async (
 		if (emptyError) window.Alert({ ...lang.newForm.emptyAlert, type: 'error' })
 	}
 
+	// GUARDAR URL
+	if (enableUrl.current && company?.id) {
+		saveUrl(
+			company?.id,
+			formData.current.id,
+			`https://appfacilito.com/f/${company?.url}/${formData.current.url}`
+		)
+		enableUrl.current = false
+	}
+
 	// GUARDAR
 	formData.current.components = componentsList.current
-	if (company) await saveFormSchema(company?.url, formData.current)
+	if (company) await saveFormSchema(company?.id, formData.current)
 }

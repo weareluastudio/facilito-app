@@ -112,9 +112,10 @@
 	@include flexPosition(row, space-between, center);
 	background-color: #fff;
 	padding: 21px 30px;
-	margin: 0 auto;
+	margin: 0px 100px;
 	border-radius: 20px;
 	position: absolute;
+	margin: 0 auto;
 	top: 351px;
 	z-index: 2;
 	box-shadow: 4px 4px 20px #0000001a;
@@ -131,8 +132,12 @@
 	}
 
 	.cont_buttons {
-		width: 300px;
+		width: auto;
 		@include flexPosition(row, space-between, center);
+
+		& > *:last-child {
+			margin-left: 25px;
+		}
 	}
 }
 
@@ -140,7 +145,7 @@
 	width: 87%;
 	height: auto;
 	padding: 21px 30px;
-	margin: 100px auto;
+	margin: 100px 100px;
 	border-radius: 20px;
 	box-shadow: 4px 4px 20px #0000001a;
 	position: relative;
@@ -153,7 +158,6 @@
 			background: #511f731a;
 			height: 40px;
 			border-radius: 10px;
-
 		}
 
 		li {
@@ -189,15 +193,11 @@
 			box-sizing: border-box;
 			padding: 10px 20px;
 
-			* {
-				width: 16%;
-			}
-			
 			img {
 				width: 35px;
 				height: 35px;
 				border-radius: 18px;
-				margin-left: 20px;
+				object-fit: cover;
 			}
 
 			.state {

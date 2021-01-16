@@ -40,7 +40,7 @@ import {
 import { initialCustomFormState } from './Helpers/Initials'
 import { saveFormOnCloud } from './Helpers/Cloud'
 import { updatePersonalInputs, updateUrl } from './Helpers/FormProps'
-import { useCloudForm } from './Helpers/Hooks'
+import { useCloudForm, useBitly } from './Helpers/Hooks'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -66,13 +66,19 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	// MENU DE PERSONALIZACIÓN
 	const [openCustomized, setOpenCustomized] = useState<boolean>(false)
 
+	// BITLY
+	const [bitlyLink, setBitlyLink] = useState<string | undefined>()
+
 	// REFERENCIA DE COMPONENTES
 	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
-		extractFormComponent(formComponentsList[10]),
+		extractFormComponent(formComponentsList[11]),
 	])
 
 	// REFERENCIA DE VIEWER DE COMPONENTES
 	const viewerRef: RefObject<HTMLDivElement> = useRef(null)
+
+	// REFERENCIA DE PRIMER GUARDADO
+	const enableUrl: React.MutableRefObject<boolean> = useRef(true)
 
 	// REFERENCIA DE FORMULARIO ACTUAL
 	const formData: MutableRefObject<Form> = useRef({ ...initialFormData })
@@ -109,20 +115,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// GUARDAR FORMULARIO EN CLOUD
 	const saveCurrentForm = (ctrl: boolean) =>
-		saveFormOnCloud(ctrl, componentsList, formData, company, lang)
-
-	// GUARDAR EN CLOUD
-	useCloudForm(
-		formData,
-		company,
-		id,
-		user,
-		componentsList,
-		setComponents,
-		setFormProps,
-		setOpenSplash,
-		formTitle
-	)
+		saveFormOnCloud(ctrl, componentsList, formData, company, lang, enableUrl)
 
 	// OBTENER COLORES
 	const { background } = formProps
@@ -159,7 +152,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// ACTUALIZAR ID DE FORMULARIO
 	const setUrl = (newUrl: string) =>
-		updateUrl(newUrl, formData, company, saveCurrentForm, setFormProps, formProps)
+		updateUrl(newUrl, formData, company, saveCurrentForm, setFormProps, enableUrl)
 
 	// PUBLICAR
 	const onPublish = (published: boolean) => (formData.current.public = published)
@@ -170,6 +163,22 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 		if (!open) saveCurrentForm(false)
 	}
 
+	// CARGAR LINK DE BITLY
+	useBitly(setBitlyLink, formData, company?.id, formData.current.id)
+
+	// CARGAR DESDE CLOUD
+	useCloudForm(
+		formData,
+		company,
+		id,
+		user,
+		componentsList,
+		setComponents,
+		setFormProps,
+		setOpenSplash,
+		formTitle
+	)
+
 	return (
 		<>
 			<div className={Styles.container}>
@@ -179,6 +188,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 						url={formData.current.url}
 						id={formData.current.id}
 						onChangeURL={setUrl}
+						bitlyLink={bitlyLink}
 						onTitle={setTitle}
 						onPublish={onPublish}
 						onSave={saveCurrentForm}

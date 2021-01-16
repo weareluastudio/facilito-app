@@ -37,20 +37,31 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	const lang = useStrings()
 
 	// ENVIAR A FORMULARIO
-	const sendProduct = (product: ProductSelected) => {
+	const sendProduct = (product: ProductSelected, index: number) => {
 		// AGREGAR PRODUCTO
 		const products = props.value || []
+		const tmpProductList = [...productList]
 
 		// @ts-ignore
 		const extras = props.formValues
 			? props.formValues[`extras_${props.name}_${props.id}`] || []
 			: []
 
+		// ACTUALIZAR LISTA CON CONTADORES
+		tmpProductList[index] = {
+			...tmpProductList[index],
+			count: tmpProductList[index].count - product.count,
+		}
+
 		// AGREGAR
 		products.push([
 			`${product.count} x ${product.product.title}`,
 			product.totalPrice,
 			product.product.picture[0],
+			product.count,
+			product.product.id,
+			product.product.stockOption,
+			product.product.count,
 		])
 		extras.push(product.extras)
 
@@ -63,15 +74,31 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		props.setFieldValue && props.setFieldValue(`${props.name}_${props.id}`, products)
 		props.setFieldValue && props.setFieldValue(`summary_${props.name}_${props.id}`, totalPrice)
 		props.setFieldValue && props.setFieldValue(`extras_${props.name}_${props.id}`, extras)
+
+		// ACTUALIZAR LISTA
+		setProductList(tmpProductList)
 	}
 
 	// OBTENER PRODUCTOS
 	const productsProps = props.products
 	useEffect(() => {
 		getProducts().then((products: Product[]) => {
-			const productsFilter: Product[] = products.filter((product: Product) =>
-				productsProps?.includes(product.sku)
-			)
+			// PRODUCTOS
+			const productsFilter: Product[] = productsProps
+				?.map((id: string) => {
+					// BUSCAR
+					let current: number = -1
+					products.forEach((product: Product, pIndex: number) => {
+						if (product.id === id) current = pIndex
+					})
+
+					// RETORNAR
+					if (current >= 0) return products[current]
+					else return undefined
+				})
+				.filter(Boolean)
+				.sort((prevProduct?: Product) => (prevProduct?.featured ? -1 : 0)) as Product[]
+
 			setProductList(productsFilter)
 		})
 	}, [productsProps])
@@ -83,7 +110,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 			</h3>
 			<div className={Styles.sliderContainer}>
 				<div className={Styles.slider}>
-					{productList.map((productSpace: Product | null, key: number) => (
+					{productList?.map((productSpace: Product | null, key: number) => (
 						<ProductCard
 							badge={props.badge}
 							productSpace={productSpace}

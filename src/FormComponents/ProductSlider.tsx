@@ -72,12 +72,10 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 
 		// ASIGNAR A SLIDER
 		const companyCategories: string[] | undefined = company?.categories
-
 		if (companyCategories) {
 			const products: string[] = companyProducts
-				?.map((product: Product) => (product.category === category ? product.sku : false))
+				?.map((product: Product) => (product.category === category ? product.id : false))
 				.filter(Boolean) as string[]
-
 			// ACTUALIZAR
 			products.push('')
 			setProductList(products)
@@ -97,7 +95,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		// GUARDAR PRODUCTO
 		const saveProduct = (_ev: any, product: string | Product | null) => {
 			// AGREGAR
-			if (product && typeof product !== 'string') listCopy.unshift(product.sku)
+			if (product && typeof product !== 'string') listCopy.unshift(product.id)
 		}
 
 		// MOSTRAR
@@ -138,13 +136,24 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 	useEffect(() => {
 		const readProducts = async () => {
 			// LEER PRODUCTOS
-			const productsSKU = compProducts || []
+			const productsIds = compProducts || []
 			const allProducts = await getProducts()
 
 			// ASIGNAR PRODUCTOS
-			const reqProducts: Product[] = allProducts.filter((product: Product) =>
-				product ? productsSKU.includes(product.sku) : false
-			)
+			const reqProducts: Product[] = productsIds
+				.map((id: string) => {
+					// BUSCAR
+					let current: number = -1
+					allProducts.forEach((product: Product, pIndex: number) => {
+						if (product.id === id) current = pIndex
+					})
+
+					// RETORNAR
+					if (current >= 0) return allProducts[current]
+					else return undefined
+				})
+				.filter(Boolean) as Product[]
+
 			setCompanyProducts(reqProducts)
 		}
 		readProducts()
@@ -175,10 +184,10 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 				className={Styles.sliderContainer}
 				style={props.preview ? { marginBottom: '25px' } : undefined}>
 				<div className={Styles.slider}>
-					{productsList.map((productSKU: string, key: number) => {
+					{productsList.map((productId: string, key: number) => {
 						// PRODUCTO
 						let currentProduct: Product | undefined = companyProducts?.find((product: Product) =>
-							product ? product.sku === productSKU : false
+							product ? product.id === productId : false
 						)
 
 						// CARGANDO
@@ -200,7 +209,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 											<Close />
 										</IconButton>
 									)}
-									{productSKU ? (
+									{productId ? (
 										<img src={currentProduct?.picture[0]} alt={currentProduct?.picture[0]} />
 									) : (
 										<Add />

@@ -109,7 +109,7 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 						onClose={closeCloseMenu}
 						open={openCloseMenu}
 						anchorEl={closeMenu}
-						urlCompany={company?.url || ''}
+						urlCompany={company?.id || ''}
 						formID={props.id}
 					/>
 				</div>

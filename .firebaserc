@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "facilito-app"
+  },
+  "targets": {
+    "facilito-app": {
+      "hosting": {
+        "dev": [
+          "facilito-dev"
+        ]
+      }
+    }
   }
 }

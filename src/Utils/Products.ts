@@ -14,9 +14,9 @@ export const saveProduct = async (product: Product) => {
 }
 
 // LEER PRODUCTO POR SKU
-export const getProduct = async (sku: string) => {
+export const getProduct = async (id: string) => {
 	const col = await getCollection('products')
-	const doc = col.doc(sku)
+	const doc = col.doc(id)
 	const data = (await doc.get()).data() as Product
 	return data
 }
@@ -30,14 +30,14 @@ export const getProducts = async () => {
 }
 
 // BORRAR UN PRODUCTO
-export const deleteProduct = async (sku: string) => {
+export const deleteProduct = async (id: string) => {
 	const col = await getCollection('products')
-	const product = col.doc(sku)
+	const product = col.doc(id)
 	return product.delete()
 }
 
 // ACTUALIZAR UN PRODUCTO
-export const updateProduct = async (id: string, data: Product, merge: boolean = true) => {
+export const updateProduct = async (id: string, data: Product | any, merge: boolean = true) => {
 	const col = await getCollection('products')
 	const product = col.doc(id)
 	return product.set(data, { merge })

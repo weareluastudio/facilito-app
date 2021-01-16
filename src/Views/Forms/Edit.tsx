@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect, ChangeEvent } from 'react'
+import React, { useState, useEffect, ChangeEvent, MutableRefObject, useRef } from 'react'
 
 // ESTILOS
 import Styles from './Forms.module.scss'
@@ -35,6 +35,7 @@ const Edit = () => {
 		url: '',
 		phone: '',
 		badge: 'Q',
+		id: '',
 		lang: 'es',
 	})
 
@@ -50,6 +51,9 @@ const Edit = () => {
 
 	// CONTEXT
 	const ctx = useSetCompanyCtx()
+
+	// REFERENCIAS
+	const changeCompany: MutableRefObject<boolean> = useRef(false)
 
 	useEffect(() => {
 		if (company) setDataBusiness(company)
@@ -108,7 +112,7 @@ const Edit = () => {
 			body: '¿Estás seguro qué deseas guardar los cambios?',
 			type: 'confirm',
 			onConfirm: () => {
-				updateBusiness(dataBusiness, company?.url || '').then(() => {
+				updateBusiness(dataBusiness).then(() => {
 					ctx(dataBusiness)
 					history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 				})
@@ -118,7 +122,7 @@ const Edit = () => {
 
 	// ENVIAR A "VER COMO VISITANTE"
 	const sendVisitor = () => {
-		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+		history.push(ROUTES.visitor.replace(':companyIRL', company?.url || ''))
 	}
 
 	// SERVICIO DE IMPRESIÓN
@@ -132,8 +136,8 @@ const Edit = () => {
 	// CAMBIAR FOTO DE PERFIL
 	const saveImagePerfil = (e: ChangeEvent<HTMLInputElement>) => {
 		const files = e.target.files
-		if (files && files[0] && company?.url) {
-			savePicture(files[0], company?.url, `${company?.url}_picture`, 'pictures').then(
+		if (files && files[0] && company?.id) {
+			savePicture(files[0], company?.id, `${company?.id}_picture`, 'pictures').then(
 				(url: string) => {
 					const tmpBusiness = dataBusiness
 					tmpBusiness.picture = url
@@ -142,8 +146,9 @@ const Edit = () => {
 						body: '¿Estás seguro qué deseas guardar los cambios?',
 						type: 'confirm',
 						onConfirm: () => {
-							updateBusiness(tmpBusiness, company?.url || '')
-							history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+							changeCompany.current = true
+							updateBusiness(tmpBusiness)
+							ctx(dataBusiness)
 						},
 					})
 				}
@@ -177,6 +182,19 @@ const Edit = () => {
 		dbtmp.background = e
 		setDataBusiness(dbtmp)
 	}
+	useEffect(() => {
+		// TIMEOUT
+		let timeout: NodeJS.Timeout | null = null
+		if (changeCompany.current)
+			timeout = setTimeout(() => {
+				history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+			}, 500)
+
+		// LIMPIAR
+		return () => {
+			if (timeout) clearTimeout(timeout)
+		}
+	}, [company, history])
 
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
@@ -267,28 +285,6 @@ const Edit = () => {
 					) : (
 						''
 					)}
-					<SelectForm
-						name='badge'
-						onChange={(e: any) => changeDataCompany(e, 'badge')}
-						options={[
-							{ value: 'Q', name: 'Quetzales' },
-							{ value: '$', name: 'Dolares' },
-							{ value: '€', name: 'Euro' },
-							{ value: '£', name: 'Libra esterlina' },
-						]}
-						width='25%'
-						defautlValue={company?.badge}
-					/>
-					<SelectForm
-						name='lang'
-						onChange={(e: any) => changeDataCompany(e, 'lang')}
-						options={[
-							{ value: 'es', name: 'Español' },
-							{ value: 'en', name: 'Ingles' },
-						]}
-						width='25%'
-						defautlValue={company?.lang}
-					/>
 					<Button
 						onClick={openPrintService}
 						color='primary'
