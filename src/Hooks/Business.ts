@@ -13,9 +13,11 @@ const useBusiness = (cb: (business: Business[]) => any) => {
 	// FETCH
 	useEffect(() => {
 		if (listRef.current === null)
-			getBusiness().then((business: Business[]) => {
-				listRef.current = business
-				cb(business)
+			getBusiness().then((business: Business[] | undefined) => {
+				if (business) {
+					listRef.current = business
+					cb(business)
+				}
 			})
 		else cb(listRef.current)
 	}, [cb])

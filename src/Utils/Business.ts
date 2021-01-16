@@ -16,14 +16,14 @@ export const getBusiness = async () => {
 	// COLECCIÓN DE EMPRESA
 	const businessCol = await getCollection('business')
 	const businessReq = await businessCol.get()
-	const businessDocs = businessReq.docs.map((doc) => doc.data()) as Business[]
+	const businessDocs = businessReq.docs.map((doc) => doc.data()) as Business[] | undefined
 	return businessDocs
 }
 
 // BUSCAR ID POR URL
 export const findCompanyIdByURL = async (url: string) => {
 	// LEER
-	const business: Business[] = await getBusiness()
+	const business: Business[] | undefined = await getBusiness()
 	let tmpBusiness: Business | undefined
 
 	// RECORRER
@@ -49,15 +49,18 @@ export const getCompany = async (url: string) => {
 export const addUserToCompany = async (companyID: string, userEmail: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyID)
-	const businessData = (await businessDoc.get()).data() as Business
-	const users = businessData.users || []
+	const businessData = (await businessDoc.get()).data() as Business | undefined
+	const users = businessData?.users || []
 
 	// AGREGAR
 	users.push(userEmail)
-	businessData.users = users
 
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
+	if (businessData) {
+		businessData.users = users
+		// ACTUALIZAR
+
+		return businessDoc.set(businessData)
+	}
 }
 
 // ACTUALIZAR EMPRESA
@@ -76,30 +79,35 @@ export const updateBusiness = async (data: Business | null, merge: boolean = fal
 export const addBusinessFormURL = async (id: string, companyID: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyID)
-	const businessData = (await businessDoc.get()).data() as Business
-	const forms = businessData.forms || []
+	const businessData = (await businessDoc.get()).data() as Business | undefined
+	const forms = businessData?.forms || []
 
 	// AGREGAR
 	forms.push(id)
-	businessData.forms = forms
 
 	// ACTUALIZAR
-	return businessDoc.set(businessData)
+	if (businessData) {
+		businessData.forms = forms
+		return businessDoc.set(businessData)
+	}
 }
 
 // AGREGAR LA URL A LA LISTA DE CATEGORÍAS
 export const addBusinessCategory = async (url: string, companyID: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyID)
-	const businessData = (await businessDoc.get()).data() as Business
-	const categories = businessData.categories || []
+	const businessData = (await businessDoc.get()).data() as Business | undefined
+	const categories = businessData?.categories || []
 
 	// AGREGAR
 	categories.push(url)
-	businessData.categories = categories
 
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
+	if (businessData) {
+		businessData.categories = categories
+
+		// ACTUALIZAR
+		return businessDoc.set(businessData)
+	}
 }
 
 // BORRAR UNA CATEGORÍA
@@ -108,30 +116,36 @@ export const deleteBusinessCategory = async (companyID: string, category: string
 	const businessDoc = await getBusinessDoc(companyID)
 
 	// LISTA
-	const businessData = (await businessDoc.get()).data() as Business
-	const categories = businessData.categories || []
+	const businessData = (await businessDoc.get()).data() as Business | undefined
+	const categories = businessData?.categories || []
 
 	// REMOVER
-	const categoriesFiltered = categories.filter((categoriId: string) => categoriId !== category)
-	businessData.categories = categoriesFiltered
+	const categoriesFiltered = categories.filter((categoryId: string) => categoryId !== category)
 
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
+	if (businessData) {
+		businessData.categories = categoriesFiltered
+
+		// ACTUALIZAR
+		return businessDoc.set(businessData)
+	}
 }
 
 // AGREGAR LA URL A LA LISTA DE CATEGORÍAS
 export const addBusinessProducts = async (url: string, companyID: string) => {
 	// COLECCIÓN DE EMPRESA
 	const businessDoc = await getBusinessDoc(companyID)
-	const businessData = (await businessDoc.get()).data() as Business
-	const products = businessData.products || []
+	const businessData = (await businessDoc.get()).data() as Business | undefined
+	const products = businessData?.products || []
 
 	// AGREGAR
 	products.push(url)
-	businessData.products = products
 
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
+	if (businessData) {
+		businessData.products = products
+
+		// ACTUALIZAR
+		return businessDoc.set(businessData)
+	}
 }
 
 // REMOVER LA URL A LA LISTA DE PRODUCTOS
@@ -140,15 +154,17 @@ export const removeProductBusiness = async (id: string, companyID: string) => {
 	const businessDoc = await getBusinessDoc(companyID)
 
 	// LISTA
-	const businessData = (await businessDoc.get()).data() as Business
-	const products = businessData.products || []
+	const businessData = (await businessDoc.get()).data() as Business | undefined
+	const products = businessData?.products || []
 
 	// REMOVER
 	const productsFiltered = products.filter((productID: string) => productID !== id)
-	businessData.products = productsFiltered
 
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
+	if (businessData) {
+		businessData.products = productsFiltered
+		// ACTUALIZAR
+		return businessDoc.set(businessData)
+	}
 }
 
 // REMOVER LA URL A LA LISTA DE FORMULARIOS
@@ -157,15 +173,17 @@ export const removeBusinessForm = async (id: string, companyID: string) => {
 	const businessDoc = await getBusinessDoc(companyID)
 
 	// LISTA
-	const businessData = (await businessDoc.get()).data() as Business
-	const forms = businessData.forms || []
+	const businessData = (await businessDoc.get()).data() as Business | undefined
+	const forms = businessData?.forms || []
 
 	// REMOVER
 	const formsFiltered = forms.filter((formId: string) => formId !== id)
-	businessData.forms = formsFiltered
+	if (businessData) {
+		businessData.forms = formsFiltered
 
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
+		// ACTUALIZAR
+		return businessDoc.set(businessData)
+	}
 }
 
 // ENVIAR SOLICITUD DE ADMISIÓN
@@ -218,16 +236,19 @@ export const updateBusinessCategories = async (
 	const businessDoc = await getBusinessDoc(companyID)
 
 	// LISTA
-	const businessData = (await businessDoc.get()).data() as Business
-	const categories = businessData.categories || []
+	const businessData = (await businessDoc.get()).data() as Business | undefined
+	const categories = businessData?.categories || []
 
 	// REMOVER
 	const categoriesReplaced: string[] = categories.map((catId: string) => {
 		if (catId === name) return newName
 		else return catId
 	})
-	businessData.categories = categoriesReplaced
 
-	// ACTUALIZAR
-	return businessDoc.set(businessData)
+	if (businessData) {
+		businessData.categories = categoriesReplaced
+
+		// ACTUALIZAR
+		return businessDoc.set(businessData)
+	}
 }
