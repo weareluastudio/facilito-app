@@ -24,6 +24,7 @@ import ROUTES from 'Env/Routes'
 import savePicture from 'Utils/Storage'
 import Button from '@material-ui/core/Button'
 import Print from '@material-ui/icons/Print'
+import Color from './../../Components/Color/Color'
 
 // COMPONENTE
 const Edit = () => {
@@ -161,12 +162,17 @@ const Edit = () => {
 	const changeColor = () => {
 		window.Alert({
 			title: 'Personaliza el color',
-			body: 'Elige 2 colores para tu marca.',
+			body: 'Elige 2 colores y la inclinacion para tu perfil.',
 			type: 'confirm',
-			onConfirm: () => {
-				console.log('Hello world')
-			},
-			customElements: <p>Personaliza tu color</p>,
+			customElements: (
+				<Color
+					onBackground={(e: string) => changeBackgroundColor(e)}
+					colorInitial={
+						company?.background ||
+						'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box'
+					}
+				/>
+			),
 		})
 	}
 
@@ -184,9 +190,22 @@ const Edit = () => {
 		}
 	}, [company, history])
 
+	// CAMBIAR COLOR DE FONDO
+	const changeBackgroundColor = (e: string) => {
+		const dbtmp = dataBusiness
+		dbtmp.background = e
+		setDataBusiness(dbtmp)
+	}
+
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
-			<section className={Styles.header}>
+			<section
+				className={Styles.header}
+				style={{
+					background:
+						dataBusiness.background ||
+						'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+				}}>
 				<div className={Styles.header_info}>
 					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
 					<div className={Styles.header_info_text}>

@@ -207,19 +207,20 @@ export const answersListener = async (
 export const updateAnswerState = async (
 	index: number,
 	newState: FormAnswerState,
+	formID?: string,
 	companyID?: string
 ) => {
-	if (companyID) {
+	if (companyID && formID) {
 		// LEER
 		const formDoc = await getFormDoc(companyID)
-		const formData = (await formDoc.get()).data() as FormContainer
+		const formData = (await formDoc.get()).data() as { [x: string]: FormContainer }
 
 		// ACTUALIZAR ESTADO
-		const states = formData.answers?.states || []
+		const states = formData[formID].answers?.states || []
 		states[index] = newState
 
 		// GUARDAR
-		formDoc.set(formData, { merge: true })
+		return formDoc.set(formData, { merge: true })
 	}
 }
 

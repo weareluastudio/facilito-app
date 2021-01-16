@@ -174,6 +174,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					</a>
 				</MenuItem>
 			)}
+
 			{lang.newForm.options.map((option: string, key: number) => (
 				<MenuItem className={Styles.sendItem} key={`checkLabel_${key}`}>
 					<FormControlLabel

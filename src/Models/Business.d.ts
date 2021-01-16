@@ -16,6 +16,7 @@ interface Business {
 	tokens?: string[] // listado de tokens push
 	badge: string
 	lang: 'es' | 'en'
+	background?: string 
 }
 
 interface Admission {

@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useRef } from 'react'
+import React, { useState, MouseEvent } from 'react'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -14,7 +14,14 @@ import { FixedSizeList as List } from 'react-window'
 import { useHistory } from 'react-router-dom'
 
 // MATERIAL UI
-import { Delete, KeyboardBackspace, SaveAlt, ViewList, Visibility } from '@material-ui/icons'
+import {
+	Delete,
+	KeyboardBackspace,
+	SaveAlt,
+	ViewList,
+	Visibility,
+	Settings,
+} from '@material-ui/icons'
 
 import { useAnswers } from 'Hooks/Form'
 import { useCompany, useStrings } from 'Hooks/Context'
@@ -23,14 +30,20 @@ import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
 import { parseDate } from 'Utils/Tools'
 import { updateAnswerState } from 'Utils/Forms'
+import Menu from '@material-ui/core/Menu'
+import MenuItem from '@material-ui/core/MenuItem'
 
 // TAMAñO DE LA PANTALLA
 const windowWidth = window.innerWidth * 0.82
 
 // COMPONENTE
 const Answers = (props: RouteComponentProps) => {
+	// RESPUESTAS
 	const [answers, setAnswers] = useState<FormAnswer | null>(null)
 	const [form, setForm] = useState<Form | undefined>()
+
+	// MENU
+	const [menuAnchor, setMenuAnchor] = useState<[HTMLElement | null, number]>([null, 0])
 
 	// LENGUAJE
 	const lang = useStrings()
@@ -41,12 +54,27 @@ const Answers = (props: RouteComponentProps) => {
 	// EMPRESA
 	const company = useCompany()
 
-	// REFERENCIA
-	const list = useRef<HTMLElement | null>(null)
-
 	// ID
 	// @ts-ignore
 	const id = props.match.params.formID
+
+	// CERRAR MENU
+	const handleCloseMenu = () =>
+		setMenuAnchor((prevAnchor: [HTMLElement | null, number]) => [null, prevAnchor[1]])
+
+	// ABRIR MENU
+	const handleOpenMenu = (index: number) => (ev: MouseEvent<HTMLElement>) =>
+		setMenuAnchor([ev.currentTarget.parentElement?.parentElement?.parentElement || null, index])
+
+	// BORRAR RESPUESTAS
+	const updateAnswer = (index: number, state: FormAnswerState) =>
+		updateAnswerState(index, state, form?.id, company?.id)
+
+	// CAMBIAR ESTADO
+	const handleMenuState = (answerState: FormAnswerState) => () => {
+		updateAnswer(menuAnchor[1], answerState)
+		handleCloseMenu()
+	}
 
 	// FORMULARIO
 	useFormSchema(id, setForm, true, company?.id)
@@ -56,10 +84,6 @@ const Answers = (props: RouteComponentProps) => {
 
 	// REGRESAR AL INICIO
 	const backRuta = () => history.goBack()
-
-	// BORRAR RESPUESTAS
-	const updateAnswer = (index: number, state: FormAnswerState) => () =>
-		updateAnswerState(index, state, company?.id)
 
 	// MOSTRAR RESPUESTAS
 	const showAnswers = (answer: any) => () => {
@@ -73,7 +97,14 @@ const Answers = (props: RouteComponentProps) => {
 
 	return (
 		<div className={Styles.container}>
-			<section className={Styles.header}>
+			<section
+				className={Styles.header}
+				style={{
+					background:
+						company && company.background
+							? company.background
+							: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+				}}>
 				<div className={Styles.header_info}>
 					<img src={company?.picture || ''} alt={company?.name || ''} />
 					<div className={Styles.header_info_text}>
@@ -116,11 +147,10 @@ const Answers = (props: RouteComponentProps) => {
 							height={200}
 							itemCount={answers ? answers.data.length : 0}
 							itemSize={50}
-							width={windowWidth}
-							innerRef={list}>
+							width={windowWidth}>
 							{({ index, style }) => {
 								return (
-									<li key={index} style={style} className={Styles.data_answer}>
+									<li style={style} key={index} className={Styles.data_answer}>
 										<p>{index + 1}</p>
 										<p>{answers.data[index].personal_name_0.answer}</p>
 										<p>
@@ -148,6 +178,16 @@ const Answers = (props: RouteComponentProps) => {
 												onClick={showAnswers(answers.data[index])}
 											/>
 											<Delete style={{ height: '20px', width: '20px', color: '#3C3C3C' }} />
+											<div onClick={handleOpenMenu(index)}>
+												<Settings
+													style={{
+														marginBottom: '-5px',
+														height: '20px',
+														width: '20px',
+														color: '#3C3C3C',
+													}}
+												/>
+											</div>
 										</div>
 									</li>
 								)
@@ -157,6 +197,21 @@ const Answers = (props: RouteComponentProps) => {
 						''
 					)}
 				</ul>
+				<Menu
+					id='answer-state'
+					anchorEl={menuAnchor[0]}
+					keepMounted
+					open={Boolean(menuAnchor[0])}
+					onClose={handleCloseMenu}
+					getContentAnchorEl={null}
+					anchorOrigin={{
+						vertical: 'top',
+						horizontal: 'right',
+					}}>
+					<MenuItem onClick={handleMenuState('new')}>Pendiente</MenuItem>
+					<MenuItem onClick={handleMenuState('confirmed')}>Confirmado</MenuItem>
+					<MenuItem onClick={handleMenuState('canceled')}>Cancelado</MenuItem>
+				</Menu>
 			</div>
 		</div>
 	)
