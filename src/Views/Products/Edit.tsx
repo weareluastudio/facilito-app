@@ -388,7 +388,7 @@ const Edit = () => {
 						</div>
 						<div className={Styles.cont_extras}>
 							<div className={Styles.extra_title}>
-								<h3>Agrega todos los extras u opcionales que quieras</h3>
+								<h3>{lang.create_product.add_extras}</h3>
 								<ButtonFA
 									name={lang.create_product.add}
 									background='#1AA5BB'

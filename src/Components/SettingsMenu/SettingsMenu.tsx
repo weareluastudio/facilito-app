@@ -25,6 +25,7 @@ import { useStrings } from 'Hooks/Context'
 import { verifyEmail } from 'Utils/Auth'
 
 // COMPONENTES
+import PhoneField from 'Components/PhoneInput/PhoneInput'
 
 // PROPIEDADES
 interface SettingsMenuProps {
@@ -48,8 +49,8 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	const lang = useStrings()
 
 	// ESTADO
-	const [whatsappNumber, setWhatsappNumber] = useState<number | undefined>(
-		props.connectionMethods?.whatsapp
+	const [whatsappNumber, setWhatsappNumber] = useState<string | undefined>(
+		props.connectionMethods?.whatsapp.toString()
 	)
 	const [email, setEmail] = useState<string | undefined>(props.connectionMethods?.email)
 	const [errs, setErrs] = useState<[boolean, boolean]>([false, false])
@@ -64,10 +65,8 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	}, [url])
 
 	// ACTUALIZAR WHATSAPP , EMAIL
-	const handleInput = (key: 'whatsapp' | 'email') => (ev: ChangeEvent<HTMLInputElement>) => {
-		if (key === 'whatsapp') setWhatsappNumber(+ev.target.value)
-		else setEmail(ev.target.value)
-	}
+	const handlePhone = (phone: string) => setWhatsappNumber(phone)
+	const handleInput = (ev: ChangeEvent<HTMLInputElement>) => setEmail(ev.target.value)
 
 	// ACTUALIZAR NOMBRE DE FORMULARIO
 	const updateFormURL = (ev: ChangeEvent<HTMLInputElement>) => setFormURL(ev.target.value)
@@ -89,7 +88,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 		if (checked) {
 			// WHATSAPP
 			if (key === 'whatsapp') {
-				if (whatsappNumber && whatsappNumber?.toString().length >= 0) {
+				if (whatsappNumber && whatsappNumber?.toString().length >= 3) {
 					setErrs([false, false])
 					methods.push(key)
 					props.onClose()
@@ -108,7 +107,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 
 		// ACTUALIZAR
 		const updatedMethods: ConnectionMethods = {
-			whatsapp: whatsappNumber ? whatsappNumber : props.connectionMethods?.whatsapp || 0,
+			whatsapp: whatsappNumber ? +whatsappNumber : props.connectionMethods?.whatsapp || 0,
 			email: email || props.connectionMethods?.email || '',
 			methods,
 		}
@@ -123,7 +122,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	const cEmail = props.connectionMethods?.email
 	useEffect(() => {
 		setEmail(cEmail)
-		setWhatsappNumber(whatsapp)
+		setWhatsappNumber(whatsapp?.toString())
 	}, [whatsapp, cEmail])
 
 	// CERRAR
@@ -196,25 +195,13 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 						</div>
 					}
 				/>
-				<TextField
-					variant='outlined'
-					label={lang.sendMethods.whts}
-					fullWidth
+				<PhoneField
 					error={errs[0]}
-					helperText={errs[0] ? lang.sendMethods.wError : undefined}
-					placeholder='+50212345678'
-					type='number'
-					onChange={handleInput('whatsapp')}
-					color='primary'
-					className={Styles.connectionInput}
-					value={whatsappNumber || 0}
-					InputProps={{
-						startAdornment: (
-							<InputAdornment position='start'>
-								<WhatsApp />
-							</InputAdornment>
-						),
-					}}
+					variant='outlined'
+					placeholder='+50235678555'
+					label={lang.sendMethods.whts}
+					onChange={handlePhone}
+					value={whatsappNumber?.toString() || ''}
 				/>
 			</MenuItem>
 			<MenuItem className={Styles.sendItem} key={`checkLabel_1`}>
@@ -245,7 +232,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					helperText={errs[1] ? lang.sendMethods.wEmail : undefined}
 					placeholder='name@domain.com'
 					type='email'
-					onChange={handleInput('email')}
+					onChange={handleInput}
 					color='primary'
 					className={Styles.connectionInput}
 					value={email || ''}

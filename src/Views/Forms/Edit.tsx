@@ -176,6 +176,12 @@ const Edit = () => {
 		})
 	}
 
+	// CAMBIAR COLOR DE FONDO
+	const changeBackgroundColor = (e: string) => {
+		const dbtmp = dataBusiness
+		dbtmp.background = e
+		setDataBusiness(dbtmp)
+	}
 	useEffect(() => {
 		// TIMEOUT
 		let timeout: NodeJS.Timeout | null = null
@@ -189,13 +195,6 @@ const Edit = () => {
 			if (timeout) clearTimeout(timeout)
 		}
 	}, [company, history])
-
-	// CAMBIAR COLOR DE FONDO
-	const changeBackgroundColor = (e: string) => {
-		const dbtmp = dataBusiness
-		dbtmp.background = e
-		setDataBusiness(dbtmp)
-	}
 
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>

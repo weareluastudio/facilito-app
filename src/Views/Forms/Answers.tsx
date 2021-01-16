@@ -105,7 +105,7 @@ const Answers = (props: RouteComponentProps) => {
 						<p>{form?.description || ''}</p>
 					</div>
 					<ButtonFA
-						name='Regresar'
+						name={lang.create_product.back}
 						icon={<KeyboardBackspace />}
 						color='#FFFFFF'
 						background='#F0F0F01a'
@@ -122,7 +122,7 @@ const Answers = (props: RouteComponentProps) => {
 				<ul className={Styles.ul_header}>
 					<li className={Styles.list_top_header}>
 						<p>#</p>
-						<p>Nombre</p>
+						<p>{lang.answers.name}</p>
 						<p>{lang.answers.send}</p>
 						<p>{lang.answers.state}</p>
 						<p>{lang.answers.actions}</p>

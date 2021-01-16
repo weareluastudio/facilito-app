@@ -45,11 +45,12 @@ export interface Wait {
 }
 
 export interface Answers {
-    list:    string;
-    name:    string;
-    send:    string;
-    state:   string;
-    actions: string;
+    list:          string;
+    name:          string;
+    send:          string;
+    state:         string;
+    actions:       string;
+    download_data: string;
 }
 
 export interface AppBar {
@@ -68,13 +69,14 @@ export interface Business {
 }
 
 export interface Brand {
-    altBtn:    string;
-    title:     string;
-    info:      string;
-    onSend:    Wait;
-    inputs:    Category[];
-    category:  Category;
-    emailMsg?: string[];
+    altBtn:      string;
+    title:       string;
+    info:        string;
+    onSend:      Wait;
+    inputs:      Category[];
+    phoneInput?: string;
+    category:    Category;
+    emailMsg?:   string[];
 }
 
 export interface Category {
@@ -186,6 +188,7 @@ export interface CreateProduct {
     title:               string;
     description:         string;
     categori:            string;
+    add_extras:          string;
     add:                 string;
     new_categori:        string;
     save:                string;
@@ -277,6 +280,7 @@ export interface Forms {
     "forms-desc":       string;
     filter:             string;
     "create-form":      string;
+    form_recent:        string;
     public:             string;
     hidden:             string;
     answers:            string;

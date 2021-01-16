@@ -1,30 +1,50 @@
 // REACT
 import React from 'react'
 
-// PHONE
-// @ts-ignore
-import MuiPhoneNumber from 'material-ui-phone-number'
-
-// MATERIAL
-import { Theme, withStyles } from '@material-ui/core'
-import { Styles } from '@material-ui/core/styles/withStyles'
-import { StandardTextFieldProps } from '@material-ui/core/TextField/TextField'
-
 // ESTILOS
-const styles: Styles<Theme, {}, string> = (theme) => ({
-	field: {
-		margin: '10px 0',
-	},
-	countryList: {
-		...theme.typography.body1,
-	},
-})
+import Styles from './PhoneInput.module.scss'
+import 'react-phone-number-input/style.css'
 
-interface PhoneFieldProps extends StandardTextFieldProps {
-	defaultCountry?: string
-}
-const PhoneField = (_props: PhoneFieldProps) => {
-	return <MuiPhoneNumber regions='america' />
+// REACT INPUT
+import PhoneInput from 'react-phone-number-input'
+import CustomPhoneNumber from './MuiPhoneInput'
+import { StandardTextFieldProps } from '@material-ui/core'
+
+// @ts-ignore
+interface FlagPhoneInputProps extends Partial<StandardTextFieldProps> {
+	value: string
+	placeholder?: string
+	variant?: 'outlined' | ' filled' | 'standard'
+	onChange: (phone: string) => any
 }
 
-export default withStyles(styles)(PhoneField)
+const FlagPhoneInput = (props: FlagPhoneInputProps) => {
+	// PROPIEDADES DEL TEXTFIELD
+	const tmpProps = { ...props }
+
+	// @ts-ignore
+	delete tmpProps['onChange']
+	// @ts-ignore
+	delete tmpProps['value']
+
+	return (
+		<PhoneInput
+			placeholder={props.placeholder}
+			value={props.value}
+			name={props.name}
+			onChange={props.onChange}
+			className={`${Styles.container} ${
+				props.variant === 'outlined'
+					? Styles.outlined
+					: props.variant === 'standard'
+					? Styles.standard
+					: Styles.standard
+			}`}
+			// @ts-ignore
+			inputComponent={CustomPhoneNumber}
+			numberInputProps={tmpProps}
+		/>
+	)
+}
+
+export default FlagPhoneInput

@@ -100,7 +100,7 @@ const Index = () => {
 						<p>{company?.category}</p>
 					</div>
 					<ButtonFA
-						name='Ver como visitantes'
+						name={lang.form_edit.view_visitor}
 						icon={<Visibility />}
 						onClick={sendVisitor}
 						color='#FFFFFF'
@@ -122,7 +122,7 @@ const Index = () => {
 			<section className={Styles.make_forms}>
 				<div className={Styles.make_forms_titles}>
 					<h1 style={{ fontWeight: 'normal' }}>{lang.forms['create-form']}</h1>
-					<h1>Formularios recientes</h1>
+					<h1>{lang.forms.form_recent}</h1>
 				</div>
 				<div className={Styles.make_forms_view}>
 					<CreateForm />
