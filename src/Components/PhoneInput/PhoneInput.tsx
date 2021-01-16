@@ -3,10 +3,10 @@ import React from 'react'
 
 // PHONE
 // @ts-ignore
-import ReactPhoneInput from 'react-phone-input-material-ui'
+import MuiPhoneNumber from 'material-ui-phone-number'
 
 // MATERIAL
-import { TextField, Theme, withStyles } from '@material-ui/core'
+import { Theme, withStyles } from '@material-ui/core'
 import { Styles } from '@material-ui/core/styles/withStyles'
 import { StandardTextFieldProps } from '@material-ui/core/TextField/TextField'
 
@@ -23,15 +23,8 @@ const styles: Styles<Theme, {}, string> = (theme) => ({
 interface PhoneFieldProps extends StandardTextFieldProps {
 	defaultCountry?: string
 }
-const PhoneField = (props: PhoneFieldProps) => {
-	return (
-		<ReactPhoneInput
-			value={props.value}
-			defaultCountry={props.defaultCountry || 'gt'}
-			onChange={props.onChange}
-			component={TextField}
-		/>
-	)
+const PhoneField = (_props: PhoneFieldProps) => {
+	return <MuiPhoneNumber regions='america' />
 }
 
 export default withStyles(styles)(PhoneField)
