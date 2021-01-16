@@ -40,7 +40,7 @@ import { FixedSizeList as List } from 'react-window'
 import { useSetCompanyCtx } from 'Hooks/Context'
 
 // UTILS
-import { deleteProduct, getProduct } from 'Utils/Products'
+import { deleteProduct, getProducts } from 'Utils/Products'
 import {
 	deleteBusinessCategory,
 	removeProductBusiness,
@@ -82,15 +82,12 @@ const Index = () => {
 	useEffect(() => {
 		// LISTADO DE PROMESAS
 		if (company && company.products) {
-			const listPromises = company.products.map((sku: string) => {
-				return getProduct(sku)
-			})
-
-			Promise.all(listPromises).then((res: (Product | undefined)[]) => {
-				const newList = res.filter(
-					(product: Product | undefined) => product !== undefined
-				) as Product[]
-				setProducts(newList)
+			// OBTENER TODOS LOS PRODUCTOS
+			getProducts().then((products: Product[]) => {
+				const productsTMP = products.filter((product: Product) =>
+					company.products?.includes(product.id)
+				)
+				setProducts(productsTMP)
 			})
 		}
 
@@ -190,7 +187,14 @@ const Index = () => {
 	return (
 		<>
 			<div className={Styles.container}>
-				<section className={Styles.header}>
+				<section
+					className={Styles.header}
+					style={{
+						background:
+							company && company.background
+								? company.background
+								: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+					}}>
 					<div className={Styles.header_info}>
 						{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 						<div className={Styles.header_info_text}>

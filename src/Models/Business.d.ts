@@ -14,6 +14,7 @@ interface Business {
 	categories?: string[] // Listado de categorías personales
 	badge: string
 	lang: 'es' | 'en'
+	background?: string 
 }
 
 interface Admission {

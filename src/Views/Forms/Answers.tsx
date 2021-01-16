@@ -74,7 +74,14 @@ const Answers = (props: RouteComponentProps) => {
 
 	return (
 		<div className={Styles.container}>
-			<section className={Styles.header}>
+			<section
+				className={Styles.header}
+				style={{
+					background:
+						company && company.background
+							? company.background
+							: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+				}}>
 				<div className={Styles.header_info}>
 					<img src={company?.picture || ''} alt={company?.name || ''} />
 					<div className={Styles.header_info_text}>

@@ -20,7 +20,12 @@ const CalendarView = () => {
 
 	return (
 		<div className={Styles.container}>
-			<div className={Styles.header}>
+			<div className={Styles.header} style={{
+					background:
+						company && company.background
+							? company.background
+							: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+				}}>
 				{company?.picture ? <img src={company.picture} alt='Company' /> : <Business />}
 				<div className={Styles.businessDescription}>
 					<h1>{company?.name}</h1>
