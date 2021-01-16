@@ -87,8 +87,10 @@ interface WriteFormComponent extends BlockComponent {
 interface FormAnswer {
 	data: any[]
 	dates: Date[]
-	states: ('confirmed' | 'new' | 'canceled')[]
+	states: FormAnswerState[]
 }
+
+type FormAnswerState = 'confirmed' | 'new' | 'canceled'
 
 interface FormAnswerItem {
 	[index: string]: any

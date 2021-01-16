@@ -202,7 +202,10 @@
 				"title": "Compartir formulario",
 				"body": "Espera un momento, se esta cargando el link de tu formulario..."
 			},
-
+			"shareFrame": {
+				"title": "Código copiado",
+				"body": "El código de tu formulario para insertar se ha copiado correctamente a tu portapapeles."
+			},
 			"shareSuccess": {
 				"title": "Compartir formulario",
 				"body": "Aquí esta la url completa de tu formulario.",
@@ -717,6 +720,10 @@
 			"share": {
 				"title": "Share form",
 				"body": "Wait a minute, your form link is loading ..."
+			},
+			"shareFrame": {
+				"title": "Frame copied",
+				"body": "Your embed form code has been successfully copied to your clipboard."
 			},
 			"shareSuccess": {
 				"title": "Share form",

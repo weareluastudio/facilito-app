@@ -203,6 +203,26 @@ export const answersListener = async (
 	}
 }
 
+// ACTUALIZAR RESPUESTA
+export const updateAnswerState = async (
+	index: number,
+	newState: FormAnswerState,
+	companyID?: string
+) => {
+	if (companyID) {
+		// LEER
+		const formDoc = await getFormDoc(companyID)
+		const formData = (await formDoc.get()).data() as FormContainer
+
+		// ACTUALIZAR ESTADO
+		const states = formData.answers?.states || []
+		states[index] = newState
+
+		// GUARDAR
+		formDoc.set(formData, { merge: true })
+	}
+}
+
 // BUSCAR ID POR URL
 export const findFormByURL = async (companyID: string, url: string) => {
 	// LEER

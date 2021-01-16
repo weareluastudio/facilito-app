@@ -99,10 +99,13 @@ const ShareMenu = (props: ShareMenuProps) => {
 			confirmText: lang.newForm.iFrame.copy,
 			onHide: props.onClose,
 			onConfirm: () => {
+				// CREAR Y COPIAR IFRAME
 				const iframeCode: string = `<iframe src='${url}' ${iFrameSize} title='${props.id}'/>`
 				copyToClipboard(
 					ev,
-					'El código de tu formulario para insertar se ha copiado correctamente a tu portapapeles.',
+					lang.newForm.shareFrame.title,
+					lang.newForm.shareFrame.body,
+					undefined,
 					iframeCode
 				)
 			},

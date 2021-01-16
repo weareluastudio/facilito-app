@@ -28,11 +28,16 @@ export const sendForm = (
 		type: 'window',
 	})
 
-	// ENVIAR
+	// DATOS
 	const dataCopy = { ...data }
+
+	// PRODUCTOS
 	const productIds: [string, number, string, number][] = []
 	const dataIDS: string[] = Object.keys(data)
+	let haveProducts: boolean = false
 	let totalPrice: number = 0
+
+	// ARREGLAR PREGUNTAS
 	dataIDS.forEach((id: string) => {
 		// BUSCAR PREGUNTA
 		const compQuest:
@@ -43,8 +48,13 @@ export const sendForm = (
 
 		// PRODUCTOS
 		if (id.startsWith('summary')) totalPrice += data[id]
-		if (typeof data[id] === 'object' && id.startsWith('product'))
-			data[id].forEach((pData: any[]) => productIds.push([pData[4], pData[3], pData[5], pData[6]]))
+		if (id.startsWith('product')) {
+			if (typeof data[id] === 'object')
+				data[id].forEach((pData: any[]) =>
+					productIds.push([pData[4], pData[3], pData[5], pData[6]])
+				)
+			haveProducts = true
+		}
 
 		// CREAR OBJETO
 		dataCopy[id] = {
@@ -54,10 +64,11 @@ export const sendForm = (
 	})
 
 	// AGREGAR TOTAL
-	dataCopy.total = {
-		quest: lang.form.summary.orderTotal,
-		answer: `${formData?.badge || 'Q'}${totalPrice.toFixed(2)}`,
-	}
+	if (haveProducts)
+		dataCopy.total = {
+			quest: lang.form.summary.orderTotal,
+			answer: `${formData?.badge || 'Q'}${totalPrice.toFixed(2)}`,
+		}
 
 	// ELIMINAR DATOS PERSONALES
 	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q', lang)

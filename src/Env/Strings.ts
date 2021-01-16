@@ -309,6 +309,7 @@ export interface NewForm {
     optionsAlert:    Wait;
     publishAlert:    Wait;
     share:           Wait;
+    shareFrame:      Wait;
     shareSuccess:    ShareSuccess;
     publishSuccess:  PublishSuccess;
     publishMsg:      string;

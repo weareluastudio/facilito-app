@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useRef } from 'react'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -22,6 +22,7 @@ import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
 import { parseDate } from 'Utils/Tools'
+import { updateAnswerState } from 'Utils/Forms'
 
 // TAMAñO DE LA PANTALLA
 const windowWidth = window.innerWidth * 0.82
@@ -37,7 +38,7 @@ const Answers = (props: RouteComponentProps) => {
 	// HISTORY
 	const history = useHistory()
 
-	// COMAPANY
+	// EMPRESA
 	const company = useCompany()
 
 	// REFERENCIA
@@ -50,15 +51,15 @@ const Answers = (props: RouteComponentProps) => {
 	// FORMULARIO
 	useFormSchema(id, setForm, true, company?.id)
 
-	// SETEAR LAS RESPUESTAS
+	//  RESPUESTAS
 	useAnswers(id, setAnswers, company?.id)
 
-	useEffect(() => {}, [id])
-
 	// REGRESAR AL INICIO
-	const backRuta = () => {
-		history.goBack()
-	}
+	const backRuta = () => history.goBack()
+
+	// BORRAR RESPUESTAS
+	const updateAnswer = (index: number, state: FormAnswerState) => () =>
+		updateAnswerState(index, state, company?.id)
 
 	// MOSTRAR RESPUESTAS
 	const showAnswers = (answer: any) => () => {
@@ -69,8 +70,6 @@ const Answers = (props: RouteComponentProps) => {
 			customElements: <ShowAnswer answer={answer} />,
 		})
 	}
-
-	console.log('Respuestas obtenidas: ', answers)
 
 	return (
 		<div className={Styles.container}>
@@ -131,10 +130,12 @@ const Answers = (props: RouteComponentProps) => {
 										</p>
 										<p>
 											{answers.states
-												? answers.states[index]
-													? 'Confirmado'
-													: 'Cancelado'
-												: 'No leido'}
+												? answers.states[index] === 'new'
+													? 'Pendiente'
+													: answers.states[index] === 'canceled'
+													? 'Cancelado'
+													: 'Confirmado'
+												: 'Pendiente'}
 										</p>
 										<div className={Styles.cont_actions}>
 											<Visibility
