@@ -13,6 +13,7 @@ interface Business {
 	products?: string[]
 	picture?: string
 	categories?: string[] // Listado de categorías personales
+	tokens?: string[] // listado de tokens push
 	badge: string
 	lang: 'es' | 'en'
 }

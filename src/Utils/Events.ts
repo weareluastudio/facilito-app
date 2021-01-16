@@ -3,10 +3,10 @@ import { getCollection } from './DB'
 import { parseDate, sendMail } from './Tools'
 
 // LEER FORMULARIO
-const getEventDoc = async (companyUrl: string) => {
+const getEventDoc = async (companyID: string) => {
 	// LEER
 	const formsCol = await getCollection('events')
-	const companyDoc = formsCol.doc(companyUrl)
+	const companyDoc = formsCol.doc(companyID)
 	return companyDoc
 }
 
@@ -15,12 +15,12 @@ interface EventFormContainer {
 	events: CustomAppointment[]
 }
 export const saveEvents = async (
-	companyUrl: string,
+	companyID: string,
 	formID: string,
 	eventData: CustomAppointment[]
 ) => {
 	// LEER
-	const eventDoc = await getEventDoc(companyUrl)
+	const eventDoc = await getEventDoc(companyID)
 	const eventFormData: { [x: string]: EventFormContainer } | undefined = (
 		await eventDoc.get()
 	).data()
@@ -46,12 +46,12 @@ export const saveEvents = async (
 export const deleteAppointment = async (
 	companyName: string,
 	companyEmail: string,
-	companyURL: string,
+	companyID: string,
 	formId: string,
 	formData: AppointmentModel
 ) => {
 	// LEER
-	const eventDoc = await getEventDoc(companyURL)
+	const eventDoc = await getEventDoc(companyID)
 	const eventFormData: { [x: string]: EventFormContainer } | undefined = (
 		await eventDoc.get()
 	).data()
@@ -85,11 +85,11 @@ export const deleteAppointment = async (
 
 // ESCUCHAR POR EVENTOS
 export const appointmentsListener = async (
-	companyUrl: string,
+	companyID: string,
 	setAppointments: (events: CustomAppointment[]) => any
 ) => {
 	// LEER
-	const eventDoc = await getEventDoc(companyUrl)
+	const eventDoc = await getEventDoc(companyID)
 
 	// LISTENER
 	return eventDoc.onSnapshot((snap) => {

@@ -39,11 +39,11 @@ const CreateForm = () => {
 			body: 'Para crear un nuevo formulario debes escribir el nombre de formulario',
 			type: 'confirm',
 			onConfirm: () => {
-				if (company && name && company.url) {
+				if (company && name && company.id) {
 					// GUARDAR NOMBRE
 					const parsedName: string = stringToUrl(name)
 
-					addBusinessFormURL(parsedName, company.url).then(() => {
+					addBusinessFormURL(parsedName, company.id).then(() => {
 						history.push(`${ROUTES.newForm}?title=${name}`.replace(':formID', parsedName))
 					})
 				}

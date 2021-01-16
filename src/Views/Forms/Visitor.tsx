@@ -24,14 +24,14 @@ import Logo from 'Assets/brand/logo.png'
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
 import { useUser } from 'Hooks/Context'
-import { getCompany } from 'Utils/Business'
 import { RouteComponentProps } from 'react-router-dom'
 import { CircularProgress } from '@material-ui/core'
+import { useBusinessLoader } from 'Hooks/Business'
 
 // COMPONENTE
 const Visitor = (props: RouteComponentProps) => {
 	const [stateForm, setStateForms] = useState<Form[]>([])
-	const [company, setCompany] = useState<Business | null>(null)
+	const [company, setCompany] = useState<Business | undefined>()
 
 	// LENGUAJE
 	const lang = useStrings()
@@ -56,15 +56,13 @@ const Visitor = (props: RouteComponentProps) => {
 	}
 
 	// OBTENER LOS FORMULARIOS
-	useEffect(() => {
-		if (user || isAnonymous) getCompany(url).then(setCompany)
-	}, [url, user, isAnonymous])
+	useBusinessLoader(url, setCompany, user !== null || isAnonymous)
 
 	useEffect(() => {
 		// LISTADO DE PROMESAS
-		if (company && company.forms && company.url) {
+		if (company && company.forms && company.id) {
 			const listPromises = company.forms.map((id: string) => {
-				return readFormSchema(company.url, id)
+				return readFormSchema(company.id, id)
 			})
 
 			Promise.all(listPromises).then((res: (Form | undefined)[]) => {
@@ -76,13 +74,11 @@ const Visitor = (props: RouteComponentProps) => {
 
 	// ABRIR FORMULARIO PUBLICO
 	const openForm = (id: string) => () => {
-		if (company?.url) {
+		if (company?.id) {
 			const tmpRoute = ROUTES.form.replace(':companyURL', company?.url).replace(':formURL', id)
 			history.push(tmpRoute)
 		}
 	}
-
-	console.log('company:', company, url)
 
 	return (
 		<div

@@ -122,7 +122,7 @@ const Index = () => {
 				if (company) {
 					const catTMP = categories.map((cat: string, i: number) => {
 						if (`${cat}_${i}` === id) {
-							updateBusinessCategories(cat, nameTmp, company?.url)
+							updateBusinessCategories(cat, nameTmp, company?.id)
 							return nameTmp
 						} else {
 							return cat
@@ -157,7 +157,7 @@ const Index = () => {
 			type: 'confirm',
 			onConfirm: () => {
 				if (company && company.categories) {
-					deleteBusinessCategory(company.url, company.categories[i])
+					deleteBusinessCategory(company.id, company.categories[i])
 					setTimeout(() => {
 						setCompany(company)
 					}, 500)
@@ -181,7 +181,7 @@ const Index = () => {
 			type: 'confirm',
 			onConfirm: () => {
 				deleteProduct(products[editMenu[1]].sku)
-				removeProductBusiness(products[editMenu[1]].id, company?.url || '')
+				removeProductBusiness(products[editMenu[1]].id, company?.id || '')
 				setProducts(productTmp.filter((pro: Product) => pro.sku !== products[editMenu[1]].sku))
 			},
 		})

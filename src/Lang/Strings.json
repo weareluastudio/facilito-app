@@ -202,6 +202,12 @@
 				"title": "Compartir formulario",
 				"body": "Espera un momento, se esta cargando el link de tu formulario..."
 			},
+
+			"shareSuccess": {
+				"title": "Compartir formulario",
+				"body": "Aquí esta la url completa de tu formulario.",
+				"bit": "También puedes compartir la url en un bitly."
+			},
 			"publishSuccess": {
 				"title": "Formulario publicado",
 				"body": "Ahora tu formulario sera visible para todos, puedes compartirles el siguiente link para que respondan",
@@ -711,6 +717,11 @@
 			"share": {
 				"title": "Share form",
 				"body": "Wait a minute, your form link is loading ..."
+			},
+			"shareSuccess": {
+				"title": "Share form",
+				"body": "Here is the url of your complete form.",
+				"bit": "You can also share the url in a bitly."
 			},
 			"publishSuccess": {
 				"title": "Form published",

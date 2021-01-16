@@ -48,10 +48,10 @@ const Answers = (props: RouteComponentProps) => {
 	const id = props.match.params.formID
 
 	// FORMULARIO
-	useFormSchema(id, setForm, true, company?.url)
+	useFormSchema(id, setForm, true, company?.id)
 
 	// SETEAR LAS RESPUESTAS
-	useAnswers(id, setAnswers, company?.url)
+	useAnswers(id, setAnswers, company?.id)
 
 	useEffect(() => {}, [id])
 

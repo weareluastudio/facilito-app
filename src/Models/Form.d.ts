@@ -16,12 +16,14 @@ interface Form {
 	payMethod?: 'cash' | 'card'
 	answersConnection?: ConnectionMethods
 	id: string
+	bitly?: string
 	badge: string
 	lang: 'es' | 'en'
 }
 
 interface FormUrl {
 	url: string
+	shortUrl?: string
 }
 
 interface FormContainer {

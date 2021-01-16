@@ -142,7 +142,7 @@ const CustomAppBar = () => {
 	const saveNotifications = useCallback(saveNotify(setNotificationList, setOpenSnack), [])
 
 	// HOOK DE NOTIFICACIONES
-	useNotifications(saveNotifications, company?.url)
+	useNotifications(saveNotifications, company?.id)
 
 	// HOOK DE BADGE
 	useBadgeIndex(badge, setBadgeIndex)

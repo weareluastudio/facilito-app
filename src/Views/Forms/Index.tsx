@@ -27,6 +27,7 @@ import Business from '@material-ui/icons/Business'
 // HOOKS
 import { useForms } from 'Hooks/Form'
 import { parseDate } from 'Utils/Tools'
+import { usePush } from 'Hooks/FCM'
 
 // ESTADO
 
@@ -50,7 +51,8 @@ const Index = () => {
 	const company = useCompany()
 
 	// OBTENER EL LISTADO DE FORMULARIOS
-	useForms(setListForms, company?.url)
+	useForms(setListForms, company?.id)
+	usePush(company?.id)
 
 	const optionsSelect = [
 		{ name: 'De más antiguos a más recientes', value: 0 },

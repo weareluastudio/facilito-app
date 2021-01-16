@@ -121,7 +121,7 @@ const Edit = () => {
 
 	// ENVIAR A "VER COMO VISITANTE"
 	const sendVisitor = () => {
-		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+		history.push(ROUTES.visitor.replace(':companyIRL', company?.url || ''))
 	}
 
 	// SERVICIO DE IMPRESIÓN
@@ -135,8 +135,8 @@ const Edit = () => {
 	// CAMBIAR FOTO DE PERFIL
 	const saveImagePerfil = (e: ChangeEvent<HTMLInputElement>) => {
 		const files = e.target.files
-		if (files && files[0] && company?.url) {
-			savePicture(files[0], company?.url, `${company?.url}_picture`, 'pictures').then(
+		if (files && files[0] && company?.id) {
+			savePicture(files[0], company?.id, `${company?.id}_picture`, 'pictures').then(
 				(url: string) => {
 					const tmpBusiness = dataBusiness
 					tmpBusiness.picture = url

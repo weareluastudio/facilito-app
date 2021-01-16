@@ -106,8 +106,8 @@ const Edit = () => {
 					const files = value.target.files
 
 					for (let i: number = 0; i < numberFiles; i++) {
-						if (company && company.url)
-							await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
+						if (company && company.id)
+							await savePicture(files[i], company.id, `${producto.sku}_${i}`, 'products').then(
 								(url: string) => {
 									const urls: string[] = images
 									urls.push(url)
@@ -197,7 +197,7 @@ const Edit = () => {
 
 	// SETEAR LA NUEVA CATEGORIA
 	const setNewCategory = () => {
-		addBusinessCategory(categoryName, company?.url || '')
+		addBusinessCategory(categoryName, company?.id || '')
 		window.Alert({
 			title: 'Categoria creada con exito',
 			body: `La categoria "${categoryName}" se creo correctamente`,

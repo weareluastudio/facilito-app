@@ -19,8 +19,8 @@ export const sendForm = (
 	lang: En,
 	formData: Form | undefined,
 	defColors: string[],
-	companyURL: string,
-	formId: string
+	companyID?: string,
+	formId?: string
 ) => {
 	// ALERTA DE INICIO
 	window.Alert({
@@ -43,7 +43,7 @@ export const sendForm = (
 
 		// PRODUCTOS
 		if (id.startsWith('summary')) totalPrice += data[id]
-		if (id.startsWith('product'))
+		if (typeof data[id] === 'object' && id.startsWith('product'))
 			data[id].forEach((pData: any[]) => productIds.push([pData[4], pData[3], pData[5], pData[6]]))
 
 		// CREAR OBJETO
@@ -95,7 +95,7 @@ export const sendForm = (
 				}
 
 				// GUARDAR
-				if (formData?.title && companyURL) return appointment
+				if (formData?.title && companyID) return appointment
 				else return undefined
 			} else return undefined
 		})
@@ -104,73 +104,75 @@ export const sendForm = (
 		) as CustomAppointment[]
 
 	// ENVIAR
-	saveFormAnswer(companyURL, formId, reduceDates(filterData)).then(async () => {
-		// ALERTA DE ENVIADOS
-		const successAlert = () => {
-			window.Alert({
-				...lang.form.success,
-				type: 'window',
-			})
-		}
+	if (formId && companyID) {
+		saveFormAnswer(companyID, formId, reduceDates(filterData)).then(async () => {
+			// ALERTA DE ENVIADOS
+			const successAlert = () => {
+				window.Alert({
+					...lang.form.success,
+					type: 'window',
+				})
+			}
 
-		// ACTUALIZAR STOCK
-		if (productIds.length > 0) {
-			// ACTUALIZAR
-			const stocksReq = productIds.map(async (product: [string, number, string, number]) => {
-				if (product[2] === 'ctn') {
-					return updateProduct(product[0], {
-						count: product[3] - product[1],
-					})
-				} else if (product[2] === 'lim') {
-					if (product[3] >= product[1])
+			// ACTUALIZAR STOCK
+			if (productIds.length > 0) {
+				// ACTUALIZAR
+				const stocksReq = productIds.map(async (product: [string, number, string, number]) => {
+					if (product[2] === 'ctn') {
 						return updateProduct(product[0], {
 							count: product[3] - product[1],
 						})
-				}
-			})
+					} else if (product[2] === 'lim') {
+						if (product[3] >= product[1])
+							return updateProduct(product[0], {
+								count: product[3] - product[1],
+							})
+					}
+				})
 
-			// CAMBIAR PRODUCTOS
-			await Promise.all(stocksReq)
-		}
-
-		// GUARDAR EVENTOS
-		if (isDatesPresent) {
-			if (formData?.title && companyURL) {
-				await saveEvents(companyURL, formId, appointments)
-				await changeReservations(dateKeys, companyURL, formId)
+				// CAMBIAR PRODUCTOS
+				await Promise.all(stocksReq)
 			}
-		}
 
-		// ENVIAR A WHATSAPP
-		if (formData?.answersConnection?.methods.includes('whatsapp'))
-			await sendAnswersToWhatsapp(
-				filterData,
-				formData.company.name,
-				formData.title,
-				formData.components,
-				lang,
-				formData.answersConnection.whatsapp
-			).then((text: string) => {
-				window.open(`https://api.whatsapp.com/send?${text}`)
-				successAlert()
-			})
+			// GUARDAR EVENTOS
+			if (isDatesPresent) {
+				if (formData?.title && companyID) {
+					await saveEvents(companyID, formId, appointments)
+					await changeReservations(dateKeys, companyID, formId)
+				}
+			}
 
-		// ENVIAR A EMAIL
-		if (formData?.answersConnection?.methods.includes('email')) {
-			await sendAnswersToEmail(
-				filterData,
-				formData.company.name,
-				formData.title,
-				formData.components,
-				lang,
-				[
-					formData.answersConnection?.email,
-					filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
-				].filter(Boolean)
-			).then(successAlert)
-		}
+			// ENVIAR A WHATSAPP
+			if (formData?.answersConnection?.methods.includes('whatsapp'))
+				await sendAnswersToWhatsapp(
+					filterData,
+					formData.company.name,
+					formData.title,
+					formData.components,
+					lang,
+					formData.answersConnection.whatsapp
+				).then((text: string) => {
+					window.open(`https://api.whatsapp.com/send?${text}`)
+					successAlert()
+				})
 
-		// SALIR
-		else successAlert()
-	})
+			// ENVIAR A EMAIL
+			if (formData?.answersConnection?.methods.includes('email')) {
+				await sendAnswersToEmail(
+					filterData,
+					formData.company.name,
+					formData.title,
+					formData.components,
+					lang,
+					[
+						formData.answersConnection?.email,
+						filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
+					].filter(Boolean)
+				).then(successAlert)
+			}
+
+			// SALIR
+			else successAlert()
+		})
+	}
 }

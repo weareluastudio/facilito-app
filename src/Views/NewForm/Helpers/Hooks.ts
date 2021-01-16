@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 // UTILS
 import { readFormSchema } from 'Utils/Forms'
 import { getQRCode } from 'Utils/Tools'
+import { bitlyListener } from 'Utils/Urls'
 
 // HOOK DE LEER DATOS DE FORMULARIO
 export const useCloudForm = (
@@ -39,8 +40,8 @@ export const useCloudForm = (
 			)
 
 		// LEER FORMULARIO
-		if (company?.url)
-			readFormSchema(company?.url, formData.current.id).then((form: Form | undefined) => {
+		if (company?.id)
+			readFormSchema(company?.id, formData.current.id).then((form: Form | undefined) => {
 				if (form) {
 					// GUARDAR EN REFERENCIAS
 					formData.current = form
@@ -88,4 +89,34 @@ export const useCloudForm = (
 		formData,
 		setOpenSplash,
 	])
+}
+
+// CAMBIOS EN URLS
+export const useBitly = (
+	setBitlyLink: React.Dispatch<React.SetStateAction<string | undefined>>,
+	formData: React.MutableRefObject<Form>,
+	companyID?: string,
+	formID?: string
+) => {
+	useEffect(() => {
+		// LISTENER
+		let listener: (() => void) | undefined = undefined
+		if (formData.current.id.length)
+			bitlyListener(
+				(bitlyData: FormUrl | undefined) => {
+					if (bitlyData?.shortUrl) {
+						// ACTUALIZAR
+						formData.current.bitly = bitlyData.shortUrl
+						setBitlyLink(bitlyData?.shortUrl)
+					}
+				},
+				companyID,
+				formID
+			).then((listen) => (listener = listen))
+
+		// LIMPIAR
+		return () => {
+			if (listener) listener()
+		}
+	}, [companyID, formData, formID, setBitlyLink])
 }

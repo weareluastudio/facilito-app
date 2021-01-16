@@ -125,8 +125,8 @@ const Create = () => {
 					const files = value.target.files
 
 					for (let i: number = 0; i < numberFiles; i++) {
-						if (company && company.url)
-							await savePicture(files[i], company.url, `${producto.sku}_${i}`, 'products').then(
+						if (company && company.id)
+							await savePicture(files[i], company.id, `${producto.sku}_${i}`, 'products').then(
 								(url: string) => {
 									const urls: string[] = images
 									urls.push(url)
@@ -219,7 +219,7 @@ const Create = () => {
 		const tmp = categories
 		categories.push(categoryName.value)
 		setCategories(tmp)
-		addBusinessCategory(categoryName.value, company?.url || '')
+		addBusinessCategory(categoryName.value, company?.id || '')
 		window.Alert({
 			title: 'Categoria creada con exito',
 			body: `La categoria "${categoryName.value}" se creo correctamente`,
@@ -303,7 +303,7 @@ const Create = () => {
 				onConfirm: () => {
 					console.log('Producto:--', producto)
 					saveProduct(producto).then((id: string) => {
-						addBusinessProducts(id, company?.url || '')
+						addBusinessProducts(id, company?.id || '')
 						if (companyTmp) {
 							companyTmp.products?.push(id)
 							loading.current = true

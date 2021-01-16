@@ -40,9 +40,9 @@ export const saveFormOnCloud = async (
 	}
 
 	// GUARDAR URL
-	if (enableUrl.current && company?.url) {
+	if (enableUrl.current && company?.id) {
 		saveUrl(
-			company?.url,
+			company?.id,
 			formData.current.id,
 			`https://appfacilito.com/f/${company?.url}/${formData.current.url}`
 		)
@@ -51,5 +51,5 @@ export const saveFormOnCloud = async (
 
 	// GUARDAR
 	formData.current.components = componentsList.current
-	if (company) await saveFormSchema(company?.url, formData.current)
+	if (company) await saveFormSchema(company?.id, formData.current)
 }

@@ -57,9 +57,9 @@ const AdmissionView = (props: AdmissionViewProps) => {
 		window.Alert({ ...lang.admission.wait, type: 'window', fixed: true })
 
 		// AGREGAR USUARIO
-		if (company?.url && admission?.user.email)
-			addUserToCompany(company?.url, admission?.user.email).then(() =>
-				addCompanyToUser(roleRef.current, admission.user.email, company.url).then(() => {
+		if (company?.id && admission?.user.email)
+			addUserToCompany(company?.id, admission?.user.email).then(() =>
+				addCompanyToUser(roleRef.current, admission.user.email, company.id).then(() => {
 					deleteAdmission(props.id).then(() => {
 						history.push(ROUTES.forms)
 						window.hideAlert()

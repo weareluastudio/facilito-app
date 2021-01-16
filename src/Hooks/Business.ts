@@ -2,7 +2,7 @@
 import { MutableRefObject, useEffect, useRef } from 'react'
 
 // UTILS
-import { getAdmission, getBusiness } from 'Utils/Business'
+import { findCompanyIdByURL, getAdmission, getBusiness } from 'Utils/Business'
 import { formsListener } from 'Utils/Forms'
 import { getAnswersDifference, getFormsDifference } from 'Utils/Tools'
 
@@ -21,6 +21,26 @@ const useBusiness = (cb: (business: Business[]) => any) => {
 	}, [cb])
 }
 
+export const useBusinessLoader = (
+	url: string,
+	cb: (business: Business | undefined) => any,
+	enableRead: boolean = true
+) => {
+	// COPIA
+	const listRef: MutableRefObject<Business | undefined> = useRef()
+
+	// FETCH
+	useEffect(() => {
+		if (listRef.current === undefined)
+			if (enableRead)
+				findCompanyIdByURL(url).then((business: Business | undefined) => {
+					listRef.current = business
+					cb(business)
+				})
+			else cb(listRef.current)
+	}, [url, cb, enableRead])
+}
+
 // ADMISIONES
 export const useAdmission = (id: string, setAdmission: (admission?: Admission) => any) => {
 	useEffect(() => {
@@ -31,7 +51,7 @@ export const useAdmission = (id: string, setAdmission: (admission?: Admission) =
 // NOTIFICACIONES
 export const useNotifications = (
 	setNotifications: (list: FormNotification[]) => any,
-	companyURL?: string
+	companyID?: string
 ) => {
 	const firstCounter: MutableRefObject<boolean> = useRef(true)
 	const formsCopy: MutableRefObject<FormInterface> = useRef({
@@ -108,13 +128,13 @@ export const useNotifications = (
 		}
 
 		// VERIFICAR EMPRESA
-		if (companyURL) formsListener(companyURL, getForms).then((listen) => (listener = listen))
+		if (companyID) formsListener(companyID, getForms).then((listen) => (listener = listen))
 
 		// LIMPIAR LISTENER
 		return () => {
 			if (listener) listener()
 		}
-	}, [companyURL, setNotifications])
+	}, [companyID, setNotifications])
 }
 
 export default useBusiness

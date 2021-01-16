@@ -309,6 +309,7 @@ export interface NewForm {
     optionsAlert:    Wait;
     publishAlert:    Wait;
     share:           Wait;
+    shareSuccess:    ShareSuccess;
     publishSuccess:  PublishSuccess;
     publishMsg:      string;
     loadImage:       Wait;
@@ -366,6 +367,12 @@ export interface ShareMenu {
     link:   string;
     insert: string;
     qr:     string;
+}
+
+export interface ShareSuccess {
+    title: string;
+    body:  string;
+    bit:   string;
 }
 
 export interface EnProducts {

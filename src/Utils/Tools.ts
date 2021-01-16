@@ -135,13 +135,26 @@ export const shareLink = (ev: any, title: string, text: string) => {
 }
 
 // COPIAR AL PORTAPAPELES
-export const copyToClipboard = (e: any, text: string, str?: string) => {
+export const copyToClipboard = (
+	e: any,
+	title: string,
+	text: string,
+	customElements?: JSX.Element,
+	str?: string
+) => {
 	// EVITAR LINK
 	if (e.preventDefault) e.preventDefault()
 
 	// COPIAR
 	if (navigator.clipboard && navigator.clipboard.writeText)
-		navigator.clipboard.writeText(str || window.location.href).then(() => window.Alert(text))
+		navigator.clipboard.writeText(str || window.location.href).then(() =>
+			window.Alert({
+				title,
+				body: text,
+				type: 'confirm',
+				customElements,
+			})
+		)
 }
 
 // GENERAR CÓDIGO QR

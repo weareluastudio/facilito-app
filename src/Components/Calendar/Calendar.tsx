@@ -80,7 +80,7 @@ const Content = ({ children, appointmentData, ...restProps }: AppointmentTooltip
 	</AppointmentTooltip.Content>
 )
 
-const Header = (companyName?: string, companyEmail?: string, companyURL?: string) => ({
+const Header = (companyName?: string, companyEmail?: string, companyID?: string) => ({
 	children,
 	appointmentData,
 	onHide,
@@ -88,12 +88,12 @@ const Header = (companyName?: string, companyEmail?: string, companyURL?: string
 }: AppointmentTooltip.HeaderProps) => {
 	// BORRAR EVENTO
 	const deleteAppoint = () => {
-		if (appointmentData?.id && companyURL && companyName && companyEmail) {
+		if (appointmentData?.id && companyID && companyName && companyEmail) {
 			onHide && onHide()
 			deleteAppointment(
 				companyName,
 				companyEmail,
-				companyURL,
+				companyID,
 				appointmentData?.id.toString(),
 				appointmentData
 			)
@@ -121,7 +121,7 @@ const Calendar: React.FC = () => {
 	] = useState()
 
 	// LEER ACTIVIDADES
-	useAppointments(setAppointments, company?.url)
+	useAppointments(setAppointments, company?.id)
 
 	return (
 		<div className='calendar-container'>
@@ -143,7 +143,7 @@ const Calendar: React.FC = () => {
 						headerComponent={Header(
 							company?.name,
 							company?.users ? company?.users[0] : undefined,
-							company?.url
+							company?.id
 						)}
 					/>
 				</Scheduler>
