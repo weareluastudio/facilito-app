@@ -271,8 +271,9 @@ export const sendAnswersToWhatsapp = async (
 }
 
 // ORDENAR RESPUESTAS
-const orderAnswers = (components: FormComponent[], data: any) => {
+const orderAnswers = (components: FormComponent[], formData: any) => {
 	// CREAR TEXTO
+	const data = { ...formData }
 	let multiIndex: number = 0
 	let orderedAnswers: FormAnswerItem[] = []
 	const dataKeys: string[] = Object.keys(data)
