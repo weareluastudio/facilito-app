@@ -50,7 +50,8 @@ export const saveNotify = (
 }
 
 // BADGE
-export const badgeList: string[] = ['Q', '$', '€', '£']
+export const badgeList: string[] = ['Q', '$', '€', '£', '$']
+export const badgePrefix: string[] = ['GT', 'USD', 'EUR', 'GBP', 'ARG']
 
 // CAMBIAR BADGE
 export const handleBadge = (badgeIndex: number, setBadgeCtx: (badge: string) => any) => {

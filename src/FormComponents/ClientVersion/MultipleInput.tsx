@@ -78,7 +78,7 @@ const MultipleInput = (props: MultipleInputProps) => {
 							className={Styles.container}
 							style={{ marginTop: '0px', display: option ? 'block' : 'none' }}
 							key={name}>
-							<div className={Styles.content} style={{ paddingTop: '0px' }}>
+							<div className={Styles.content}>
 								<PhoneField
 									helperText={
 										props.errors[name] && props.touches[name]
@@ -102,7 +102,7 @@ const MultipleInput = (props: MultipleInputProps) => {
 							className={Styles.container}
 							style={{ marginTop: '0px', display: option ? 'block' : 'none' }}
 							key={name}>
-							<div className={Styles.content} style={{ paddingTop: '0px' }}>
+							<div className={Styles.content}>
 								<TextInput
 									// @ts-ignore
 									helper={

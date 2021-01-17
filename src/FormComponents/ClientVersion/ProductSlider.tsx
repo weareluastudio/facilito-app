@@ -16,6 +16,8 @@ import InfoOutlined from '@material-ui/icons/InfoOutlined'
 // COMPONENTES
 import ProductCard from 'Components/ProductCard/ProductCard'
 import ProductBackdrop from 'Components/ProductCard/ProductBackdrop'
+
+// UTILS
 import { getProducts } from 'Utils/Products'
 
 interface ProductComponent extends WriteFormComponent {
