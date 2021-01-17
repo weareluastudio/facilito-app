@@ -43,8 +43,20 @@ messaging.setBackgroundMessageHandler(function (payload) {
 })
 
 self.addEventListener('notificationclick', (event) => {
+	// CERRAR NOTIFICACIÓN
 	event.notification.close()
-	if (event.notification.data.url !== 'noAnswer')
-		clients.openWindow(`/f/${event.notification.data.company}/${event.notification.data.form}`)
-	else clients.openWindow('/formularios')
+
+	// ABRIR VENTANA
+	const promise = new Promise(function (resolve) {
+		setTimeout(resolve, 3000)
+	}).then(() => {
+		// RESPUESTAS
+		if (event.notification.data.url !== 'noAnswer')
+			clients.openWindow(`/f/${event.notification.data.form}/respuestas`)
+		// FORMULARIOS
+		else clients.openWindow('/formularios')
+	})
+
+	// ESPERAR A ABRIR VENTANA
+	event.waitUntil(promise)
 })

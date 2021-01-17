@@ -1,6 +1,7 @@
 // TOOLS
 import { En } from 'Env/Strings'
 import { getCollection } from './DB'
+import { getCallable } from './Functions'
 import { sendMail } from './Tools'
 
 // LEER FORMULARIO
@@ -306,6 +307,12 @@ const orderAnswers = (components: FormComponent[], formData: any) => {
 	// RETORNAR
 	const dataAnswers = orderedAnswers.filter(Boolean).flat() as FormAnswerItem[]
 	return dataAnswers
+}
+
+// ENVIAR RESPUESTA COMO PUSH
+export const senPushNotification = async (pushData: PushData) => {
+	const sendPush = await getCallable('sendPush')
+	return sendPush(pushData)
 }
 
 // ENVIAR MENSAJE A CORREO

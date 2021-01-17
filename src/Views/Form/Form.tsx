@@ -63,7 +63,15 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	// ENVIAR
 	const sendFormEvent = (data: any) =>
-		sendForm(data, lang, formData, defColors, formCompany?.id, formData?.id)
+		sendForm(
+			data,
+			lang,
+			formData,
+			defColors,
+			formCompany?.tokens || [],
+			formCompany?.id,
+			formData?.id
+		)
 
 	// COLOR DE FONDO
 	useBackground(formData)

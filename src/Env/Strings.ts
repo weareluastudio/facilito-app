@@ -230,6 +230,7 @@ export interface Form {
     validation:    Validation;
     cart:          Cart;
     submit:        string;
+    notification:  string;
     submitSubject: string;
     submitTitle:   string;
     sendAlert:     Wait;
