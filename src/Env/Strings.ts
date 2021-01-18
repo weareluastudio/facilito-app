@@ -229,6 +229,7 @@ export interface Form {
     summary:       FormSummary;
     validation:    Validation;
     cart:          Cart;
+    hiddenForm:    string;
     submit:        string;
     notification:  string;
     submitSubject: string;

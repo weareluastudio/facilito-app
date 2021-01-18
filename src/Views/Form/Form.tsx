@@ -4,6 +4,9 @@ import React, { useState } from 'react'
 // PAQUETES DE LENGUAJES
 import Langs from 'Lang/Strings.json'
 
+// ASSETS
+import Logo from 'Assets/brand/logo.png'
+
 // HOOKS
 import { useFormSchemaLoader, useBackground } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
@@ -13,6 +16,7 @@ import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 import Styles from './Form.module.scss'
 
 // COMPONENTES
+import CircularProgress from '@material-ui/core/CircularProgress'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormikForm from './FormikForm'
 
@@ -86,7 +90,13 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			: lang.general.title
 	)
 
-	if (formData && (formData.public || company?.url === companyURL))
+	// OCULTAR
+	const hiddenText: boolean = formData ? formData.public === false : false
+	const loadedForm: boolean = company
+		? formData !== undefined && company.url === companyURL
+		: formData !== undefined
+
+	if (loadedForm && formData && (!hiddenText || company?.url === companyURL))
 		return (
 			<MainContext.Provider
 				value={{
@@ -122,7 +132,17 @@ const FormView = ({ url, companyURL }: FormProps) => {
 				</ThemeProvider>
 			</MainContext.Provider>
 		)
-	else return <></>
+	else
+		return (
+			<div className={`${Styles.splash}`}>
+				<img src={Logo} alt='Logo' />
+				<div className={Styles.splashLoad}>
+					{hiddenText && lang.form.hiddenForm}
+					{!loadedForm && lang.newForm.splash}
+					{!hiddenText && <CircularProgress />}
+				</div>
+			</div>
+		)
 }
 
 export default FormView
