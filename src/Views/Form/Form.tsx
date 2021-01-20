@@ -4,6 +4,9 @@ import React, { useState } from 'react'
 // PAQUETES DE LENGUAJES
 import Langs from 'Lang/Strings.json'
 
+// ASSETS
+import Logo from 'Assets/brand/logo.png'
+
 // HOOKS
 import { useFormSchemaLoader, useBackground } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
@@ -13,6 +16,7 @@ import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 import Styles from './Form.module.scss'
 
 // COMPONENTES
+import CircularProgress from '@material-ui/core/CircularProgress'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormikForm from './FormikForm'
 
@@ -34,9 +38,13 @@ interface FormProps {
 }
 
 const FormView = ({ url, companyURL }: FormProps) => {
-	// USER, EMPRESA Y STRINGS
+	// USER
 	const isAnonymous = useAnonymous()
+
+	//EMPRESA
 	const company = useCompany()
+
+	//STRINGS
 	const user = useUser()
 
 	// DATOS DEL FORMULARIO
@@ -61,10 +69,6 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	const defColors = splitBackgroundColors(formData?.background || '')
 	useMetaTheme(defColors[0])
 
-	// ENVIAR
-	const sendFormEvent = (data: any) =>
-		sendForm(data, lang, formData, defColors, formCompany?.id, formData?.id)
-
 	// COLOR DE FONDO
 	useBackground(formData)
 
@@ -78,7 +82,25 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			: lang.general.title
 	)
 
-	if (formData && (formData.public || company?.url === companyURL))
+	// ENVIAR
+	const sendFormEvent = (data: any) =>
+		sendForm(
+			data,
+			lang,
+			formData,
+			defColors,
+			formCompany?.tokens || [],
+			formCompany?.id,
+			formData?.id
+		)
+
+	// OCULTAR
+	const hiddenText: boolean = formData ? formData.public === false : false
+	const loadedForm: boolean = company
+		? formData !== undefined && company.url === companyURL
+		: formData !== undefined
+
+	if (loadedForm && formData && (!hiddenText || company?.url === companyURL))
 		return (
 			<MainContext.Provider
 				value={{
@@ -89,6 +111,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 					langCode: formData.lang,
 					setLangCode: () => {},
 				}}>
+				{/* TEMA PERSONALIZADO */}
 				<ThemeProvider theme={generateTheme(defColors)}>
 					<div className={Styles.container}>
 						<div className={Styles.viewContent}>
@@ -114,7 +137,18 @@ const FormView = ({ url, companyURL }: FormProps) => {
 				</ThemeProvider>
 			</MainContext.Provider>
 		)
-	else return <></>
+	// SPLASH SCREEN
+	else
+		return (
+			<div className={`${Styles.splash}`}>
+				<img src={Logo} alt='Logo' />
+				<div className={Styles.splashLoad}>
+					{hiddenText && lang.form.hiddenForm}
+					{!loadedForm && lang.newForm.splash}
+					{!hiddenText && <CircularProgress />}
+				</div>
+			</div>
+		)
 }
 
 export default FormView

@@ -41,6 +41,8 @@ const AdmissionView = (props: AdmissionViewProps) => {
 
 	// COMPANY
 	const company = useCompany()
+
+	// STRINGS
 	const lang = useStrings()
 
 	// HISTORIAL

@@ -104,6 +104,8 @@
 				"orderTotal": "Total de tu orden",
 				"payMethod": "Pago en efectivo"
 			},
+			"hiddenForm": "Este formulario no es publico.",
+			"notification": "Hola, hay una nueva respuesta de {{ name }} para el formulario \"{{ form }}\", ¿Deseas verlo ahora?",
 			"cart": {
 				"title": "Carrito de compras",
 				"name": "De ",
@@ -157,7 +159,7 @@
 			"banner": "Sube una imagen de portada"
 		},
 		"newForm": {
-			"splash": "Cargando formulario ...",
+			"splash": "Cargando formulario...",
 			"iFrame": {
 				"title": "Insertar formulario",
 				"sizesLbl": "Selecciona un tamaño",
@@ -316,14 +318,9 @@
 						"name": "url",
 						"type": "text",
 						"field": "url"
-					},
-					{
-						"label": "Numero de teléfono",
-						"name": "phone",
-						"type": "number",
-						"field": "phone"
 					}
 				],
+				"phoneInput": "Número de teléfono",
 				"category": {
 					"label": "Categoría",
 					"name": "category",
@@ -639,7 +636,10 @@
 				"payTitle": "Pay method:",
 				"pay": ["Cash"]
 			},
+
+			"hiddenForm": "This form is not public.",
 			"submit": "Send information",
+			"notification": "Hi there is a new answer from {{ name }} for the form \"{{ form }}\", do you want to see it now?",
 			"submitSubject": "New answer",
 			"submitTitle": "Form: ",
 			"sendAlert": {
@@ -679,7 +679,7 @@
 			"banner": "Upload a cover image"
 		},
 		"newForm": {
-			"splash": "Cargando formulario ...",
+			"splash": "Loading form...",
 			"iFrame": {
 				"title": "Insert form",
 				"sizesLbl": "Select a size",
@@ -838,14 +838,9 @@
 						"name": "url",
 						"type": "text",
 						"field": "url"
-					},
-					{
-						"label": "Telephone number",
-						"name": "phone",
-						"type": "number",
-						"field": "phone"
 					}
 				],
+				"phoneInput": "Telephone number",
 				"category": {
 					"label": "Category",
 					"name": "category",

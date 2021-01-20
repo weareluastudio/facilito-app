@@ -8,6 +8,7 @@ import Styles from './FormComponentClient.module.scss'
 import { FormikErrors, FormikTouched } from 'formik'
 
 // COMPONENTES
+import PhoneField from 'Components/PhoneInput/PhoneInput'
 import TextInput from './TextInput'
 
 // HOOKS
@@ -29,6 +30,17 @@ const MultipleInput = (props: MultipleInputProps) => {
 
 	// INPUTS
 	const personalOptions: [boolean[], string[]] = getPersonalStrings(props.personalOptions)
+
+	// ENVIAR PHONE
+	const onChangePhone = (value: string) =>
+		props.onChange &&
+		props.onChange({
+			target: {
+				// @ts-ignore
+				value,
+				name: 'personal_phone_0',
+			},
+		})
 
 	return (
 		<>
@@ -60,35 +72,60 @@ const MultipleInput = (props: MultipleInputProps) => {
 			{personalOptions[0].map((option: boolean, key: number) => {
 				const name: string = personalOptions[1][key]
 
-				return (
-					<div
-						className={Styles.container}
-						style={{ marginTop: '-5px', display: option ? 'block' : 'none' }}
-						key={name}>
-						<div className={Styles.content} style={{ paddingTop: '0px' }}>
-							<TextInput
-								// @ts-ignore
-								helper={
-									props.errors[name] && props.touches[name]
-										? props.errors[name]
-										: lang.newForm.personalOptions.helpers[key]
-								}
-								value={props.values[name] || ''}
-								error={props.errors[name] && props.touches[name] ? true : false}
-								label={lang.newForm.personalOptions.fields[key]}
-								onChange={props.onChange}
-								onBlur={props.onBlur}
-								type={key === 0 ? 'number' : key === 1 ? 'email' : 'text'}
-								name={name.slice(0, -2)}
-								id={0}
-								text=''
-								background=''
-								color=''
-								required={option}
-							/>
+				if (name === 'personal_phone_0')
+					return (
+						<div
+							className={Styles.container}
+							style={{ marginTop: '0px', display: option ? 'block' : 'none' }}
+							key={name}>
+							<div className={Styles.content}>
+								<PhoneField
+									helperText={
+										props.errors[name] && props.touches[name]
+											? props.errors[name]
+											: lang.newForm.personalOptions.helpers[key]
+									}
+									value={props.values[name] || ''}
+									error={props.errors[name] && props.touches[name] ? true : false}
+									label={lang.newForm.personalOptions.fields[key]}
+									onChange={onChangePhone}
+									onBlur={props.onBlur}
+									name={name.slice(0, -2)}
+									required={option}
+								/>
+							</div>
 						</div>
-					</div>
-				)
+					)
+				else
+					return (
+						<div
+							className={Styles.container}
+							style={{ marginTop: '0px', display: option ? 'block' : 'none' }}
+							key={name}>
+							<div className={Styles.content}>
+								<TextInput
+									// @ts-ignore
+									helper={
+										props.errors[name] && props.touches[name]
+											? props.errors[name]
+											: lang.newForm.personalOptions.helpers[key]
+									}
+									value={props.values[name] || ''}
+									error={props.errors[name] && props.touches[name] ? true : false}
+									label={lang.newForm.personalOptions.fields[key]}
+									onChange={props.onChange}
+									onBlur={props.onBlur}
+									type={key === 0 ? 'number' : key === 1 ? 'email' : 'text'}
+									name={name.slice(0, -2)}
+									id={0}
+									text=''
+									background=''
+									color=''
+									required={option}
+								/>
+							</div>
+						</div>
+					)
 			})}
 		</>
 	)

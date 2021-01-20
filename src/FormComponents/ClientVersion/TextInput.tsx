@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, FocusEvent } from 'react'
+import React, { ChangeEvent, FocusEvent, RefObject, useEffect, useRef } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -20,8 +20,21 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 	// STRINGS
 	const lang = useStrings()
 
+	// REFERENCIA
+	const field: RefObject<HTMLDivElement> = useRef(null)
+
+	useEffect(() => {
+		// LABEL
+		const label = field.current?.children[0] as HTMLLabelElement
+		const height = (label?.clientHeight || 0) / 16 - 1
+
+		// AJUSTAR LABEL
+		label.style.top = `-${height * 20}px`
+	}, [])
+
 	return (
 		<TextField
+			ref={field}
 			label={
 				(props.label ||
 					(props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +

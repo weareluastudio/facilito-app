@@ -14,7 +14,9 @@ import EnFlag from 'Assets/icons/us.png'
 import ListItemText from '@material-ui/core/ListItemText'
 import ListItemIcon from '@material-ui/core/ListItemIcon'
 import IconButton from '@material-ui/core/IconButton'
+import { Menu as MuiMenu } from '@material-ui/core'
 import Snackbar from '@material-ui/core/Snackbar'
+import MenuItem from '@material-ui/core/MenuItem'
 import ListItem from '@material-ui/core/ListItem'
 import Toolbar from '@material-ui/core/Toolbar'
 import AppBar from '@material-ui/core/AppBar'
@@ -52,14 +54,15 @@ import { useNotifications } from 'Hooks/Business'
 
 // HELPERS
 import {
+	badgeList,
+	badgePrefix,
 	closeSnack,
 	evaluatePath,
-	handleBadge,
 	resetNotificationsMenu,
 	saveNotify,
 } from './Helper/Tools'
 import { drawerIcons, routes } from './Helper/Icons'
-import { useBadgeIndex, useToggleBar } from './Helper/Hooks'
+import { useToggleBar } from './Helper/Hooks'
 
 const CustomAppBar = () => {
 	// EMPRESA
@@ -90,7 +93,7 @@ const CustomAppBar = () => {
 	)
 
 	// BADGE
-	const [badgeIndex, setBadgeIndex] = useState<number>(0)
+	const [badgeAnchor, setBadgeAnchor] = useState<HTMLElement | null>(null)
 
 	// DRAWER
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
@@ -116,8 +119,9 @@ const CustomAppBar = () => {
 	// ABRIR SIDE
 	const openDrawerEv = () => setOpenDrawer(true)
 
-	// CAMBIAR BADGE
-	const changeBadge = () => handleBadge(badgeIndex, setBadgeCtx)
+	// ABRIR/CERRAR BADGE MENU
+	const openBadgeMenu = (ev: MouseEvent<HTMLElement>) => setBadgeAnchor(ev.currentTarget)
+	const closeBadgeMenu = () => setBadgeAnchor(null)
 
 	// ABRIR MENU
 	const openAccountMenuEv = (ev: MouseEvent<HTMLButtonElement>) => setAccountMenu(ev.currentTarget)
@@ -135,6 +139,12 @@ const CustomAppBar = () => {
 	// OCULTAR O MOSTRAR
 	useToggleBar(setShowTopbar, history)
 
+	// CAMBIAR MONEDA
+	const changeBadge = (badge: string) => () => {
+		setBadgeCtx(badge)
+		setBadgeAnchor(null)
+	}
+
 	// CERRAR SNACK
 	const handleClose = closeSnack(setOpenSnack)
 
@@ -143,9 +153,6 @@ const CustomAppBar = () => {
 
 	// HOOK DE NOTIFICACIONES
 	useNotifications(saveNotifications, company?.id)
-
-	// HOOK DE BADGE
-	useBadgeIndex(badge, setBadgeIndex)
 
 	// CERRAR
 	const toggleDrawer = () => setOpenDrawer(false)
@@ -183,7 +190,7 @@ const CustomAppBar = () => {
 							)}
 
 							<div className={Styles.actions}>
-								<IconButton aria-label='badge' className={Styles.badge} onClick={changeBadge}>
+								<IconButton aria-label='badge' className={Styles.badge} onClick={openBadgeMenu}>
 									{badge}
 								</IconButton>
 								<IconButton
@@ -229,6 +236,20 @@ const CustomAppBar = () => {
 						onClose={handleClose}
 						message={notificationList[0]?.body}
 					/>
+
+					<MuiMenu
+						id='badge-menu'
+						anchorEl={badgeAnchor}
+						keepMounted
+						open={Boolean(badgeAnchor)}
+						onClose={closeBadgeMenu}>
+						{badgeList.map((cBadge: string, key: number) => (
+							<MenuItem key={`badge_${key}`} onClick={changeBadge(`${cBadge}${badgePrefix[key]} `)}>
+								<strong style={{ marginRight: '5px' }}>{cBadge}</strong>
+								{badgePrefix[key]}
+							</MenuItem>
+						))}
+					</MuiMenu>
 
 					<Drawer anchor='left' open={openDrawer} onClose={toggleDrawer}>
 						<div className={Styles.drawer}>

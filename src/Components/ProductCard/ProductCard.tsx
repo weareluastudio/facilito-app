@@ -10,6 +10,9 @@ import Button from '@material-ui/core/Button'
 
 // ICONS
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
+import Star from '@material-ui/icons/Star'
+
+// HOOKS
 import { useStrings } from 'Hooks/Context'
 
 // PROPIEDADES
@@ -37,7 +40,9 @@ const ProductCard = (props: ProductCardProps) => {
 					})}>
 					<img src={props.productSpace.picture[0]} alt={props.productSpace.title} />
 					<div className={Styles.productContent}>
-						<strong>{props.productSpace.title}</strong>
+						<div className={Styles.productTitle}>
+							{props.productSpace.featured && <Star />} <strong>{props.productSpace.title}</strong>
+						</div>
 						<span>{props.productSpace.description}</span>
 						{props.productSpace.isPromo && props.productSpace.promoPrice ? (
 							<span className={Styles.promoPrice}>

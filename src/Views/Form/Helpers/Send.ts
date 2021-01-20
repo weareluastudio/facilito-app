@@ -6,6 +6,7 @@ import {
 	saveFormAnswer,
 	sendAnswersToEmail,
 	sendAnswersToWhatsapp,
+	senPushNotification,
 } from 'Utils/Forms'
 import { saveEvents } from 'Utils/Events'
 import { parseDate } from 'Utils/Tools'
@@ -19,6 +20,7 @@ export const sendForm = (
 	lang: En,
 	formData: Form | undefined,
 	defColors: string[],
+	companyTokens: string[],
 	companyID?: string,
 	formId?: string
 ) => {
@@ -143,6 +145,20 @@ export const sendForm = (
 
 				// CAMBIAR PRODUCTOS
 				await Promise.all(stocksReq)
+			}
+
+			// ENVIAR NOTIFICACIÓN PUSH
+			if (formData?.url && formData?.title) {
+				const pushData: PushData = {
+					url: '',
+					title: lang.form.submitSubject,
+					message: lang.form.notification
+						.replace('{{ name }}', filterData.personal_name_0.answer)
+						.replace('{{ form }}', formData?.title),
+					form: formData?.url,
+					tokens: companyTokens,
+				}
+				senPushNotification(pushData)
 			}
 
 			// GUARDAR EVENTOS

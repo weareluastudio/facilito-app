@@ -1,6 +1,7 @@
 // TOOLS
 import { En } from 'Env/Strings'
 import { getCollection } from './DB'
+import { getCallable } from './Functions'
 import { sendMail } from './Tools'
 
 // LEER FORMULARIO
@@ -207,19 +208,20 @@ export const answersListener = async (
 export const updateAnswerState = async (
 	index: number,
 	newState: FormAnswerState,
+	formID?: string,
 	companyID?: string
 ) => {
-	if (companyID) {
+	if (companyID && formID) {
 		// LEER
 		const formDoc = await getFormDoc(companyID)
-		const formData = (await formDoc.get()).data() as FormContainer
+		const formData = (await formDoc.get()).data() as { [x: string]: FormContainer }
 
 		// ACTUALIZAR ESTADO
-		const states = formData.answers?.states || []
+		const states = formData[formID].answers?.states || []
 		states[index] = newState
 
 		// GUARDAR
-		formDoc.set(formData, { merge: true })
+		return formDoc.set(formData, { merge: true })
 	}
 }
 
@@ -270,8 +272,9 @@ export const sendAnswersToWhatsapp = async (
 }
 
 // ORDENAR RESPUESTAS
-const orderAnswers = (components: FormComponent[], data: any) => {
+const orderAnswers = (components: FormComponent[], formData: any) => {
 	// CREAR TEXTO
+	const data = { ...formData }
 	let multiIndex: number = 0
 	let orderedAnswers: FormAnswerItem[] = []
 	const dataKeys: string[] = Object.keys(data)
@@ -304,6 +307,12 @@ const orderAnswers = (components: FormComponent[], data: any) => {
 	// RETORNAR
 	const dataAnswers = orderedAnswers.filter(Boolean).flat() as FormAnswerItem[]
 	return dataAnswers
+}
+
+// ENVIAR RESPUESTA COMO PUSH
+export const senPushNotification = async (pushData: PushData) => {
+	const sendPush = await getCallable('sendPush')
+	return sendPush(pushData)
 }
 
 // ENVIAR MENSAJE A CORREO

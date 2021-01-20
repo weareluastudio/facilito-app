@@ -106,6 +106,21 @@
 				-webkit-box-orient: vertical;
 				overflow: hidden;
 			}
+
+			& > .productTitle {
+				display: flex;
+				align-items: center;
+
+				strong {
+					margin-bottom: -3px;
+				}
+
+				svg {
+					height: 20px;
+					width: 20px;
+					margin-right: 5px;
+				}
+			}
 		}
 	}
 }

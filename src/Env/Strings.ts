@@ -69,13 +69,14 @@ export interface Business {
 }
 
 export interface Brand {
-    altBtn:    string;
-    title:     string;
-    info:      string;
-    onSend:    Wait;
-    inputs:    Category[];
-    category:  Category;
-    emailMsg?: string[];
+    altBtn:      string;
+    title:       string;
+    info:        string;
+    onSend:      Wait;
+    inputs:      Category[];
+    phoneInput?: string;
+    category:    Category;
+    emailMsg?:   string[];
 }
 
 export interface Category {
@@ -228,7 +229,9 @@ export interface Form {
     summary:       FormSummary;
     validation:    Validation;
     cart:          Cart;
+    hiddenForm:    string;
     submit:        string;
+    notification:  string;
     submitSubject: string;
     submitTitle:   string;
     sendAlert:     Wait;

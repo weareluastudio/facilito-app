@@ -6,6 +6,7 @@ import Styles from './Company.module.scss'
 
 // COMPONENTES
 import BusinessSearch from 'Components/BusinessSearch/BusinessSearch'
+import PhoneField from 'Components/PhoneInput/PhoneInput'
 import CustomStepper from 'Components/Stepper/Stepper'
 import Select from 'Components/Inputs/Select'
 import Input from 'Components/Inputs/Text'
@@ -55,6 +56,7 @@ const CompanyView = () => {
 	const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(null)
 	const [businessData, setBusinessData] = useState<Business>({ ...defBusiness })
 	const [isNewCompany, setCompanyForm] = useState<boolean>(true)
+	const [phone, setPhone] = useState<string>('')
 
 	// GUARDAR DATOS
 	const saveOnBusinessData = (data: InputData) => {
@@ -64,6 +66,15 @@ const CompanyView = () => {
 				data.name === 'url'
 					? stringToUrl(data.value.toString()).toLowerCase()
 					: data.value.toString(),
+		}))
+	}
+
+	// GUARDAR TELÉFONO
+	const savePhoneOnBusinessData = (phone: string) => {
+		setPhone(phone)
+		setBusinessData((prevData: Business) => ({
+			...prevData,
+			phone,
 		}))
 	}
 
@@ -163,6 +174,14 @@ const CompanyView = () => {
 								placeholder={input.label}
 							/>
 						))}
+						<PhoneField
+							onChange={savePhoneOnBusinessData}
+							value={phone}
+							name='phone'
+							id='phone'
+							placeholder={lang.business.newBrand.phoneInput}
+							className={Styles.phoneField}
+						/>
 						<Select
 							icon={inputIcons[3]}
 							required

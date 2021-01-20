@@ -24,6 +24,9 @@ import Link from '@material-ui/icons/Link'
 import { useStrings } from 'Hooks/Context'
 import { verifyEmail } from 'Utils/Auth'
 
+// COMPONENTES
+import PhoneField from 'Components/PhoneInput/PhoneInput'
+
 // PROPIEDADES
 interface SettingsMenuProps {
 	updateConnectionMethods: (answersConnection?: ConnectionMethods) => any
@@ -62,10 +65,8 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	}, [url])
 
 	// ACTUALIZAR WHATSAPP , EMAIL
-	const handleInput = (key: 'whatsapp' | 'email') => (ev: ChangeEvent<HTMLInputElement>) => {
-		if (key === 'whatsapp') setWhatsappNumber(ev.target.value)
-		else setEmail(ev.target.value)
-	}
+	const handlePhone = (phone: string) => setWhatsappNumber(phone)
+	const handleInput = (ev: ChangeEvent<HTMLInputElement>) => setEmail(ev.target.value)
 
 	// ACTUALIZAR NOMBRE DE FORMULARIO
 	const updateFormURL = (ev: ChangeEvent<HTMLInputElement>) => setFormURL(ev.target.value)
@@ -87,7 +88,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 		if (checked) {
 			// WHATSAPP
 			if (key === 'whatsapp') {
-				if (whatsappNumber && whatsappNumber?.length >= 8) {
+				if (whatsappNumber && whatsappNumber?.toString().length >= 3) {
 					setErrs([false, false])
 					methods.push(key)
 					props.onClose()
@@ -106,7 +107,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 
 		// ACTUALIZAR
 		const updatedMethods: ConnectionMethods = {
-			whatsapp: whatsappNumber ? parseInt(whatsappNumber) : props.connectionMethods?.whatsapp || 0,
+			whatsapp: whatsappNumber ? +whatsappNumber : props.connectionMethods?.whatsapp || 0,
 			email: email || props.connectionMethods?.email || '',
 			methods,
 		}
@@ -174,64 +175,76 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					</a>
 				</MenuItem>
 			)}
-			{lang.newForm.options.map((option: string, key: number) => (
-				<MenuItem className={Styles.sendItem} key={`checkLabel_${key}`}>
-					<FormControlLabel
-						control={
-							<Checkbox
-								color='primary'
-								onChange={changeSendMethods(key === 0 ? 'whatsapp' : 'email')}
-								style={{ color: key === 0 ? '#075e54' : key === 1 ? 'var(--blue)' : '' }}
-								checked={
-									props.connectionMethods?.methods
-										? key === 2
-											? true
-											: key === 0
-											? props.connectionMethods.methods.includes('whatsapp')
-											: props.connectionMethods.methods.includes('email')
-										: key === 2
-								}
-								disabled={key === 2 ? true : undefined}
-							/>
-						}
-						label={
-							<div
-								className={Styles.settingOption}
-								style={{ color: key === 0 ? '#075e54' : key === 1 ? 'var(--blue)' : '' }}>
-								{optionIcons[key]} {option}
-							</div>
-						}
-					/>
-					{key !== 2 && (
-						<TextField
-							variant='outlined'
-							label={key === 0 ? lang.sendMethods.whts : lang.sendMethods.email}
-							fullWidth
-							error={errs[key]}
-							helperText={
-								errs[key]
-									? key === 0
-										? lang.sendMethods.wError
-										: lang.sendMethods.wEmail
-									: undefined
-							}
-							placeholder={key === 0 ? '+50212345678' : 'name@example.com'}
-							type={key === 0 ? 'number' : 'email'}
-							onChange={handleInput(key === 0 ? 'whatsapp' : 'email')}
+			<MenuItem className={Styles.sendItem} key={`checkLabel_0`}>
+				<FormControlLabel
+					control={
+						<Checkbox
 							color='primary'
-							className={Styles.connectionInput}
-							value={key === 0 ? whatsappNumber || '' : email || ''}
-							InputProps={{
-								startAdornment: (
-									<InputAdornment position='start'>
-										{key === 0 ? <WhatsApp /> : <Email />}
-									</InputAdornment>
-								),
-							}}
+							onChange={changeSendMethods('whatsapp')}
+							style={{ color: '#075e54' }}
+							checked={
+								props.connectionMethods?.methods
+									? props.connectionMethods.methods.includes('whatsapp')
+									: false
+							}
 						/>
-					)}
-				</MenuItem>
-			))}
+					}
+					label={
+						<div className={Styles.settingOption} style={{ color: '#075e54' }}>
+							{optionIcons[0]} {lang.newForm.options[0]}
+						</div>
+					}
+				/>
+				<PhoneField
+					error={errs[0]}
+					variant='outlined'
+					placeholder='+50235678555'
+					label={lang.sendMethods.whts}
+					onChange={handlePhone}
+					value={whatsappNumber?.toString() || ''}
+				/>
+			</MenuItem>
+			<MenuItem className={Styles.sendItem} key={`checkLabel_1`}>
+				<FormControlLabel
+					control={
+						<Checkbox
+							color='primary'
+							onChange={changeSendMethods('email')}
+							style={{ color: 'var(--blue)' }}
+							checked={
+								props.connectionMethods?.methods
+									? props.connectionMethods.methods.includes('email')
+									: false
+							}
+						/>
+					}
+					label={
+						<div className={Styles.settingOption} style={{ color: 'var(--blue)' }}>
+							{optionIcons[1]} {lang.newForm.options[1]}
+						</div>
+					}
+				/>
+				<TextField
+					variant='outlined'
+					label={lang.sendMethods.email}
+					fullWidth
+					error={errs[1]}
+					helperText={errs[1] ? lang.sendMethods.wEmail : undefined}
+					placeholder='name@domain.com'
+					type='email'
+					onChange={handleInput}
+					color='primary'
+					className={Styles.connectionInput}
+					value={email || ''}
+					InputProps={{
+						startAdornment: (
+							<InputAdornment position='start'>
+								<Email />
+							</InputAdornment>
+						),
+					}}
+				/>
+			</MenuItem>{' '}
 		</Menu>
 	)
 }
