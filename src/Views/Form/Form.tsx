@@ -38,9 +38,13 @@ interface FormProps {
 }
 
 const FormView = ({ url, companyURL }: FormProps) => {
-	// USER, EMPRESA Y STRINGS
+	// USER
 	const isAnonymous = useAnonymous()
+
+	//EMPRESA
 	const company = useCompany()
+
+	//STRINGS
 	const user = useUser()
 
 	// DATOS DEL FORMULARIO
