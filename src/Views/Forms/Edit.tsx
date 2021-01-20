@@ -6,25 +6,29 @@ import Styles from './Forms.module.scss'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+import InputForm from 'Components/InputForm/InputForm'
+import SelectForm from 'Components/InputForm/SelectForm'
+import TextareaForm from 'Components/InputForm/TextareaForm'
+import Color from 'Components/Color/Color'
 
 // HOOKS
 import { useCompany, useLangCode, useSetCompanyCtx } from 'Hooks/Context'
 
 // LENGUAJE
 import { useStrings } from 'Hooks/Context'
+
+// ICONOS
 import { Visibility, Image, Palette, Business } from '@material-ui/icons'
-import InputForm from 'Components/InputForm/InputForm'
-import SelectForm from 'Components/InputForm/SelectForm'
-import TextareaForm from 'Components/InputForm/TextareaForm'
+import Button from '@material-ui/core/Button'
+import Print from '@material-ui/icons/Print'
+
+// UTILS
 import { updateBusiness } from 'Utils/Business'
+import savePicture from 'Utils/Storage'
 
 // RUTAS
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
-import savePicture from 'Utils/Storage'
-import Button from '@material-ui/core/Button'
-import Print from '@material-ui/icons/Print'
-import Color from './../../Components/Color/Color'
 
 // COMPONENTE
 const Edit = () => {
@@ -182,6 +186,8 @@ const Edit = () => {
 		dbtmp.background = e
 		setDataBusiness(dbtmp)
 	}
+
+
 	useEffect(() => {
 		// TIMEOUT
 		let timeout: NodeJS.Timeout | null = null
@@ -212,7 +218,7 @@ const Edit = () => {
 						<p>{dataBusiness.category}</p>
 					</div>
 				</div>
-				<div className={Styles.cont_buttons}>
+				<div className={`${Styles.cont_buttons} ${Styles.cont_buttons_edit}`}>
 					<div style={{ width: '200px' }} />
 					<ButtonFA
 						name={lang.form_edit.view_visitor}
@@ -220,8 +226,9 @@ const Edit = () => {
 						color='#FFFFFF'
 						background='#f0f0f041'
 						onClick={sendVisitor}
+						className={Styles.button_edit}
 					/>
-					<label htmlFor='user_image'>
+					<label htmlFor='user_image' className={Styles.button_edit} >
 						<Image style={{ marginRight: '8px' }} />
 						{lang.form_edit.change_perfil}
 					</label>
@@ -239,6 +246,7 @@ const Edit = () => {
 						color='#FFFFFF'
 						background='#0a3e8180'
 						onClick={changeColor}
+						className={Styles.button_edit}
 					/>
 				</div>
 			</section>
