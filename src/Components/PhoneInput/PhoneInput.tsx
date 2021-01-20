@@ -32,6 +32,7 @@ const FlagPhoneInput = (props: FlagPhoneInputProps) => {
 			placeholder={props.placeholder}
 			value={props.value}
 			name={props.name}
+			defaultCountry='US'
 			onChange={props.onChange}
 			className={`${Styles.container} ${
 				props.variant === 'outlined'

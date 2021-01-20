@@ -65,18 +65,6 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	const defColors = splitBackgroundColors(formData?.background || '')
 	useMetaTheme(defColors[0])
 
-	// ENVIAR
-	const sendFormEvent = (data: any) =>
-		sendForm(
-			data,
-			lang,
-			formData,
-			defColors,
-			formCompany?.tokens || [],
-			formCompany?.id,
-			formData?.id
-		)
-
 	// COLOR DE FONDO
 	useBackground(formData)
 
@@ -89,6 +77,18 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			? `📝${formData?.title || ''} - ${formData?.company.name} | Facilito`
 			: lang.general.title
 	)
+
+	// ENVIAR
+	const sendFormEvent = (data: any) =>
+		sendForm(
+			data,
+			lang,
+			formData,
+			defColors,
+			formCompany?.tokens || [],
+			formCompany?.id,
+			formData?.id
+		)
 
 	// OCULTAR
 	const hiddenText: boolean = formData ? formData.public === false : false
@@ -107,6 +107,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 					langCode: formData.lang,
 					setLangCode: () => {},
 				}}>
+				{/* TEMA PERSONALIZADO */}
 				<ThemeProvider theme={generateTheme(defColors)}>
 					<div className={Styles.container}>
 						<div className={Styles.viewContent}>
@@ -132,6 +133,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 				</ThemeProvider>
 			</MainContext.Provider>
 		)
+	// SPLASH SCREEN
 	else
 		return (
 			<div className={`${Styles.splash}`}>

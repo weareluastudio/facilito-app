@@ -1,0 +1,58 @@
+// REACT
+import React from 'react'
+
+// COMPONENTES
+import FormComponent from 'FormComponents/ClientVersion/FormComponent'
+import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
+
+// FORMIK
+import { FormikProps } from 'formik/dist/types'
+
+// PROPS
+interface FormComponentsLisProps extends FormikProps<any> {
+	formData?: Form
+}
+
+const FormComponentsList = (props: FormComponentsLisProps) => {
+	if (props.formData)
+		return (
+			<>
+				{props.formData?.components.map((cProps: BlockComponent) => {
+					const id = `${cProps.name}_${cProps.id}`
+
+					if (cProps.name !== 'multiple')
+						return (
+							<FormComponent
+								{...cProps}
+								// @ts-ignore
+								helper={props.errors[id] && props.touched[id] ? props.errors[id] : cProps.helper}
+								error={props.errors[id] && props.touched[id] ? true : false}
+								setFieldValue={props.setFieldValue}
+								onChange={props.handleChange}
+								onBlur={props.handleBlur}
+								value={props.values[id]}
+								formValues={props.values}
+								key={id}
+								badge={props.formData?.badge}
+							/>
+						)
+					else if (props.formData)
+						return (
+							<MultipleInput
+								personalOptions={props.formData?.includePersonalData}
+								errors={props.errors}
+								values={props.values}
+								touches={props.touched}
+								onChange={props.handleChange}
+								onBlur={props.handleBlur}
+								key={id}
+							/>
+						)
+					else return <></>
+				})}
+			</>
+		)
+	else return <></>
+}
+
+export default FormComponentsList
