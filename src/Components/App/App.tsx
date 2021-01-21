@@ -29,13 +29,13 @@ import AuthProvider from 'Providers/Auth'
 // RUTAS
 import ROUTES from 'Env/Routes'
 
-// COMPONENTES
-import AppBar from 'Components/AppBar/AppBar'
-
 // PAGINAS FORMULARIOS
 import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
 import Edit from 'Views/Forms/Edit'
+
+// COMPONENTES
+import AppBarContainer from 'Components/AppBar/AppBarContainer'
 
 const App: React.FC = () => {
 	useUpdate()
@@ -45,7 +45,7 @@ const App: React.FC = () => {
 			<BrowserRouter>
 				<AuthProvider>
 					<MainProvider>
-						<AppBar />
+						<AppBarContainer />
 						<Switch>
 							<Route exact path='/' component={Index} />
 							<Route exact path={ROUTES.company} component={Company} />

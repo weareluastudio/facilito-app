@@ -366,16 +366,14 @@ export const deleteFormFromStorage = async (companyID: string, id: string) => {
 
 	// STORAGE
 	const str = frb.default.storage()
-	const refName: string = `/${companyID}/forms`
+	const refName: string = `/${companyID}/forms/${id}`
 	const ref = str.ref(refName)
 
 	// LISTA
 	const list = await ref.listAll()
-	const deleteReq = list.items.map(async (list: firebase.default.storage.Reference) => {
-		const tmpPath: string = list.fullPath.substr(refName.length)
-		if (tmpPath.startsWith(id)) return await list.delete()
-		else return null
-	})
+	const deleteReq = list.items.map(async (list: firebase.default.storage.Reference) =>
+		list.delete()
+	)
 
 	// BORRAR
 	await Promise.all(deleteReq)
