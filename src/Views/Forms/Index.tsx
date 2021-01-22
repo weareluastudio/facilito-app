@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useRef, MutableRefObject } from 'react'
 
 // COMPONENTES
 import FormViewResults from 'Components/CreateForm/FormViewResult'
@@ -29,8 +29,7 @@ import { useForms } from 'Hooks/Form'
 import { parseDate } from 'Utils/Tools'
 import { usePush } from 'Hooks/FCM'
 
-// ESTADO
-
+// ESTADO PARA LAS RESPUESTAS MES A MES
 const dateToday = new Date()
 dateToday.setDate(1)
 const localDate = dateToday.toLocaleDateString('en-GB')
@@ -50,14 +49,32 @@ const Index = () => {
 	const history = useHistory()
 	const company = useCompany()
 
+	// REFERENCIA DE FORMULARIOS
+	const refForms: MutableRefObject<Form[]> = useRef<Form[]>([])
+
 	// OBTENER EL LISTADO DE FORMULARIOS
 	useForms(setListForms, company?.id)
 	usePush(company?.id)
+	refForms.current = listForms.forms
 
 	const optionsSelect = [
 		{ name: 'De más antiguos a más recientes', value: 0 },
 		{ name: 'De más recientes a más antiguos', value: 1 },
 	]
+
+	// FILTRO DE FORMULARIOS
+	const changeFilterForms = (e: any) => {
+		switch (e.target.value) {
+			case '0':
+				console.log('De mas antiguos a mas recientes', refForms)
+				break
+			case '1':
+				console.log('De mas recientes a mas antiguos', refForms)
+				break
+			default:
+				break
+		}
+	}
 
 	// ENVIAR A VISITOR
 	const sendVisitor = () => {
@@ -117,7 +134,12 @@ const Index = () => {
 					<h1>{lang.forms.forms}</h1>
 					<p>{`${listForms.forms.length} ${lang.forms['forms-desc']} ${company?.name}`}</p>
 				</div>
-				<SelectFA options={optionsSelect} width='355px' background='#F0F0F0' />
+				<SelectFA
+					options={optionsSelect}
+					onChange={changeFilterForms}
+					width='355px'
+					background='#F0F0F0'
+				/>
 			</div>
 			<section className={Styles.make_forms}>
 				<div className={Styles.make_forms_titles}>

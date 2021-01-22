@@ -488,6 +488,32 @@ const Create = () => {
 							)
 						})}
 					</div>
+					<div className={Styles.cont_variables}>
+						<div className={Styles.header_top}>
+							<h2>Extras dinamicos</h2>
+							
+						</div>
+						<div className={Styles.header_}>
+							<InputForm
+								name={lang.create_product.price_product}
+								placeholder={`${badge}0.00`}
+								onChange={(e: any) => computeProduct(e, 'price')}
+								type='number'
+								width='38%'
+							/>
+							<SelectForm
+								name={lang.create_product.united}
+								onChange={(e: any) => computeProduct(e, 'unit')}
+								width='20%'
+								defautlValue='1'
+								options={[
+									{ name: '1 unidad', value: 1 },
+									{ name: '1/2 unidad', value: 0.5 },
+									{ name: '1/4 unidad', value: 0.25 },
+								]}
+							/>
+						</div>
+					</div>
 					<div className={Styles.cont_price}>
 						<InputForm
 							name={lang.create_product.price_product}
