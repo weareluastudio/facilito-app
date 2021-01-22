@@ -57,7 +57,6 @@ interface FormTopbarProps {
 	onSave: (ctrl: boolean) => any
 	onCustomize: () => any
 	defValue?: string
-	bitlyLink?: string
 	public: boolean
 	formQR: string
 	url: string
@@ -294,7 +293,6 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 					{/* MENU DE COMPARTIR */}
 					<ShareMenu
 						onClose={handleShareOptionsClose}
-						bitlyLink={props.bitlyLink}
 						shareOptions={shareOptions}
 						open={openShareOptions}
 						formQR={props.formQR}
@@ -312,7 +310,6 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 						open={openPublishOptions}
 						onSave={props.onSave}
 						onChangeURL={onChangeURL}
-						bitlyLink={props.bitlyLink}
 						url={props.url}
 					/>
 

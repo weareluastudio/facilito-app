@@ -12,14 +12,6 @@ const getFormDoc = async (companyID: string) => {
 	return companyDoc
 }
 
-// LEER URL
-const getFormURL = async (companyID: string, formId: string) => {
-	// LEER
-	const urlsCol = await getCollection('urls')
-	const urlDoc = urlsCol.doc(`${companyID}_${formId}`)
-	return urlDoc
-}
-
 // GUARDAR FORMULARIO
 const saveFormSchema = async (companyID: string, form: Form) => {
 	// LEER
@@ -416,25 +408,4 @@ export const changeReservations = async (dateKeys: string[], companyID: string, 
 		formsCols[id].schema = currentForm
 		await formDoc.set(formsCols)
 	}
-}
-
-// GUARDAR URL
-export const saveUrl = async (company: string, formId: string, url: string) => {
-	// ASIGNAR
-	const urlDoc = await getFormURL(company, formId)
-	const urlData = (await urlDoc.get()).data() as FormUrl
-
-	// AGREGAR
-	if (urlData?.url !== url) {
-		return urlDoc.set({ url }, { merge: true })
-	}
-}
-
-// GUARDAR URL
-export const deleteUrl = async (company: string, formId: string) => {
-	// ASIGNAR
-	const urlDoc = await getFormURL(company, formId)
-
-	// AGREGAR
-	return urlDoc.delete()
 }

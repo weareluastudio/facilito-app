@@ -1,5 +1,5 @@
 interface Product {
-	id: string
+	sku: string
 	title: string
 	description: string
 	category: string
@@ -9,7 +9,6 @@ interface Product {
 	isPromo: boolean
 	unit: 1 | 0.5 | 0.25
 	unitName: string
-	sku: string
 	count: number
 	stockOption: 'inf' | 'lim' | 'ctn'
 	active: boolean

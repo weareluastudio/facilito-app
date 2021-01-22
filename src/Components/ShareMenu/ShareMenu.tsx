@@ -15,7 +15,7 @@ import Share from '@material-ui/icons/Share'
 import Code from '@material-ui/icons/Code'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useStrings, useCompany } from 'Hooks/Context'
 
 // TOOLS
 import { copyToClipboard, downloadQR, shareLink } from 'Utils/Tools'
@@ -24,7 +24,6 @@ import FormFrame from 'Components/FormFrame/FormFrame'
 interface ShareMenuProps {
 	shareOptions: HTMLElement | null
 	onClose: () => any
-	bitlyLink?: string
 	formQR: string
 	open: boolean
 	url?: string
@@ -34,6 +33,7 @@ interface ShareMenuProps {
 const ShareMenu = (props: ShareMenuProps) => {
 	// STRINGS
 	const lang = useStrings()
+	const company = useCompany()
 
 	// COPIAR LINK
 	const shareForm = (ev: MouseEvent) => {
@@ -62,20 +62,18 @@ const ShareMenu = (props: ShareMenuProps) => {
 							title='FormURL'>{`https://appfacilito.com/f/${props.url}/${props.id}`}</a>
 						<br />
 					</p>
-					{props.bitlyLink && (
-						<p>
-							{lang.newForm.shareSuccess.bit}
-							<br />
-							<a
-								style={{ display: 'block', marginTop: '10px', color: 'var(--lightblue)' }}
-								target='_blank'
-								rel='noopener noreferrer'
-								href={props.bitlyLink}
-								title='Bitly'>
-								{props.bitlyLink}
-							</a>
-						</p>
-					)}
+					<p>
+						{lang.newForm.shareSuccess.bit}
+						<br />
+						<a
+							style={{ display: 'block', marginTop: '10px', color: 'var(--lightblue)' }}
+							target='_blank'
+							rel='noopener noreferrer'
+							href={bitly}
+							title='Bitly'>
+							{bitly}
+						</a>
+					</p>
 				</div>,
 				`${window.location.origin}/f/${props.url}/${props.id}`
 			)
@@ -118,6 +116,9 @@ const ShareMenu = (props: ShareMenuProps) => {
 
 	// DESCARGAR QR
 	const downloadQREmb = () => downloadQR(props.formQR, props.id)
+
+	// BITLY
+	const bitly: string = `bit.ly/${company?.url}_${props.url}`
 
 	return (
 		<Menu

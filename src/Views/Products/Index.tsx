@@ -84,11 +84,10 @@ const Index = () => {
 		// LISTADO DE PROMESAS
 		if (company && company.products) {
 			// OBTENER TODOS LOS PRODUCTOS
-			getProducts().then((products: Product[]) => {
-				const productsTMP = products.filter((product: Product) =>
-					company.products?.includes(product.id)
-				)
-				setProducts(productsTMP)
+			getProducts(company.id).then((products?: Product[]) => {
+				if (products) {
+					setProducts(products)
+				}
 			})
 		}
 
@@ -165,7 +164,7 @@ const Index = () => {
 
 	// EDITAR EL PRODUCTO
 	const sendEdit = () => {
-		history.push(ROUTES.editProduct.replace(':product', products[editMenu[1]].id))
+		history.push(ROUTES.editProduct.replace(':product', products[editMenu[1]].sku))
 	}
 
 	// ELIMINAR PRODUCTO
@@ -177,8 +176,8 @@ const Index = () => {
 			body: 'El producto se eliminara de forma permanente',
 			type: 'confirm',
 			onConfirm: () => {
-				deleteProduct(products[editMenu[1]].sku)
-				removeProductBusiness(products[editMenu[1]].id, company?.id || '')
+				deleteProduct(products[editMenu[1]].sku, company?.id)
+				removeProductBusiness(products[editMenu[1]].sku, company?.id || '')
 				setProducts(productTmp.filter((pro: Product) => pro.sku !== products[editMenu[1]].sku))
 			},
 		})

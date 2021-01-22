@@ -21,7 +21,7 @@ import Cloud from '@material-ui/icons/Cloud'
 import Link from '@material-ui/icons/Link'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useStrings, useCompany } from 'Hooks/Context'
 import { verifyEmail } from 'Utils/Auth'
 
 // COMPONENTES
@@ -36,7 +36,6 @@ interface SettingsMenuProps {
 	onChangeURL: (url: string) => Promise<void>
 	onSave: (ctrl: boolean) => any
 	onClose: () => any
-	bitlyLink?: string
 	open: boolean
 	url: string
 }
@@ -47,6 +46,7 @@ const optionIcons = [<WhatsApp />, <Email />, <Cloud />]
 const SettingsMenu = (props: SettingsMenuProps) => {
 	// STRINGS
 	const lang = useStrings()
+	const company = useCompany()
 
 	// ESTADO
 	const [whatsappNumber, setWhatsappNumber] = useState<string | undefined>(
@@ -136,6 +136,9 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 		props.onClose()
 	}
 
+	// BITLY
+	const bitly: string = `bit.ly/${company?.url}_${formURL}`
+
 	return (
 		<Menu
 			keepMounted
@@ -163,18 +166,12 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					}}
 				/>
 			</MenuItem>
-			{props.bitlyLink && (
-				<MenuItem className={Styles.bitly}>
-					<Link />
-					<a
-						target='_blank'
-						rel='noopener noreferrer'
-						href={props.bitlyLink}
-						title={props.bitlyLink || ''}>
-						{props.bitlyLink}
-					</a>
-				</MenuItem>
-			)}
+			<MenuItem className={Styles.bitly}>
+				<Link />
+				<a target='_blank' rel='noopener noreferrer' href={bitly} title={bitly}>
+					{bitly}
+				</a>
+			</MenuItem>
 			<MenuItem className={Styles.sendItem} key={`checkLabel_0`}>
 				<FormControlLabel
 					control={

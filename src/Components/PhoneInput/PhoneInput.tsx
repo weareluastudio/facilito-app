@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './PhoneInput.module.scss'
@@ -9,6 +9,7 @@ import 'react-phone-number-input/style.css'
 import PhoneInput from 'react-phone-number-input'
 import CustomPhoneNumber from './MuiPhoneInput'
 import { StandardTextFieldProps } from '@material-ui/core'
+import { getCountryCode } from 'Utils/Location'
 
 // @ts-ignore
 interface FlagPhoneInputProps extends Partial<StandardTextFieldProps> {
@@ -19,6 +20,9 @@ interface FlagPhoneInputProps extends Partial<StandardTextFieldProps> {
 }
 
 const FlagPhoneInput = (props: FlagPhoneInputProps) => {
+	// ESTADO
+	const [country, setCountry] = useState<string>('US')
+
 	// PROPIEDADES DEL TEXTFIELD
 	const tmpProps = { ...props }
 
@@ -27,12 +31,17 @@ const FlagPhoneInput = (props: FlagPhoneInputProps) => {
 	// @ts-ignore
 	delete tmpProps['value']
 
+	// OBTENER CÓDIGO DE PAÍS
+	useEffect(() => {
+		getCountryCode().then(setCountry)
+	}, [])
+
 	return (
 		<PhoneInput
 			placeholder={props.placeholder}
 			value={props.value}
 			name={props.name}
-			defaultCountry='US'
+			defaultCountry={country}
 			onChange={props.onChange}
 			className={`${Styles.container} ${
 				props.variant === 'outlined'

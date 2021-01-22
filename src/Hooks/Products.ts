@@ -1,6 +1,6 @@
 // REACT
 import { useEffect } from 'react'
-import { updateProduct } from 'Utils/Products'
+import { updateProduct, getProducts } from 'Utils/Products'
 
 // RESTAURAR FOTOS
 /* ------------------ NO USAR ESTE HOOK , ES SOLO PARA EMERGENCIAS ------------------ */
@@ -26,11 +26,25 @@ export const useRestoreProducts = (products: Product[], company: string) => {
 						// DESCARGAR
 						ref?.getDownloadURL().then((url: string) => {
 							const picture = [url]
-							if (url) updateProduct(sku, { ...product, picture }, false)
+							if (url) updateProduct({ ...product, picture }, false, company)
 						})
 					})
 				})
 			}, [])
 		}
-	}, [products])
+	}, [products, company])
+}
+
+// LEER PRODUCTOS
+export const useCompanyProducts = (
+	setProducts: (products: Product[]) => any,
+	companyID?: string
+) => {
+	useEffect(() => {
+		if (companyID) {
+			getProducts(companyID).then((products?: Product[]) => {
+				if (products) setProducts(products)
+			})
+		}
+	}, [setProducts, companyID])
 }

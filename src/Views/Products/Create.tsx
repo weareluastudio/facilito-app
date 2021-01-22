@@ -37,7 +37,7 @@ import { useSetCompanyCtx } from 'Hooks/Context'
 const Create = () => {
 	// ESTADO
 	const [producto, setProducto] = useState<Product>({
-		id: '',
+		sku: '',
 		title: '',
 		description: '',
 		category: '',
@@ -46,7 +46,6 @@ const Create = () => {
 		isPromo: false,
 		unit: 1,
 		unitName: '',
-		sku: '',
 		count: 0,
 		stockOption: 'inf',
 		active: true,
@@ -302,12 +301,14 @@ const Create = () => {
 				type: 'confirm',
 				onConfirm: () => {
 					console.log('Producto:--', producto)
-					saveProduct(producto).then((id: string) => {
-						addBusinessProducts(id, company?.id || '')
-						if (companyTmp) {
-							companyTmp.products?.push(id)
-							loading.current = true
-							setCompany(companyTmp)
+					saveProduct(producto, company?.id).then((id?: string) => {
+						if (id) {
+							addBusinessProducts(id, company?.id || '')
+							if (companyTmp) {
+								companyTmp.products?.push(id)
+								loading.current = true
+								setCompany(companyTmp)
+							}
 						}
 					})
 				},

@@ -74,7 +74,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		const companyCategories: string[] | undefined = company?.categories
 		if (companyCategories) {
 			const products: string[] = companyProducts
-				?.map((product: Product) => (product.category === category ? product.id : false))
+				?.map((product: Product) => (product.category === category ? product.sku : false))
 				.filter(Boolean) as string[]
 			// ACTUALIZAR
 			products.push('')
@@ -95,7 +95,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		// GUARDAR PRODUCTO
 		const saveProduct = (_ev: any, product: string | Product | null) => {
 			// AGREGAR
-			if (product && typeof product !== 'string') listCopy.unshift(product.id)
+			if (product && typeof product !== 'string') listCopy.unshift(product.sku)
 		}
 
 		// MOSTRAR
@@ -133,23 +133,24 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 	}
 
 	const compProducts: string[] | undefined = company?.products
+	const companyID: string | undefined = company?.id
 	useEffect(() => {
 		const readProducts = async () => {
 			// LEER PRODUCTOS
 			const productsIds = compProducts || []
-			const allProducts = await getProducts()
+			const allProducts = await getProducts(companyID)
 
 			// ASIGNAR PRODUCTOS
 			const reqProducts: Product[] = productsIds
 				.map((id: string) => {
 					// BUSCAR
 					let current: number = -1
-					allProducts.forEach((product: Product, pIndex: number) => {
-						if (product.id === id) current = pIndex
+					allProducts?.forEach((product: Product, pIndex: number) => {
+						if (product.sku === id) current = pIndex
 					})
 
 					// RETORNAR
-					if (current >= 0) return allProducts[current]
+					if (current >= 0 && allProducts) return allProducts[current]
 					else return undefined
 				})
 				.filter(Boolean) as Product[]
@@ -157,7 +158,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 			setCompanyProducts(reqProducts)
 		}
 		readProducts()
-	}, [compProducts])
+	}, [compProducts, companyID])
 
 	return (
 		<>
@@ -187,7 +188,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 					{productsList.map((productId: string, key: number) => {
 						// PRODUCTO
 						let currentProduct: Product | undefined = companyProducts?.find((product: Product) =>
-							product ? product.id === productId : false
+							product ? product.sku === productId : false
 						)
 
 						// CARGANDO
