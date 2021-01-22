@@ -11,6 +11,7 @@ import { FormikProps } from 'formik/dist/types'
 // PROPS
 interface FormComponentsLisProps extends FormikProps<any> {
 	formData?: Form
+	productsList: Product[]
 }
 
 const FormComponentsList = (props: FormComponentsLisProps) => {
@@ -34,6 +35,7 @@ const FormComponentsList = (props: FormComponentsLisProps) => {
 								formValues={props.values}
 								key={id}
 								badge={props.formData?.badge}
+								productsList={props.productsList}
 							/>
 						)
 					else if (props.formData)

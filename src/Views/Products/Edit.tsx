@@ -47,18 +47,20 @@ const Edit = () => {
 	const badge = useBadge()
 
 	const id = history.location.pathname.replace('/p/', '').replaceAll('/editar', '')
+	const companyID: string | undefined = company?.id
 
 	useEffect(() => {
 		if (id !== '/') {
-			getProduct(id).then((res: Product) => {
-				setProducto(res)
-				setImages([...res.picture])
-				setStock(res.stockOption)
-				if (res.extras) setExtras(res.extras)
-				console.log('Producto recibido', res)
+			getProduct(id, companyID).then((res?: Product) => {
+				if (res) {
+					setProducto(res)
+					setImages([...res.picture])
+					setStock(res.stockOption)
+					if (res.extras) setExtras(res.extras)
+				}
 			})
 		}
-	}, [id])
+	}, [id, companyID])
 
 	// ENVIAR A VISITOR
 	const sendCreate = () => {
@@ -249,7 +251,7 @@ const Edit = () => {
 			})
 
 			console.log('Producto antes de actualizar', producto)
-			updateProduct(producto.id, producto).then(() => {
+			updateProduct(producto, true, company?.id, id).then(() => {
 				window.Alert({
 					title: 'Producto actualizado correctamente',
 					body: 'Tu producto se actualizo exitosamente',
@@ -306,7 +308,9 @@ const Edit = () => {
 
 	return (
 		<div className={Styles.container}>
-			<section className={Styles.header} style={{
+			<section
+				className={Styles.header}
+				style={{
 					background:
 						company && company.background
 							? company.background

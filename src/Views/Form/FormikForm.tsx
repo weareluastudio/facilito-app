@@ -36,6 +36,7 @@ interface FormikFormProps {
 	sendFormEvent: (data: any) => any
 	formData: Form | undefined
 	openDrawer: boolean
+	products: Product[]
 }
 
 const FormikForm = (props: FormikFormProps) => {
@@ -108,7 +109,11 @@ const FormikForm = (props: FormikFormProps) => {
 								/>
 
 								{/* COMPONENTES */}
-								<FormComponentsList {...formikProps} formData={props.formData} />
+								<FormComponentsList
+									{...formikProps}
+									formData={props.formData}
+									productsList={props.products}
+								/>
 
 								{/* RESUMEN DE ORDEN */}
 								<FormSummary

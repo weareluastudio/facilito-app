@@ -30,6 +30,7 @@ import { ThemeProvider } from '@material-ui/core/styles'
 // ICONOS
 import MainContext from 'Context/MainContext'
 import { useBusinessLoader } from 'Hooks/Business'
+import { useCompanyProducts } from 'Hooks/Products'
 
 // PROPIEDADES
 interface FormProps {
@@ -52,6 +53,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	// EMPRESA
 	const [formCompany, setFormCompany] = useState<Business | undefined>()
+
+	// PRODUCTOS
+	const [products, setProducts] = useState<Product[]>([])
 
 	// DRAWER DE CARRITO
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
@@ -81,6 +85,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			? `📝${formData?.title || ''} - ${formData?.company.name} | Facilito`
 			: lang.general.title
 	)
+
+	// USAR PRODUCTOS
+	useCompanyProducts(setProducts, formCompany?.id)
 
 	// ENVIAR
 	const sendFormEvent = (data: any) =>
@@ -131,6 +138,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 								sendFormEvent={sendFormEvent}
 								openDrawer={openDrawer}
 								handleDrawer={handleDrawer}
+								products={products}
 							/>
 						</div>
 					</div>

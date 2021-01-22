@@ -40,7 +40,7 @@ import {
 import { initialCustomFormState } from './Helpers/Initials'
 import { saveFormOnCloud } from './Helpers/Cloud'
 import { updatePersonalInputs, updateUrl } from './Helpers/FormProps'
-import { useCloudForm, useBitly } from './Helpers/Hooks'
+import { useCloudForm } from './Helpers/Hooks'
 
 // PROPIEDADES
 interface FormViewProps {
@@ -65,9 +65,6 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// MENU DE PERSONALIZACIÓN
 	const [openCustomized, setOpenCustomized] = useState<boolean>(false)
-
-	// BITLY
-	const [bitlyLink, setBitlyLink] = useState<string | undefined>()
 
 	// REFERENCIA DE COMPONENTES
 	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
@@ -163,9 +160,6 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 		if (!open) saveCurrentForm(false)
 	}
 
-	// CARGAR LINK DE BITLY
-	useBitly(setBitlyLink, formData, company?.id, formData.current.id)
-
 	// CARGAR DESDE CLOUD
 	useCloudForm(
 		formData,
@@ -188,7 +182,6 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 						url={formData.current.url}
 						id={formData.current.id}
 						onChangeURL={setUrl}
-						bitlyLink={bitlyLink}
 						onTitle={setTitle}
 						onPublish={onPublish}
 						onSave={saveCurrentForm}

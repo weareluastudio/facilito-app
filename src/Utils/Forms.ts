@@ -12,14 +12,6 @@ const getFormDoc = async (companyID: string) => {
 	return companyDoc
 }
 
-// LEER URL
-const getFormURL = async (companyID: string, formId: string) => {
-	// LEER
-	const urlsCol = await getCollection('urls')
-	const urlDoc = urlsCol.doc(`${companyID}_${formId}`)
-	return urlDoc
-}
-
 // GUARDAR FORMULARIO
 const saveFormSchema = async (companyID: string, form: Form) => {
 	// LEER
@@ -366,16 +358,14 @@ export const deleteFormFromStorage = async (companyID: string, id: string) => {
 
 	// STORAGE
 	const str = frb.default.storage()
-	const refName: string = `/${companyID}/forms`
+	const refName: string = `/${companyID}/forms/${id}`
 	const ref = str.ref(refName)
 
 	// LISTA
 	const list = await ref.listAll()
-	const deleteReq = list.items.map(async (list: firebase.default.storage.Reference) => {
-		const tmpPath: string = list.fullPath.substr(refName.length)
-		if (tmpPath.startsWith(id)) return await list.delete()
-		else return null
-	})
+	const deleteReq = list.items.map(async (list: firebase.default.storage.Reference) =>
+		list.delete()
+	)
 
 	// BORRAR
 	await Promise.all(deleteReq)
@@ -418,25 +408,4 @@ export const changeReservations = async (dateKeys: string[], companyID: string, 
 		formsCols[id].schema = currentForm
 		await formDoc.set(formsCols)
 	}
-}
-
-// GUARDAR URL
-export const saveUrl = async (company: string, formId: string, url: string) => {
-	// ASIGNAR
-	const urlDoc = await getFormURL(company, formId)
-	const urlData = (await urlDoc.get()).data() as FormUrl
-
-	// AGREGAR
-	if (urlData?.url !== url) {
-		return urlDoc.set({ url }, { merge: true })
-	}
-}
-
-// GUARDAR URL
-export const deleteUrl = async (company: string, formId: string) => {
-	// ASIGNAR
-	const urlDoc = await getFormURL(company, formId)
-
-	// AGREGAR
-	return urlDoc.delete()
 }

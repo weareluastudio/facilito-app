@@ -1,6 +1,7 @@
 // UTILS
 import { En } from 'Env/Strings'
-import saveFormSchema, { saveUrl } from 'Utils/Forms'
+import saveFormSchema from 'Utils/Forms'
+import { saveUrl } from 'Utils/Urls'
 
 // GUARDAR FORMULARIO EN CLOUD
 export const saveFormOnCloud = async (
@@ -41,11 +42,12 @@ export const saveFormOnCloud = async (
 
 	// GUARDAR URL
 	if (enableUrl.current && company?.id) {
-		saveUrl(
-			company?.id,
-			formData.current.id,
-			`https://appfacilito.com/f/${company?.url}/${formData.current.url}`
-		)
+		saveUrl(formData.current.bitly !== undefined, {
+			formID: formData.current.id,
+			formURL: formData.current.url,
+			companyID: company.id,
+			companyURL: company.url,
+		})
 		enableUrl.current = false
 	}
 

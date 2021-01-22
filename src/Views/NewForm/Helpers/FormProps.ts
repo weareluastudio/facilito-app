@@ -19,6 +19,7 @@ export const updateUrl = async (
 	if (company?.id) {
 		// HABILITAR CAMBIO DE URL
 		enableUrl.current = true
+		delete formData.current.bitly
 
 		// REMPLAZAR
 		await replaceFormID(company.id, id, newUrl)

@@ -6,8 +6,10 @@ import MenuItem from '@material-ui/core/MenuItem'
 import Menu from '@material-ui/core/Menu'
 
 // ICONOS
-import { HighlightOff } from '@material-ui/icons'
-import { deleteForm, deleteFormFromStorage, deleteUrl } from 'Utils/Forms'
+import HighlightOff from '@material-ui/icons/HighlightOff'
+
+// UTILS
+import { deleteForm, deleteFormFromStorage } from 'Utils/Forms'
 import { removeBusinessForm } from 'Utils/Business'
 
 // PROPS
@@ -30,7 +32,6 @@ const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 				await deleteForm(props.urlCompany, props.formID)
 				await removeBusinessForm(props.formID, props.urlCompany)
 				await deleteFormFromStorage(props.urlCompany, props.formID)
-				await deleteUrl(props.urlCompany, props.formID)
 			},
 		})
 	}

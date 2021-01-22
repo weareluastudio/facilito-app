@@ -57,14 +57,17 @@ import {
 	badgeList,
 	badgePrefix,
 	closeSnack,
-	evaluatePath,
 	resetNotificationsMenu,
 	saveNotify,
 } from './Helper/Tools'
 import { drawerIcons, routes } from './Helper/Icons'
-import { useToggleBar } from './Helper/Hooks'
 
-const CustomAppBar = () => {
+// PROPIEDADES
+interface CustomAppBarProps {
+	showSearchBar: boolean
+}
+
+const CustomAppBar = (props: CustomAppBarProps) => {
 	// EMPRESA
 	const company = useCompany()
 
@@ -86,11 +89,6 @@ const CustomAppBar = () => {
 
 	// ESTADO
 	const [notificationList, setNotificationList] = useState<FormNotification[]>([])
-
-	// TOPBAR
-	const [showTopbar, setShowTopbar] = useState<[boolean, boolean]>(
-		evaluatePath(history.location.pathname)
-	)
 
 	// BADGE
 	const [badgeAnchor, setBadgeAnchor] = useState<HTMLElement | null>(null)
@@ -134,10 +132,7 @@ const CustomAppBar = () => {
 	const goToHome = () => history.push(ROUTES.forms)
 
 	// CAMBIAR LENGUAJE
-	const changeLangCode = (langCode: 'es' | 'en') => () => setLangCode(langCode)
-
-	// OCULTAR O MOSTRAR
-	useToggleBar(setShowTopbar, history)
+	const changeLangCode = (newLangCode: 'es' | 'en') => () => setLangCode(newLangCode)
 
 	// CAMBIAR MONEDA
 	const changeBadge = (badge: string) => () => {
@@ -159,121 +154,133 @@ const CustomAppBar = () => {
 
 	return (
 		<>
-			{showTopbar[0] && (
-				<>
-					<AppBar position='static' className={Styles.container}>
-						<Toolbar>
-							<div className={Styles.brand}>
-								<IconButton
-									edge='start'
-									className={Styles.menuButton}
-									onClick={openDrawerEv}
-									color='inherit'
-									aria-label='drawer'>
-									<Menu />
-								</IconButton>
-								<img src={Logo} alt='Logo' onClick={goToHome} />
+			<AppBar position='static' className={Styles.container}>
+				<Toolbar>
+					{/* LOGO */}
+					<div className={Styles.brand}>
+						<IconButton
+							edge='start'
+							className={Styles.menuButton}
+							onClick={openDrawerEv}
+							color='inherit'
+							aria-label='drawer'>
+							<Menu />
+						</IconButton>
+						<img src={Logo} alt='Logo' onClick={goToHome} />
+					</div>
+
+					{/* BUSCADOR */}
+					{props.showSearchBar && (
+						<div className={Styles.search}>
+							<div className={Styles.searchIcon}>
+								<Search />
 							</div>
-
-							{showTopbar[1] && (
-								<div className={Styles.search}>
-									<div className={Styles.searchIcon}>
-										<Search />
-									</div>
-									<InputBase
-										placeholder={lang.appBar.search}
-										type='search'
-										className={Styles.searchInp}
-										inputProps={{ 'aria-label': 'search' }}
-									/>
-								</div>
-							)}
-
-							<div className={Styles.actions}>
-								<IconButton aria-label='badge' className={Styles.badge} onClick={openBadgeMenu}>
-									{badge}
-								</IconButton>
-								<IconButton
-									aria-label='langCode'
-									className={Styles.langCode}
-									onClick={changeLangCode(langCode === 'es' ? 'en' : 'es')}>
-									<img src={langCode === 'es' ? EsFlag : EnFlag} alt='Flag' />
-								</IconButton>
-								<IconButton
-									aria-label='notifications'
-									color='inherit'
-									onClick={openNotificationsMenuEv}>
-									<Badge badgeContent={notificationList.length || 0} color='secondary'>
-										<NotificationsOutlined />
-									</Badge>
-								</IconButton>
-								<IconButton
-									edge='end'
-									aria-label='account'
-									aria-haspopup='true'
-									onClick={openAccountMenuEv}>
-									{user?.picture ? <img src={user.picture} alt='UserPic' /> : <Person />}
-								</IconButton>
-							</div>
-						</Toolbar>
-						<AccountMenu onClose={closeAccountMenu} open={openAccountMenu} anchorEl={accountMenu} />
-						<NotificationsMenu
-							notifications={notificationList}
-							onClose={closeNotificationsMenu}
-							open={openNotificationsMenu}
-							anchorEl={notificationsMenu}
-						/>
-					</AppBar>
-
-					<Snackbar
-						anchorOrigin={{
-							vertical: 'bottom',
-							horizontal: 'right',
-						}}
-						className={Styles.snack}
-						open={openSnack}
-						autoHideDuration={6000}
-						onClose={handleClose}
-						message={notificationList[0]?.body}
-					/>
-
-					<MuiMenu
-						id='badge-menu'
-						anchorEl={badgeAnchor}
-						keepMounted
-						open={Boolean(badgeAnchor)}
-						onClose={closeBadgeMenu}>
-						{badgeList.map((cBadge: string, key: number) => (
-							<MenuItem key={`badge_${key}`} onClick={changeBadge(`${cBadge}${badgePrefix[key]} `)}>
-								<strong style={{ marginRight: '5px' }}>{cBadge}</strong>
-								{badgePrefix[key]}
-							</MenuItem>
-						))}
-					</MuiMenu>
-
-					<Drawer anchor='left' open={openDrawer} onClose={toggleDrawer}>
-						<div className={Styles.drawer}>
-							<img src={Logo} alt='Brand' />
-							<List>
-								{lang.appBar.routes.map((route: string, index: number) => (
-									<Link to={routes[index]} key={route} onClick={toggleDrawer}>
-										<ListItem
-											className={
-												path.includes(route.toLowerCase())
-													? `${Styles.listItem} ${Styles.activeRoute}`
-													: Styles.listItem
-											}
-											button>
-											<ListItemText primary={route} />
-											<ListItemIcon>{drawerIcons[index]}</ListItemIcon>
-										</ListItem>
-									</Link>
-								))}
-							</List>
+							<InputBase
+								placeholder={lang.appBar.search}
+								type='search'
+								className={Styles.searchInp}
+								inputProps={{ 'aria-label': 'search' }}
+							/>
 						</div>
-					</Drawer>
-				</>
-			)}
+					)}
+
+					<div className={Styles.actions}>
+						{/* MONEDA */}
+						<IconButton aria-label='badge' className={Styles.badge} onClick={openBadgeMenu}>
+							{badge}
+						</IconButton>
+
+						{/* LENGUAJE */}
+						<IconButton
+							aria-label='langCode'
+							className={Styles.langCode}
+							onClick={changeLangCode(langCode === 'es' ? 'en' : 'es')}>
+							<img src={langCode === 'es' ? EsFlag : EnFlag} alt='Flag' />
+						</IconButton>
+
+						{/* NOTIFICACIONES */}
+						<IconButton
+							aria-label='notifications'
+							color='inherit'
+							onClick={openNotificationsMenuEv}>
+							<Badge badgeContent={notificationList.length || 0} color='secondary'>
+								<NotificationsOutlined />
+							</Badge>
+						</IconButton>
+
+						{/* CUENTA */}
+						<IconButton
+							edge='end'
+							aria-label='account'
+							aria-haspopup='true'
+							onClick={openAccountMenuEv}>
+							{user?.picture ? <img src={user.picture} alt='UserPic' /> : <Person />}
+						</IconButton>
+					</div>
+				</Toolbar>
+
+				{/* MENU DE CUENTA */}
+				<AccountMenu onClose={closeAccountMenu} open={openAccountMenu} anchorEl={accountMenu} />
+
+				{/* MENU DE NOTIFICACIONES */}
+				<NotificationsMenu
+					notifications={notificationList}
+					onClose={closeNotificationsMenu}
+					open={openNotificationsMenu}
+					anchorEl={notificationsMenu}
+				/>
+			</AppBar>
+
+			{/* ALERTAS */}
+			<Snackbar
+				anchorOrigin={{
+					vertical: 'bottom',
+					horizontal: 'right',
+				}}
+				className={Styles.snack}
+				open={openSnack}
+				autoHideDuration={6000}
+				onClose={handleClose}
+				message={notificationList[0]?.body}
+			/>
+
+			{/* MENU DE MONEDA */}
+			<MuiMenu
+				id='badge-menu'
+				anchorEl={badgeAnchor}
+				keepMounted
+				open={Boolean(badgeAnchor)}
+				onClose={closeBadgeMenu}>
+				{badgeList.map((cBadge: string, key: number) => (
+					<MenuItem key={`badge_${key}`} onClick={changeBadge(`${cBadge}${badgePrefix[key]} `)}>
+						<strong style={{ marginRight: '5px' }}>{cBadge}</strong>
+						{badgePrefix[key]}
+					</MenuItem>
+				))}
+			</MuiMenu>
+
+			{/* DRAWER PRINCIPAL */}
+			<Drawer anchor='left' open={openDrawer} onClose={toggleDrawer}>
+				<div className={Styles.drawer}>
+					<img src={Logo} alt='Brand' />
+					<List>
+						{lang.appBar.routes.map((route: string, index: number) => (
+							<Link to={routes[index]} key={route} onClick={toggleDrawer}>
+								<ListItem
+									className={
+										path.includes(route.toLowerCase())
+											? `${Styles.listItem} ${Styles.activeRoute}`
+											: Styles.listItem
+									}
+									button>
+									<ListItemText primary={route} />
+									<ListItemIcon>{drawerIcons[index]}</ListItemIcon>
+								</ListItem>
+							</Link>
+						))}
+					</List>
+				</div>
+			</Drawer>
 		</>
 	)
 }

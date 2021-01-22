@@ -1,28 +1,14 @@
-import { getCollection } from './DB'
+import { getCallable } from './Functions'
 
 // LEER FORMULARIO
-const getUrlDoc = async (companyID: string, formID: string) => {
+const setFormBitly = async (bitlyRequest: BitlyRequest) => {
 	// LEER
-	const formsCol = await getCollection('urls')
-	const companyDoc = formsCol.doc(`${companyID}_${formID}`)
-	return companyDoc
+	const setBitly = await getCallable('setBitly')
+	return setBitly(bitlyRequest)
 }
 
-// CAMBIOS EN BITLY
-export const bitlyListener = async (
-	setURlData: (urlData: FormUrl | undefined) => any,
-	companyID?: string,
-	formId?: string
-) => {
-	if (companyID && formId) {
-		// DOC
-		const urlDoc = await getUrlDoc(companyID, formId)
-
-		// LISTENER
-		return urlDoc.onSnapshot((snap) => {
-			// LEER DATOS
-			const urlData: FormUrl = snap.data() as FormUrl
-			setURlData(urlData)
-		})
-	}
+// GUARDAR URL
+export const saveUrl = async (alreadyBitly: boolean, bitlyRequest: BitlyRequest) => {
+	// AGREGAR
+	if (!alreadyBitly) return setFormBitly(bitlyRequest)
 }

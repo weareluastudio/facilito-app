@@ -97,8 +97,10 @@ export function extractFormComponent(original: FormContainerProps) {
 	const keys: Array<keyof FormContainerProps> = [
 		'onChangePersonalOptions',
 		'personalOptions',
-		'onDates',
+		'productsList',
+		'formValues',
 		'onRequired',
+		'onDates',
 		'onChange',
 		'onDelete',
 		'onCopy',

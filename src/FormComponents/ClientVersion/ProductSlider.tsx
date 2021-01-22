@@ -17,13 +17,11 @@ import InfoOutlined from '@material-ui/icons/InfoOutlined'
 import ProductCard from 'Components/ProductCard/ProductCard'
 import ProductBackdrop from 'Components/ProductCard/ProductBackdrop'
 
-// UTILS
-import { getProducts } from 'Utils/Products'
-
 interface ProductComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
 	formValues?: any
 	badge: string
+	productsList: Product[]
 }
 
 const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
@@ -61,7 +59,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 			product.totalPrice,
 			product.product.picture[0],
 			product.count,
-			product.product.id,
+			product.product.sku,
 			product.product.stockOption,
 			product.product.count,
 		])
@@ -83,27 +81,26 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 
 	// OBTENER PRODUCTOS
 	const productsProps = props.products
+	const products = props.productsList
 	useEffect(() => {
-		getProducts().then((products: Product[]) => {
-			// PRODUCTOS
-			const productsFilter: Product[] = productsProps
-				?.map((id: string) => {
-					// BUSCAR
-					let current: number = -1
-					products.forEach((product: Product, pIndex: number) => {
-						if (product.id === id) current = pIndex
-					})
-
-					// RETORNAR
-					if (current >= 0) return products[current]
-					else return undefined
+		// PRODUCTOS
+		const productsFilter: Product[] = productsProps
+			?.map((id: string) => {
+				// BUSCAR
+				let current: number = -1
+				products.forEach((product: Product, pIndex: number) => {
+					if (product.sku === id) current = pIndex
 				})
-				.filter(Boolean)
-				.sort((prevProduct?: Product) => (prevProduct?.featured ? -1 : 0)) as Product[]
 
-			setProductList(productsFilter)
-		})
-	}, [productsProps])
+				// RETORNAR
+				if (current >= 0) return products[current]
+				else return undefined
+			})
+			.filter(Boolean)
+			.sort((prevProduct?: Product) => (prevProduct?.featured ? -1 : 0)) as Product[]
+
+		setProductList(productsFilter)
+	}, [productsProps, products])
 
 	return (
 		<>

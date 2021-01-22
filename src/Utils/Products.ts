@@ -1,46 +1,93 @@
 import { getCollection } from 'Utils/DB'
 
-export const saveProduct = async (product: Product) => {
+export const saveProduct = async (product: Product, companyID?: string) => {
+	// COLLECTION
 	const collection = await getCollection('products')
-	const doc = collection.doc()
-	const id = doc.id
-	product.id = id
-	if ((await doc.get()).exists) {
-		throw new Error('Ya existe el producto')
-	} else {
-		await doc.set(product)
-		return id
+
+	if (companyID) {
+		// DOCUMENTO DE EMPRESA
+		const doc = collection.doc(companyID)
+
+		// GUARDAR
+		doc.set(
+			{
+				[product.sku]: product,
+			},
+			{ merge: true }
+		)
+		return product.sku
 	}
 }
 
 // LEER PRODUCTO POR SKU
-export const getProduct = async (id: string) => {
+export const getProduct = async (id: string, companyID?: string) => {
+	// COLECCIÓN
 	const col = await getCollection('products')
-	const doc = col.doc(id)
-	const data = (await doc.get()).data() as Product
-	return data
+
+	if (companyID) {
+		// PRODUCTO
+		const doc = col.doc(companyID)
+		const product = (await doc.get()).data() as { [id: string]: Product }
+
+		// BUSCAR
+		const data = product[id]
+		return data
+	}
 }
 
 // LEER PRODUCTO SIN IMPORTAR LA EMPRESA
-export const getProducts = async () => {
+export const getProducts = async (companyID?: string) => {
+	// COLLECTION
 	const col = await getCollection('products')
-	const docs = (await col.get()).docs
-	const products = docs.map((doc) => doc.data()) as Product[]
-	return products
+
+	if (companyID) {
+		const productsDoc = col.doc(companyID)
+
+		// PRODUCTOS
+		const productsDocs = (await productsDoc.get()).data() as { [id: string]: Product }
+		const products = Object.keys(productsDocs).map((key: string) => productsDocs[key])
+
+		// CREAR ARRAY
+		return products
+	}
 }
 
 // BORRAR UN PRODUCTO
-export const deleteProduct = async (id: string) => {
+export const deleteProduct = async (id: string, companyID?: string) => {
+	// COLLECTION
 	const col = await getCollection('products')
-	const product = col.doc(id)
-	return product.delete()
+
+	// BUSCAR
+	if (companyID) {
+		const companyDoc = col.doc(companyID)
+		const companyProducts = (await companyDoc.get()).data() as { [id: string]: Product }
+
+		// BORRAR
+		delete companyProducts[id]
+		companyDoc.set(companyProducts)
+	}
 }
 
 // ACTUALIZAR UN PRODUCTO
-export const updateProduct = async (id: string, data: Product | any, merge: boolean = true) => {
+export const updateProduct = async (
+	data: Product | any,
+	merge: boolean = true,
+	companyID?: string,
+	oldId?: string
+) => {
+	// BUSCAR
 	const col = await getCollection('products')
-	const product = col.doc(id)
-	return product.set(data, { merge })
+	const companyProducts = col.doc(companyID)
+
+	if (oldId) {
+		// BORRAR ANTIGUO
+		const products = (await companyProducts.get()).data() as { [id: string]: Product }
+		delete products[oldId]
+
+		// ACTUALIZAR
+		products[data.sku] = data
+		return companyProducts.set(products)
+	} else return companyProducts.set({ [data.sku]: data }, { merge })
 }
 
 // EDITAR CATEGORIAS

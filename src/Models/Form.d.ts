@@ -111,3 +111,10 @@ interface CustomFormState {
 	background: string
 	description: string
 }
+
+interface BitlyRequest {
+	formID: string
+	formURL: string
+	companyID: string
+	companyURL: string
+}

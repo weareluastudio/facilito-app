@@ -132,14 +132,24 @@ export const sendForm = (
 				// ACTUALIZAR
 				const stocksReq = productIds.map(async (product: [string, number, string, number]) => {
 					if (product[2] === 'ctn') {
-						return updateProduct(product[0], {
-							count: product[3] - product[1],
-						})
+						return updateProduct(
+							{
+								sku: product[0],
+								count: product[3] - product[1],
+							},
+							true,
+							companyID
+						)
 					} else if (product[2] === 'lim') {
 						if (product[3] >= product[1])
-							return updateProduct(product[0], {
-								count: product[3] - product[1],
-							})
+							return updateProduct(
+								{
+									sku: product[0],
+									count: product[3] - product[1],
+								},
+								true,
+								companyID
+							)
 					}
 				})
 
