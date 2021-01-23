@@ -267,7 +267,6 @@ const Index = () => {
 								{lang.answers.actions}
 							</p>
 						</li>
-
 						<List
 							height={250}
 							itemCount={products.length}

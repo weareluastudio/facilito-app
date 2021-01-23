@@ -42,6 +42,9 @@ const Edit = () => {
 		id: '',
 		lang: 'es',
 	})
+	const [color, setColor] = useState<string>(
+		'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box'
+	)
 
 	// COMPANY
 	const company = useCompany()
@@ -60,7 +63,10 @@ const Edit = () => {
 	const changeCompany: MutableRefObject<boolean> = useRef(false)
 
 	useEffect(() => {
-		if (company) setDataBusiness(company)
+		if (company) {
+			setDataBusiness(company)
+			if (company.background) setColor(company.background)
+		}
 	}, [company, dataBusiness])
 
 	// FILTRO DE FORMULARIOS
@@ -184,9 +190,9 @@ const Edit = () => {
 	const changeBackgroundColor = (e: string) => {
 		const dbtmp = dataBusiness
 		dbtmp.background = e
+		setColor(e)
 		setDataBusiness(dbtmp)
 	}
-
 
 	useEffect(() => {
 		// TIMEOUT
@@ -206,11 +212,7 @@ const Edit = () => {
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
 			<section
 				className={Styles.header}
-				style={{
-					background:
-						dataBusiness.background ||
-						'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
-				}}>
+				style={{background: color}}>
 				<div className={Styles.header_info}>
 					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
 					<div className={Styles.header_info_text}>
@@ -228,7 +230,7 @@ const Edit = () => {
 						onClick={sendVisitor}
 						className={Styles.button_edit}
 					/>
-					<label htmlFor='user_image' className={Styles.button_edit} >
+					<label htmlFor='user_image' className={Styles.button_edit}>
 						<Image style={{ marginRight: '8px' }} />
 						{lang.form_edit.change_perfil}
 					</label>
