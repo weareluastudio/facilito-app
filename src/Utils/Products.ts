@@ -45,10 +45,11 @@ export const getProducts = async (companyID?: string) => {
 
 		// PRODUCTOS
 		const productsDocs = (await productsDoc.get()).data() as { [id: string]: Product }
-		const products = Object.keys(productsDocs).map((key: string) => productsDocs[key])
-
-		// CREAR ARRAY
-		return products
+		if (productsDocs) {
+			const products = Object.keys(productsDocs).map((key: string) => productsDocs[key])
+			// CREAR ARRAY
+			return products
+		}
 	}
 }
 

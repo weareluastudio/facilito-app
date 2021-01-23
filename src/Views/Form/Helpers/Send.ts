@@ -39,6 +39,9 @@ export const sendForm = (
 	let haveProducts: boolean = false
 	let totalPrice: number = 0
 
+	// REFERENCIA DE WINDOW
+	let windowReference = window.open()
+
 	// ARREGLAR PREGUNTAS
 	dataIDS.forEach((id: string) => {
 		// BUSCAR PREGUNTA
@@ -189,7 +192,8 @@ export const sendForm = (
 					lang,
 					formData.answersConnection.whatsapp
 				).then((text: string) => {
-					window.open(`https://api.whatsapp.com/send?${text}`)
+					// @ts-ignore
+					if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
 					successAlert()
 				})
 

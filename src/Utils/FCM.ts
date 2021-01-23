@@ -12,14 +12,16 @@ let fcmHandler: number = 0
 // =========== NOTIFICACIONES ============
 // INICIAR NOTIFICACIONES
 export const initFCM = async () => {
-	const messaging = firebase.messaging()
-	if (fcmHandler === 0)
-		return await messaging.getToken({
-			vapidKey:
-				'BFCLVNkLDKeJcGQ36sECZ33fsc9FtPKfE2-KSyZFLjnnt6PyQ0om3Vh-M78QgjT0Fh5zQGU9FqYUPoUnBKbRtZk',
-		})
+	if (firebase.messaging.isSupported()) {
+		const messaging = firebase.messaging()
+		if (fcmHandler === 0)
+			return await messaging.getToken({
+				vapidKey:
+					'BFCLVNkLDKeJcGQ36sECZ33fsc9FtPKfE2-KSyZFLjnnt6PyQ0om3Vh-M78QgjT0Fh5zQGU9FqYUPoUnBKbRtZk',
+			})
 
-	fcmHandler++
+		fcmHandler++
+	}
 }
 
 // ENVIAR TOKEN A LA DB

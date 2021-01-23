@@ -168,7 +168,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 			</MenuItem>
 			<MenuItem className={Styles.bitly}>
 				<Link />
-				<a target='_blank' rel='noopener noreferrer' href={bitly} title={bitly}>
+				<a target='_blank' rel='noopener noreferrer' href={`https://${bitly}`} title={bitly}>
 					{bitly}
 				</a>
 			</MenuItem>

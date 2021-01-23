@@ -221,3 +221,11 @@
 		}
 	}
 }
+
+@media screen and (max-width: 490px) {
+	.productBackdrop {
+		.productContentBack {
+			min-width: 100%;
+		}
+	}
+}

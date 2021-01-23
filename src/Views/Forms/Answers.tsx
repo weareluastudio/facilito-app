@@ -1,5 +1,6 @@
 // REACT
 import React, { useState, MouseEvent } from 'react'
+import { renderToString } from 'react-dom/server'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -14,14 +15,21 @@ import { FixedSizeList as List } from 'react-window'
 import { useHistory } from 'react-router-dom'
 
 // MATERIAL UI
-import { Delete, KeyboardBackspace, ViewList, Visibility, Settings } from '@material-ui/icons'
+import {
+	Delete,
+	KeyboardBackspace,
+	ViewList,
+	Visibility,
+	Settings,
+	Print,
+} from '@material-ui/icons'
 
 import { useAnswers } from 'Hooks/Form'
 import { useCompany, useStrings } from 'Hooks/Context'
 import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
-import { parseDate } from 'Utils/Tools'
+import { parseDate, printHTML } from 'Utils/Tools'
 import { updateAnswerState } from 'Utils/Forms'
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
@@ -84,8 +92,16 @@ const Answers = (props: RouteComponentProps) => {
 			title: 'Respuestas',
 			body: '',
 			type: 'confirm',
-			customElements: <ShowAnswer answer={answer} />,
+			customElements: <ShowAnswer answer={answer} components={form?.components || []} />,
 		})
+	}
+
+	// IMPRIMIR
+	const printAnswer = (answer: any) => () => {
+		const html: string = renderToString(
+			<ShowAnswer answer={answer} components={form?.components || []} />
+		)
+		printHTML(html)
 	}
 
 	return (
@@ -165,6 +181,15 @@ const Answers = (props: RouteComponentProps) => {
 												onClick={showAnswers(answers.data[index])}
 											/>
 											<Delete style={{ height: '20px', width: '20px', color: '#3C3C3C' }} />
+											<Print
+												onClick={printAnswer(answers.data[index])}
+												style={{
+													marginBottom: '0',
+													height: '20px',
+													width: '20px',
+													color: '#3C3C3C',
+												}}
+											/>
 											<div onClick={handleOpenMenu(index)}>
 												<Settings
 													style={{

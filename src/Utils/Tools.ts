@@ -319,3 +319,58 @@ export const sendMail = async (html: string, subject: string, email?: string | s
 export const stringToUrl = (url: string) => {
 	return url.replace(/[^\w\s]/gi, '').replace(/ /g, '_')
 }
+
+// IMPRIMIR PAGINA
+export const printHTML = (html: string) => {
+	// VENTANA
+	let customWindow = window.open('', 'PRINT')
+
+	// ESCRIBIR
+	customWindow?.document.write(html)
+
+	// CERRAR
+	customWindow?.document.close()
+	customWindow?.focus()
+
+	// IMPRIMIR
+	customWindow?.print()
+	customWindow?.close()
+}
+
+// ORDENAR RESPUESTAS
+export const orderAnswers = (components: FormComponent[], formData: any) => {
+	// CREAR TEXTO
+	const data = { ...formData }
+	let multiIndex: number = 0
+	let orderedAnswers: FormAnswerItem[] = []
+	const dataKeys: string[] = Object.keys(data)
+
+	// RECORRER
+	components.forEach((component: FormComponent, index: number) => {
+		// COMPONENTE
+		const componentKey: string = `${component.name}_${component.id}`
+
+		// BUSCAR
+		if (component.name === 'multiple') multiIndex = index
+		dataKeys.forEach((key: string) => {
+			if (componentKey === key) orderedAnswers.push(data[key])
+		})
+	})
+	// DATOS PERSONALES
+	const personalObj = [
+		data.personal_name_0,
+		data.personal_phone_0,
+		data.personal_email_0,
+		data.personal_address_0,
+		data.personal_instructions_0,
+	].filter(Boolean) as FormAnswerItem[]
+
+	// AGREGAR DATOS EXTRA
+	// @ts-ignore
+	orderedAnswers.splice(multiIndex, 0, personalObj)
+	orderedAnswers.push(data.total)
+
+	// RETORNAR
+	const dataAnswers = orderedAnswers.filter(Boolean).flat() as FormAnswerItem[]
+	return dataAnswers
+}
