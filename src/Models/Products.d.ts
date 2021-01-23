@@ -18,7 +18,13 @@ interface Product {
 
 interface Extra {
 	title: string
-	price: number
+	type: number
+	options: ExtraOpcional[]
+}
+
+interface ExtraOpcional {
+	name: string
+	value: string | number
 }
 
 interface CurrentProduct {

@@ -44,6 +44,7 @@ const CreateForm = () => {
 					const parsedName: string = stringToUrl(name)
 
 					addBusinessFormURL(parsedName, company.id).then(() => {
+						window.hideAlert()
 						history.push(`${ROUTES.newForm}?title=${name}`.replace(':formID', parsedName))
 					})
 				}

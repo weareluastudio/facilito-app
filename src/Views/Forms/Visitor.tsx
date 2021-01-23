@@ -80,6 +80,11 @@ const Visitor = (props: RouteComponentProps) => {
 		}
 	}
 
+	// ENVIAR A LA PAGUINA PRINCIPAL
+	const sendHome = () => {
+		if (!isAnonymous) history.push(ROUTES.forms)
+	}
+
 	return (
 		<div
 			className={`${Styles.container} ${Styles.background}`}
@@ -135,7 +140,9 @@ const Visitor = (props: RouteComponentProps) => {
 					</div>
 				</div>
 			)}
-			<div className={Styles.facilito_app}>Facilito app ©</div>
+			<div className={Styles.facilito_app} onClick={sendHome}>
+				Facilito app ©
+			</div>
 		</div>
 	)
 }

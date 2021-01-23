@@ -11,7 +11,7 @@ import { Button } from '@material-ui/core'
 
 // INTERFACE PROPS
 interface ButtonFAProps {
-	name: string
+	name?: string
 	background?: string
 	color?: string
 	icon?: any
@@ -27,7 +27,7 @@ const ButtonFA: React.FC<ButtonFAProps> = (props: ButtonFAProps) => {
 				style={{ color: props.color, background: props.background }}
 				className={`${Styles.button} ${props.className}`}>
 				{props.icon ? props.icon : ''}
-				<p style={{ marginLeft: props.icon ? '8px' : '0px' }}>{props.name}</p>
+				{props.name ? <p style={{ marginLeft: props.icon ? '8px' : '0px' }}>{props.name}</p> : ''}
 			</Button>
 		</div>
 	)

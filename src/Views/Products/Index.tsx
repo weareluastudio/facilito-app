@@ -40,7 +40,7 @@ import { FixedSizeList as List } from 'react-window'
 import { useSetCompanyCtx } from 'Hooks/Context'
 
 // UTILS
-import { deleteProduct, getProducts } from 'Utils/Products'
+import { changeCategoryProducts, deleteProduct, getProducts } from 'Utils/Products'
 import {
 	deleteBusinessCategory,
 	removeProductBusiness,
@@ -119,12 +119,15 @@ const Index = () => {
 					const catTMP = categories.map((cat: string, i: number) => {
 						if (`${cat}_${i}` === id) {
 							updateBusinessCategories(cat, nameTmp, company?.id)
+							changeCategoryProducts(cat, nameTmp)
+							updateCategory(cat, nameTmp)
 							return nameTmp
 						} else {
 							return cat
 						}
 					})
 					setCategories(catTMP)
+					window.hideAlert()
 				}
 			},
 			customElements: (
@@ -138,6 +141,20 @@ const Index = () => {
 		})
 
 		console.log(i, nameTmp)
+	}
+
+	// CAMBIAR CATEGORIA DE PRODUCTOS
+	const updateCategory = (oldCat: string, newCat: string) => {
+		setProducts((state) =>
+			state.map((product) => {
+				if (product.category === oldCat) {
+					product.category = newCat
+					return product
+				} else {
+					return product
+				}
+			})
+		)
 	}
 
 	// ELIMINAR CATEGORIA
@@ -250,7 +267,6 @@ const Index = () => {
 								{lang.answers.actions}
 							</p>
 						</li>
-
 						<List
 							height={250}
 							itemCount={products.length}

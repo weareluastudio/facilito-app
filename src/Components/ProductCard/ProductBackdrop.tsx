@@ -75,7 +75,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 				totalPrice:
 					price * productsCounter +
 					extras
-						.map((extra: Extra) => extra.price * productsCounter)
+						.map((extra: Extra) => extra.type * productsCounter)
 						.reduce((price: number, nextPrice: number) => price + nextPrice, 0),
 			}
 
@@ -174,15 +174,15 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 															checked={extrasCounter[key] !== null}
 															name={`checkedI_${props.id}_${key}`}
 															inputProps={{
-																'aria-label': `${extra.title}${extra.price > 0 ? ' - ' : ''}${
-																	extra.price > 0 ? props.badge : ''
-																}${extra.price > 0 ? extra.price : ''}`,
+																'aria-label': `${extra.title}${extra.type > 0 ? ' - ' : ''}${
+																	extra.type > 0 ? props.badge : ''
+																}${extra.type > 0 ? extra.type : ''}`,
 															}}
 														/>
 													}
-													label={`${extra.title}${extra.price > 0 ? ' - ' : ''}${
-														extra.price > 0 ? props.badge : ''
-													}${extra.price > 0 ? extra.price : ''}`}
+													label={`${extra.title}${extra.type > 0 ? ' - ' : ''}${
+														extra.type > 0 ? props.badge : ''
+													}${extra.type > 0 ? extra.type : ''}`}
 													className={Styles.productExtra}
 												/>
 											</div>

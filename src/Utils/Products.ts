@@ -90,3 +90,16 @@ export const updateProduct = async (
 		return companyProducts.set(products)
 	} else return companyProducts.set({ [data.sku]: data }, { merge })
 }
+
+// EDITAR CATEGORIAS
+export const changeCategoryProducts = async (oldCategory: string, newCategory: string) => {
+	const col = await getCollection('products')
+	const docs = await col.get()
+	docs.forEach((doc)=>{
+		if(doc.data().category === oldCategory){
+			doc.ref.update({category: newCategory})
+		}
+	})
+
+	console.log(docs)
+}
