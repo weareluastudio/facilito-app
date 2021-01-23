@@ -18,18 +18,17 @@ const Color = (props: ColorProps) => {
 	const [background, setBackground] = useState<string[]>([])
 	const [color, setColor] = useState<string>(props.colorInitial)
 
-	
 	useEffect(() => {
 		const res = props.colorInitial.split('#')
 		const deg = res[0].split('(')
-		const tmpBack = background
-		tmpBack[0] = `#${res[1].substr(0, 6)}`
-		tmpBack[1] = `#${res[2].substr(0, 6)}`
-		tmpBack[2] = deg[1].substr(0, 3)
-		setBackground([...tmpBack])
-		console.log('repetido')
-	},[])
-	
+		setBackground((prevBackground: string[]) => {
+			const tmpBack = prevBackground
+			tmpBack[0] = `#${res[1].substr(0, 6)}`
+			tmpBack[1] = `#${res[2].substr(0, 6)}`
+			tmpBack[2] = deg[1].substr(0, 3)
+			return [...prevBackground]
+		})
+	}, [props.colorInitial])
 
 	// CAMBIAR COLORES
 	const computeColor = (id: number, value: any) => {
