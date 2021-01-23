@@ -14,7 +14,14 @@ import { FixedSizeList as List } from 'react-window'
 import { useHistory } from 'react-router-dom'
 
 // MATERIAL UI
-import { Delete, KeyboardBackspace, ViewList, Visibility, Settings } from '@material-ui/icons'
+import {
+	Delete,
+	KeyboardBackspace,
+	ViewList,
+	Visibility,
+	Settings,
+	GetApp,
+} from '@material-ui/icons'
 
 import { useAnswers } from 'Hooks/Form'
 import { useCompany, useStrings } from 'Hooks/Context'
@@ -107,6 +114,14 @@ const Answers = (props: RouteComponentProps) => {
 					<ButtonFA
 						name={lang.create_product.back}
 						icon={<KeyboardBackspace />}
+						color='#FFFFFF'
+						background='#F0F0F01a'
+						onClick={backRuta}></ButtonFA>
+				</div>
+				<div className={Styles.cont_buttons} style={{justifyContent: 'flex-end'}}>
+					<ButtonFA
+						name='Descargar datos'
+						icon={<GetApp />}
 						color='#FFFFFF'
 						background='#F0F0F01a'
 						onClick={backRuta}></ButtonFA>
