@@ -22,11 +22,11 @@ const Color = (props: ColorProps) => {
 		const res = props.colorInitial.split('#')
 		const deg = res[0].split('(')
 		setBackground((prevBackground: string[]) => {
-			const tmpBack = prevBackground
+			const tmpBack = [...prevBackground]
 			tmpBack[0] = `#${res[1].substr(0, 6)}`
 			tmpBack[1] = `#${res[2].substr(0, 6)}`
 			tmpBack[2] = deg[1].substr(0, 3)
-			return [...prevBackground]
+			return tmpBack
 		})
 	}, [props.colorInitial])
 

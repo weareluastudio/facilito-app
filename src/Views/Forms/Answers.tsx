@@ -14,6 +14,8 @@ import { FixedSizeList as List } from 'react-window'
 // LENGUAJE
 import { useHistory } from 'react-router-dom'
 
+import { CSVLink } from 'react-csv'
+
 // MATERIAL UI
 import {
 	Delete,
@@ -21,6 +23,7 @@ import {
 	ViewList,
 	Visibility,
 	Settings,
+	GetApp,
 	Print,
 } from '@material-ui/icons'
 
@@ -29,7 +32,7 @@ import { useCompany, useStrings } from 'Hooks/Context'
 import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
-import { parseDate, printHTML } from 'Utils/Tools'
+import { orderAnswers, parseDate, printHTML, hourToString } from 'Utils/Tools'
 import { updateAnswerState } from 'Utils/Forms'
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
@@ -104,6 +107,26 @@ const Answers = (props: RouteComponentProps) => {
 		printHTML(html)
 	}
 
+	// DATOS A CSV
+	const getCustomData = () => {
+		const ans =
+			answers?.data
+				.map((ans: any, index: number) => {
+					const ansDate: Date = parseDate(answers.dates[index])
+					const composedAns = [
+						{
+							quest: lang.answers.date,
+							answer: ansDate.toLocaleDateString('en-GB') + ', ' + hourToString(ansDate),
+						},
+						...orderAnswers(form?.components || [], ans, true),
+					]
+					if (index === 0) return composedAns
+					else return [{ quest: '', answer: '' }, ...composedAns]
+				})
+				.flat() || []
+		return ans
+	}
+
 	return (
 		<div className={Styles.container}>
 			<section
@@ -127,6 +150,24 @@ const Answers = (props: RouteComponentProps) => {
 						background='#F0F0F01a'
 						onClick={backRuta}></ButtonFA>
 				</div>
+
+				<CSVLink
+					// @ts-ignore
+					data={getCustomData()}
+					filename={form?.title}
+					headers={[
+						{ label: lang.answers.label[0], key: 'quest' },
+						{ label: lang.answers.label[1], key: 'answer' },
+					]}>
+					<div className={Styles.cont_buttons} style={{ justifyContent: 'flex-end' }}>
+						<ButtonFA
+							name='Descargar datos'
+							icon={<GetApp />}
+							color='#FFFFFF'
+							background='#F0F0F01a'
+						/>
+					</div>
+				</CSVLink>
 			</section>
 			<div
 				className={Styles.div_center}

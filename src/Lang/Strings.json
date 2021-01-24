@@ -440,6 +440,8 @@
 			"desc": "Periodo"
 		},
 		"answers": {
+			"label": ["Pregunta", "Respuesta"],
+			"date": "Fecha",
 			"list": "Listado de respuestas",
 			"name": "Nombre",
 			"send": "Enviando",
@@ -960,6 +962,8 @@
 			"desc": "Period"
 		},
 		"answers": {
+			"label": ["Question", "Answer"],
+			"date": "Date",
 			"list": "List of responses",
 			"name": "Name",
 			"send": "Sending",

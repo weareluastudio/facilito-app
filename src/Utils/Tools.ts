@@ -338,7 +338,7 @@ export const printHTML = (html: string) => {
 }
 
 // ORDENAR RESPUESTAS
-export const orderAnswers = (components: FormComponent[], formData: any) => {
+export const orderAnswers = (components: FormComponent[], formData: any, regex?: boolean) => {
 	// CREAR TEXTO
 	const data = { ...formData }
 	let multiIndex: number = 0
@@ -353,10 +353,16 @@ export const orderAnswers = (components: FormComponent[], formData: any) => {
 		// BUSCAR
 		if (component.name === 'multiple') multiIndex = index
 		dataKeys.forEach((key: string) => {
-			if (componentKey === key) orderedAnswers.push(data[key])
+			if (componentKey === key) {
+				const answer: FormAnswerItem = data[key]
+				if (regex) answer.answer = answer.answer.replace(/\+/g, '(+)')
+				orderedAnswers.push(answer)
+			}
 		})
 	})
 	// DATOS PERSONALES
+	if (regex && data.personal_phone_0)
+		data.personal_phone_0.answer = data.personal_phone_0.answer.replace(/\+/g, '(+)')
 	const personalObj = [
 		data.personal_name_0,
 		data.personal_phone_0,

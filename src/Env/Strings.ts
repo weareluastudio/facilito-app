@@ -45,6 +45,8 @@ export interface Wait {
 }
 
 export interface Answers {
+    label:         string[];
+    date:          string;
     list:          string;
     name:          string;
     send:          string;
