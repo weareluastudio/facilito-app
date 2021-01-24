@@ -18,7 +18,7 @@ import Styles from './Form.module.scss'
 // COMPONENTES
 import CircularProgress from '@material-ui/core/CircularProgress'
 import FormHeader from 'Components/FormHeader/FormHeader'
-import FormikForm from './FormikForm'
+import FormikForm from './Components/FormikForm'
 
 // UTILS
 import { generateTheme, splitBackgroundColors } from 'Utils/Tools'

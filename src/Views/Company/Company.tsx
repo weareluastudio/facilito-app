@@ -1,15 +1,14 @@
 // REACT
-import React, { FormEvent, MouseEvent, useCallback, useState } from 'react'
+import React, { FormEvent, useCallback, useState } from 'react'
 
 // ESTILOS
 import Styles from './Company.module.scss'
 
 // COMPONENTES
-import BusinessSearch from 'Components/BusinessSearch/BusinessSearch'
-import PhoneField from 'Components/PhoneInput/PhoneInput'
+import SelectBusinessForm from './Components/SelectBusinessForm'
+import { defBusiness, stepsIcons } from './Components/Shared'
+import NewCompanyForm from './Components/NewCompanyForm'
 import CustomStepper from 'Components/Stepper/Stepper'
-import Select from 'Components/Inputs/Select'
-import Input from 'Components/Inputs/Text'
 
 // MATERIAL
 import Button from '@material-ui/core/Button'
@@ -18,132 +17,63 @@ import Button from '@material-ui/core/Button'
 import { useStrings, useUser } from 'Hooks/Context'
 
 // ICONOS
-import AlternateEmail from '@material-ui/icons/AlternateEmail'
 import ArrowForward from '@material-ui/icons/ArrowForward'
-import Assignment from '@material-ui/icons/Assignment'
-import Category from '@material-ui/icons/Category'
-import Business from '@material-ui/icons/Business'
-import Person from '@material-ui/icons/Person'
-import Phone from '@material-ui/icons/Phone'
 
 // UTILS
-import { sendAdmissionRequest, sendAdmissionRequestCompany } from 'Utils/Business'
-import { stringToUrl } from 'Utils/Tools'
-
-// INICIALES
-const defBusiness: Business = {
-	name: '',
-	phone: '',
-	url: '',
-	id: '',
-	// @ts-ignore
-	category: '',
-}
-
-// ICONOS
-const inputIcons = [<Business />, <AlternateEmail />, <Phone />, <Category />]
-const stepsIcons = [<Person />, <Business />, <Assignment />]
+import { saveOnBusinessData, savePhoneOnBusinessData } from './Helpers/Save'
+import { saveFormData } from './Helpers/Send'
+import { validateContinue } from './Helpers/Tools'
 
 // GLOBALES
 const w: number = window.innerWidth
 
 const CompanyView = () => {
-	// LENGUAJE Y AUTH
+	// LENGUAJE
 	const lang = useStrings()
+
+	// USER
 	const user = useUser()
 
-	// ESTADO
+	// EMPRESA SELECCIONADA
 	const [selectedBusiness, setSelectedBusiness] = useState<Business | null>(null)
+
+	// DATOS DE EMPRESA
 	const [businessData, setBusinessData] = useState<Business>({ ...defBusiness })
+
+	// CREAR/UNIRSE A EMPRESA
 	const [isNewCompany, setCompanyForm] = useState<boolean>(true)
+
+	// NUMERO DE TELÉFONO
 	const [phone, setPhone] = useState<string>('')
 
 	// GUARDAR DATOS
-	const saveOnBusinessData = (data: InputData) => {
-		setBusinessData((prevData: Business) => ({
-			...prevData,
-			[data.name]:
-				data.name === 'url'
-					? stringToUrl(data.value.toString()).toLowerCase()
-					: data.value.toString(),
-		}))
-	}
+	const saveOnBusinessDataEv = (data: InputData) => saveOnBusinessData(setBusinessData, data)
 
 	// GUARDAR TELÉFONO
-	const savePhoneOnBusinessData = (phone: string) => {
-		setPhone(phone)
-		setBusinessData((prevData: Business) => ({
-			...prevData,
-			phone,
-		}))
-	}
+	const savePhoneOnBusinessDataEv = (phone: string) =>
+		savePhoneOnBusinessData(setPhone, setBusinessData, phone)
+
+	// EVITAR RECARGAR
+	const preventReload = (ev: FormEvent) => ev.preventDefault()
 
 	// ENVIAR FORMULARIO
-	const preventReload = (ev: FormEvent) => ev.preventDefault()
-	const saveFormData = useCallback(
-		(event: MouseEvent) => {
-			event.preventDefault()
-
-			// ENVIAR SI ES NUEVA
-			if (isNewCompany) {
-				// ALERTA DE INICIO
-				window.Alert({ ...lang.business.wait, type: 'window' })
-
-				// NUEVA EMPRESA
-				if (isNewCompany && user) {
-					businessData.id = businessData.url
-					sendAdmissionRequestCompany(user.name, businessData).then(() =>
-						window.Alert({ ...lang.business.newBrand.onSend, type: 'window' })
-					)
-				}
-			} else {
-				// ALERTA DE INICIO
-				window.Alert({ ...lang.business.waitYet, type: 'window' })
-
-				// ENVIAR
-				if (user?.name && selectedBusiness)
-					sendAdmissionRequest(user?.name, selectedBusiness).then(() =>
-						window.Alert({ ...lang.business.yetBrand.onSend, type: 'window', fixed: true })
-					)
-			}
-		},
-		[
-			isNewCompany,
-			lang.business.waitYet,
-			selectedBusiness,
-			user,
-			businessData,
-			lang.business.wait,
-			lang.business.yetBrand.onSend,
-			lang.business.newBrand.onSend,
-		]
+	const saveFormDataEv = useCallback(
+		saveFormData(isNewCompany, businessData, lang, user, selectedBusiness),
+		[isNewCompany, businessData, lang, user, selectedBusiness]
 	)
 
-	// CAMBIAR DE FORMULARIO
+	// FORMULARIO DE CREAR/UNIRSE
 	const toggleForm = () => setCompanyForm(!isNewCompany)
-	const changeForm = (slide: boolean) => () => {
-		if (w > 850) setCompanyForm(slide)
-	}
+
+	// CAMBIAR DE FORMULARIO
+	const changeForm = (slide: boolean) => () => w > 850 && setCompanyForm(slide)
 
 	// HABILITAR BOTÓN DE CONTINUAR
-	const validateContinue = () => {
-		if (isNewCompany) {
-			if (
-				businessData.name.length > 0 &&
-				businessData.url.length > 0 &&
-				businessData.category.length > 0 &&
-				businessData.phone.length > 0
-			)
-				return false
-			else return true
-		} else {
-			if (selectedBusiness) return false
-			else return true
-		}
-	}
+	const validateContinueEv = () => validateContinue(isNewCompany, businessData, selectedBusiness)
 
 	return (
 		<div className={Styles.container}>
+			{/* STEPPER GENERAL */}
 			<CustomStepper
 				icons={stepsIcons}
 				className={Styles.stepper}
@@ -151,80 +81,39 @@ const CompanyView = () => {
 				static
 				steps={lang.business.steps}
 			/>
+
+			{/* FORMULARIOS */}
 			<div
 				className={Styles.content}
 				style={{ transform: w <= 850 ? `translateX(-${isNewCompany ? '0%' : '50%'})` : 'none' }}>
-				<div
-					className={Styles.newBrand}
-					style={{
-						opacity: isNewCompany ? '1' : '0.4',
-					}}
-					onClick={changeForm(true)}>
-					<h1>{lang.business.newBrand.title}</h1>
-					<p>{lang.business.newBrand.info}</p>
-					<form onSubmit={preventReload}>
-						{lang.business.newBrand.inputs.map((input: FormInput, key: number) => (
-							<Input
-								required
-								key={key}
-								icon={inputIcons[key]}
-								onWrite={saveOnBusinessData}
-								type={input.type}
-								id={input.field}
-								placeholder={input.label}
-							/>
-						))}
-						<PhoneField
-							onChange={savePhoneOnBusinessData}
-							value={phone}
-							name='phone'
-							id='phone'
-							placeholder={lang.business.newBrand.phoneInput}
-							className={Styles.phoneField}
-						/>
-						<Select
-							icon={inputIcons[3]}
-							required
-							onWrite={saveOnBusinessData}
-							defaultValue={
-								lang.business.newBrand.category.data
-									? lang.business.newBrand.category.data[0]
-									: undefined
-							}
-							data={lang.business.newBrand.category.data || ['']}
-							id={lang.business.newBrand.category.field}
-							disableFirst
-						/>
-					</form>
-				</div>
-				<div
-					className={Styles.newBrand}
-					onClick={changeForm(false)}
-					style={{
-						opacity: !isNewCompany ? '1' : '0.4',
-					}}>
-					<h1>{lang.business.yetBrand.title}</h1>
-					<p>{lang.business.yetBrand.info}</p>
+				{/* FORMULARIO DE NUEVA EMPRESA */}
+				<NewCompanyForm
+					phone={phone}
+					isNewCompany={isNewCompany}
+					preventReload={preventReload}
+					changeForm={changeForm}
+					saveOnBusinessDataEv={saveOnBusinessDataEv}
+					savePhoneOnBusinessDataEv={savePhoneOnBusinessDataEv}
+				/>
 
-					{/* BUSCADOR POR EMPRESAS */}
-					<BusinessSearch onSelect={setSelectedBusiness} onClear={setSelectedBusiness} />
-
-					{/* MENSAJE DE CORREO */}
-					{!isNewCompany && selectedBusiness && lang.business.yetBrand.emailMsg && (
-						<p className={Styles.emailMsg}>
-							{lang.business.yetBrand.emailMsg[0]} <strong>{lang.business.next}</strong>{' '}
-							{lang.business.yetBrand.emailMsg[1]} <strong>{selectedBusiness?.name}</strong>{' '}
-							{lang.business.yetBrand.emailMsg[2]}
-						</p>
-					)}
-				</div>
+				{/* FORMULARIO DE SELECCIÓN DE EMPRESA */}
+				<SelectBusinessForm
+					isNewCompany={isNewCompany}
+					changeForm={changeForm}
+					selectedBusiness={selectedBusiness}
+					setSelectedBusiness={setSelectedBusiness}
+				/>
 			</div>
+
+			{/* BOTÓN PARA CAMBIAR DE FORMULARIO */}
 			{w <= 850 && (
 				<Button onClick={toggleForm} className={Styles.altBtn}>
 					{isNewCompany ? lang.business.yetBrand.altBtn : lang.business.newBrand.altBtn}
 				</Button>
 			)}
-			<Button className={Styles.continue} disabled={validateContinue()} onClick={saveFormData}>
+
+			{/* BOTÓN DE ENVIAR */}
+			<Button className={Styles.continue} disabled={validateContinueEv()} onClick={saveFormDataEv}>
 				{lang.business.next}
 				<ArrowForward />
 			</Button>

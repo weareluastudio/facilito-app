@@ -24,11 +24,11 @@ import { Form, Formik, FormikProps } from 'formik'
 import { useStrings } from 'Hooks/Context'
 
 // SCHEMA
-import { getInitialValues, getValidation } from './ValidationSchema'
+import { getInitialValues, getValidation } from '../Helpers/ValidationSchema'
 
 // COMPONENTES
 import FormComponentsList from './FormComponentsList'
-import { getProductsCounter, getTotalPrice } from './Helpers/Tools'
+import { getProductsCounter, getTotalPrice } from '../Helpers/Tools'
 
 // PROPIEDADES
 interface FormikFormProps {
