@@ -18,9 +18,13 @@ import { useStrings } from 'Hooks/Context'
 // ICONOS
 import Add from '@material-ui/icons/Add'
 
+// TYPES
+import { CheckboxProps } from '@material-ui/core/Checkbox'
+import { RadioProps } from '@material-ui/core/Radio'
+
 // PROPIEDADES
 interface MultipleOptionsProps extends FormInputProps {
-	InputElement?: React.FC<any>
+	InputElement?: React.FC<CheckboxProps | RadioProps>
 }
 
 // OPTION INITIAL

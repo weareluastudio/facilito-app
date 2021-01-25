@@ -42,36 +42,33 @@ interface FormPersonalData {
 interface FormComponentItemProps {
 	icon: JSX.Element
 	text: string
-	ref?: any
+	ref?: unknown
 }
 
 // DATOS
 interface ConnectionMethods {
-	[index: string]: any
+	[index: string]: ('whatsapp' | 'email')[] | number | string
 	methods: ('whatsapp' | 'email')[]
 	whatsapp: number
 	email: string
 }
 
 interface FormContainerProps extends BlockComponent {
-	[index: string]: any
-	onChange?: (
-		component: keyof BlockComponent,
-		value: string | string[] | boolean[] | number | (Date | null)[] | Product[]
-	) => any
-	onChangePersonalOptions?: (options: FormPersonalData) => any
+	[index: string]: typeof BlockComponent[keyof BlockComponent]
+	onChange?: (component: keyof BlockComponent, value: FormInputValue) => unknown
+	onChangePersonalOptions?: (options: FormPersonalData) => unknown
 	personalOptions?: FormPersonalData
-	onRequired?: (required: boolean) => any
-	onFile?: (url: string) => any
-	onDelete?: () => any
-	onCopy?: () => any
+	onRequired?: (required: boolean) => unknown
+	onFile?: (url: string) => unknown
+	onDelete?: EmptyFunction
+	onCopy?: EmptyFunction
 	active?: boolean
 	formId?: string
 }
 
 interface FormInputProps extends FormContainerProps {
-	onAddValue?: (props: keyof BlockComponent) => (values: string[]) => any
-	onWrite?: (props: keyof BlockComponent) => (ev: any) => any
+	onAddValue?: (props: keyof BlockComponent) => (values: string[]) => unknown
+	onWrite?: (props: keyof BlockComponent) => (ev: React.ChangeEvent) => unknown
 	preview?: boolean
 }
 
@@ -85,7 +82,7 @@ interface WriteFormComponent extends BlockComponent {
 }
 
 interface FormAnswer {
-	data: any[]
+	data: FormAnswerItemContainer[]
 	dates: Date[]
 	states: FormAnswerState[]
 }
@@ -93,9 +90,13 @@ interface FormAnswer {
 type FormAnswerState = 'confirmed' | 'new' | 'canceled'
 
 interface FormAnswerItem {
-	[index: string]: any
-	answer: any
+	[index: string]: FormInputValue
+	answer: FormInputValue
 	quest: string
+}
+
+interface FormAnswerItemContainer {
+	[index: string]: FormAnswerItem
 }
 
 interface FormInterface {

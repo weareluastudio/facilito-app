@@ -28,5 +28,7 @@ interface FormNotification {
 
 // STRINGS
 interface String {
-	reset: () => any
+	reset: () => string
 }
+
+type EmptyFunction = () => unknown

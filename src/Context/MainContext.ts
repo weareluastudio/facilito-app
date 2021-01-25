@@ -10,9 +10,9 @@ import { En } from 'Env/Strings'
 interface ContextProps {
 	lang: En
 	badge: string
-	setBadge: (badge: string) => any
+	setBadge: (badge: string) => unknown
 	langCode: string
-	setLangCode: (langCode: 'es' | 'en') => any
+	setLangCode: (langCode: 'es' | 'en') => unknown
 	darkMode: boolean
 }
 

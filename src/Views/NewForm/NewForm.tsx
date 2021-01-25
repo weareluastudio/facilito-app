@@ -37,9 +37,9 @@ import {
 	addSelfComponent,
 	saveComponentProps,
 } from './Helpers/ComponentTools'
+import { updatePersonalInputs, updateUrl } from './Helpers/FormProps'
 import { initialCustomFormState } from './Helpers/Initials'
 import { saveFormOnCloud } from './Helpers/Cloud'
-import { updatePersonalInputs, updateUrl } from './Helpers/FormProps'
 import { useCloudForm } from './Helpers/Hooks'
 
 // PROPIEDADES

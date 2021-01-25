@@ -9,7 +9,7 @@ import { useStrings } from 'Hooks/Context'
 
 // PROPS
 interface FormSummaryProps {
-	handleDrawer: (open: boolean) => any
+	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
 	productsCounter: number
 	totalPrice: number
 	cartItems: number

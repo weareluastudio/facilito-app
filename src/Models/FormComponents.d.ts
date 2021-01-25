@@ -7,7 +7,7 @@ interface FormComponent {
 }
 
 interface BlockComponent extends FormComponent {
-	[index: keyof BlockComponent]: any
+	[index: keyof BlockComponent]: typeof FormComponent[keyof FormComponent]
 	daysOfWeek?: boolean[]
 	time?: (Date | null)[]
 	reservations?: number

@@ -29,13 +29,13 @@ import PhoneField from 'Components/PhoneInput/PhoneInput'
 
 // PROPIEDADES
 interface SettingsMenuProps {
-	updateConnectionMethods: (answersConnection?: ConnectionMethods) => any
-	onAnswersConnection: (answersConnection?: ConnectionMethods) => any
+	updateConnectionMethods: (answersConnection?: ConnectionMethods) => unknown
+	onAnswersConnection: (answersConnection?: ConnectionMethods) => unknown
 	connectionMethods?: ConnectionMethods
 	publishOptions: null | HTMLElement
 	onChangeURL: (url: string) => Promise<void>
-	onSave: (ctrl: boolean) => any
-	onClose: () => any
+	onSave: (ctrl: boolean) => unknown
+	onClose: EmptyFunction
 	open: boolean
 	url: string
 }

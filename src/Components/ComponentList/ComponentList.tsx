@@ -36,7 +36,7 @@ import { formComponentsList } from 'Env/FormInitials'
 
 // PROPIEDADES
 interface ComponentListProps {
-	onSelfComponent: (component: FormContainerProps) => any
+	onSelfComponent: (component: FormContainerProps) => unknown
 }
 
 // LISTA DE COMPONENTES

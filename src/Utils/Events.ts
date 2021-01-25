@@ -86,7 +86,7 @@ export const deleteAppointment = async (
 // ESCUCHAR POR EVENTOS
 export const appointmentsListener = async (
 	companyID: string,
-	setAppointments: (events: CustomAppointment[]) => any
+	setAppointments: (events: CustomAppointment[]) => unknown
 ) => {
 	// LEER
 	const eventDoc = await getEventDoc(companyID)

@@ -23,7 +23,7 @@ import FormFrame from 'Components/FormFrame/FormFrame'
 
 interface ShareMenuProps {
 	shareOptions: HTMLElement | null
-	onClose: () => any
+	onClose: EmptyFunction
 	formQR: string
 	open: boolean
 	url?: string

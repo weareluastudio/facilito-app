@@ -24,8 +24,8 @@ import { Field, FieldArray, FieldArrayRenderProps, FieldProps } from 'formik'
 
 // PROPIEDADES
 interface OptionsComponent extends WriteFormComponent {
-	onChange?: (ev: ChangeEvent<any>) => any
-	onBlur?: (ev: FocusEvent) => any
+	onChange?: (ev: ChangeEvent<any>) => unknown
+	onBlur?: (ev: FocusEvent) => unknown
 	value?: string[]
 }
 

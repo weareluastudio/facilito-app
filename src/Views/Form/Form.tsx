@@ -90,7 +90,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	useCompanyProducts(setProducts, formCompany?.id)
 
 	// ENVIAR
-	const sendFormEvent = (data: any) =>
+	const sendFormEvent = (data: unknown) =>
 		sendForm(
 			data,
 			lang,

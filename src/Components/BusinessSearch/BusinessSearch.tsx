@@ -21,8 +21,8 @@ import IconButton from '@material-ui/core/IconButton'
 
 // PROPS
 interface SearchProps {
-	onSelect: (business: Business) => any
-	onClear: (reset: null) => any
+	onSelect: (business: Business) => unknown
+	onClear: (reset: null) => unknown
 }
 
 const BusinessSearch: React.FC<SearchProps> = ({ onSelect, onClear }: SearchProps) => {

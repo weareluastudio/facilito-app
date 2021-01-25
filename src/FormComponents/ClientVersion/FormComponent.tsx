@@ -19,9 +19,9 @@ import FormMedia from './Media'
 // INTERFAZ
 interface FormWriteComponentProps extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-	onChange?: (ev: ChangeEvent) => any
-	onDate?: (ev: Date | null) => any
-	onBlur?: (ev: FocusEvent) => any
+	onChange?: (ev: ChangeEvent) => unknown
+	onDate?: (ev: Date | null) => unknown
+	onBlur?: (ev: FocusEvent) => unknown
 	formValues?: any
 	badge?: string
 	productsList: Product[]

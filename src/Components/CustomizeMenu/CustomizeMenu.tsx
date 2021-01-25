@@ -22,11 +22,11 @@ import Snackbar from '@material-ui/core/Snackbar'
 
 // PROPIEDADES
 interface CustomizeMenuProps {
-	onColor: (backString: string) => any
-	onBanner: (bannerString: string) => any
+	onColor: (backString: string) => unknown
+	onBanner: (bannerString: string) => unknown
 	defaultBackground: string
 	defaultBanner: string
-	onBack: () => any
+	onBack: EmptyFunction
 	id: string
 }
 
@@ -68,7 +68,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 	}
 
 	// CAMBIAR INCLINACIÓN
-	const changeColorDegrees = (_event: any, newValue: number | number[]) => {
+	const changeColorDegrees = (_event: React.ChangeEvent<{}>, newValue: number | number[]) => {
 		props.onColor(
 			`transparent linear-gradient(${String(newValue).padStart(3, '0')}deg, ${defColors[0]} 0%, ${
 				defColors[1]
@@ -77,7 +77,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 	}
 
 	// CERRAR SNACK
-	const handleClose = (_event: any, reason?: string) => {
+	const handleClose = (_event: React.SyntheticEvent<unknown, Event>, reason?: string) => {
 		if (reason === 'clickaway') return
 		setOpenSnack(false)
 	}

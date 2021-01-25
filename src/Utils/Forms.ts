@@ -31,7 +31,11 @@ const saveFormSchema = async (companyID: string, form: Form) => {
 export default saveFormSchema
 
 // GUARDAR FORMULARIO
-export const saveFormAnswer = async (companyID: string, id: string, form: any) => {
+export const saveFormAnswer = async (
+	companyID: string,
+	id: string,
+	form: FormAnswerItemContainer
+) => {
 	// LEER
 	const formDoc = await getFormDoc(companyID)
 	const formFrb = (await formDoc.get()).data()
@@ -115,7 +119,10 @@ export const readFormSchema = async (companyID: string, id: string) => {
 }
 
 // ESCUCHAR POR FORMULARIOS
-export const formsListener = async (companyID: string, setForms: (forms: FormInterface) => any) => {
+export const formsListener = async (
+	companyID: string,
+	setForms: (forms: FormInterface) => unknown
+) => {
 	// LEER
 	const formDoc = await getFormDoc(companyID)
 
@@ -177,7 +184,7 @@ export const unPublishForm = async (companyID: string, id: string) => {
 export const answersListener = async (
 	companyID: string,
 	id: string,
-	data: (form: FormAnswer) => any
+	data: (form: FormAnswer) => unknown
 ) => {
 	if (companyID.length > 0) {
 		// LEER
@@ -235,7 +242,7 @@ export const findFormByURL = async (companyID: string, url: string) => {
 
 // ENVIAR MENSAJE A WHATSAPP
 export const sendAnswersToWhatsapp = async (
-	data: any,
+	data: FormAnswerItemContainer,
 	companyName: string,
 	formTitle: string,
 	components: FormComponent[],
@@ -271,7 +278,7 @@ export const senPushNotification = async (pushData: PushData) => {
 
 // ENVIAR MENSAJE A CORREO
 export const sendAnswersToEmail = async (
-	data: any,
+	data: FormAnswerItemContainer,
 	companyName: string,
 	formTitle: string,
 	components: FormComponent[],
@@ -289,6 +296,7 @@ export const sendAnswersToEmail = async (
 				const answer = reqAnswer.answer
 				if (typeof answer === 'string') {
 					return `<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
+						.toString()
 						.replace(/\n/g, '<br/>')
 						.replace(/\s\s\s\s\+\s/g, '&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;')}</p>\n`
 				} else return ''

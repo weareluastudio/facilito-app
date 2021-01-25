@@ -83,8 +83,9 @@ String.prototype.reset = function () {
 }
 
 // CONVERTIR FECHAS
-export const parseDate: (date: any) => Date = (date: any) => {
-	if (typeof date === 'object') {
+export const parseDate: (date: unknown) => Date = (date: unknown) => {
+	if (date && typeof date === 'object') {
+		// @ts-ignore
 		if ('toDate' in date) return date.toDate()
 		else return date
 	}
@@ -118,7 +119,11 @@ export function extractFormComponent(original: FormContainerProps) {
 }
 
 // SHARE
-export const shareLink = (ev: any, title: string, text: string) => {
+export const shareLink = (
+	ev: React.ChangeEvent | React.MouseEvent,
+	title: string,
+	text: string
+) => {
 	// VERIFICAR SI ESTA DISPONIBLE LA API
 	if (navigator.share) {
 		// EVITAR LINK
@@ -138,7 +143,7 @@ export const shareLink = (ev: any, title: string, text: string) => {
 
 // COPIAR AL PORTAPAPELES
 export const copyToClipboard = (
-	e: any,
+	e: React.ChangeEvent | React.MouseEvent,
 	title: string,
 	text: string,
 	customElements?: JSX.Element,
@@ -338,7 +343,11 @@ export const printHTML = (html: string) => {
 }
 
 // ORDENAR RESPUESTAS
-export const orderAnswers = (components: FormComponent[], formData: any, regex?: boolean) => {
+export const orderAnswers = (
+	components: FormComponent[],
+	formData: FormAnswerItemContainer,
+	regex?: boolean
+) => {
 	// CREAR TEXTO
 	const data = { ...formData }
 	let multiIndex: number = 0
@@ -355,14 +364,14 @@ export const orderAnswers = (components: FormComponent[], formData: any, regex?:
 		dataKeys.forEach((key: string) => {
 			if (componentKey === key) {
 				const answer: FormAnswerItem = data[key]
-				if (regex) answer.answer = answer.answer.replace(/\+/g, '(+)')
+				if (regex) answer.answer = answer.answer.toString().replace(/\+/g, '(+)')
 				orderedAnswers.push(answer)
 			}
 		})
 	})
 	// DATOS PERSONALES
 	if (regex && data.personal_phone_0)
-		data.personal_phone_0.answer = data.personal_phone_0.answer.replace(/\+/g, '(+)')
+		data.personal_phone_0.answer = data.personal_phone_0.answer.toString().replace(/\+/g, '(+)')
 	const personalObj = [
 		data.personal_name_0,
 		data.personal_phone_0,

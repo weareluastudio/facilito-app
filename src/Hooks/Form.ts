@@ -7,7 +7,7 @@ import { formsListener, answersListener, readFormSchema } from 'Utils/Forms'
 // HOOK PARA USAR FORMULARIO
 const useFormSchema = (
 	id: string,
-	setForm: (form: Form | undefined) => any,
+	setForm: (form: Form | undefined) => unknown,
 	enableRead?: boolean,
 	companyID?: string
 ) => {
@@ -18,9 +18,9 @@ const useFormSchema = (
 export default useFormSchema
 
 // HOOK PARA RESPUESTAS
-export const useAnswers = (id: string, data: (form: FormAnswer) => any, companyID?: string) => {
+export const useAnswers = (id: string, data: (form: FormAnswer) => unknown, companyID?: string) => {
 	useEffect(() => {
-		let listener: any
+		let listener: EmptyFunction | undefined
 		if (companyID && companyID?.length > 0)
 			answersListener(companyID, id, data).then((listen) => {
 				listener = listen
@@ -32,10 +32,10 @@ export const useAnswers = (id: string, data: (form: FormAnswer) => any, companyI
 }
 
 // HOOK PARA FORMULARIOS
-export const useForms = (setForms: (forms: FormInterface) => any, companyID?: string) => {
+export const useForms = (setForms: (forms: FormInterface) => unknown, companyID?: string) => {
 	useEffect(() => {
 		// LISTENER
-		let listener: any
+		let listener: EmptyFunction | null = null
 
 		// VERIFICAR EMPRESA
 		if (companyID) formsListener(companyID, setForms).then((listen) => (listener = listen))

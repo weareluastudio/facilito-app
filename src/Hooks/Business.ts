@@ -6,7 +6,7 @@ import { findCompanyIdByURL, getAdmission, getBusiness } from 'Utils/Business'
 import { formsListener } from 'Utils/Forms'
 import { getAnswersDifference, getFormsDifference } from 'Utils/Tools'
 
-const useBusiness = (cb: (business: Business[]) => any) => {
+const useBusiness = (cb: (business: Business[]) => unknown) => {
 	// COPIA
 	const listRef: MutableRefObject<Business[] | null> = useRef(null)
 
@@ -25,7 +25,7 @@ const useBusiness = (cb: (business: Business[]) => any) => {
 
 export const useBusinessLoader = (
 	url: string,
-	cb: (business: Business | undefined) => any,
+	cb: (business: Business | undefined) => unknown,
 	enableRead: boolean = true
 ) => {
 	// COPIA
@@ -44,7 +44,7 @@ export const useBusinessLoader = (
 }
 
 // ADMISIONES
-export const useAdmission = (id: string, setAdmission: (admission?: Admission) => any) => {
+export const useAdmission = (id: string, setAdmission: (admission?: Admission) => unknown) => {
 	useEffect(() => {
 		getAdmission(id, setAdmission)
 	}, [id, setAdmission])
@@ -52,7 +52,7 @@ export const useAdmission = (id: string, setAdmission: (admission?: Admission) =
 
 // NOTIFICACIONES
 export const useNotifications = (
-	setNotifications: (list: FormNotification[]) => any,
+	setNotifications: (list: FormNotification[]) => unknown,
 	companyID?: string
 ) => {
 	const firstCounter: MutableRefObject<boolean> = useRef(true)
@@ -63,7 +63,7 @@ export const useNotifications = (
 
 	useEffect(() => {
 		// LISTENER
-		let listener: any
+		let listener: EmptyFunction | null = null
 
 		// FORMULARIOS
 		const getForms = (formDoc: FormInterface) => {
@@ -109,8 +109,9 @@ export const useNotifications = (
 					formChanged.forms.forEach((form: Form, index: number) => {
 						// DATOS DE LA RESPUESTA
 						const name: string =
-							formChanged.answers[index].data[formChanged.answers[index].data.length - 1]
-								.personal_name_0.answer || ''
+							formChanged.answers[index].data[
+								formChanged.answers[index].data.length - 1
+							].personal_name_0.answer.toString() || ''
 
 						// AGREGAR A LA LISTA DE NOTIFICACIONES
 						notificationList.push({

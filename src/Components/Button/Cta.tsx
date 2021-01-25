@@ -9,7 +9,7 @@ import Button from '@material-ui/core/Button'
 
 // PROPIEDADES
 interface ButtonProps {
-	onClick?: (ev: MouseEvent, unlock?: () => any) => any
+	onClick?: (ev: MouseEvent, unlock?: EmptyFunction) => unknown
 	type?: 'submit' | 'reset' | 'button'
 	className?: string
 	icon?: JSX.Element

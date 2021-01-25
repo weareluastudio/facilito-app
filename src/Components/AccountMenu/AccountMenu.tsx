@@ -25,7 +25,7 @@ import ROUTES from 'Env/Routes'
 // PROPS
 interface AccountMenuProps {
 	anchorEl: HTMLElement | null
-	onClose: () => any
+	onClose: EmptyFunction
 	open: boolean
 }
 

@@ -23,9 +23,9 @@ import ProductSidebarList from './ProductSidebarCard'
 // PROPS
 interface ProductSidebarProps {
 	setFieldValue: (field: string, value: any) => void
-	handleDrawer: (open: boolean) => any
+	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
 	productsCounter: number
-	clickOnSubmit: () => any
+	clickOnSubmit: EmptyFunction
 	isSubmitting: boolean
 	openDrawer: boolean
 	totalPrice: number

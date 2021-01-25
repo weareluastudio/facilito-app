@@ -14,7 +14,7 @@ interface AuthErrorES {
 const authErrors: AuthErrorES = AuthErrorsJSON
 
 // ERROR HANDLER
-const authErrorHandler = (cb?: (message: string) => any) => (
+const authErrorHandler = (cb?: (message: string) => unknown) => (
 	err: firebase.default.auth.AuthError
 ) => {
 	// MENSAJE EN CONSOLA
@@ -34,14 +34,17 @@ const updateUserName = (displayName: string, credential: firebase.default.auth.U
 const saveUser = (name?: string) => (credential: firebase.default.auth.UserCredential) => {
 	// VERIFICAR CREDENCIAL
 	if (credential.user?.uid && credential.user.email)
-		return setUserFirestore({
-			uid: credential.user?.uid,
-			name: name || credential.user.displayName || '',
-			email: credential.user.email,
-			provider: credential.additionalUserInfo?.providerId || 'password',
-			phone: credential.user?.phoneNumber || null,
-			picture: credential.user?.photoURL || null,
-		})
+		return setUserFirestore(
+			{
+				uid: credential.user?.uid,
+				name: name || credential.user.displayName || '',
+				email: credential.user.email,
+				provider: credential.additionalUserInfo?.providerId || 'password',
+				phone: credential.user?.phoneNumber || null,
+				picture: credential.user?.photoURL || null,
+			},
+			true
+		)
 }
 
 // INSTANCIA DE AUTH
@@ -57,6 +60,7 @@ export const getAuth = async () => {
 		// PROVIDERS
 		fbProvider = new firebase.default.auth.FacebookAuthProvider()
 		gProvider = new firebase.default.auth.GoogleAuthProvider()
+		gProvider.addScope('https://www.googleapis.com/auth/calendar')
 	}
 
 	// LISTENER
@@ -64,7 +68,7 @@ export const getAuth = async () => {
 }
 
 // INICIAR CON FACEBOOK
-export const facebookSigning = async (onError?: (error: string) => any) => {
+export const facebookSigning = async (onError?: (error: string) => unknown) => {
 	// AUTH
 	const auth = await getAuth()
 
@@ -86,7 +90,7 @@ export const facebookSigning = async (onError?: (error: string) => any) => {
 }
 
 // INICIAR CON GOOGLE
-export const googleSigning = async (onError?: (error: string) => any) => {
+export const googleSigning = async (onError?: (error: string) => unknown) => {
 	// AUTH
 	const auth = await getAuth()
 
@@ -134,7 +138,7 @@ export const signingUser = async (
 	email: string,
 	pass: string,
 	name?: string,
-	onError?: (error: string) => any
+	onError?: (error: string) => unknown
 ) => {
 	// VERIFICAR
 	const handler = verifyLoginFields(email, pass)
@@ -198,15 +202,15 @@ export const signingAnonymously = async () => {
 // RECUPERAR PASSWORD
 export const forgotPass = async (
 	email: string,
-	onSuccess: () => any,
-	onError?: (error: string) => any
+	onSuccess: EmptyFunction,
+	onError?: (error: string) => unknown
 ) => {
 	const auth = await getAuth()
 	return auth().sendPasswordResetEmail(email).then(onSuccess).catch(authErrorHandler(onError))
 }
 
 // GUARDAR USUARIO EN FIRESTORE
-const setUserFirestore = async (userData: any, merge?: boolean) => {
+const setUserFirestore = async (userData: Partial<User>, merge?: boolean) => {
 	// REFERENCIA
 	const col: firebase.default.firestore.CollectionReference = await getCollection('users')
 

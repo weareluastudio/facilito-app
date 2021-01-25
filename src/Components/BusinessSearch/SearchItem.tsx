@@ -7,7 +7,7 @@ import Styles from './BusinessSearch.module.scss'
 // PROPIEDADES
 interface ItemProps {
 	business: Business
-	onSelect: (business: Business) => any
+	onSelect: (business: Business) => unknown
 }
 
 const SearchItem: React.FC<ItemProps> = ({ business, onSelect }: ItemProps) => {

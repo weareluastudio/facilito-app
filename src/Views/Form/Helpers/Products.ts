@@ -3,7 +3,7 @@ const removeProducts = (
 	values: any,
 	index: number,
 	key: string,
-	setFieldValue: (name: string, value: any) => any
+	setFieldValue: (name: string, value: any) => unknown
 ) => () => {
 	// PRODUCTOS
 	let products = values[key]

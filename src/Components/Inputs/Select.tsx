@@ -9,7 +9,7 @@ import ExpandMore from '@material-ui/icons/ExpandMore'
 
 // PROPIEDADES
 interface InputProps {
-	onWrite?: (data: InputData) => any
+	onWrite?: (data: InputData) => unknown
 	disableFirst?: boolean
 	defaultValue?: string
 	className?: string

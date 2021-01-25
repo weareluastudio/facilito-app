@@ -85,7 +85,7 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 	}
 
 	// CAMBIAR OBLIGATORIO
-	const onRequired = (_ev: ChangeEvent<any>, checked: boolean) => {
+	const onRequired = (_ev: ChangeEvent<unknown>, checked: boolean) => {
 		props.onRequired && props.onRequired(checked)
 		setRequired(checked)
 	}

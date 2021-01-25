@@ -49,13 +49,13 @@ const icons = [<Palette />, <Visibility />, <Send />]
 
 // PROPIEDADES
 interface FormTopbarProps {
-	onAnswersConnection: (answersConnection?: ConnectionMethods) => any
+	onAnswersConnection: (answersConnection?: ConnectionMethods) => unknown
 	answersConnection?: ConnectionMethods
-	onPublish: (published: boolean) => any
+	onPublish: (published: boolean) => unknown
 	onChangeURL: (url: string) => Promise<void>
-	onTitle: (title: string) => any
-	onSave: (ctrl: boolean) => any
-	onCustomize: () => any
+	onTitle: (title: string) => unknown
+	onSave: (ctrl: boolean) => unknown
+	onCustomize: EmptyFunction
 	defValue?: string
 	public: boolean
 	formQR: string

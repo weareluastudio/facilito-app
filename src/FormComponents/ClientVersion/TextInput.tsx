@@ -12,8 +12,8 @@ import { useStrings } from 'Hooks/Context'
 
 // PROPIEDADES DE TEXTO
 interface TextComponent extends WriteFormComponent {
-	onChange?: (ev: ChangeEvent) => any
-	onBlur?: (ev: FocusEvent) => any
+	onChange?: (ev: ChangeEvent) => unknown
+	onBlur?: (ev: FocusEvent) => unknown
 	type?: 'number' | 'email' | 'text'
 }
 const TextInput: React.FC<TextComponent> = (props: TextComponent) => {

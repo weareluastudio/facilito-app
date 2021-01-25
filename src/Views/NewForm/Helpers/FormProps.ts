@@ -7,7 +7,7 @@ export const updateUrl = async (
 	newUrl: string,
 	formData: React.MutableRefObject<Form>,
 	company: Business | null,
-	saveCurrentForm: (ctrl: boolean) => any,
+	saveCurrentForm: (ctrl: boolean) => unknown,
 	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
 	enableUrl: React.MutableRefObject<boolean>
 ) => {

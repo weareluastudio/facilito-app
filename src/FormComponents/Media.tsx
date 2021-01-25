@@ -63,7 +63,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 	}
 
 	// CERRAR SNACK
-	const handleClose = (_event: any, reason?: string) => {
+	const handleClose = (_event: React.SyntheticEvent<unknown, Event>, reason?: string) => {
 		if (reason === 'clickaway') return
 		setOpenSnack(false)
 	}

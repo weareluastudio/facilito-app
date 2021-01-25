@@ -12,7 +12,7 @@ import { useCompany, useStrings } from 'Hooks/Context'
 
 // PROPS
 interface FormHeaderProps {
-	onChangeDescription?: (text: string) => any
+	onChangeDescription?: (text: string) => unknown
 	formDescription?: string
 	previewMode?: boolean
 	formTitle?: string

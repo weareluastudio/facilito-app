@@ -54,7 +54,7 @@ export const badgeList: string[] = ['Q', '$', '€', '£', '$']
 export const badgePrefix: string[] = ['GTQ', 'USD', 'EUR', 'GBP', 'ARS']
 
 // CAMBIAR BADGE
-export const handleBadge = (badgeIndex: number, setBadgeCtx: (badge: string) => any) => {
+export const handleBadge = (badgeIndex: number, setBadgeCtx: (badge: string) => unknown) => {
 	// SUMAR
 	let tmpBadgeIndex: number = badgeIndex + 1
 

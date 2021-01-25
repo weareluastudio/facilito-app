@@ -10,9 +10,9 @@ import VisibilityOff from '@material-ui/icons/VisibilityOff'
 
 // PROPIEDADES
 interface InputProps {
-	onWrite?: (data: InputData) => any
+	onWrite?: (data: InputData) => unknown
 	autoComplete?: string
-	onClick?: () => any
+	onClick?: EmptyFunction
 	placeholder: string
 	icon?: JSX.Element
 	className?: string

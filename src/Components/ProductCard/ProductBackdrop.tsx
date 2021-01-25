@@ -24,9 +24,9 @@ import { useStrings } from 'Hooks/Context'
 import SwipeViewer from 'Components/SwipeViewer/SwipeViewer'
 
 interface ProductBackdropProps {
-	onAddProduct: (product: ProductSelected, index: number) => any
+	onAddProduct: (product: ProductSelected, index: number) => unknown
 	currentProduct: CurrentProduct | null
-	closeBackdropProduct: () => any
+	closeBackdropProduct: EmptyFunction
 	badge: string
 	name: string
 	id: number

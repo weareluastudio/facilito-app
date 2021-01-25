@@ -76,7 +76,12 @@ export const sendForm = (
 		}
 
 	// ELIMINAR DATOS PERSONALES
-	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q', lang)
+	const filterData: FormAnswerItemContainer = reduceAnswers(
+		data,
+		dataCopy,
+		formData?.badge || 'Q',
+		lang
+	)
 
 	// GUARDAR CITA
 	let isDatesPresent: boolean = false
@@ -106,8 +111,10 @@ export const sendForm = (
 					title: formData?.title || 'Formulario sin titulo',
 					background: defColors[0],
 					id: formData?.id || '',
-					email: filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
-					name: filterData.personal_name_0.answer,
+					email: filterData.personal_email_0
+						? filterData.personal_email_0.answer.toString()
+						: undefined,
+					name: filterData.personal_name_0.answer.toString(),
 				}
 
 				// GUARDAR
@@ -166,7 +173,7 @@ export const sendForm = (
 					url: '',
 					title: lang.form.submitSubject,
 					message: lang.form.notification
-						.replace('{{ name }}', filterData.personal_name_0.answer)
+						.replace('{{ name }}', filterData.personal_name_0.answer.toString())
 						.replace('{{ form }}', formData?.title),
 					form: formData?.url,
 					tokens: companyTokens,
@@ -199,16 +206,18 @@ export const sendForm = (
 
 			// ENVIAR A EMAIL
 			if (formData?.answersConnection?.methods.includes('email')) {
+				const emails = [
+					formData.answersConnection?.email.toString(),
+					filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
+				].filter(Boolean) as string[]
+
 				await sendAnswersToEmail(
 					filterData,
 					formData.company.name,
 					formData.title,
 					formData.components,
 					lang,
-					[
-						formData.answersConnection?.email,
-						filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
-					].filter(Boolean)
+					emails
 				).then(successAlert)
 			}
 

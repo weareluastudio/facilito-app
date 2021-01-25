@@ -205,7 +205,10 @@ export const sendAdmissionRequestCompany = async (userName: string, business: Bu
 }
 
 // BUSCAR ADMISIÓN
-export const getAdmission = async (id: string, setAdmission: (admission?: Admission) => any) => {
+export const getAdmission = async (
+	id: string,
+	setAdmission: (admission?: Admission) => unknown
+) => {
 	// LEER
 	const admissionRef = await getRealtimeRef('admissions')
 	const admissionDoc = admissionRef.child(id)
