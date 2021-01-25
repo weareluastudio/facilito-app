@@ -9,6 +9,7 @@ import Admission from 'Pages/Admission/Admission'
 import Calendar from 'Pages/Calendar/Calendar'
 import Company from 'Pages/Company/Company'
 import NewForm from 'Pages/NewForm/NewForm'
+import LiveTracking from 'Pages/LiveTracking/LiveTracking'
 import Index from 'Pages/Index/Index'
 import Forms from 'Pages/Forms/Forms'
 import Form from 'Pages/Form/Form'
@@ -51,6 +52,7 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.company} component={Company} />
 							<Route exact path={ROUTES.newForm} component={NewForm} />
 							<Route exact path={ROUTES.calendar} component={Calendar} />
+							<Route exact path={ROUTES.liveTracking} component={LiveTracking} />
 							<Route exact path={ROUTES.forms} component={Forms} />
 							<Route exact path={ROUTES.answers} component={Answers} />
 							<Route exact path={ROUTES.edit} component={Edit} />

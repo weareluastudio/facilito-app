@@ -1,0 +1,222 @@
+@mixin flexPosition($dir, $pos, $alg) {
+	display: flex;
+	flex-direction: $dir;
+	justify-content: $pos;
+	align-items: $alg;
+}
+
+@mixin mobile {
+	@media only screen and (max-width: 600px) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media only screen and (max-width: 768px) {
+		@content;
+	}
+}
+
+@mixin desktop {
+	@media only screen and (max-width: 992px) {
+		@content;
+	}
+}
+
+@mixin large {
+	@media only screen and (max-width: 1200px) {
+		@content;
+	}
+}
+
+.container {
+	width: 100%;
+	@include flexPosition(column, center, center);
+
+	.loading {
+		width: 100%;
+		height: 100vh;
+		@include flexPosition(column, center, center);
+
+		img {
+			background: #fff;
+			padding: 20px 30px;
+			max-width: 350px;
+			object-fit: contain;
+			width: calc(100% - 60px);
+			border-radius: 15px;
+			margin-bottom: 10px;
+		}
+
+		.splashLoad {
+			color: #fff;
+			font-weight: bold;
+			font-size: 1.3em;
+			display: flex;
+			align-items: center;
+			margin-top: 20px;
+
+			div {
+				color: #fff;
+				width: 30px !important;
+				height: 30px !important;
+				margin-left: 20px;
+
+				svg {
+					width: 30px;
+					height: 30px;
+				}
+			}
+		}
+	}
+}
+
+.header {
+	width: 100%;
+	@include flexPosition(row, space-between, center);
+	padding: 0px 100px;
+	min-height: 285px;
+	padding-bottom: 40px;
+	// background: transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat
+	// 	padding-box;
+	color: #fff;
+	position: relative;
+
+	@include mobile {
+		@include flexPosition(column, flex-start, center);
+		padding: 10px;
+		min-height: 320px;
+	}
+	@include tablet {
+		padding: 0px 50px;
+	}
+
+	.header_info {
+		min-width: 500px;
+		height: 106px;
+		@include flexPosition(row, flex-start, center);
+		position: relative;
+
+		@include mobile {
+			height: auto;
+			@include flexPosition(row, center, center);
+			flex-wrap: wrap;
+			min-width: 100%;
+			width: 100%;
+			font-size: 0.9em;
+			margin: 15px 0px;
+		}
+
+		& > svg,
+		& > img {
+			width: 106px;
+			height: 106px;
+			border-radius: 53px;
+			margin-right: 20px;
+			object-fit: cover;
+
+			@include mobile {
+				width: 80px;
+				height: 80px;
+				margin-right: 15px;
+				margin-bottom: 8px;
+			}
+		}
+
+		.header_info_text {
+			height: 100%;
+			@include flexPosition(column, space-evenly, flex-start);
+			margin-right: 20px;
+
+			@include mobile {
+				@include flexPosition(column, center, center);
+				margin: 0px;
+			}
+
+			h1 {
+				font-size: 2em;
+			}
+
+			p {
+				font-size: 1.5em;
+			}
+		}
+	}
+}
+
+.div_center {
+	width: 87%;
+	height: auto;
+	@include flexPosition(column, space-between, flex-start);
+	background-color: #fff;
+	padding: 21px 30px;
+	margin: 0 auto;
+	border-radius: 20px;
+	position: absolute;
+	top: 351px;
+	z-index: 1;
+	box-shadow: 4px 4px 20px #0000001a;
+	// box-sizing: border-box;
+	// overflow: hidden;
+
+	@include mobile {
+		top: 360px;
+		font-size: 0.8em;
+		padding: 20px 15px;
+	}
+
+	h1 {
+		color: #511f73;
+		font-size: 1.5em;
+	}
+}
+
+.make_forms {
+	width: 87%;
+	@include flexPosition(column, flex-start, flex-start);
+	padding: 0px auto;
+	margin-top: 75px;
+
+	@include mobile {
+		padding: 0px 30px;
+	}
+
+	.make_forms_titles {
+		margin-bottom: 20px;
+	}
+
+	.make_forms_view {
+		width: 100%;
+        @include flexPosition(row, flex-start, center);
+        flex-wrap: wrap;
+
+        .form_unit {
+            width: 100px;
+            height: 100px;
+            @include flexPosition(row, center, center);
+            border-radius: 15px;
+            border: 4px solid #16193B;
+            cursor: pointer;
+            background: #fff;
+
+            &:hover {
+                animation-duration: 1s;
+                animation-name: slidein;
+                animation-fill-mode: forwards;
+            }
+            
+			@keyframes slidein {
+                from {
+                    opacity: 0.8;
+				}
+                
+				to {
+                    border: 4px solid #35478C;
+                    width: 110px;
+                    height: 110px;
+					opacity: 1;
+				}
+			}
+        }
+	}
+}

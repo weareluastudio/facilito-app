@@ -272,9 +272,9 @@
 }
 
 .make_forms {
-	width: 100%;
+	width: 87%;
 	@include flexPosition(column, flex-start, flex-start);
-	padding: 0px 100px;
+	padding: 0px auto;
 	margin-top: 75px;
 
 	@include mobile {
