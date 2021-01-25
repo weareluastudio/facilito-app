@@ -15,16 +15,9 @@ interface Product {
 	featured: boolean
 	extras?: Extra[]
 }
-
 interface Extra {
 	title: string
-	type: number
-	options: ExtraOpcional[]
-}
-
-interface ExtraOpcional {
-	name: string
-	value: string | number
+	price: number
 }
 
 interface CurrentProduct {

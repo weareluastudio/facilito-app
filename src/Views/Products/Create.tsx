@@ -318,43 +318,25 @@ const Create = () => {
 
 	// AñADIR UN NUEVO EXTRA
 	const addNewExtra = () => {
-		const extraTMP: Extra = { title: '', type: 0, options: [{ name: '', value: '' }] }
+		const extraTMP: Extra = { title: '', price: 0 }
 		const ex: Extra[] = extras
 		ex.push(extraTMP)
 		setExtras([...ex])
-	}
-
-	// AñADIR UN NUEVO OPCIONAL A UN EXTRA
-	const addNewOptionalExtra = (index: number) => () => {
-		const op: ExtraOpcional = { name: '', value: '' }
-		const tmp: Extra[] = extras
-		tmp[index].options.push(op)
-		setExtras([...tmp])
+		console.log(extras)
 	}
 
 	// ELIMINAR UNA EXTRA
 	const deleteExtra = (key: string) => () => {
+		// @ts-ignore
 		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
-			return `${e.title}_${e.type}_${index}` !== key
+			return `${e.title}_${e.price}_${index}` !== key
 		})
 		setExtras([...extrasTMP])
-	}
-
-	// ELIMINAR OPCIONAL DE UN EXTRA
-	const deleteOptionalExtra = (key: string, i: number) => () => {
-		const tmp = extras
-		const opTmp: ExtraOpcional[] = tmp[i].options.filter(function (
-			e: ExtraOpcional,
-			index: number
-		) {
-			return `${e.name}_${e.value}_${i}_${index}` !== key
-		})
-		tmp[i].options = opTmp
-		setExtras([...tmp])
+		console.log(extrasTMP)
 	}
 
 	// COMPUTAR LOS DATOS DEL LOS EXTRAS
-	const computeDataExtras = (e: any, type: 'title' | 'type', key: number) => {
+	const computeDataExtras = (e: any, type: 'title' | 'price', key: number) => {
 		let val: any = ''
 		val = e.target.value
 
@@ -365,30 +347,9 @@ const Create = () => {
 					return state
 				})
 				break
-			case 'type':
+			case 'price':
 				setExtras((state) => {
-					state[key].type = parseFloat(val)
-					return state
-				})
-				break
-		}
-	}
-
-	// COMPUTAR LOS DATOS DE LOS OPCIONALES EXTRAS
-	const computeDataOptional = (e: any, type: 'name' | 'value', key1: number, key2: number) => {
-		let val: any = ''
-		val = e.target.value
-
-		switch (type) {
-			case 'name':
-				setExtras((state) => {
-					state[key1].options[key2].name = val
-					return state
-				})
-				break
-			case 'value':
-				setExtras((state) => {
-					state[key1].options[key2].value = val
+					state[key].price = parseFloat(val)
 					return state
 				})
 				break
@@ -478,19 +439,17 @@ const Create = () => {
 								onChange={(e: any) => newCategory(e)}
 								width='70%'
 							/>
-							<div className={Styles.cont_buttons_category}>
-								<div className={Styles.button_save_category} onClick={setNewCategory}>
-									<Save />
-								</div>
-								<div className={Styles.button_delete_category} onClick={unsetCategory}>
-									<Clear />
-								</div>
+							<div className={Styles.button_save_category} onClick={setNewCategory}>
+								<Save />
+							</div>
+							<div className={Styles.button_delete_category} onClick={unsetCategory}>
+								<Clear />
 							</div>
 						</div>
 					</div>
 					<div className={Styles.cont_extras}>
 						<div className={Styles.extra_title}>
-							<h3>Extras ExtraOpcionalos</h3>
+							<h3>Agrega todos los extras u opcionales que quieras</h3>
 							<ButtonFA
 								name={lang.create_product.add}
 								background='#1AA5BB'
@@ -502,78 +461,30 @@ const Create = () => {
 						</div>
 						{extras.map((extra: Extra, i: number) => {
 							return (
-								<div
-									className={Styles.cont_extra_complete}
-									key={`${extra.title}_${extra.type}_${i}`}>
-									<div className={Styles.cont_extra}>
-										<InputForm
-											name='Titulo'
-											placeholder='Añade el titulo a tu extra'
-											onChange={(e: any) => computeDataExtras(e, 'title', i)}
-											width='40%'
-											defaultValue={extra.title}
-										/>
-										<SelectForm
-											name={lang.create_product.united}
-											onChange={(e: any) => computeDataExtras(e, 'type', i)}
-											width='40%'
-											defautlValue={extra.type + ''}
-											options={[
-												{ name: 'Seleccion unica', value: 0 },
-												{ name: 'Seleccion multiple', value: 1 },
-												{ name: 'Seleccion multiple (Obligatoria)', value: 2 },
-												{ name: 'Cantidad', value: 3 },
-											]}
-										/>
-										<ButtonFA
-											background='red'
-											color='#fff'
-											onClick={deleteExtra(`${extra.title}_${extra.type}_${i}`)}
-											className={Styles.button_extra_styles}
-											icon={<Delete />}
-										/>
-									</div>
-									<div className={Styles.extra_options}>
-										{extra.options.map((option: ExtraOpcional, j: number) => {
-											return (
-												<div
-													className={Styles.option}
-													key={`${option.name}_${option.value}_${i}_${j}`}>
-													<InputForm
-														name='Nombre'
-														placeholder='Nombre del opcional'
-														onChange={(e: any) => computeDataOptional(e, 'name', i, j)}
-														width='40%'
-														defaultValue={option.name}
-													/>
-													<InputForm
-														name='Valor'
-														placeholder='Valor'
-														onChange={(e: any) => computeDataOptional(e, 'value', i, j)}
-														width='30%'
-														defaultValue={option.value}
-													/>
-													<ButtonFA
-														background='#1AA5BB'
-														color='#fff'
-														onClick={addNewOptionalExtra(i)}
-														className={Styles.button_extra_styles}
-														icon={<Add />}
-													/>
-													<ButtonFA
-														background='red'
-														color='#fff'
-														onClick={deleteOptionalExtra(
-															`${option.name}_${option.value}_${i}_${j}`,
-															i
-														)}
-														className={Styles.button_extra_styles}
-														icon={<Delete />}
-													/>
-												</div>
-											)
-										})}
-									</div>
+								<div className={Styles.cont_extra} key={`${extra.title}_${extra.price}_${i}`}>
+									<InputForm
+										name='Extra / Opcional'
+										placeholder='Añade el titulo a tu extra'
+										onChange={(e: any) => computeDataExtras(e, 'title', i)}
+										width='40%'
+										defaultValue={extra.title}
+									/>
+									<InputForm
+										name='Precio'
+										type='number'
+										placeholder='Añade precio a tu extra'
+										onChange={(e: any) => computeDataExtras(e, 'price', i)}
+										defaultValue={extra.price}
+										width='40%'
+									/>
+									<ButtonFA
+										name='Borrar'
+										background='red'
+										color='#fff'
+										onClick={deleteExtra(`${extra.title}_${extra.price}_${i}`)}
+										className={Styles.button_extra_styles}
+										icon={<Delete />}
+									/>
 								</div>
 							)
 						})}

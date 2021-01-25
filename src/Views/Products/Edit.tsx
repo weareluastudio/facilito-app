@@ -268,7 +268,7 @@ const Edit = () => {
 
 	// AñADIR UN NUEVO EXTRA
 	const addNewExtra = () => {
-		const extraTMP: Extra = { title: '', type: 0, options: [] }
+		const extraTMP: Extra = { title: '', price: 0 }
 		const ex: Extra[] = extras
 		ex.push(extraTMP)
 		setExtras([...ex])
@@ -289,7 +289,7 @@ const Edit = () => {
 				break
 			case 'price':
 				setExtras((state) => {
-					state[key].type = parseFloat(val)
+					state[key].price = parseFloat(val)
 					return state
 				})
 				break
@@ -416,7 +416,7 @@ const Edit = () => {
 											type='number'
 											placeholder='Añade precio a tu extra'
 											onChange={(e: any) => computeDataExtras(e, 'price', i)}
-											defaultValue={extra.type}
+											defaultValue={extra.price}
 											width='40%'
 										/>
 									</div>

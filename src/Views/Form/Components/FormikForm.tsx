@@ -2,7 +2,7 @@
 import React, { RefObject, useRef } from 'react'
 
 // ESTILOS
-import Styles from './Form.module.scss'
+import Styles from '../Form.module.scss'
 
 // ICONS
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
