@@ -18,6 +18,9 @@ import Products from 'Pages/Products/Products'
 import NewProduct from 'Pages/NewProduct/NewProduct'
 import EditProduct from './../../Pages/EditProduct/EditProduct'
 
+// TEMPLATE
+import Template from 'Views/Form/Templates/Template'
+
 // HOOKS
 import { useUpdate } from 'Hooks/Fx'
 
@@ -56,6 +59,7 @@ const App: React.FC = () => {
 							<Route exact path={ROUTES.liveTracking} component={LiveTracking} />
 							<Route exact path={ROUTES.settingLiveTracking} component={SettingLiveTracking} />
 							<Route exact path={ROUTES.forms} component={Forms} />
+							<Route exact path={ROUTES.template} component={Template} />
 							<Route exact path={ROUTES.answers} component={Answers} />
 							<Route exact path={ROUTES.edit} component={Edit} />
 							<Route exact path={ROUTES.visitor} component={Visitor} />

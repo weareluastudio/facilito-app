@@ -4,6 +4,7 @@ export const evaluatePath: (path: string) => [boolean, boolean] = (path: string)
 	if (/\/f\/.+\/respuestas/.test(path)) return [true, false]
 	else if (/\/f\/.+\/.+$/.test(path)) return [false, false]
 	else if (path === '/formularios') return [true, false]
+	else if (path === '/template') return [true, false]
 	else if (/\/f\/(.+)$/.test(path)) return [true, false]
 	else if (path === '/livetracking') return [true, false]
 	else if (/\/l\/(.+)$/.test(path)) return [true, false]
