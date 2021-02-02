@@ -47,8 +47,12 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 				<img src={props.banner} alt='Banner' className={Styles.banner} />
 			) : (
 				<div className={Styles.defBanner}>
-					<p>{lang.newForm.banner.title}</p>
-					<span>{lang.newForm.banner.text}</span>
+					{!props.clientMode && (
+						<>
+							<p>{lang.newForm.banner.title}</p>
+							<span>{lang.newForm.banner.text}</span>
+						</>
+					)}
 				</div>
 			)}
 

@@ -15,6 +15,7 @@ import SectionText from './SectionText'
 import DatePicker from './Datepicker'
 import TextInput from './TextInput'
 import FormMedia from './Media'
+import Geolocation from './Geolocation'
 
 // INTERFAZ
 interface FormWriteComponentProps extends WriteFormComponent {
@@ -51,6 +52,8 @@ const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteCompon
 					<FormMedia {...props} />
 				) : props.name === 'video' ? (
 					<FormMedia {...props} isVideo />
+				) : props.name === 'geo' ? (
+					<Geolocation {...props} />
 				) : props.name === 'products' ? (
 					<ProductSlider {...props} badge={props.badge || 'Q'} productsList={props.productsList} />
 				) : (

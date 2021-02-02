@@ -296,8 +296,8 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 						shareOptions={shareOptions}
 						open={openShareOptions}
 						formQR={props.formQR}
-						url={company?.id}
-						id={props.url}
+						url={props.url}
+						id={props.id}
 					/>
 
 					{/* MENU DE CONFIGURACIÓN */}

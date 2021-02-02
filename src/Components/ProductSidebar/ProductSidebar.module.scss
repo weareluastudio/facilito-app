@@ -98,17 +98,6 @@
 		margin-bottom: 15px;
 	}
 
-	.shopPayMethods {
-		& * {
-			font-family: 'Orkney';
-		}
-
-		legend {
-			font-size: 1.2em;
-			color: #333;
-		}
-	}
-
 	.totalPrice {
 		position: absolute;
 		bottom: 80px;
@@ -146,4 +135,8 @@
 			text-transform: none;
 		}
 	}
+}
+
+.shopPayMethods {
+	min-width: 100% !important;
 }

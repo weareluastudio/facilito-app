@@ -104,7 +104,7 @@ interface FormInterface {
 	answers: FormAnswer[]
 }
 
-type FormInputValue = string | string[] | boolean[] | number | (Date | null)[] | Product[]
+type FormInputValue = string | string[] | boolean[] | number | (Date | null)[] | Product[] | boolean
 
 interface CustomFormState {
 	title: string

@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 
 // PAQUETES DE LENGUAJES
 import Langs from 'Lang/Strings.json'
@@ -8,7 +8,7 @@ import Langs from 'Lang/Strings.json'
 import Logo from 'Assets/brand/logo.png'
 
 // HOOKS
-import { useFormSchemaLoader, useBackground } from './Helpers/Hooks'
+import { useFormSchemaLoader, useBackground, useGeoComponents } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
 import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 
@@ -60,6 +60,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// DRAWER DE CARRITO
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 
+	// REFERENCIAS
+	const geoRef: React.MutableRefObject<FormAnswerItemContainer | {}> = useRef({})
+
 	// LENGUAJE
 	const lang = formData?.lang === 'es' ? Langs.es : Langs.en
 
@@ -97,9 +100,13 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			formData,
 			defColors,
 			formCompany?.tokens || [],
+			geoRef,
 			formCompany?.id,
 			formData?.id
 		)
+
+	// USAR COMPONENTES DE LOCALIZACIÓN
+	useGeoComponents(formData?.components || [], geoRef, lang)
 
 	// OCULTAR
 	const hiddenText: boolean = formData ? formData.public === false : false

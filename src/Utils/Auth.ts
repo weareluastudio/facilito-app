@@ -60,7 +60,6 @@ export const getAuth = async () => {
 		// PROVIDERS
 		fbProvider = new firebase.default.auth.FacebookAuthProvider()
 		gProvider = new firebase.default.auth.GoogleAuthProvider()
-		gProvider.addScope('https://www.googleapis.com/auth/calendar')
 	}
 
 	// LISTENER

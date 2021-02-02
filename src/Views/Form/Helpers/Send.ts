@@ -3,24 +3,26 @@ import { En } from 'Env/Strings'
 // UTILS
 import {
 	changeReservations,
-	saveFormAnswer,
 	sendAnswersToEmail,
 	sendAnswersToWhatsapp,
 	senPushNotification,
 } from 'Utils/Forms'
 import { saveEvents } from 'Utils/Events'
+import { saveFormAnswer } from 'Utils/Answers'
 import { parseDate } from 'Utils/Tools'
 
 // RESPUESTAS
 import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
+import { setGeoRefs } from './Tools'
 
-export const sendForm = (
+export const sendForm = async (
 	data: any,
 	lang: En,
 	formData: Form | undefined,
 	defColors: string[],
 	companyTokens: string[],
+	geoReferences: React.MutableRefObject<FormAnswerItemContainer | {}>,
 	companyID?: string,
 	formId?: string
 ) => {
@@ -30,8 +32,16 @@ export const sendForm = (
 		type: 'window',
 	})
 
+	//  OBTENER LOCALIZACIÓN
+	let hasLocations: boolean =
+		formData?.components.some(
+			(component: BlockComponent) => component.name === 'geo' && component.switch_1
+		) || false
+
 	// DATOS
-	const dataCopy = { ...data }
+	if (formData?.components && hasLocations && Object.keys(geoReferences.current).length === 0)
+		await setGeoRefs(formData.components, geoReferences, lang)
+	let dataCopy = { ...data }
 
 	// PRODUCTOS
 	const productIds: [string, number, string, number][] = []
@@ -40,7 +50,8 @@ export const sendForm = (
 	let totalPrice: number = 0
 
 	// REFERENCIA DE WINDOW
-	let windowReference = window.open()
+	let windowReference: Window | null = null
+	if (formData?.answersConnection?.methods.includes('whatsapp')) windowReference = window.open()
 
 	// ARREGLAR PREGUNTAS
 	dataIDS.forEach((id: string) => {
@@ -76,6 +87,8 @@ export const sendForm = (
 		}
 
 	// ELIMINAR DATOS PERSONALES
+	if (Object.keys(geoReferences.current).length > 0)
+		dataCopy = { ...dataCopy, ...geoReferences.current }
 	const filterData: FormAnswerItemContainer = reduceAnswers(
 		data,
 		dataCopy,
@@ -128,7 +141,7 @@ export const sendForm = (
 
 	// ENVIAR
 	if (formId && companyID) {
-		saveFormAnswer(companyID, formId, reduceDates(filterData)).then(async () => {
+		await saveFormAnswer(companyID, formId, reduceDates(filterData)).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({

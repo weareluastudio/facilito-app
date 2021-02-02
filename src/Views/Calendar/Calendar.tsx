@@ -20,7 +20,9 @@ const CalendarView = () => {
 
 	return (
 		<div className={Styles.container}>
-			<div className={Styles.header} style={{
+			<div
+				className={Styles.header}
+				style={{
 					background:
 						company && company.background
 							? company.background

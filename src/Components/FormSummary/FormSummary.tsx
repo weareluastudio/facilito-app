@@ -7,6 +7,9 @@ import Styles from './FormSummary.module.scss'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
+// COMPONENTES
+import PayMethods from 'Components/ProductSidebar/Components/PayMethods/PayMethods'
+
 // PROPS
 interface FormSummaryProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
@@ -36,6 +39,8 @@ const FormSummary = (props: FormSummaryProps) => {
 						<span>{props.productsCounter}</span>
 					</li>
 				</ul>
+
+				<PayMethods className={Styles.payMethods} />
 
 				<div className={Styles.totalPrice}>
 					<span>{lang.form.summary.orderTotal}</span>

@@ -18,6 +18,8 @@ interface BlockComponent extends FormComponent {
 	label: string
 	href?: string
 	text: string
+	switch_1?: boolean
+	switch_2?: boolean
 	src?: string
 	alt?: string
 }

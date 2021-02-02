@@ -5,13 +5,8 @@ import React from 'react'
 import Styles from './ProductSidebar.module.scss'
 
 // MATERIAL
-import FormControlLabel from '@material-ui/core/FormControlLabel'
 import SwipeableDrawer from '@material-ui/core/SwipeableDrawer'
-import FormControl from '@material-ui/core/FormControl'
-import RadioGroup from '@material-ui/core/RadioGroup'
-import FormLabel from '@material-ui/core/FormLabel'
 import Button from '@material-ui/core/Button'
-import Radio from '@material-ui/core/Radio'
 
 // ICONS
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
@@ -19,6 +14,9 @@ import ShoppingCart from '@material-ui/icons/ShoppingCart'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 import ProductSidebarList from './ProductSidebarCard'
+
+// COMPONENTES
+import PayMethods from './Components/PayMethods/PayMethods'
 
 // PROPS
 interface ProductSidebarProps {
@@ -65,18 +63,7 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 				/>
 
 				{/* MÉTODOS DE PAGO */}
-				<FormControl component='fieldset' className={Styles.shopPayMethods}>
-					<FormLabel component='legend'>{lang.form.cart.payTitle}</FormLabel>
-					<RadioGroup aria-label='methods' name='methods'>
-						{lang.form.cart.pay.map((pMethod: string, key: number) => (
-							<FormControlLabel
-								key={`product_cart_method_${key}`}
-								control={<Radio color='primary' />}
-								label={pMethod}
-							/>
-						))}
-					</RadioGroup>
-				</FormControl>
+				<PayMethods />
 
 				{/* TOTAL */}
 				<div className={Styles.totalPrice}>

@@ -1,3 +1,6 @@
+import { En } from 'Env/Strings'
+import { getPosition, reverseGeocoding } from 'Utils/Location'
+
 // CALCULAR PRECIO TOTAL
 export const getTotalPrice = (values: any) => {
 	return Object.keys(values)
@@ -39,4 +42,32 @@ export const getProductsCounter: (values: any) => [number, number] = (values: an
 
 	// RETORNAR
 	return [cartItems, productsCounter]
+}
+
+// ASIGNAR COMPONENTES DE LOCALIZACIÓN
+export const setGeoRefs = async (
+	formComponents: FormComponent[],
+	geoReferences: React.MutableRefObject<FormAnswerItemContainer>,
+	lang: En
+) => {
+	// CARGAR POSICIÓN
+	getPosition().then(async (position: Position) => {
+		const address: string = (
+			await reverseGeocoding(position.coords.latitude, position.coords.longitude)
+		).display_name
+
+		// AGREGAR A RESPUESTAS
+		let firstGeo: number = 0
+		formComponents.forEach((component: FormComponent) => {
+			if (component.name === 'geo' && firstGeo === 0) {
+				// CREAR RESPUESTA
+				// @ts-ignore
+				geoReferences.current[`geo_${component.id}`] = {
+					quest: '📍 ' + lang.form.geo,
+					answer: address,
+				}
+				firstGeo++
+			}
+		})
+	})
 }

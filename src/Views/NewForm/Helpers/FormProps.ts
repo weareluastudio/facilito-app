@@ -1,5 +1,5 @@
 // UTILS
-import { replaceFormID } from 'Utils/Forms'
+import { replaceFormURL } from 'Utils/Forms'
 import { getQRCode } from 'Utils/Tools'
 
 // ACTUALIZAR URL
@@ -22,7 +22,7 @@ export const updateUrl = async (
 		delete formData.current.bitly
 
 		// REMPLAZAR
-		await replaceFormID(company.id, id, newUrl)
+		await replaceFormURL(company.id, id, newUrl)
 		// CREAR QR NUEVO
 		const qrUrl = await getQRCode(
 			`${window.location.origin}/f/${company?.url}/${formData.current.url}`

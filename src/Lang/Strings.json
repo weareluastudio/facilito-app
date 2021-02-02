@@ -27,8 +27,19 @@
 				"delete": "Borrar",
 				"copy": "Duplicar",
 				"required": "Obligatorio",
-				"products": "Productos"
+				"products": "Productos",
+				"geo": "Localización"
 			},
+			"labels": [
+				"Respuesta corta",
+				"Párrafo",
+				"Varias opciones",
+				"Casillas",
+				"Desplegable",
+				"Fecha y Hora"
+			],
+			"hideGeo": "Ocultar mapa",
+			"requestGeo": "Enviar ubicación del cliente",
 			"stepper": {
 				"next": "Siguiente",
 				"back": "Atrás"
@@ -60,7 +71,7 @@
 				"validation": "Ingresa una fecha valida entre {{ from }} a {{ to }}",
 				"days": ["Todos", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
 				"range": "También puedes seleccionar un rango de dias disponibles:",
-				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (minutos)", "Ocupaciones"],
+				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (horas)", "Ocupaciones"],
 				"time": "Selecciona las horas disponibles:",
 				"label": "Seleccionar fecha",
 				"reservation": "Selecciona una cantidad de ocupaciones:",
@@ -90,6 +101,7 @@
 				"video": "Agrega una descripción al video",
 				"videoHref": "Agrega un enlace al video"
 			},
+			"geoPlaceholders": ["País", "Ciudad", "Dirección"],
 			"linkHelper": "Escribe tu enlace aquí (ej: https://example.com)",
 			"titleHelper": "Agrega una descripción",
 			"helper": "Agrega un texto de ayuda"
@@ -104,6 +116,8 @@
 				"orderTotal": "Total de tu orden",
 				"payMethod": "Pago en efectivo"
 			},
+
+			"geo": "Ubicación",
 			"hiddenForm": "Este formulario no es publico.",
 			"notification": "Hola, hay una nueva respuesta de {{ name }} para el formulario \"{{ form }}\", ¿Deseas verlo ahora?",
 			"cart": {
@@ -119,7 +133,7 @@
 				"date": "Fecha invalida",
 				"name": "El nombre es obligatorio"
 			},
-			"submit": "Enviar información",
+			"submit": "Enviar",
 			"submitSubject": "Nueva respuesta",
 			"submitTitle": "Formulario: ",
 			"sendAlert": {
@@ -140,8 +154,8 @@
 			"routes": ["Formularios", "Catalogo de productos", "Calendario"]
 		},
 		"sendMethods": {
-			"whts": "Numero de WhatsApp",
-			"wError": "Numero de teléfono no valido",
+			"whts": "Número de WhatsApp",
+			"wError": "Número de teléfono no valido",
 			"wEmail": "Correo electrónico no valido",
 			"email": "Correo electrónico",
 			"btn": "Conectar",
@@ -169,14 +183,14 @@
 			},
 			"banner": {
 				"title": "Agrega una portada a tu formulario",
-				"text": "Has click en 'Personalizar'"
+				"text": "Haz click en 'Personalizar'"
 			},
 			"personalOptions": {
 				"name": "Nombre",
 				"nameHelper": "Escribe tu nombre",
 				"helper": "El nombre es obligatorio",
 				"title": "Preguntar datos personales",
-				"fields": ["Numero de teléfono", "Correo electrónico", "Dirección", "Observaciones"],
+				"fields": ["Número de teléfono", "Correo electrónico", "Dirección", "Observaciones"],
 				"helpers": [
 					"Recuerda agregar la extension",
 					"Verifica que tenga un formato correcto",
@@ -539,12 +553,17 @@
 				"delete": "Delete",
 				"copy": "Duplicate",
 				"required": "Required",
-				"products": "Products"
+				"products": "Products",
+				"geo": "Localization"
 			},
 			"stepper": {
 				"next": "Next",
 				"back": "Back"
 			},
+
+			"requestGeo": "Send customer location",
+			"hideGeo": "Hide map",
+			"labels": ["Short answer", "Paragraph", "Options", "Checkbox", "Dropdown", "Dates"],
 			"products": {
 				"add": ["Select category", "Search products"],
 				"alert": {
@@ -581,7 +600,7 @@
 					"Saturday"
 				],
 				"range": "You can also select a range of available days:",
-				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (minutes)", "Reservations"],
+				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (hours)", "Reservations"],
 				"time": "Select the available hours:",
 				"reservation": "Select the number of reservations:",
 				"errorReservation": {
@@ -611,6 +630,7 @@
 				"video": "Add a description to the video",
 				"videoHref": "Add a link to the video"
 			},
+			"geoPlaceholders": ["Country", "City", "Address"],
 			"linkHelper": "Write your link here (ex: https://example.com)",
 			"titleHelper": "Add a description",
 			"helper": "Add a help text"
@@ -625,6 +645,7 @@
 				"orderTotal": "Order total",
 				"payMethod": "Payment in cash"
 			},
+			"geo": "Location",
 			"validation": {
 				"required": "This field is required",
 				"date": "Invalid date",
@@ -640,7 +661,7 @@
 			},
 
 			"hiddenForm": "This form is not public.",
-			"submit": "Send information",
+			"submit": "Send",
 			"notification": "Hi there is a new answer from {{ name }} for the form \"{{ form }}\", do you want to see it now?",
 			"submitSubject": "New answer",
 			"submitTitle": "Form: ",
