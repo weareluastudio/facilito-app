@@ -28,7 +28,7 @@ import Template from 'Views/Form/Templates/Template'
 const Router = () => {
 	return (
 		<Switch>
-			<Route exact path='/' component={Index} />
+			<Route exact path='/cuenta' component={Index} />
 			<Route exact path={ROUTES.company} component={Company} />
 			<Route exact path={ROUTES.newForm} component={NewForm} />
 			<Route exact path={ROUTES.calendar} component={Calendar} />

@@ -16,9 +16,6 @@ import { getUser } from 'Utils/User'
 // RUTAS
 import ROUTES from 'Env/Routes'
 
-let tmpPath: string = ROUTES.forms
-let count: number = 0
-
 // ESTADO
 interface ProviderState {
 	user: User | null
@@ -40,15 +37,13 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	// HISTORY
 	const history = useHistory()
 	const path = history.location.pathname
-	if (count === 0) tmpPath = path
-	count++
 
 	// VALIDAR RUTA
 	const company = /e\/.+/.test(path)
 	const form = /f\/.+\/.+/.test(path)
-	const validate = userData.user === null && path !== '/' && !form && !company
+	const validate = userData.user === null && path !== '/cuenta' && !form && !company
 
-	if (validate) history.replace('/')
+	if (validate) history.replace('/cuenta')
 
 	// ACTUALIZAR COMPANY
 	const setCompany = (business: Business | null) => {
@@ -71,11 +66,8 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 								// VERIFICAR ESTADO DE RUTA
 								if (cUser) {
 									if (user.role) {
-										// REGRESAR A PATH ORIGINAL
-										if (!form && !company && tmpPath !== '/' && tmpPath !== ROUTES.company)
-											history.push(tmpPath)
 										// REDIRECT A FORMULARIOS
-										else if (!form && !company) history.push(ROUTES.forms)
+										if (!form && !company) history.push(ROUTES.forms)
 									} else history.push(ROUTES.company)
 								}
 							})

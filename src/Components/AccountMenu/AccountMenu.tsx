@@ -38,7 +38,7 @@ const AccountMenu: React.FC<AccountMenuProps> = (props: AccountMenuProps) => {
 
 	// CERRAR SESIÓN
 	const logoutEv = () => {
-		logout().then(() => history.push('/'))
+		logout().then(() => history.push('/cuenta'))
 		props.onClose()
 	}
 

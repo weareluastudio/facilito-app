@@ -114,7 +114,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 		? formData !== undefined && company.url === companyURL
 		: formData !== undefined
 
-	if (loadedForm && formData && (!hiddenText || company?.url === companyURL))
+	const readyToLoad: boolean = formData !== undefined && formData?.public
+
+	if (formData && readyToLoad && (company !== null || isAnonymous))
 		return (
 			<MainContext.Provider
 				value={{
