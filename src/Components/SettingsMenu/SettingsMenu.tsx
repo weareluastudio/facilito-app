@@ -148,7 +148,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 			TransitionComponent={Fade}
 			className={Styles.sendSettings}
 			onClose={handlePublishOptionsClose}>
-			<MenuItem className={Styles.sendItem}>
+			<MenuItem className={Styles.sendItem} onKeyDown={(e) => e.stopPropagation()}>
 				<TextField
 					label={lang.newForm.idField}
 					fullWidth
@@ -166,13 +166,16 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					}}
 				/>
 			</MenuItem>
-			<MenuItem className={Styles.bitly}>
+			<MenuItem className={Styles.bitly} onKeyDown={(e) => e.stopPropagation()}>
 				<Link />
 				<a target='_blank' rel='noopener noreferrer' href={`https://${bitly}`} title={bitly}>
 					{bitly}
 				</a>
 			</MenuItem>
-			<MenuItem className={Styles.sendItem} key={`checkLabel_0`}>
+			<MenuItem
+				className={Styles.sendItem}
+				key={`checkLabel_0`}
+				onKeyDown={(e) => e.stopPropagation()}>
 				<FormControlLabel
 					control={
 						<Checkbox
@@ -201,7 +204,10 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					value={whatsappNumber?.toString() || ''}
 				/>
 			</MenuItem>
-			<MenuItem className={Styles.sendItem} key={`checkLabel_1`}>
+			<MenuItem
+				className={Styles.sendItem}
+				key={`checkLabel_1`}
+				onKeyDown={(e) => e.stopPropagation()}>
 				<FormControlLabel
 					control={
 						<Checkbox

@@ -23,6 +23,7 @@ import ROUTES from 'Env/Routes'
 import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
 import Edit from 'Views/Forms/Edit'
+import Template from 'Views/Form/Templates/Template'
 
 const Router = () => {
 	return (
@@ -40,6 +41,7 @@ const Router = () => {
 			<Route exact path={ROUTES.newProduct} component={NewProduct} />
 			<Route exact path={ROUTES.editProduct} component={EditProduct} />
 			<Route exact path={ROUTES.admission} component={Admission} />
+			<Route exact path={ROUTES.template} component={Template} />
 		</Switch>
 	)
 }

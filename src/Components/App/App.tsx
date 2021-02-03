@@ -4,6 +4,8 @@ import React from 'react'
 // ROUTER
 import { BrowserRouter } from 'react-router-dom'
 
+// TEMPLATE
+
 // HOOKS
 import { useUpdate } from 'Hooks/Fx'
 
