@@ -170,7 +170,7 @@ const DatePicker = (props: FormInputProps) => {
 											.fill({})
 											.map((_s, index: number) => (
 												<MenuItem key={`duration_${index}`} value={60 * (index + 1)}>
-													{60 * (index + 1)}
+													{index + 1}
 												</MenuItem>
 											))}
 									</Select>

@@ -23,7 +23,7 @@ import FormFrame from 'Components/FormFrame/FormFrame'
 
 interface ShareMenuProps {
 	shareOptions: HTMLElement | null
-	onClose: () => any
+	onClose: EmptyFunction
 	formQR: string
 	open: boolean
 	url?: string
@@ -58,8 +58,8 @@ const ShareMenu = (props: ShareMenuProps) => {
 							style={{ display: 'block', marginTop: '10px', color: 'var(--lightblue)' }}
 							target='_blank'
 							rel='noopener noreferrer'
-							href={`https://appfacilito.com/f/${props.url}/${props.id}`}
-							title='FormURL'>{`https://appfacilito.com/f/${props.url}/${props.id}`}</a>
+							href={`https://appfacilito.com/f/${company?.url}/${props.url}`}
+							title='FormURL'>{`https://appfacilito.com/f/${company?.url}/${props.url}`}</a>
 						<br />
 					</p>
 					<p>
@@ -69,13 +69,13 @@ const ShareMenu = (props: ShareMenuProps) => {
 							style={{ display: 'block', marginTop: '10px', color: 'var(--lightblue)' }}
 							target='_blank'
 							rel='noopener noreferrer'
-							href={bitly}
+							href={`https://${bitly}`}
 							title='Bitly'>
 							{bitly}
 						</a>
 					</p>
 				</div>,
-				`${window.location.origin}/f/${props.url}/${props.id}`
+				`${window.location.origin}/f/${company?.url}/${props.url}`
 			)
 
 		// CERRAR
@@ -85,7 +85,7 @@ const ShareMenu = (props: ShareMenuProps) => {
 	// CREAR IFRAME
 	const copyIFrame = (ev: MouseEvent) => {
 		// GUARDAR SIZE
-		const url: string = `${window.location.origin}/f/${props.url}/${props.id}`
+		const url: string = `${window.location.origin}/f/${company?.url}/${props.url}`
 		let iFrameSize: string = "width='300' height='400'"
 		const saveSize = (w: string, h: string) => (iFrameSize = `width='${w}' height='${h}'`)
 
@@ -98,7 +98,7 @@ const ShareMenu = (props: ShareMenuProps) => {
 			onHide: props.onClose,
 			onConfirm: () => {
 				// CREAR Y COPIAR IFRAME
-				const iframeCode: string = `<iframe src='${url}' ${iFrameSize} title='${props.id}'/>`
+				const iframeCode: string = `<iframe src='${url}' ${iFrameSize} title='${props.url}'/>`
 				copyToClipboard(
 					ev,
 					lang.newForm.shareFrame.title,

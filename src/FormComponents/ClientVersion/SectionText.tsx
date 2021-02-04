@@ -19,7 +19,7 @@ const SectionText: React.FC<SectionTextWriteProps> = (props: SectionTextWritePro
 		return (
 			<>
 				<h2 className={Styles.title}>{props.label || lang.newForm.defValues.title}</h2>
-				<p>{props.helper || lang.newForm.defValues.description}</p>
+				{props.helper && <p>{props.helper}</p>}
 			</>
 		)
 	else
@@ -30,7 +30,7 @@ const SectionText: React.FC<SectionTextWriteProps> = (props: SectionTextWritePro
 				title={props.label}
 				target='_blank'
 				rel='noopener noreferrer'>
-				{props.label || lang.newForm.defValues.link}
+				{props.label}
 			</a>
 		)
 }

@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 
 // PAQUETES DE LENGUAJES
 import Langs from 'Lang/Strings.json'
@@ -8,7 +8,7 @@ import Langs from 'Lang/Strings.json'
 import Logo from 'Assets/brand/logo.png'
 
 // HOOKS
-import { useFormSchemaLoader, useBackground } from './Helpers/Hooks'
+import { useFormSchemaLoader, useBackground, useGeoComponents } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
 import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 
@@ -18,7 +18,7 @@ import Styles from './Form.module.scss'
 // COMPONENTES
 import CircularProgress from '@material-ui/core/CircularProgress'
 import FormHeader from 'Components/FormHeader/FormHeader'
-import FormikForm from './FormikForm'
+import FormikForm from './Components/FormikForm'
 
 // UTILS
 import { generateTheme, splitBackgroundColors } from 'Utils/Tools'
@@ -60,6 +60,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// DRAWER DE CARRITO
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 
+	// REFERENCIAS
+	const geoRef: React.MutableRefObject<FormAnswerItemContainer | {}> = useRef({})
+
 	// LENGUAJE
 	const lang = formData?.lang === 'es' ? Langs.es : Langs.en
 
@@ -90,16 +93,20 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	useCompanyProducts(setProducts, formCompany?.id)
 
 	// ENVIAR
-	const sendFormEvent = (data: any) =>
+	const sendFormEvent = (data: unknown) =>
 		sendForm(
 			data,
 			lang,
 			formData,
 			defColors,
 			formCompany?.tokens || [],
+			geoRef,
 			formCompany?.id,
 			formData?.id
 		)
+
+	// USAR COMPONENTES DE LOCALIZACIÓN
+	useGeoComponents(formData?.components || [], geoRef, lang)
 
 	// OCULTAR
 	const hiddenText: boolean = formData ? formData.public === false : false
@@ -107,7 +114,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 		? formData !== undefined && company.url === companyURL
 		: formData !== undefined
 
-	if (loadedForm && formData && (!hiddenText || company?.url === companyURL))
+	const readyToLoad: boolean = formData !== undefined && formData?.public
+
+	if (formData && readyToLoad && (company !== null || isAnonymous))
 		return (
 			<MainContext.Provider
 				value={{

@@ -3,12 +3,12 @@ import { appointmentsListener } from 'Utils/Events'
 
 // LEER DATOS
 export const useAppointments = (
-	setEvents: (events: CustomAppointment[]) => any,
+	setEvents: (events: CustomAppointment[]) => unknown,
 	companyID?: string
 ) => {
 	useEffect(() => {
 		// LISTENER
-		let listener: any
+		let listener: EmptyFunction | null = null
 
 		// VERIFICAR EMPRESA
 		if (companyID) appointmentsListener(companyID, setEvents).then((listen) => (listener = listen))

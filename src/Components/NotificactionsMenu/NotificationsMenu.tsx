@@ -16,7 +16,7 @@ import Grow from '@material-ui/core/Grow'
 interface AccountMenuProps {
 	notifications: FormNotification[]
 	anchorEl: HTMLElement | null
-	onClose: () => any
+	onClose: EmptyFunction
 	open: boolean
 }
 

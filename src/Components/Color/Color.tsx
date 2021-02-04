@@ -29,7 +29,6 @@ const Color = (props: ColorProps) => {
 			return tmpBack
 		})
 	}, [props.colorInitial])
-	
 
 	// CAMBIAR COLORES
 	const computeColor = (id: number, value: any) => {

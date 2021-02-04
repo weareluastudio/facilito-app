@@ -1,5 +1,6 @@
 // REACT
 import React, { useState, MouseEvent } from 'react'
+import { renderToString } from 'react-dom/server'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -13,6 +14,8 @@ import { FixedSizeList as List } from 'react-window'
 // LENGUAJE
 import { useHistory } from 'react-router-dom'
 
+import { CSVLink } from 'react-csv'
+
 // MATERIAL UI
 import {
 	Delete,
@@ -21,6 +24,7 @@ import {
 	Visibility,
 	Settings,
 	GetApp,
+	Print,
 } from '@material-ui/icons'
 
 import { useAnswers } from 'Hooks/Form'
@@ -28,13 +32,14 @@ import { useCompany, useStrings } from 'Hooks/Context'
 import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
-import { parseDate } from 'Utils/Tools'
-import { updateAnswerState } from 'Utils/Forms'
+import { orderAnswers, parseDate, printHTML, hourToString } from 'Utils/Tools'
+import { updateAnswerState } from 'Utils/Answers'
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
 
 // TAMAñO DE LA PANTALLA
 const windowWidth = window.innerWidth * 0.82
+const windowHeight = window.innerHeight * 0.3
 
 // COMPONENTE
 const Answers = (props: RouteComponentProps) => {
@@ -91,8 +96,36 @@ const Answers = (props: RouteComponentProps) => {
 			title: 'Respuestas',
 			body: '',
 			type: 'confirm',
-			customElements: <ShowAnswer answer={answer} />,
+			customElements: <ShowAnswer answer={answer} components={form?.components || []} />,
 		})
+	}
+
+	// IMPRIMIR
+	const printAnswer = (answer: any) => () => {
+		const html: string = renderToString(
+			<ShowAnswer answer={answer} components={form?.components || []} />
+		)
+		printHTML(html)
+	}
+
+	// DATOS A CSV
+	const getCustomData = () => {
+		const ans =
+			answers?.data
+				.map((ans: any, index: number) => {
+					const ansDate: Date = parseDate(answers.dates[index])
+					const composedAns = [
+						{
+							quest: lang.answers.date,
+							answer: ansDate.toLocaleDateString('en-GB') + ', ' + hourToString(ansDate),
+						},
+						...orderAnswers(form?.components || [], ans, true),
+					]
+					if (index === 0) return composedAns
+					else return [{ quest: '', answer: '' }, ...composedAns]
+				})
+				.flat() || []
+		return ans
 	}
 
 	return (
@@ -118,14 +151,24 @@ const Answers = (props: RouteComponentProps) => {
 						background='#F0F0F01a'
 						onClick={backRuta}></ButtonFA>
 				</div>
-				<div className={Styles.cont_buttons} style={{justifyContent: 'flex-end'}}>
-					<ButtonFA
-						name='Descargar datos'
-						icon={<GetApp />}
-						color='#FFFFFF'
-						background='#F0F0F01a'
-						onClick={backRuta}></ButtonFA>
-				</div>
+
+				<CSVLink
+					// @ts-ignore
+					data={getCustomData()}
+					filename={form?.title}
+					headers={[
+						{ label: lang.answers.label[0], key: 'quest' },
+						{ label: lang.answers.label[1], key: 'answer' },
+					]}>
+					<div className={Styles.cont_buttons} style={{ justifyContent: 'flex-end' }}>
+						<ButtonFA
+							name='Descargar datos'
+							icon={<GetApp />}
+							color='#FFFFFF'
+							background='#F0F0F01a'
+						/>
+					</div>
+				</CSVLink>
 			</section>
 			<div
 				className={Styles.div_center}
@@ -146,7 +189,7 @@ const Answers = (props: RouteComponentProps) => {
 				<ul className={Styles.ul_data}>
 					{answers ? (
 						<List
-							height={200}
+							height={windowHeight}
 							itemCount={answers ? answers.data.length : 0}
 							itemSize={50}
 							width={windowWidth}>
@@ -180,6 +223,15 @@ const Answers = (props: RouteComponentProps) => {
 												onClick={showAnswers(answers.data[index])}
 											/>
 											<Delete style={{ height: '20px', width: '20px', color: '#3C3C3C' }} />
+											<Print
+												onClick={printAnswer(answers.data[index])}
+												style={{
+													marginBottom: '0',
+													height: '20px',
+													width: '20px',
+													color: '#3C3C3C',
+												}}
+											/>
 											<div onClick={handleOpenMenu(index)}>
 												<Settings
 													style={{

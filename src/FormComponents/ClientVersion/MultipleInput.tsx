@@ -13,12 +13,12 @@ import TextInput from './TextInput'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
-import { getPersonalStrings } from 'Views/Form/ValidationSchema'
+import { getPersonalStrings } from 'Views/Form/Helpers/ValidationSchema'
 
 interface MultipleInputProps {
-	onChange?: (ev: ChangeEvent) => any
+	onChange?: (ev: ChangeEvent) => unknown
 	personalOptions: FormPersonalData
-	onBlur?: (ev: FocusEvent) => any
+	onBlur?: (ev: FocusEvent) => unknown
 	touches: FormikTouched<any>
 	errors: FormikErrors<any>
 	values: any

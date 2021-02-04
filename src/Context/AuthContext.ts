@@ -5,7 +5,7 @@ interface ContextProps {
 	user: User | null
 	business: Business | null
 	isAnonymous: boolean
-	setCompany: (company: Business | null) => any
+	setCompany: (company: Business | null) => unknown
 }
 
 // VALOR POR DEFECTO

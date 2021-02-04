@@ -98,21 +98,30 @@
 		margin-bottom: 15px;
 	}
 
-	.shopPayMethods {
-		& * {
-			font-family: 'Orkney';
-		}
-
-		legend {
-			font-size: 1.2em;
-			color: #333;
-		}
-	}
-
 	.totalPrice {
 		position: absolute;
 		bottom: 80px;
 		width: calc(100% - 40px);
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-top: 10px;
+		padding: 15px;
+		background: rgba(0, 0, 0, 0.1);
+
+		span:first-child {
+			font-size: 0.8em;
+			text-transform: uppercase;
+			margin-bottom: 5px;
+		}
+
+		span:last-child {
+			font-size: 1.8em;
+			font-weight: bold;
+			display: block;
+			margin-bottom: -7px;
+		}
 	}
 
 	.shopSubmit {
@@ -126,4 +135,8 @@
 			text-transform: none;
 		}
 	}
+}
+
+.shopPayMethods {
+	min-width: 100% !important;
 }

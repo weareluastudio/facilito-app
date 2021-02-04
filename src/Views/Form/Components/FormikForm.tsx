@@ -2,7 +2,7 @@
 import React, { RefObject, useRef } from 'react'
 
 // ESTILOS
-import Styles from './Form.module.scss'
+import Styles from '../Form.module.scss'
 
 // ICONS
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
@@ -24,16 +24,16 @@ import { Form, Formik, FormikProps } from 'formik'
 import { useStrings } from 'Hooks/Context'
 
 // SCHEMA
-import { getInitialValues, getValidation } from './ValidationSchema'
+import { getInitialValues, getValidation } from '../Helpers/ValidationSchema'
 
 // COMPONENTES
 import FormComponentsList from './FormComponentsList'
-import { getProductsCounter, getTotalPrice } from './Helpers/Tools'
+import { getProductsCounter, getTotalPrice } from '../Helpers/Tools'
 
 // PROPIEDADES
 interface FormikFormProps {
-	handleDrawer: (open: boolean) => any
-	sendFormEvent: (data: any) => any
+	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
+	sendFormEvent: (data: unknown) => void
 	formData: Form | undefined
 	openDrawer: boolean
 	products: Product[]

@@ -45,10 +45,11 @@ export const getProducts = async (companyID?: string) => {
 
 		// PRODUCTOS
 		const productsDocs = (await productsDoc.get()).data() as { [id: string]: Product }
-		const products = Object.keys(productsDocs).map((key: string) => productsDocs[key])
-
-		// CREAR ARRAY
-		return products
+		if (productsDocs) {
+			const products = Object.keys(productsDocs).map((key: string) => productsDocs[key])
+			// CREAR ARRAY
+			return products
+		}
 	}
 }
 
@@ -70,7 +71,7 @@ export const deleteProduct = async (id: string, companyID?: string) => {
 
 // ACTUALIZAR UN PRODUCTO
 export const updateProduct = async (
-	data: Product | any,
+	data: Partial<Product>,
 	merge: boolean = true,
 	companyID?: string,
 	oldId?: string
@@ -81,22 +82,23 @@ export const updateProduct = async (
 
 	if (oldId) {
 		// BORRAR ANTIGUO
+		const tmpData = data as Product
 		const products = (await companyProducts.get()).data() as { [id: string]: Product }
 		delete products[oldId]
 
 		// ACTUALIZAR
-		products[data.sku] = data
+		products[data.sku?.toString() || ''] = tmpData
 		return companyProducts.set(products)
-	} else return companyProducts.set({ [data.sku]: data }, { merge })
+	} else return companyProducts.set({ [data.sku?.toString() || '']: data }, { merge })
 }
 
 // EDITAR CATEGORIAS
 export const changeCategoryProducts = async (oldCategory: string, newCategory: string) => {
 	const col = await getCollection('products')
 	const docs = await col.get()
-	docs.forEach((doc)=>{
-		if(doc.data().category === oldCategory){
-			doc.ref.update({category: newCategory})
+	docs.forEach((doc) => {
+		if (doc.data().category === oldCategory) {
+			doc.ref.update({ category: newCategory })
 		}
 	})
 

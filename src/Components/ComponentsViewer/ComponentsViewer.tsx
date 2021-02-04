@@ -20,14 +20,14 @@ import { useStrings } from 'Hooks/Context'
 
 // PROPIEDADES
 interface ComponentsViewerProps {
-	onChange: (index: number, component: keyof BlockComponent, val: FormInputValue) => any
-	onRequired: (index: number, required: boolean) => any
-	onChangePersonalOptions: (options: FormPersonalData) => any
-	onFile: (index: number, src: string) => any
+	onChange: (index: number, component: keyof BlockComponent, val: FormInputValue) => unknown
+	onRequired: (index: number, required: boolean) => unknown
+	onChangePersonalOptions: (options: FormPersonalData) => unknown
+	onFile: (index: number, src: string) => unknown
 	personalOptions: FormPersonalData
-	onDelete: (index: number) => any
+	onDelete: (index: number) => unknown
 	components: FormContainerProps[]
-	onCopy: (index: number) => any
+	onCopy: (index: number) => unknown
 	formId?: string
 }
 

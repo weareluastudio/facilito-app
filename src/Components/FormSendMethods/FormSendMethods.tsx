@@ -24,8 +24,8 @@ import { saveFormSendMethods } from 'Utils/Forms'
 
 // PROPIEDADES
 interface FormSendMethodsProps {
-	upDateMethods: (methods: ConnectionMethods) => any
-	cb: (answersConnection?: ConnectionMethods) => any
+	upDateMethods: (methods: ConnectionMethods) => unknown
+	cb: (answersConnection?: ConnectionMethods) => unknown
 	companyID: string
 	id: string
 }

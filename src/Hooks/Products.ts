@@ -37,7 +37,7 @@ export const useRestoreProducts = (products: Product[], company: string) => {
 
 // LEER PRODUCTOS
 export const useCompanyProducts = (
-	setProducts: (products: Product[]) => any,
+	setProducts: (products: Product[]) => unknown,
 	companyID?: string
 ) => {
 	useEffect(() => {

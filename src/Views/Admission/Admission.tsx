@@ -1,5 +1,5 @@
 // REACT
-import React, { MutableRefObject, useRef, useState, ChangeEvent } from 'react'
+import React, { useRef, useState } from 'react'
 
 // ESTILOS
 import Styles from './Admission.module.scss'
@@ -9,10 +9,6 @@ import { useCompany, useStrings } from 'Hooks/Context'
 
 // ICONOS
 import Business from '@material-ui/icons/Business'
-import Person from '@material-ui/icons/Person'
-import Phone from '@material-ui/icons/Phone'
-import Email from '@material-ui/icons/Email'
-import Edit from '@material-ui/icons/Edit'
 
 // HOOKS
 import { useAdmission } from 'Hooks/Business'
@@ -21,12 +17,13 @@ import { useHistory } from 'react-router-dom'
 // MATERIAL
 import Button from '@material-ui/core/Button'
 import ROUTES from 'Env/Routes'
-import { addUserToCompany, deleteAdmission } from 'Utils/Business'
-import { addCompanyToUser } from 'Utils/User'
 import FormControl from '@material-ui/core/FormControl'
 import InputLabel from '@material-ui/core/InputLabel'
 import Select from '@material-ui/core/Select'
 import MenuItem from '@material-ui/core/MenuItem'
+import { saveAdmission } from './Helpers/Save'
+import { handleRoleChange } from './Helpers/Roles'
+import UserCard from './Components/UserCard'
 
 interface AdmissionViewProps {
 	id: string
@@ -37,7 +34,7 @@ const AdmissionView = (props: AdmissionViewProps) => {
 	const [admission, setAdmission] = useState<Admission | undefined>()
 
 	// REFERENCIAS
-	const roleRef: MutableRefObject<'admin' | 'user'> = useRef('user')
+	const roleRef: React.MutableRefObject<'admin' | 'user'> = useRef('user')
 
 	// COMPANY
 	const company = useCompany()
@@ -52,37 +49,18 @@ const AdmissionView = (props: AdmissionViewProps) => {
 	const goToForms = () => history.push(ROUTES.forms)
 
 	// ADMITIR
-	const saveAdmission = (ev: any) => {
-		ev.preventDefault()
-
-		// ALERTA DE INICIO
-		window.Alert({ ...lang.admission.wait, type: 'window', fixed: true })
-
-		// AGREGAR USUARIO
-		if (company?.id && admission?.user.email)
-			addUserToCompany(company?.id, admission?.user.email).then(() =>
-				addCompanyToUser(roleRef.current, admission.user.email, company.id).then(() => {
-					deleteAdmission(props.id).then(() => {
-						history.push(ROUTES.forms)
-						window.hideAlert()
-					})
-				})
-			)
-	}
+	const saveAdmissionEv = saveAdmission(history, lang, company, props.id, roleRef, admission)
 
 	// LEER
 	useAdmission(props.id, setAdmission)
 
 	// AGREGAR ROLL
-	const handleRoleChange = (ev: ChangeEvent<{ name?: string | undefined; value: unknown }>) => {
-		const value = ev.target.value
-		// @ts-ignore
-		roleRef.current = value
-	}
+	const handleRoleChangeEv = handleRoleChange(roleRef)
 
 	if (admission)
 		return (
 			<div className={Styles.container}>
+				{/* HEADER DE EMPRESA */}
 				<div className={Styles.business}>
 					{company?.picture ? <img src={company.picture} alt='Company' /> : <Business />}
 					<div className={Styles.businessDescription}>
@@ -90,29 +68,16 @@ const AdmissionView = (props: AdmissionViewProps) => {
 						<p>{company?.category}</p>
 					</div>
 				</div>
+
+				{/* INFORMACIÓN DE USUARIO */}
 				<div className={Styles.info}>
 					<h2>{lang.admission.title}</h2>
 					<p>{lang.admission.text.replace('{{ name }}', admission?.user.name || '')}</p>
 					<div className={Styles.userInfo}>
-						{admission?.user.picture ? (
-							<img src={admission?.user.picture} alt='User' />
-						) : (
-							<Person />
-						)}
-						<div>
-							<p>
-								<Edit />
-								{admission.user.name}
-							</p>
-							<p>
-								<Email /> {admission.user.email}
-							</p>
-							{admission.user.phone && (
-								<p>
-									<Phone /> {admission.user.phone}
-								</p>
-							)}
-						</div>
+						{/* TARJETA DE USUARIO */}
+						<UserCard admission={admission} />
+
+						{/* SELECT DE ROLE */}
 						<FormControl className={Styles.selectRole}>
 							<InputLabel id='role-select'>{lang.admission.role.label}</InputLabel>
 							<Select
@@ -120,17 +85,19 @@ const AdmissionView = (props: AdmissionViewProps) => {
 								required
 								labelId='role-select'
 								id='role'
-								onChange={handleRoleChange}>
+								onChange={handleRoleChangeEv}>
 								<MenuItem value='admin'>{lang.admission.role.roles[0]}</MenuItem>
 								<MenuItem value='user'>{lang.admission.role.roles[1]}</MenuItem>
 							</Select>
 						</FormControl>
 					</div>
-					<form className={Styles.actions} onSubmit={saveAdmission}>
+
+					{/*  FORMULARIO */}
+					<form className={Styles.actions} onSubmit={saveAdmissionEv}>
 						<Button type='button' onClick={goToForms}>
 							{lang.admission.buttons[0]}
 						</Button>
-						<Button type='submit' onClick={saveAdmission} color='primary' variant='contained'>
+						<Button type='submit' onClick={saveAdmissionEv} color='primary' variant='contained'>
 							{lang.admission.buttons[1]}
 						</Button>
 					</form>

@@ -3,24 +3,26 @@ import { En } from 'Env/Strings'
 // UTILS
 import {
 	changeReservations,
-	saveFormAnswer,
 	sendAnswersToEmail,
 	sendAnswersToWhatsapp,
 	senPushNotification,
 } from 'Utils/Forms'
 import { saveEvents } from 'Utils/Events'
+import { saveFormAnswer } from 'Utils/Answers'
 import { parseDate } from 'Utils/Tools'
 
 // RESPUESTAS
 import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
+import { setGeoRefs } from './Tools'
 
-export const sendForm = (
+export const sendForm = async (
 	data: any,
 	lang: En,
 	formData: Form | undefined,
 	defColors: string[],
 	companyTokens: string[],
+	geoReferences: React.MutableRefObject<FormAnswerItemContainer | {}>,
 	companyID?: string,
 	formId?: string
 ) => {
@@ -30,14 +32,26 @@ export const sendForm = (
 		type: 'window',
 	})
 
+	//  OBTENER LOCALIZACIÓN
+	let hasLocations: boolean =
+		formData?.components.some(
+			(component: BlockComponent) => component.name === 'geo' && component.switch_1
+		) || false
+
 	// DATOS
-	const dataCopy = { ...data }
+	if (formData?.components && hasLocations && Object.keys(geoReferences.current).length === 0)
+		await setGeoRefs(formData.components, geoReferences, lang)
+	let dataCopy = { ...data }
 
 	// PRODUCTOS
 	const productIds: [string, number, string, number][] = []
 	const dataIDS: string[] = Object.keys(data)
 	let haveProducts: boolean = false
 	let totalPrice: number = 0
+
+	// REFERENCIA DE WINDOW
+	let windowReference: Window | null = null
+	if (formData?.answersConnection?.methods.includes('whatsapp')) windowReference = window.open()
 
 	// ARREGLAR PREGUNTAS
 	dataIDS.forEach((id: string) => {
@@ -73,7 +87,14 @@ export const sendForm = (
 		}
 
 	// ELIMINAR DATOS PERSONALES
-	const filterData: any = reduceAnswers(data, dataCopy, formData?.badge || 'Q', lang)
+	if (Object.keys(geoReferences.current).length > 0)
+		dataCopy = { ...dataCopy, ...geoReferences.current }
+	const filterData: FormAnswerItemContainer = reduceAnswers(
+		data,
+		dataCopy,
+		formData?.badge || 'Q',
+		lang
+	)
 
 	// GUARDAR CITA
 	let isDatesPresent: boolean = false
@@ -103,8 +124,10 @@ export const sendForm = (
 					title: formData?.title || 'Formulario sin titulo',
 					background: defColors[0],
 					id: formData?.id || '',
-					email: filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
-					name: filterData.personal_name_0.answer,
+					email: filterData.personal_email_0
+						? filterData.personal_email_0.answer.toString()
+						: undefined,
+					name: filterData.personal_name_0.answer.toString(),
 				}
 
 				// GUARDAR
@@ -118,7 +141,7 @@ export const sendForm = (
 
 	// ENVIAR
 	if (formId && companyID) {
-		saveFormAnswer(companyID, formId, reduceDates(filterData)).then(async () => {
+		await saveFormAnswer(companyID, formId, reduceDates(filterData)).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
@@ -163,7 +186,7 @@ export const sendForm = (
 					url: '',
 					title: lang.form.submitSubject,
 					message: lang.form.notification
-						.replace('{{ name }}', filterData.personal_name_0.answer)
+						.replace('{{ name }}', filterData.personal_name_0.answer.toString())
 						.replace('{{ form }}', formData?.title),
 					form: formData?.url,
 					tokens: companyTokens,
@@ -189,22 +212,25 @@ export const sendForm = (
 					lang,
 					formData.answersConnection.whatsapp
 				).then((text: string) => {
-					window.open(`https://api.whatsapp.com/send?${text}`)
+					// @ts-ignore
+					if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
 					successAlert()
 				})
 
 			// ENVIAR A EMAIL
 			if (formData?.answersConnection?.methods.includes('email')) {
+				const emails = [
+					formData.answersConnection?.email.toString(),
+					filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
+				].filter(Boolean) as string[]
+
 				await sendAnswersToEmail(
 					filterData,
 					formData.company.name,
 					formData.title,
 					formData.components,
 					lang,
-					[
-						formData.answersConnection?.email,
-						filterData.personal_email_0 ? filterData.personal_email_0.answer : undefined,
-					].filter(Boolean)
+					emails
 				).then(successAlert)
 			}
 

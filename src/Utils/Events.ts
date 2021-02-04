@@ -3,11 +3,11 @@ import { getCollection } from './DB'
 import { parseDate, sendMail } from './Tools'
 
 // LEER FORMULARIO
-const getEventDoc = async (companyID: string) => {
+const getEventDoc = async (companyID: string, id: string) => {
 	// LEER
-	const formsCol = await getCollection('events')
-	const companyDoc = formsCol.doc(companyID)
-	return companyDoc
+	const businessCol = await getCollection('business')
+	const formDoc = businessCol.doc(companyID).collection('events').doc(id)
+	return formDoc
 }
 
 // GUARDAR FORMULARIO
@@ -20,26 +20,15 @@ export const saveEvents = async (
 	eventData: CustomAppointment[]
 ) => {
 	// LEER
-	const eventDoc = await getEventDoc(companyID)
-	const eventFormData: { [x: string]: EventFormContainer } | undefined = (
-		await eventDoc.get()
-	).data()
-	if (eventFormData && eventFormData[formID]) {
-		// LEER EVENTOS
-		const events = eventFormData[formID].events || []
-		eventData.forEach((event: CustomAppointment) => events.push(event))
+	const eventDoc = await getEventDoc(companyID, formID)
+	const eventForm = (await eventDoc.get()).data() as EventFormContainer
 
-		// ASIGNAR
-		eventFormData[formID].events = events
+	// LEER EVENTOS
+	const events = eventForm?.events || []
+	eventData.forEach((event: CustomAppointment) => events.push(event))
 
-		// GUARDAR
-		await eventDoc.set(eventFormData, { merge: true })
-	} else
-		eventDoc.set({
-			[formID]: {
-				events: eventData,
-			},
-		})
+	// GUARDAR
+	await eventDoc.set({ events }, { merge: true })
 }
 
 // BORRAR EVENTO
@@ -51,21 +40,19 @@ export const deleteAppointment = async (
 	formData: AppointmentModel
 ) => {
 	// LEER
-	const eventDoc = await getEventDoc(companyID)
-	const eventFormData: { [x: string]: EventFormContainer } | undefined = (
-		await eventDoc.get()
-	).data()
+	const eventDoc = await getEventDoc(companyID, formId)
+	const eventFormData = (await eventDoc.get()).data() as EventFormContainer
 
 	if (eventFormData) {
 		// BORRAR
-		const events = eventFormData[formId].events.filter((appoint: CustomAppointment) => {
+		const events = eventFormData.events.filter((appoint: CustomAppointment) => {
 			const tmpAppoint = { ...appoint }
 			tmpAppoint.startDate = parseDate(appoint.startDate)
 
 			// @ts-ignore
 			return tmpAppoint.startDate.getTime() !== formData.startDate.getTime()
 		})
-		eventFormData[formId].events = events
+		eventFormData.events = events
 
 		// ACTUALIZAR
 		await eventDoc.set(eventFormData)
@@ -86,27 +73,29 @@ export const deleteAppointment = async (
 // ESCUCHAR POR EVENTOS
 export const appointmentsListener = async (
 	companyID: string,
-	setAppointments: (events: CustomAppointment[]) => any
+	setAppointments: (events: CustomAppointment[]) => unknown
 ) => {
 	// LEER
-	const eventDoc = await getEventDoc(companyID)
+	const businessCol = await getCollection('business')
+	const eventsCol = businessCol.doc(companyID).collection('events')
 
 	// LISTENER
-	return eventDoc.onSnapshot((snap) => {
+	return eventsCol.onSnapshot((snap) => {
 		// BUSCAR
-		const eventCol = snap.data() as { [x: string]: EventFormContainer } | undefined
+		const forms = snap.docs.map((docs) => docs.data()) as EventFormContainer[]
 
-		if (eventCol) {
+		if (forms.length > 0) {
 			// ENVIAR
-			const events: CustomAppointment[] = Object.keys(eventCol)
-				.map((key: string) => eventCol[key].events)
+			const eventsData: CustomAppointment[] = forms
+				.map((form: EventFormContainer) => form.events)
 				.flat()
-				.map((appoint: CustomAppointment) => ({
-					...appoint,
-					title: '📝 Formulario: ' + appoint.title,
-					startDate: parseDate(appoint.startDate),
-					endDate: parseDate(appoint.endDate),
-				}))
+			const events: CustomAppointment[] = eventsData.map((cEvent: CustomAppointment) => ({
+				...cEvent,
+				title: '📝 Formulario: ' + cEvent.title,
+				startDate: parseDate(cEvent.startDate),
+				endDate: parseDate(cEvent.endDate),
+			}))
+
 			setAppointments(events)
 		}
 	})

@@ -316,27 +316,20 @@ const Create = () => {
 			title: '',
 			type: 3,
 			required: false,
-			options: [{ name: '', value: '' }],
+			options: [{ name: '', price: 0 }],
 		}
 		const ex: Extra[] = extras
 		ex.push(extraTMP)
 		setExtras([...ex])
+		console.log(extras)
 	}
 
 	// AñADIR UN NUEVO OPCIONAL A UN EXTRA
 	const addNewOptionalExtra = (index: number) => () => {
-		const op: ExtraOpcional = { name: '', value: '' }
+		const op: ExtraOpcional = { name: '', price: 0 }
 		const tmp: Extra[] = extras
 		tmp[index].options.push(op)
 		setExtras([...tmp])
-	}
-
-	// ELIMINAR UNA EXTRA
-	const deleteExtra = (key: string) => () => {
-		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
-			return `${e.title}_${e.type}_${index}` !== key
-		})
-		setExtras([...extrasTMP])
 	}
 
 	// ELIMINAR OPCIONAL DE UN EXTRA
@@ -346,10 +339,20 @@ const Create = () => {
 			e: ExtraOpcional,
 			index: number
 		) {
-			return `${e.name}_${e.value}_${i}_${index}` !== key
+			return `${e.name}_${e.price}_${i}_${index}` !== key
 		})
 		tmp[i].options = opTmp
 		setExtras([...tmp])
+	}
+
+	// ELIMINAR UNA EXTRA
+	const deleteExtra = (key: string) => () => {
+		// @ts-ignore
+		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
+			return `${e.title}_${e.type}_${index}` !== key
+		})
+		setExtras([...extrasTMP])
+		console.log(extrasTMP)
 	}
 
 	// COMPUTAR LOS DATOS DEL LOS EXTRAS
@@ -395,7 +398,7 @@ const Create = () => {
 				break
 			case 'value':
 				setExtras((state) => {
-					state[key1].options[key2].value = val
+					state[key1].options[key2].price = parseFloat(val)
 					return state
 				})
 				break
@@ -409,11 +412,6 @@ const Create = () => {
 		})
 		setImages(imagesTmp)
 	}
-
-	// CAMBIAR ESTADO
-	// const chageState = () => () => {
-
-	// }
 
 	return (
 		<div className={Styles.container}>
@@ -493,13 +491,11 @@ const Create = () => {
 								onChange={(e: any) => newCategory(e)}
 								width='70%'
 							/>
-							<div className={Styles.cont_buttons_category}>
-								<div className={Styles.button_save_category} onClick={setNewCategory}>
-									<Save />
-								</div>
-								<div className={Styles.button_delete_category} onClick={unsetCategory}>
-									<Clear />
-								</div>
+							<div className={Styles.button_save_category} onClick={setNewCategory}>
+								<Save />
+							</div>
+							<div className={Styles.button_delete_category} onClick={unsetCategory}>
+								<Clear />
 							</div>
 						</div>
 					</div>
@@ -571,7 +567,7 @@ const Create = () => {
 											return (
 												<div
 													className={Styles.option}
-													key={`${option.name}_${option.value}_${i}_${j}`}>
+													key={`${option.name}_${option.price}_${i}_${j}`}>
 													<InputForm
 														name='Nombre'
 														placeholder='Nombre del opcional'
@@ -584,7 +580,7 @@ const Create = () => {
 														placeholder='Valor'
 														onChange={(e: any) => computeDataOptional(e, 'value', i, j)}
 														width='30%'
-														defaultValue={option.value}
+														defaultValue={option.price}
 													/>
 													<ButtonFA
 														background='#1AA5BB'
@@ -597,7 +593,7 @@ const Create = () => {
 														background='red'
 														color='#fff'
 														onClick={deleteOptionalExtra(
-															`${option.name}_${option.value}_${i}_${j}`,
+															`${option.name}_${option.price}_${i}_${j}`,
 															i
 														)}
 														className={Styles.button_extra_styles}

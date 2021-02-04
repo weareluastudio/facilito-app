@@ -16,7 +16,7 @@ import Radio from '@material-ui/core/Radio'
 
 // PROPIEDADES
 interface FormFrameProps {
-	onSize: (w: string, h: string) => any
+	onSize: (w: string, h: string) => unknown
 	url: string
 }
 

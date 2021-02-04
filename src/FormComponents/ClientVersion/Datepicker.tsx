@@ -18,7 +18,7 @@ import { hoursToSeconds, hourToString, parseDate } from 'Utils/Tools'
 
 interface DateComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-	onBlur?: (ev: FocusEvent) => any
+	onBlur?: (ev: FocusEvent) => unknown
 	type?: 'number' | 'email' | 'text'
 }
 

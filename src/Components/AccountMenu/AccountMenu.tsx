@@ -25,7 +25,7 @@ import ROUTES from 'Env/Routes'
 // PROPS
 interface AccountMenuProps {
 	anchorEl: HTMLElement | null
-	onClose: () => any
+	onClose: EmptyFunction
 	open: boolean
 }
 
@@ -38,7 +38,7 @@ const AccountMenu: React.FC<AccountMenuProps> = (props: AccountMenuProps) => {
 
 	// CERRAR SESIÓN
 	const logoutEv = () => {
-		logout().then(() => history.push('/'))
+		logout().then(() => history.push('/cuenta'))
 		props.onClose()
 	}
 

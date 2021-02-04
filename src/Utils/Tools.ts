@@ -83,8 +83,9 @@ String.prototype.reset = function () {
 }
 
 // CONVERTIR FECHAS
-export const parseDate: (date: any) => Date = (date: any) => {
-	if (typeof date === 'object') {
+export const parseDate: (date: unknown) => Date = (date: unknown) => {
+	if (date && typeof date === 'object') {
+		// @ts-ignore
 		if ('toDate' in date) return date.toDate()
 		else return date
 	}
@@ -118,7 +119,11 @@ export function extractFormComponent(original: FormContainerProps) {
 }
 
 // SHARE
-export const shareLink = (ev: any, title: string, text: string) => {
+export const shareLink = (
+	ev: React.ChangeEvent | React.MouseEvent,
+	title: string,
+	text: string
+) => {
 	// VERIFICAR SI ESTA DISPONIBLE LA API
 	if (navigator.share) {
 		// EVITAR LINK
@@ -138,7 +143,7 @@ export const shareLink = (ev: any, title: string, text: string) => {
 
 // COPIAR AL PORTAPAPELES
 export const copyToClipboard = (
-	e: any,
+	e: React.ChangeEvent | React.MouseEvent,
 	title: string,
 	text: string,
 	customElements?: JSX.Element,
@@ -318,4 +323,69 @@ export const sendMail = async (html: string, subject: string, email?: string | s
 // REMOVER ESPACIOS
 export const stringToUrl = (url: string) => {
 	return url.replace(/[^\w\s]/gi, '').replace(/ /g, '_')
+}
+
+// IMPRIMIR PAGINA
+export const printHTML = (html: string) => {
+	// VENTANA
+	let customWindow = window.open('', 'PRINT')
+
+	// ESCRIBIR
+	customWindow?.document.write(html)
+
+	// CERRAR
+	customWindow?.document.close()
+	customWindow?.focus()
+
+	// IMPRIMIR
+	customWindow?.print()
+	customWindow?.close()
+}
+
+// ORDENAR RESPUESTAS
+export const orderAnswers = (
+	components: FormComponent[],
+	formData: FormAnswerItemContainer,
+	regex?: boolean
+) => {
+	// CREAR TEXTO
+	const data = { ...formData }
+	let multiIndex: number = 0
+	let orderedAnswers: FormAnswerItem[] = []
+	const dataKeys: string[] = Object.keys(data)
+
+	// RECORRER
+	components.forEach((component: FormComponent, index: number) => {
+		// COMPONENTE
+		const componentKey: string = `${component.name}_${component.id}`
+
+		// BUSCAR
+		if (component.name === 'multiple') multiIndex = index
+		dataKeys.forEach((key: string) => {
+			if (componentKey === key) {
+				const answer: FormAnswerItem = data[key]
+				if (regex) answer.answer = answer.answer.toString().replace(/\+/g, '(+)')
+				orderedAnswers.push(answer)
+			}
+		})
+	})
+	// DATOS PERSONALES
+	if (regex && data.personal_phone_0)
+		data.personal_phone_0.answer = data.personal_phone_0.answer.toString().replace(/\+/g, '(+)')
+	const personalObj = [
+		data.personal_name_0,
+		data.personal_phone_0,
+		data.personal_email_0,
+		data.personal_address_0,
+		data.personal_instructions_0,
+	].filter(Boolean) as FormAnswerItem[]
+
+	// AGREGAR DATOS EXTRA
+	// @ts-ignore
+	orderedAnswers.splice(multiIndex, 0, personalObj)
+	orderedAnswers.push(data.total)
+
+	// RETORNAR
+	const dataAnswers = orderedAnswers.filter(Boolean).flat() as FormAnswerItem[]
+	return dataAnswers
 }

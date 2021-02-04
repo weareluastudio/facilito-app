@@ -15,7 +15,7 @@ import { removeBusinessForm } from 'Utils/Business'
 // PROPS
 interface CloseMenuProps {
 	anchorEl: HTMLElement | null
-	onClose: () => any
+	onClose: EmptyFunction
 	open: boolean
 	urlCompany: string
 	formID: string
