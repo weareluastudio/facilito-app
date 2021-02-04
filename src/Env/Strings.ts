@@ -4,26 +4,27 @@ export interface Strings {
 }
 
 export interface En {
-    general:        General;
-    admission:      Admission;
-    components:     Components;
-    form:           Form;
-    calendar:       Calendar;
-    appBar:         AppBar;
-    sendMethods:    SendMethods;
-    customize:      Customize;
-    newForm:        NewForm;
-    signing:        Signing;
-    business:       Business;
-    login:          Login;
-    forms:          Forms;
-    summary:        EnSummary;
-    answers:        Answers;
-    visitor:        Visitor;
-    form_edit:      FormEdit;
-    products:       EnProducts;
-    settings:       Settings;
-    create_product: CreateProduct;
+    general:                 General;
+    admission:               Admission;
+    components:              Components;
+    form:                    Form;
+    calendar:                Calendar;
+    appBar:                  AppBar;
+    sendMethods:             SendMethods;
+    customize:               Customize;
+    newForm:                 NewForm;
+    signing:                 Signing;
+    business:                Business;
+    login:                   Login;
+    forms:                   Forms;
+    summary:                 EnSummary;
+    answers:                 Answers;
+    visitor:                 Visitor;
+    form_edit:               FormEdit;
+    products:                EnProducts;
+    settings:                Settings;
+    create_product:          CreateProduct;
+    create_product_messajes: CreateProductMessajes;
 }
 
 export interface Admission {
@@ -221,6 +222,21 @@ export interface CreateProduct {
     product_desta:       string;
     desta:               string;
     the_products_desta:  string;
+    add_title_extra:     string;
+    name_optional:       string;
+    add_title_product:   string;
+    add_dec_product:     string;
+    add_title_cat:       string;
+    no_category:         string;
+}
+
+export interface CreateProductMessajes {
+    max_img:       string;
+    max_img_body:  string;
+    cat_succeful:  string;
+    cat_succeful1: string;
+    cat_succeful2: string;
+    fields:        string[];
 }
 
 export interface Customize {
@@ -285,6 +301,8 @@ export interface FormEdit {
     url_business2:     string;
     saving_business:   string;
     view_visitor:      string;
+    edit_color:        string;
+    set_color:         string;
 }
 
 export interface Forms {
@@ -297,6 +315,8 @@ export interface Forms {
     public:             string;
     hidden:             string;
     answers:            string;
+    old_recent:         string;
+    recent_old:         string;
 }
 
 export interface General {

@@ -123,8 +123,8 @@ const Edit = () => {
 					})
 				} else {
 					window.Alert({
-						title: 'Máximo de imagenes',
-						body: 'No puedes elegir mas de 4 imagenes.',
+						title: lang.create_product_messajes.max_img,
+						body: lang.create_product_messajes.max_img_body,
 						type: 'confirm',
 					})
 					return
@@ -201,8 +201,8 @@ const Edit = () => {
 	const setNewCategory = () => {
 		addBusinessCategory(categoryName, company?.id || '')
 		window.Alert({
-			title: 'Categoria creada con exito',
-			body: `La categoria "${categoryName}" se creo correctamente`,
+			title: lang.create_product_messajes.cat_succeful,
+			body: `${lang.create_product_messajes.cat_succeful1} "${categoryName}" ${lang.create_product_messajes.cat_succeful2}`,
 			type: 'confirm',
 		})
 	}
@@ -250,11 +250,10 @@ const Edit = () => {
 				return state
 			})
 
-			console.log('Producto antes de actualizar', producto)
 			updateProduct(producto, true, company?.id, id).then(() => {
 				window.Alert({
-					title: 'Producto actualizado correctamente',
-					body: 'Tu producto se actualizo exitosamente',
+					title: lang.create_product_messajes.fields[8],
+					body: lang.create_product_messajes.fields[9],
 					type: 'confirm',
 					onConfirm: () => {
 						setTimeout(() => {
@@ -404,14 +403,14 @@ const Edit = () => {
 						<div className={Styles.info_product}>
 							<InputForm
 								name={lang.create_product.title}
-								placeholder='Añade el titulo de tu producto'
+								placeholder={lang.create_product.add_title_product}
 								onChange={(e: any) => computeProduct(e, 'title')}
 								defaultValue={producto.title}
 							/>
 							<TextareaForm
 								width='100%'
 								name={lang.create_product.description}
-								placeholder='Añade una descripcion a tu producto'
+								placeholder={lang.create_product.add_dec_product}
 								onChange={(e: any) => computeProduct(e, 'descript')}
 								defautlValue={producto.description}
 							/>
@@ -437,7 +436,7 @@ const Edit = () => {
 								style={{ display: category === false ? 'none' : 'flex' }}>
 								<InputForm
 									name={lang.create_product.new_categori}
-									placeholder='Añade el titulo de tu nueva categoria'
+									placeholder={lang.create_product.add_title_cat}
 									onChange={(e: any) => newCategory(e)}
 									width='70%'
 								/>
@@ -473,7 +472,7 @@ const Edit = () => {
 										<div className={Styles.cont_extra}>
 											<InputForm
 												name={lang.components.tooltips.title}
-												placeholder='Añade el titulo a tu extra'
+												placeholder={lang.create_product.add_title_extra}
 												onChange={(e: any) => computeDataExtras(e, 'title', i)}
 												width='30%'
 												defaultValue={extra.title}
@@ -501,7 +500,7 @@ const Edit = () => {
 												''
 											)}
 											<div className={Styles.extra_required}>
-												<p>Obligatorio</p>
+												<p>{lang.components.tooltips.required}</p>
 												<Switch
 													color='primary'
 													onChange={(e: any) => computeDataExtras(e, 'required', i)}
@@ -657,7 +656,6 @@ const Edit = () => {
 								{images === null
 									? ''
 									: images.map((image: string, index: number) => {
-											console.log('Imagen a pintar', image)
 											return (
 												<div
 													key={index}

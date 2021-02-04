@@ -1,5 +1,12 @@
 // REACT
-import React, { useState, useCallback, useRef, MutableRefObject, useEffect, ChangeEvent } from 'react'
+import React, {
+	useState,
+	useCallback,
+	useRef,
+	MutableRefObject,
+	useEffect,
+	ChangeEvent,
+} from 'react'
 
 // COMPONENTES
 import FormViewResults from 'Components/CreateForm/FormViewResult'
@@ -23,7 +30,7 @@ import Styles from './Forms.module.scss'
 // MATERIAL UI
 import Visibility from '@material-ui/icons/Visibility'
 import Business from '@material-ui/icons/Business'
-import { Add } from '@material-ui/icons';
+import { Add } from '@material-ui/icons'
 
 // HOOKS
 import { useForms } from 'Hooks/Form'
@@ -69,8 +76,8 @@ const Index = () => {
 	}, [])
 
 	const optionsSelect = [
-		{ name: 'De más antiguos a más recientes', value: 0 },
-		{ name: 'De más recientes a más antiguos', value: 1 },
+		{ name: lang.forms.old_recent, value: 0 },
+		{ name: lang.forms.recent_old, value: 1 },
 	]
 
 	// FILTRO DE FORMULARIOS
@@ -128,7 +135,7 @@ const Index = () => {
 					label='Nombre del formulario'
 					helperText='No incluyas símbolos ni espacios en blanco'
 					fullWidth={true}
-					onChange={(e: ChangeEvent<HTMLInputElement>) => ( e.target.value)}
+					onChange={(e: ChangeEvent<HTMLInputElement>) => e.target.value}
 				/>
 			),
 		})
@@ -190,7 +197,9 @@ const Index = () => {
 									<div key={index} className={Styles.template}>
 										<img src={templ.banner} alt={templ.title} />
 										<p>{templ.title}</p>
-										<div className={Styles.footer} onClick={addWithTemplate}><Add/></div>
+										<div className={Styles.footer} onClick={addWithTemplate}>
+											<Add />
+										</div>
 									</div>
 								)
 							})}
@@ -208,7 +217,7 @@ const Index = () => {
 									metodos={form.answersConnection?.methods}
 								/>
 							)
-						})}
+						})}{' '}
 					</div>
 				</div>
 			</section>

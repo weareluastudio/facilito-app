@@ -139,8 +139,8 @@ const Create = () => {
 					})
 				} else {
 					window.Alert({
-						title: 'Máximo de imagenes',
-						body: 'No puedes elegir mas de 4 imagenes.',
+						title: lang.create_product_messajes.max_img,
+						body: lang.create_product_messajes.max_img_body,
 						type: 'confirm',
 					})
 					return
@@ -217,8 +217,8 @@ const Create = () => {
 		setCategories(tmp)
 		addBusinessCategory(categoryName.value, company?.id || '')
 		window.Alert({
-			title: 'Categoria creada con exito',
-			body: `La categoria "${categoryName.value}" se creo correctamente`,
+			title: lang.create_product_messajes.cat_succeful,
+			body: `${lang.create_product_messajes.cat_succeful1} "${categoryName.value}" ${lang.create_product_messajes.cat_succeful2}`,
 			type: 'confirm',
 			onConfirm: () => {
 				setCategory(false)
@@ -273,26 +273,26 @@ const Create = () => {
 		// VALIDAR EL PRODUCTO
 		if (producto.title === '' || producto.sku === '') {
 			window.Alert({
-				title: 'Faltan campos por completar',
-				body: 'El producto debe tener un titulo y SKU obligatorio',
+				title: lang.create_product_messajes.fields[0],
+				body: lang.create_product_messajes.fields[1],
 				type: 'error',
 			})
 		} else if (producto.stockOption === 'lim' && producto.count === 0) {
 			window.Alert({
-				title: 'Error en el stock',
-				body: 'Añade un stock o cambialo a inifinito',
+				title:lang.create_product_messajes.fields[2],
+				body: lang.create_product_messajes.fields[3],
 				type: 'error',
 			})
 		} else if (producto.price === 0) {
 			window.Alert({
-				title: 'Coloca un precio al producto',
-				body: 'Añade un precio que sea diferente de "0.00"',
+				title: lang.create_product_messajes.fields[4],
+				body: lang.create_product_messajes.fields[5],
 				type: 'error',
 			})
 		} else {
 			window.Alert({
-				title: 'Producto guardado correctamente',
-				body: 'Tu producto se guardo exitosamente',
+				title: lang.create_product_messajes.fields[6],
+				body: lang.create_product_messajes.fields[7],
 				type: 'confirm',
 				onConfirm: () => {
 					saveProduct(producto, company?.id).then((id?: string) => {
@@ -453,13 +453,13 @@ const Create = () => {
 					<div className={Styles.info_product}>
 						<InputForm
 							name={lang.create_product.title}
-							placeholder='Añade el titulo de tu producto'
+							placeholder={lang.create_product.add_title_product}
 							onChange={(e: any) => computeProduct(e, 'title')}
 						/>
 						<TextareaForm
 							width='100%'
 							name={lang.create_product.description}
-							placeholder='Añade una descripcion a tu producto'
+							placeholder={lang.create_product.add_dec_product}
 							onChange={(e: any) => computeProduct(e, 'descript')}
 						/>
 						<div className={Styles.cont_input_info}>
@@ -470,7 +470,7 @@ const Create = () => {
 									return { name: category, value: category }
 								})}
 								width='70%'
-								selectDefault='Sin categoria'
+								selectDefault={lang.create_product.no_category}
 							/>
 							<ButtonFA
 								name={lang.create_product.add}
@@ -487,7 +487,7 @@ const Create = () => {
 							style={{ display: category === false ? 'none' : 'flex' }}>
 							<InputForm
 								name={lang.create_product.new_categori}
-								placeholder='Añade el titulo de tu nueva categoria'
+								placeholder={lang.create_product.add_title_cat}
 								onChange={(e: any) => newCategory(e)}
 								width='70%'
 							/>
@@ -522,7 +522,7 @@ const Create = () => {
 									<div className={Styles.cont_extra}>
 										<InputForm
 											name={lang.components.tooltips.title}
-											placeholder='Añade el titulo a tu extra'
+											placeholder={lang.create_product.add_title_extra}
 											onChange={(e: any) => computeDataExtras(e, 'title', i)}
 											width='30%'
 											defaultValue={extra.title}
@@ -570,7 +570,7 @@ const Create = () => {
 													key={`${option.name}_${option.price}_${i}_${j}`}>
 													<InputForm
 														name='Nombre'
-														placeholder='Nombre del opcional'
+														placeholder={lang.create_product.name_optional}
 														onChange={(e: any) => computeDataOptional(e, 'name', i, j)}
 														width='40%'
 														defaultValue={option.name}

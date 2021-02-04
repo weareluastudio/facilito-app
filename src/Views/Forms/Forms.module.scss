@@ -321,6 +321,7 @@
 
 				.template {
 					min-width: 150px;
+					max-width: 150px;
 					height: 180px;
 					@include flexPosition(column, space-between, center);
 					margin-right: 20px;
