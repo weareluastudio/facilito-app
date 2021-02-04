@@ -233,6 +233,18 @@
 				padding: 10px 15px;
 			}
 
+			.button_delete {
+				width: 30px;
+				height: 30px;
+				color: gray;
+				cursor: pointer;
+				margin-bottom: 6px;
+
+				&:hover {
+					color: red;
+				}
+			}
+
 			.extra_title {
 				@include flexPosition(row, space-between, center);
 				width: 100%;
@@ -253,12 +265,21 @@
 					.button_extra_styles {
 						padding: 10px 0px;
 					}
+
+					.extra_required {
+						@include flexPosition(column, space-between, flex-start);
+						width: 85px;
+						height: 72px;
+						overflow: hidden;
+						box-sizing: border-box;
+						font-weight: bold;
+					}
 				}
 
 				.extra_options {
 					@include flexPosition(column, flex-start, center);
 					width: 100%;
-					background: #F5F5F5;
+					background: #f5f5f5;
 					padding: 0px 20px;
 					border-radius: 10px;
 

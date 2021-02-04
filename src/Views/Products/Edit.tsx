@@ -268,7 +268,7 @@ const Edit = () => {
 
 	// AñADIR UN NUEVO EXTRA
 	const addNewExtra = () => {
-		const extraTMP: Extra = { title: '', type: 0, options: [] }
+		const extraTMP: Extra = { title: '', type: 0, options: [], required: false }
 		const ex: Extra[] = extras
 		ex.push(extraTMP)
 		setExtras([...ex])

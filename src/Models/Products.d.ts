@@ -20,6 +20,8 @@ interface Extra {
 	title: string
 	type: number
 	options: ExtraOpcional[]
+	required: boolean
+	cant?: number
 }
 
 interface ExtraOpcional {

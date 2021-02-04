@@ -189,6 +189,9 @@ export interface CreateProduct {
     description:         string;
     categori:            string;
     add_extras:          string;
+    cant:                string;
+    option_unique:       string;
+    option_multiple:     string;
     add:                 string;
     new_categori:        string;
     save:                string;
