@@ -156,7 +156,7 @@
 			border-radius: 10px;
 		}
 
-		.button_edit{
+		.button_edit {
 			width: 220px;
 		}
 
@@ -170,7 +170,7 @@
 		}
 	}
 
-	.cont_buttons_edit{
+	.cont_buttons_edit {
 		justify-content: space-between;
 		width: 460px;
 	}
@@ -298,12 +298,30 @@
 
 	.make_forms_view {
 		width: 100%;
-		@include flexPosition(row, flex-start, center);
+		@include flexPosition(column, flex-start, flex-start);
 		flex-wrap: wrap;
 		margin-bottom: 30px;
 
 		@include mobile {
 			@include flexPosition(column, flex-start, center);
+		}
+
+		.cont_templates {
+			width: 100%;
+			@include flexPosition(row, flex-start, flex-start);
+			margin-bottom: 30px;
+
+			.cont_templates_unit {
+				width: 100%;
+				@include flexPosition(row, flex-start, center);
+				overflow-x: auto;
+				border: 2px solid gray;
+			}
+		}
+
+		.forms_unit {
+			@include flexPosition(row, flex-start, center);
+			flex-wrap: wrap;
 		}
 	}
 }
@@ -325,7 +343,7 @@
 
 		&:hover {
 			opacity: 1;
-			background-color: #511f73 ;
+			background-color: #511f73;
 		}
 	}
 }

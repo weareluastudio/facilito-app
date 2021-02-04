@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useCallback, useRef, MutableRefObject } from 'react'
+import React, { useState, useCallback, useRef, MutableRefObject, useEffect } from 'react'
 
 // COMPONENTES
 import FormViewResults from 'Components/CreateForm/FormViewResult'
@@ -26,8 +26,9 @@ import Business from '@material-ui/icons/Business'
 
 // HOOKS
 import { useForms } from 'Hooks/Form'
-import { parseDate } from 'Utils/Tools'
 import { usePush } from 'Hooks/FCM'
+import { parseDate } from 'Utils/Tools'
+import { readTemplates } from 'Utils/Forms'
 
 // ESTADO PARA LAS RESPUESTAS MES A MES
 const dateToday = new Date()
@@ -43,6 +44,7 @@ const Index = () => {
 		forms: [],
 		answers: [],
 	})
+	const [templates, setTemplates] = useState<any>([])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -56,6 +58,13 @@ const Index = () => {
 	useForms(setListForms, company?.id)
 	usePush(company?.id)
 	refForms.current = listForms.forms
+
+	useEffect(() => {
+		readTemplates().then((res) => {
+			setTemplates([...res])
+			console.log('res', res)
+		})
+	}, [])
 
 	const optionsSelect = [
 		{ name: 'De más antiguos a más recientes', value: 0 },
@@ -147,20 +156,29 @@ const Index = () => {
 					<h1>{lang.forms.form_recent}</h1>
 				</div>
 				<div className={Styles.make_forms_view}>
-					<CreateForm />
-					<div style={{ width: '60px' }} />
-					{listForms.forms.map((form: Form, key: number) => {
-						return (
-							<FormViewResults
-								key={key}
-								id={form.id}
-								respuestas={listForms.answers[key] ? listForms.answers[key].data.length : 0}
-								state={form.public}
-								title={form.title}
-								metodos={form.answersConnection?.methods}
-							/>
-						)
-					})}
+					<div className={Styles.cont_templates}>
+						<CreateForm />
+						<div style={{ width: '60px' }} />
+						<div className={Styles.cont_templates_unit}>
+							{templates.map((templ: any, index: number) => {
+								return <div key={`${index}_${templ.title}`}  />
+							})}
+						</div>
+					</div>
+					<div className={Styles.forms_unit}>
+						{listForms.forms.map((form: Form, key: number) => {
+							return (
+								<FormViewResults
+									key={key}
+									id={form.id}
+									respuestas={listForms.answers[key] ? listForms.answers[key].data.length : 0}
+									state={form.public}
+									title={form.title}
+									metodos={form.answersConnection?.methods}
+								/>
+							)
+						})}
+					</div>
 				</div>
 			</section>
 		</div>

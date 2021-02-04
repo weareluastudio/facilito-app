@@ -245,3 +245,13 @@ export const changeReservations = async (dateKeys: string[], companyID: string, 
 		await formDoc.set(currentForm)
 	}
 }
+
+// TRAER FORMS PARA TEMPLATES
+export const readTemplates = async () => {
+	// LEER
+	const businessCol = await getCollection('business')
+	const formDoc = businessCol.doc('plantillasfacilito').collection('forms')
+	const form = (await formDoc.get()).docs.map((doc) => doc.data()) as {[id:string]:Form}[]
+
+	return form
+}
