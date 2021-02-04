@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useCallback, useRef, MutableRefObject, useEffect } from 'react'
+import React, { useState, useCallback, useRef, MutableRefObject, useEffect, ChangeEvent } from 'react'
 
 // COMPONENTES
 import FormViewResults from 'Components/CreateForm/FormViewResult'
@@ -23,12 +23,14 @@ import Styles from './Forms.module.scss'
 // MATERIAL UI
 import Visibility from '@material-ui/icons/Visibility'
 import Business from '@material-ui/icons/Business'
+import { Add } from '@material-ui/icons';
 
 // HOOKS
 import { useForms } from 'Hooks/Form'
 import { usePush } from 'Hooks/FCM'
 import { parseDate } from 'Utils/Tools'
 import { readTemplates } from 'Utils/Forms'
+import { TextField } from '@material-ui/core'
 
 // ESTADO PARA LAS RESPUESTAS MES A MES
 const dateToday = new Date()
@@ -109,6 +111,29 @@ const Index = () => {
 	}, [listForms])
 	computeAnswers()
 
+	// AGREGAR UN TEMPLATE
+	const addWithTemplate = () => {
+		// let name: string = ''
+
+		// MOSTRAR
+		window.Alert({
+			title: 'Crear formulario con plantilla',
+			body: 'Dale un nombre a tu formulario',
+			type: 'confirm',
+			onConfirm: () => {
+				console.log('creando plantilla')
+			},
+			customElements: (
+				<TextField
+					label='Nombre del formulario'
+					helperText='No incluyas símbolos ni espacios en blanco'
+					fullWidth={true}
+					onChange={(e: ChangeEvent<HTMLInputElement>) => ( e.target.value)}
+				/>
+			),
+		})
+	}
+
 	return (
 		<div className={Styles.container}>
 			<section
@@ -153,15 +178,21 @@ const Index = () => {
 			<section className={Styles.make_forms}>
 				<div className={Styles.make_forms_titles}>
 					<h1 style={{ fontWeight: 'normal' }}>{lang.forms['create-form']}</h1>
-					<h1>{lang.forms.form_recent}</h1>
+					<h1>Templates</h1>
 				</div>
 				<div className={Styles.make_forms_view}>
 					<div className={Styles.cont_templates}>
 						<CreateForm />
-						<div style={{ width: '60px' }} />
+						<div style={{ width: '10px' }} />
 						<div className={Styles.cont_templates_unit}>
 							{templates.map((templ: any, index: number) => {
-								return <div key={`${index}_${templ.title}`}  />
+								return (
+									<div key={index} className={Styles.template}>
+										<img src={templ.banner} alt={templ.title} />
+										<p>{templ.title}</p>
+										<div className={Styles.footer} onClick={addWithTemplate}><Add/></div>
+									</div>
+								)
 							})}
 						</div>
 					</div>
