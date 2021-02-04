@@ -1,16 +1,13 @@
 // REACT
-import React, { ChangeEvent, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './ProductCard.module.scss'
 
 // MATERIAL
-import ClickAwayListener from '@material-ui/core/ClickAwayListener'
-import FormControlLabel from '@material-ui/core/FormControlLabel'
 import ButtonGroup from '@material-ui/core/ButtonGroup'
 import IconButton from '@material-ui/core/IconButton'
 import Backdrop from '@material-ui/core/Backdrop'
-import Checkbox from '@material-ui/core/Checkbox'
 import Button from '@material-ui/core/Button'
 
 // ICONOS
@@ -22,6 +19,14 @@ import { useStrings } from 'Hooks/Context'
 
 // VIEWER
 import SwipeViewer from 'Components/SwipeViewer/SwipeViewer'
+import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
+import Select from '@material-ui/core/Select'
+import MenuItem from '@material-ui/core/MenuItem'
+import FormGroup from '@material-ui/core/FormGroup'
+import FormControlLabel from '@material-ui/core/FormControlLabel'
+import Checkbox from '@material-ui/core/Checkbox'
+import Counter from './Counter'
 
 interface ProductBackdropProps {
 	onAddProduct: (product: ProductSelected, index: number) => unknown
@@ -75,7 +80,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 				totalPrice:
 					price * productsCounter +
 					extras
-						.map((extra: Extra) => extra.price * productsCounter)
+						.map((extra: Extra) => extra.type * productsCounter)
 						.reduce((price: number, nextPrice: number) => price + nextPrice, 0),
 			}
 
@@ -95,17 +100,17 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	}
 
 	// AGREGAR UN EXTRA
-	const handleProductExtra = (index: number, extra: Extra) => (
-		_ev: ChangeEvent<HTMLInputElement>,
-		checked: boolean
-	) => {
-		// AGREGAR
-		const extrasCounterCopy = [...extrasCounter]
-		extrasCounterCopy[index] = checked ? extra : null
+	// const handleProductExtra = (index: number, extra: Extra) => (
+	// 	_ev: ChangeEvent<HTMLInputElement>,
+	// 	checked: boolean
+	// ) => {
+	// 	// AGREGAR
+	// 	const extrasCounterCopy = [...extrasCounter]
+	// 	extrasCounterCopy[index] = checked ? extra : null
 
-		// ACTUALIZAR
-		setExtrasCounter(extrasCounterCopy)
-	}
+	// 	// ACTUALIZAR
+	// 	setExtrasCounter(extrasCounterCopy)
+	// }
 
 	// ASIGNAR EXTRAS
 	const extras = props.currentProduct?.product.extras
@@ -121,85 +126,94 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 						<Close />
 					</IconButton>
 
-					<ClickAwayListener onClickAway={props.closeBackdropProduct}>
-						<div className={Styles.productContentBack}>
-							<SwipeViewer
-								images={props.currentProduct.product.picture}
-								alts={props.currentProduct.product.picture.map(
-									(_pic: string, index: number) => `${props.name}_${props.id}_pic_${index}`
-								)}
-							/>
-							<div className={Styles.productInfo}>
-								<h3>{props.currentProduct.product.title}</h3>
-								<p>{props.currentProduct.product.description}</p>
-								{props.currentProduct.product.category && (
-									<p>
-										<strong>{lang.components.products.info.category}</strong>{' '}
-										{props.currentProduct.product.category}
-									</p>
-								)}
+					<div className={Styles.productContentBack}>
+						<SwipeViewer
+							images={props.currentProduct.product.picture}
+							alts={props.currentProduct.product.picture.map(
+								(_pic: string, index: number) => `${props.name}_${props.id}_pic_${index}`
+							)}
+						/>
+						<div className={Styles.productInfo}>
+							<h3>{props.currentProduct.product.title}</h3>
+							<p>{props.currentProduct.product.description}</p>
+							{props.currentProduct.product.category && (
 								<p>
-									<strong>{lang.components.products.info.price}</strong> {props.badge}
-									{props.currentProduct.product.isPromo
-										? props.currentProduct.product.promoPrice
-										: props.currentProduct.product.price}
+									<strong>{lang.components.products.info.category}</strong>{' '}
+									{props.currentProduct.product.category}
 								</p>
-								<p>
-									<strong>{lang.components.products.info.sku}</strong>{' '}
-									{props.currentProduct.product.sku}
-								</p>
-								<ButtonGroup
-									className={Styles.productCounter}
-									color='primary'
-									aria-label='primary button group'>
-									<Button variant='contained' onClick={handleProductCounter(-1)}>
-										-
-									</Button>
-									<Button>{productsCounter}</Button>
-									<Button variant='contained' onClick={handleProductCounter(1)}>
-										+
-									</Button>
-								</ButtonGroup>
-								{props.currentProduct.product.extras &&
-									props.currentProduct.product.extras.map((extra: Extra, key: number) =>
-										props.currentProduct ? (
-											<div
-												className={Styles.productExtraCounter}
-												key={`product_${props.currentProduct.product.title}_${key}`}>
-												<FormControlLabel
-													control={
-														<Checkbox
-															color='primary'
-															onChange={handleProductExtra(key, extra)}
-															checked={extrasCounter[key] !== null}
-															name={`checkedI_${props.id}_${key}`}
-															inputProps={{
-																'aria-label': `${extra.title}${extra.price > 0 ? ' - ' : ''}${
-																	extra.price > 0 ? props.badge : ''
-																}${extra.price > 0 ? extra.price : ''}`,
-															}}
-														/>
-													}
-													label={`${extra.title}${extra.price > 0 ? ' - ' : ''}${
-														extra.price > 0 ? props.badge : ''
-													}${extra.price > 0 ? extra.price : ''}`}
-													className={Styles.productExtra}
-												/>
-											</div>
-										) : null
-									)}
-								<Button
-									type='button'
-									variant='contained'
-									color='primary'
-									className={Styles.addToCart}
-									onClick={sendProduct}>
-									<Check style={{ marginRight: '10px' }} />
-									{lang.components.products.cartConfirmed}
+							)}
+							<p>
+								<strong>{lang.components.products.info.price}</strong> {props.badge}
+								{props.currentProduct.product.isPromo
+									? props.currentProduct.product.promoPrice
+									: props.currentProduct.product.price}
+							</p>
+							<p>
+								<strong>{lang.components.products.info.sku}</strong>{' '}
+								{props.currentProduct.product.sku}
+							</p>
+							<ButtonGroup
+								className={Styles.productCounter}
+								color='primary'
+								aria-label='primary button group'>
+								<Button variant='contained' onClick={handleProductCounter(-1)}>
+									-
 								</Button>
-							</div>
+								<Button>{productsCounter}</Button>
+								<Button variant='contained' onClick={handleProductCounter(1)}>
+									+
+								</Button>
+							</ButtonGroup>
+							{props.currentProduct.product.extras &&
+								props.currentProduct.product.extras.map((extra: Extra, key: number) => {
+									if (props.currentProduct) {
+										return (
+											<div className={Styles.productExtra} key={`extra_${key}`}>
+												<span>{extra.title}</span>
+												{extra.type === 0 ? (
+													<FormControl fullWidth>
+														<InputLabel id='extra_self_label'>{extra.title}</InputLabel>
+														<Select
+															fullWidth
+															labelId='extra_self_label_select'
+															id='extra_self_select'>
+															{extra.options.map((exOption: ExtraOpcional, exOptIndex: number) => (
+																<MenuItem key={`ex_option_${exOptIndex}`} value={exOption.price}>
+																	{exOption.name}
+																</MenuItem>
+															))}
+														</Select>
+													</FormControl>
+												) : extra.type === 1 ? (
+													<FormControl component='fieldset'>
+														<FormGroup>
+															{extra.options.map((exOption: ExtraOpcional, exMO: number) => (
+																<FormControlLabel
+																	key={`exMo_${exMO}`}
+																	control={<Checkbox name={exOption.name} />}
+																	label={exOption.name}
+																/>
+															))}
+														</FormGroup>
+													</FormControl>
+												) : (
+													<Counter max={extra.cant || 0} />
+												)}
+											</div>
+										)
+									} else return null
+								})}
+							<Button
+								type='button'
+								variant='contained'
+								color='primary'
+								className={Styles.addToCart}
+								onClick={sendProduct}>
+								<Check style={{ marginRight: '10px' }} />
+								{lang.components.products.cartConfirmed}
+							</Button>
 						</div>
-					</ClickAwayListener>
+					</div>
 				</>
 			)}
 		</Backdrop>

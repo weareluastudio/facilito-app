@@ -4,26 +4,27 @@ export interface Strings {
 }
 
 export interface En {
-    general:        General;
-    admission:      Admission;
-    components:     Components;
-    form:           Form;
-    calendar:       Calendar;
-    appBar:         AppBar;
-    sendMethods:    SendMethods;
-    customize:      Customize;
-    newForm:        NewForm;
-    signing:        Signing;
-    business:       Business;
-    login:          Login;
-    forms:          Forms;
-    summary:        EnSummary;
-    answers:        Answers;
-    visitor:        Visitor;
-    form_edit:      FormEdit;
-    products:       EnProducts;
-    settings:       Settings;
-    create_product: CreateProduct;
+    general:                 General;
+    admission:               Admission;
+    components:              Components;
+    form:                    Form;
+    calendar:                Calendar;
+    appBar:                  AppBar;
+    sendMethods:             SendMethods;
+    customize:               Customize;
+    newForm:                 NewForm;
+    signing:                 Signing;
+    business:                Business;
+    login:                   Login;
+    forms:                   Forms;
+    summary:                 EnSummary;
+    answers:                 Answers;
+    visitor:                 Visitor;
+    form_edit:               FormEdit;
+    products:                EnProducts;
+    settings:                Settings;
+    create_product:          CreateProduct;
+    create_product_messajes: CreateProductMessajes;
 }
 
 export interface Admission {
@@ -117,6 +118,7 @@ export interface DateClass {
     title:            string;
     validation:       string;
     days:             string[];
+    clientTime:       Wait;
     range:            string;
     rangeTitles:      string[];
     time:             string;
@@ -196,6 +198,9 @@ export interface CreateProduct {
     description:         string;
     categori:            string;
     add_extras:          string;
+    cant:                string;
+    option_unique:       string;
+    option_multiple:     string;
     add:                 string;
     new_categori:        string;
     save:                string;
@@ -218,6 +223,21 @@ export interface CreateProduct {
     product_desta:       string;
     desta:               string;
     the_products_desta:  string;
+    add_title_extra:     string;
+    name_optional:       string;
+    add_title_product:   string;
+    add_dec_product:     string;
+    add_title_cat:       string;
+    no_category:         string;
+}
+
+export interface CreateProductMessajes {
+    max_img:       string;
+    max_img_body:  string;
+    cat_succeful:  string;
+    cat_succeful1: string;
+    cat_succeful2: string;
+    fields:        string[];
 }
 
 export interface Customize {

@@ -17,6 +17,14 @@ interface Product {
 }
 interface Extra {
 	title: string
+	type: number
+	options: ExtraOpcional[]
+	required: boolean
+	cant?: number
+}
+
+interface ExtraOpcional {
+	name: string
 	price: number
 }
 

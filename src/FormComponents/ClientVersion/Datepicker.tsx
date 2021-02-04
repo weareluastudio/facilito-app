@@ -8,13 +8,18 @@ import { useStrings, useLangCode } from 'Hooks/Context'
 import Styles from './FormComponentClient.module.scss'
 
 // MATERIAL UI PICKERS
-import { DateTimePicker, MuiPickersUtilsProvider } from '@material-ui/pickers'
-import DateFnsUtils from '@date-io/date-fns'
+import { DatePicker, LocalizationProvider } from '@material-ui/pickers'
+import DateFnsAdapter from '@material-ui/pickers/adapter/date-fns'
 import esLocale from 'date-fns/locale/es'
 import enLocale from 'date-fns/locale/en-US'
 
 // TOOLS
-import { hoursToSeconds, hourToString, parseDate } from 'Utils/Tools'
+import { hourToString, parseDate } from 'Utils/Tools'
+import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
+import Select from '@material-ui/core/Select'
+import MenuItem from '@material-ui/core/MenuItem'
+import TextField from '@material-ui/core/TextField'
 
 interface DateComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
@@ -22,37 +27,16 @@ interface DateComponent extends WriteFormComponent {
 	type?: 'number' | 'email' | 'text'
 }
 
-const DatePicker = (props: DateComponent) => {
+const MUIDatePicker = (props: DateComponent) => {
 	// STRINGS
 	const lang = useStrings()
 	const langCode = useLangCode()
 
 	// ENVIAR FECHA
 	const onChange = (date: Date | null) => {
-		// ENVIAR NULO
-		const sendNull = () =>
-			props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, null)
-
-		// TIEMPOS MÁXIMOS
-		const time = props.time ? [parseDate(props.time[0]), parseDate(props.time[1])] : undefined
-		if (time) {
-			// OBTENER HORAS
-			const currentSeconds = hoursToSeconds(date)
-			const maxSeconds = [hoursToSeconds(time[0]), hoursToSeconds(time[1])]
-			const minutes = date?.getMinutes() || 0
-
-			// CONDICIONES DE TIEMPO
-			if (
-				currentSeconds > 0 &&
-				(minutes === 0 || minutes === 30) &&
-				currentSeconds > maxSeconds[0] &&
-				currentSeconds < maxSeconds[1]
-			) {
-				if (props.reservations)
-					props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, date)
-				else window.Alert({ ...lang.components.date.errorReservation, type: 'error' })
-			} else sendNull()
-		} else sendNull()
+		if (props.reservations) {
+			if (date) timeAlert(date)
+		} else window.Alert({ ...lang.components.date.errorReservation, type: 'error' })
 	}
 
 	// DESACTIVAR DIAS
@@ -61,12 +45,64 @@ const DatePicker = (props: DateComponent) => {
 		else return true
 	}
 
+	// MOSTRAR ALERTA DE HORAS
+	const timeAlert = (globalDate: Date) => {
+		const timeDuration = (props.duration || 0) / 60
+		const times = props.time
+			? Math.round(
+					(parseDate(props.time[1]).getHours() - parseDate(props.time[0]).getHours()) / timeDuration
+			  )
+			: 0
+		const timeIntervals = Array(times)
+			.fill({})
+			.map((_e, cIndex: number) => {
+				if (props.time) {
+					const hour = parseDate(props.time[0]).getHours()
+					const index = cIndex + 1
+					const startTime = hour + timeDuration * cIndex
+					return [startTime, `${startTime}hrs - ${hour + timeDuration * index}hrs`]
+				} else return [0, '']
+			})
+
+		let currentTime = (timeIntervals[0] ? timeIntervals[0][0] : 0) as number
+		const handleHours = (ev: React.ChangeEvent<{ name?: string; value: unknown }>) =>
+			(currentTime = ev.target.value as number)
+
+		window.Alert({
+			...lang.components.date.clientTime,
+			type: 'confirm',
+			onConfirm: () => {
+				globalDate.setHours(currentTime)
+				globalDate.setMinutes(0)
+				props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, globalDate)
+			},
+			customElements: (
+				<FormControl fullWidth className={Styles.timeSelect} style={{ marginTop: '10px' }}>
+					<InputLabel id='demo-simple-select-label'>
+						{lang.components.date.clientTime.title}
+					</InputLabel>
+					<Select
+						onChange={handleHours}
+						defaultValue={timeIntervals[0] ? timeIntervals[0][0] : 0}
+						labelId='picker-hours-bale'
+						id='picker-hours'>
+						{timeIntervals.map((interval: (number | string)[], index: number) => (
+							<MenuItem value={interval[0]} key={`hour_${index}`}>
+								{interval[1]}
+							</MenuItem>
+						))}
+					</Select>
+				</FormControl>
+			),
+		})
+	}
+
 	return (
 		<>
-			<MuiPickersUtilsProvider
-				utils={DateFnsUtils}
+			<LocalizationProvider
+				dateAdapter={DateFnsAdapter}
 				locale={langCode === 'es' ? esLocale : enLocale}>
-				<DateTimePicker
+				<DatePicker
 					label={
 						(props.label ||
 							(props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
@@ -90,15 +126,15 @@ const DatePicker = (props: DateComponent) => {
 					id={props.name + '_' + props.id}
 					onBlur={props.onBlur}
 					onChange={onChange}
+					// @ts-ignore
 					shouldDisableDate={disableDates}
 					cancelLabel={lang.components.date.buttons[0]}
 					okLabel={lang.components.date.buttons[1]}
-					minutesStep={30}
-					ampm
+					renderInput={(startProps) => <TextField {...startProps} />}
 				/>
-			</MuiPickersUtilsProvider>
+			</LocalizationProvider>
 		</>
 	)
 }
 
-export default DatePicker
+export default MUIDatePicker

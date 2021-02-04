@@ -20,7 +20,7 @@ import Styles from './Create.module.scss'
 import Business from '@material-ui/icons/Business'
 
 // HOOKS
-import { Add, Clear, KeyboardBackspace, Save } from '@material-ui/icons'
+import { Add, Clear, Delete, KeyboardBackspace, Save } from '@material-ui/icons'
 import InputForm from 'Components/InputForm/InputForm'
 import TextareaForm from 'Components/InputForm/TextareaForm'
 import SelectForm from 'Components/InputForm/SelectForm'
@@ -123,8 +123,8 @@ const Edit = () => {
 					})
 				} else {
 					window.Alert({
-						title: 'Máximo de imagenes',
-						body: 'No puedes elegir mas de 4 imagenes.',
+						title: lang.create_product_messajes.max_img,
+						body: lang.create_product_messajes.max_img_body,
 						type: 'confirm',
 					})
 					return
@@ -201,8 +201,8 @@ const Edit = () => {
 	const setNewCategory = () => {
 		addBusinessCategory(categoryName, company?.id || '')
 		window.Alert({
-			title: 'Categoria creada con exito',
-			body: `La categoria "${categoryName}" se creo correctamente`,
+			title: lang.create_product_messajes.cat_succeful,
+			body: `${lang.create_product_messajes.cat_succeful1} "${categoryName}" ${lang.create_product_messajes.cat_succeful2}`,
 			type: 'confirm',
 		})
 	}
@@ -250,11 +250,10 @@ const Edit = () => {
 				return state
 			})
 
-			console.log('Producto antes de actualizar', producto)
 			updateProduct(producto, true, company?.id, id).then(() => {
 				window.Alert({
-					title: 'Producto actualizado correctamente',
-					body: 'Tu producto se actualizo exitosamente',
+					title: lang.create_product_messajes.fields[8],
+					body: lang.create_product_messajes.fields[9],
 					type: 'confirm',
 					onConfirm: () => {
 						setTimeout(() => {
@@ -268,15 +267,46 @@ const Edit = () => {
 
 	// AñADIR UN NUEVO EXTRA
 	const addNewExtra = () => {
-		const extraTMP: Extra = { title: '', price: 0 }
+		const extraTMP: Extra = { title: '', type: 0, options: [], required: false }
 		const ex: Extra[] = extras
 		ex.push(extraTMP)
 		setExtras([...ex])
 		console.log(extras)
 	}
 
+	// AñADIR UN NUEVO OPCIONAL A UN EXTRA
+	const addNewOptionalExtra = (index: number) => () => {
+		const op: ExtraOpcional = { name: '', price: 0 }
+		const tmp: Extra[] = extras
+		tmp[index].options.push(op)
+		setExtras([...tmp])
+	}
+
+	// ELIMINAR UNA EXTRA
+	const deleteExtra = (key: string) => () => {
+		// @ts-ignore
+		const extrasTMP: Extra[] = extras.filter(function (e: Extra, index: number) {
+			return `${e.title}_${e.type}_${index}` !== key
+		})
+		setExtras([...extrasTMP])
+		console.log(extrasTMP)
+	}
+
+	// ELIMINAR OPCIONAL DE UN EXTRA
+	const deleteOptionalExtra = (key: string, i: number) => () => {
+		const tmp = extras
+		const opTmp: ExtraOpcional[] = tmp[i].options.filter(function (
+			e: ExtraOpcional,
+			index: number
+		) {
+			return `${e.name}_${e.price}_${i}_${index}` !== key
+		})
+		tmp[i].options = opTmp
+		setExtras([...tmp])
+	}
+
 	// COMPUTAR LOS DATOS DEL LOS EXTRAS
-	const computeDataExtras = (e: any, type: 'title' | 'price', key: number) => {
+	const computeDataExtras = (e: any, type: keyof Extra, key: number) => {
 		let val: any = ''
 		val = e.target.value
 
@@ -287,9 +317,44 @@ const Edit = () => {
 					return state
 				})
 				break
-			case 'price':
+			case 'type':
+				const tmpEx = extras.map((ex: Extra, i: number) => {
+					if (i === key) ex.type = Number(val)
+					return ex
+				})
+				setExtras([...tmpEx])
+				break
+			case 'required':
+				val = e.target.checked
 				setExtras((state) => {
-					state[key].price = parseFloat(val)
+					state[key].required = val
+					return state
+				})
+				break
+			case 'cant':
+				setExtras((state) => {
+					state[key].cant = val
+					return state
+				})
+				break
+		}
+	}
+
+	// COMPUTAR LOS DATOS DE LOS OPCIONALES EXTRAS
+	const computeDataOptional = (e: any, type: 'name' | 'value', key1: number, key2: number) => {
+		let val: any = ''
+		val = e.target.value
+
+		switch (type) {
+			case 'name':
+				setExtras((state) => {
+					state[key1].options[key2].name = val
+					return state
+				})
+				break
+			case 'value':
+				setExtras((state) => {
+					state[key1].options[key2].price = parseFloat(val)
 					return state
 				})
 				break
@@ -344,14 +409,14 @@ const Edit = () => {
 						<div className={Styles.info_product}>
 							<InputForm
 								name={lang.create_product.title}
-								placeholder='Añade el titulo de tu producto'
+								placeholder={lang.create_product.add_title_product}
 								onChange={(e: any) => computeProduct(e, 'title')}
 								defaultValue={producto.title}
 							/>
 							<TextareaForm
 								width='100%'
 								name={lang.create_product.description}
-								placeholder='Añade una descripcion a tu producto'
+								placeholder={lang.create_product.add_dec_product}
 								onChange={(e: any) => computeProduct(e, 'descript')}
 								defautlValue={producto.description}
 							/>
@@ -377,7 +442,7 @@ const Edit = () => {
 								style={{ display: category === false ? 'none' : 'flex' }}>
 								<InputForm
 									name={lang.create_product.new_categori}
-									placeholder='Añade el titulo de tu nueva categoria'
+									placeholder={lang.create_product.add_title_cat}
 									onChange={(e: any) => newCategory(e)}
 									width='70%'
 								/>
@@ -390,6 +455,9 @@ const Edit = () => {
 								/>
 							</div>
 						</div>
+
+						{/* EXTRAS */}
+
 						<div className={Styles.cont_extras}>
 							<div className={Styles.extra_title}>
 								<h3>{lang.create_product.add_extras}</h3>
@@ -398,27 +466,99 @@ const Edit = () => {
 									background='#1AA5BB'
 									color='#fff'
 									onClick={addNewExtra}
+									className={Styles.button_extra_styles}
 									icon={<Add />}
 								/>
 							</div>
-							{extras.map((extra: Extra, i: number) => {
+							{extras?.map((extra: Extra, i: number) => {
 								return (
-									<div className={Styles.cont_extra} key={i}>
-										<InputForm
-											name='Extra / Opcional'
-											placeholder='Añade el titulo a tu extra'
-											onChange={(e: any) => computeDataExtras(e, 'title', i)}
-											width='40%'
-											defaultValue={extra.title}
-										/>
-										<InputForm
-											name='Precio'
-											type='number'
-											placeholder='Añade precio a tu extra'
-											onChange={(e: any) => computeDataExtras(e, 'price', i)}
-											defaultValue={extra.price}
-											width='40%'
-										/>
+									<div
+										className={Styles.cont_extra_complete}
+										key={`${extra.title}_${extra.type}_${i}`}>
+										<div className={Styles.cont_extra}>
+											<InputForm
+												name={lang.components.tooltips.title}
+												placeholder={lang.create_product.add_title_extra}
+												onChange={(e: any) => computeDataExtras(e, 'title', i)}
+												width='30%'
+												defaultValue={extra.title}
+											/>
+											<SelectForm
+												name={lang.create_product.united}
+												onChange={(e: any) => computeDataExtras(e, 'type', i)}
+												width='30%'
+												defautlValue={extra.type + ''}
+												options={[
+													{ name: lang.create_product.option_unique, value: 0 },
+													{ name: lang.create_product.option_multiple, value: 1 },
+													{ name: lang.create_product.cant, value: 2 },
+												]}
+											/>
+											{extra.type === 2 ? (
+												<InputForm
+													name={lang.create_product.cant}
+													placeholder='0'
+													onChange={(e: any) => computeDataExtras(e, 'cant', i)}
+													width='10%'
+													defaultValue={extra.cant}
+												/>
+											) : (
+												''
+											)}
+											<div className={Styles.extra_required}>
+												<p>{lang.components.tooltips.required}</p>
+												<Switch
+													color='primary'
+													onChange={(e: any) => computeDataExtras(e, 'required', i)}
+													defaultChecked={extra.required}
+												/>
+											</div>
+											<Delete
+												onClick={deleteExtra(`${extra.title}_${extra.type}_${i}`)}
+												className={Styles.button_delete}
+											/>
+										</div>
+										<div className={Styles.extra_options}>
+											{extra.options?.map((option: ExtraOpcional, j: number) => {
+												return (
+													<div
+														className={Styles.option}
+														key={`${option.name}_${option.price}_${i}_${j}`}>
+														<InputForm
+															name='Nombre'
+															placeholder={option.name}
+															onChange={(e: any) => computeDataOptional(e, 'name', i, j)}
+															width='40%'
+															defaultValue={option.name}
+														/>
+														<InputForm
+															name='Valor'
+															placeholder={option.price + ''}
+															onChange={(e: any) => computeDataOptional(e, 'value', i, j)}
+															width='30%'
+															defaultValue={option.price}
+														/>
+														<ButtonFA
+															background='#1AA5BB'
+															color='#fff'
+															onClick={addNewOptionalExtra(i)}
+															className={Styles.button_extra_styles}
+															icon={<Add />}
+														/>
+														<ButtonFA
+															background='red'
+															color='#fff'
+															onClick={deleteOptionalExtra(
+																`${option.name}_${option.price}_${i}_${j}`,
+																i
+															)}
+															className={Styles.button_extra_styles}
+															icon={<Delete />}
+														/>
+													</div>
+												)
+											})}
+										</div>
 									</div>
 								)
 							})}
@@ -522,7 +662,6 @@ const Edit = () => {
 								{images === null
 									? ''
 									: images.map((image: string, index: number) => {
-											console.log('Imagen a pintar', image)
 											return (
 												<div
 													key={index}

@@ -18,8 +18,8 @@ import TextField from '@material-ui/core/TextField'
 import TimeInput from 'Components/DateInput/TimeInput'
 
 // MATERIAL UI PICKERS
-import { MuiPickersUtilsProvider } from '@material-ui/pickers'
-import DateFnsUtils from '@date-io/date-fns'
+import { LocalizationProvider } from '@material-ui/pickers'
+import DateFnsAdapter from '@material-ui/pickers/adapter/date-fns'
 import esLocale from 'date-fns/locale/es'
 
 // TOOLS
@@ -143,7 +143,7 @@ const DatePicker = (props: FormInputProps) => {
 						</FormControl>
 						<div className={Styles.gridInputs}>
 							<h3>{lang.components.date.time}</h3>
-							<MuiPickersUtilsProvider utils={DateFnsUtils} locale={esLocale}>
+							<LocalizationProvider dateAdapter={DateFnsAdapter} locale={esLocale}>
 								<TimeInput
 									minutesStep={30}
 									fullWidth
@@ -175,7 +175,7 @@ const DatePicker = (props: FormInputProps) => {
 											))}
 									</Select>
 								</FormControl>
-							</MuiPickersUtilsProvider>
+							</LocalizationProvider>
 						</div>
 					</div>
 					<div className={Styles.dateRow}>

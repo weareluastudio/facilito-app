@@ -48,7 +48,8 @@ body {
 	overflow-x: hidden;
 }
 
-.MuiAutocomplete-popper {
+.MuiAutocomplete-popper,
+.MuiPopover-root {
 	z-index: 5004 !important;
 }
 

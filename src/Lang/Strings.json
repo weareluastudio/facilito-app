@@ -73,6 +73,10 @@
 				"range": "También puedes seleccionar un rango de dias disponibles:",
 				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (horas)", "Ocupaciones"],
 				"time": "Selecciona las horas disponibles:",
+				"clientTime": {
+					"title": "Seleccionar hora",
+					"body": "Aquí tienes una lista de horas disponibles, selecciona una y haz click en \"Aceptar\""
+				},
 				"label": "Seleccionar fecha",
 				"reservation": "Selecciona una cantidad de ocupaciones:",
 				"errorReservation": {
@@ -500,7 +504,10 @@
 			"title": "Título del producto",
 			"description": "Descripción del producto",
 			"categori": "Categoría",
-			"add_extras": "Agrega todos los extras u opcionales que quieras",
+			"add_extras": "Extras opcionales",
+			"cant": "Cantidad",
+			"option_unique": "Selección única",
+			"option_multiple": "Selección múltiple",
 			"add": "Añadir",
 			"new_categori": "Crear una nueva categoría",
 			"save": "Guardar",
@@ -522,7 +529,32 @@
 			"the_products": "Los productos inactivos no se mostraran en ningun formulario",
 			"product_desta": "Producto destacado",
 			"desta": "Destacado",
-			"the_products_desta": "Los productos destacados se mostrarán automáticamente si añades un campo de destacado en tu formulario"
+			"the_products_desta": "Los productos destacados se mostrarán automáticamente si añades un campo de destacado en tu formulario",
+			"add_title_extra": "Añade titulo a tu extra",
+			"name_optional": "Nombre opcional",
+			"add_title_product": "Añade un titulo a tu producto",
+			"add_dec_product": "Añade una descripción a tu producto",
+			"add_title_cat": "Añade un titulo a tu nueva categoria",
+			"no_category": "Sin categoría"
+		},
+		"create_product_messajes": {
+			"max_img": "Máximo de imagenes",
+			"max_img_body": "No puedes elegir mas de 4 imagenes.",
+			"cat_succeful": "Categoria creada con exito",
+			"cat_succeful1": "La categoría",
+			"cat_succeful2": "se creo correctamente",
+			"fields": [
+				"Faltan campos por completar",
+				"El producto debe tener un titulo y SKU obligatorio",
+				"Error en el stock",
+				"Añade un stock o cambialo a inifinito",
+				"Coloca un precio al producto",
+				"Añade un precio que sea diferente de '0.00'",
+				"Producto guardado correctamente",
+				"Tu producto se guardo exitosamente",
+				"Producto actualizado correctamente",
+				"Tu producto se actualizó exitosamente"
+			]
 		}
 	},
 	"en": {
@@ -599,6 +631,10 @@
 					"Friday",
 					"Saturday"
 				],
+				"clientTime": {
+					"title": "Select hours",
+					"body": "Here you have a list of available hours, select one and click on \"Accept \""
+				},
 				"range": "You can also select a range of available days:",
 				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (hours)", "Reservations"],
 				"time": "Select the available hours:",
@@ -1029,7 +1065,10 @@
 			"title": "Product title",
 			"description": "Product description",
 			"categori": "Category",
-			"add_extras": "Add all the extras or options you want",
+			"add_extras": "Extras or options",
+			"cant": "Quantity",
+			"option_unique": "Unique selection",
+			"option_multiple": "Multiple choice",
 			"add": "Add",
 			"new_categori": "Create a new category",
 			"save": "Save",
@@ -1051,7 +1090,32 @@
 			"the_products": "Inactive products will not be displayed in any form",
 			"product_desta": "Featured product",
 			"desta": "Featured",
-			"the_products_desta": "Featured products will be displayed automatically if you add a featured field to your form"
+			"the_products_desta": "Featured products will be displayed automatically if you add a featured field to your form",
+			"add_title_extra": "Add title to your extra",
+			"name_optional": "Optional name",
+			"add_title_product": "Add a title to your product",
+			"add_dec_product": "Add a description to your product",
+			"add_title_cat": "Add the title of your new category",
+			"no_category": "Without category"
+		},
+		"create_product_messajes": {
+			"max_img": "Maximum of images",
+			"max_img_body": "You cannot choose more than 4 images.",
+			"cat_succeful": "Category created successfully",
+			"cat_succeful1": "The category",
+			"cat_succeful2": "it was created correctly",
+			"fields": [
+				"Missing fields to complete",
+				"The product must have a mandatory title and SKU",
+				"Stock error",
+				"Add a stock or change it to infinite",
+				"Price the product",
+				"Add a price that is different from '0.00'",
+				"Product saved correctly",
+				"Your product was saved successfully",
+				"Product updated successfully",
+				"Your product was successfully updated"
+			]
 		}
 	}
 }
