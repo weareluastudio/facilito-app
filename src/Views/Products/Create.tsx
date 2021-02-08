@@ -279,7 +279,7 @@ const Create = () => {
 			})
 		} else if (producto.stockOption === 'lim' && producto.count === 0) {
 			window.Alert({
-				title:lang.create_product_messajes.fields[2],
+				title: lang.create_product_messajes.fields[2],
 				body: lang.create_product_messajes.fields[3],
 				type: 'error',
 			})
@@ -314,7 +314,7 @@ const Create = () => {
 	const addNewExtra = () => {
 		const extraTMP: Extra = {
 			title: '',
-			type: 3,
+			type: 0,
 			required: false,
 			options: [{ name: '', price: 0 }],
 		}
@@ -356,7 +356,7 @@ const Create = () => {
 	}
 
 	// COMPUTAR LOS DATOS DEL LOS EXTRAS
-	const computeDataExtras = (e: any, type: 'title' | 'type' | 'required', key: number) => {
+	const computeDataExtras = (e: any, type: keyof Extra, key: number) => {
 		let val: any = ''
 		val = e.target.value
 
@@ -378,6 +378,12 @@ const Create = () => {
 				val = e.target.checked
 				setExtras((state) => {
 					state[key].required = val
+					return state
+				})
+				break
+			case 'cant':
+				setExtras((state) => {
+					state[key].cant = val
 					return state
 				})
 				break
@@ -514,7 +520,7 @@ const Create = () => {
 								icon={<Add />}
 							/>
 						</div>
-						{extras.map((extra: Extra, i: number) => {
+						{extras?.map((extra: Extra, i: number) => {
 							return (
 								<div
 									className={Styles.cont_extra_complete}
@@ -542,9 +548,9 @@ const Create = () => {
 											<InputForm
 												name={lang.create_product.cant}
 												placeholder='0'
-												onChange={(e: any) => computeDataExtras(e, 'title', i)}
+												onChange={(e: any) => computeDataExtras(e, 'cant', i)}
 												width='10%'
-												defaultValue={extra.title}
+												defaultValue={extra.cant}
 											/>
 										) : (
 											''

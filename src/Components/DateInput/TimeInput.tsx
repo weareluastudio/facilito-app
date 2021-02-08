@@ -2,10 +2,12 @@
 import React, { useState } from 'react'
 
 // PICKERS
-import { KeyboardTimePicker, KeyboardTimePickerProps } from '@material-ui/pickers'
+// @ts-ignore
+import { TimePicker, KeyboardTimePickerProps } from '@material-ui/pickers'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
+import TextField from '@material-ui/core/TextField'
 
 // INTERFACE
 interface PickerProps extends Omit<KeyboardTimePickerProps, 'value' | 'onChange'> {
@@ -63,28 +65,22 @@ const TimeInput = (props: PickerProps) => {
 
 	return (
 		<>
-			<KeyboardTimePicker
+			<TimePicker
 				{...customProps}
-				id={`${props.name}_from_time_${props.id}`}
-				placeholder='08:00 AM'
 				mask='__:__ _M'
 				value={selectedDate[0]}
 				onChange={sendDate(0)}
-				cancelLabel={lang.components.date.buttons[0]}
-				okLabel={lang.components.date.buttons[1]}
 				label={lang.components.date.rangeTitles[0]}
+				renderInput={(props) => <TextField {...props} />}
 			/>
 			{props.range && (
-				<KeyboardTimePicker
+				<TimePicker
 					{...customProps}
-					placeholder='08:00 AM'
 					mask='__:__ _M'
 					value={selectedDate[1]}
 					onChange={sendDate(1)}
-					cancelLabel={lang.components.date.buttons[0]}
-					okLabel={lang.components.date.buttons[1]}
-					id={`${props.name}_from_to_${props.id}`}
 					label={lang.components.date.rangeTitles[1]}
+					renderInput={(props) => <TextField {...props} />}
 				/>
 			)}
 		</>

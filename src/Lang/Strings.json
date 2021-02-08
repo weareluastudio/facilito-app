@@ -73,6 +73,10 @@
 				"range": "También puedes seleccionar un rango de dias disponibles:",
 				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (horas)", "Ocupaciones"],
 				"time": "Selecciona las horas disponibles:",
+				"clientTime": {
+					"title": "Seleccionar hora",
+					"body": "Aquí tienes una lista de horas disponibles, selecciona una y haz click en \"Aceptar\""
+				},
 				"label": "Seleccionar fecha",
 				"reservation": "Selecciona una cantidad de ocupaciones:",
 				"errorReservation": {
@@ -631,6 +635,10 @@
 					"Friday",
 					"Saturday"
 				],
+				"clientTime": {
+					"title": "Select hours",
+					"body": "Here you have a list of available hours, select one and click on \"Accept \""
+				},
 				"range": "You can also select a range of available days:",
 				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (hours)", "Reservations"],
 				"time": "Select the available hours:",

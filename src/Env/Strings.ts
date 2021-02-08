@@ -118,6 +118,7 @@ export interface DateClass {
     title:            string;
     validation:       string;
     days:             string[];
+    clientTime:       Wait;
     range:            string;
     rangeTitles:      string[];
     time:             string;

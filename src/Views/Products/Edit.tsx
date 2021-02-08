@@ -306,7 +306,7 @@ const Edit = () => {
 	}
 
 	// COMPUTAR LOS DATOS DEL LOS EXTRAS
-	const computeDataExtras = (e: any, type: 'title' | 'type' | 'required', key: number) => {
+	const computeDataExtras = (e: any, type: keyof Extra, key: number) => {
 		let val: any = ''
 		val = e.target.value
 
@@ -328,6 +328,12 @@ const Edit = () => {
 				val = e.target.checked
 				setExtras((state) => {
 					state[key].required = val
+					return state
+				})
+				break
+			case 'cant':
+				setExtras((state) => {
+					state[key].cant = val
 					return state
 				})
 				break
@@ -464,7 +470,7 @@ const Edit = () => {
 									icon={<Add />}
 								/>
 							</div>
-							{extras.map((extra: Extra, i: number) => {
+							{extras?.map((extra: Extra, i: number) => {
 								return (
 									<div
 										className={Styles.cont_extra_complete}
@@ -492,9 +498,9 @@ const Edit = () => {
 												<InputForm
 													name={lang.create_product.cant}
 													placeholder='0'
-													onChange={(e: any) => computeDataExtras(e, 'title', i)}
+													onChange={(e: any) => computeDataExtras(e, 'cant', i)}
 													width='10%'
-													defaultValue={extra.title}
+													defaultValue={extra.cant}
 												/>
 											) : (
 												''
@@ -527,7 +533,7 @@ const Edit = () => {
 														/>
 														<InputForm
 															name='Valor'
-															placeholder={option.price+''}
+															placeholder={option.price + ''}
 															onChange={(e: any) => computeDataOptional(e, 'value', i, j)}
 															width='30%'
 															defaultValue={option.price}
