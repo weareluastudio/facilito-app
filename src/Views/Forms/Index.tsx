@@ -38,6 +38,9 @@ import { usePush } from 'Hooks/FCM'
 import { parseDate } from 'Utils/Tools'
 import { readTemplates } from 'Utils/Forms'
 import { TextField } from '@material-ui/core'
+import saveFormSchema from 'Utils/Forms'
+import { useUser } from 'Hooks/Context'
+import { stringToUrl } from './../../Utils/Tools'
 
 // ESTADO PARA LAS RESPUESTAS MES A MES
 const dateToday = new Date()
@@ -59,6 +62,7 @@ const Index = () => {
 	const lang = useStrings()
 	const history = useHistory()
 	const company = useCompany()
+	const user = useUser()
 
 	// REFERENCIA DE FORMULARIOS
 	const refForms: MutableRefObject<Form[]> = useRef<Form[]>([])
@@ -119,8 +123,8 @@ const Index = () => {
 	computeAnswers()
 
 	// AGREGAR UN TEMPLATE
-	const addWithTemplate = () => {
-		// let name: string = ''
+	const addWithTemplate = (form: Form) => () => {
+		let titleForm: string = ''
 
 		// MOSTRAR
 		window.Alert({
@@ -128,14 +132,23 @@ const Index = () => {
 			body: 'Dale un nombre a tu formulario',
 			type: 'confirm',
 			onConfirm: () => {
-				console.log('creando plantilla')
+				if (company && user) {
+					const tmpForm = { ...form }
+					const { picture, name, url } = company
+					tmpForm.company = { picture: picture || null, name, url: url, user: user.email }
+					tmpForm.title = titleForm
+					tmpForm.id = tmpForm.url = stringToUrl(titleForm)
+					saveFormSchema(company.id, tmpForm).then(() => {
+						history.push(ROUTES.newForm.replace(':formID', tmpForm.id))
+					})
+				}
 			},
 			customElements: (
 				<TextField
 					label='Nombre del formulario'
 					helperText='No incluyas símbolos ni espacios en blanco'
 					fullWidth={true}
-					onChange={(e: ChangeEvent<HTMLInputElement>) => e.target.value}
+					onChange={(e: ChangeEvent<HTMLInputElement>) => (titleForm = e.target.value)}
 				/>
 			),
 		})
@@ -192,12 +205,12 @@ const Index = () => {
 						<CreateForm />
 						<div style={{ width: '10px' }} />
 						<div className={Styles.cont_templates_unit}>
-							{templates.map((templ: any, index: number) => {
+							{templates.map((templ: Form, index: number) => {
 								return (
 									<div key={index} className={Styles.template}>
 										<img src={templ.banner} alt={templ.title} />
 										<p>{templ.title}</p>
-										<div className={Styles.footer} onClick={addWithTemplate}>
+										<div className={Styles.footer} onClick={addWithTemplate(templ)}>
 											<Add />
 										</div>
 									</div>

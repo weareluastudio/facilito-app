@@ -24,16 +24,14 @@ const Template = () => {
 	const tempTmp: Template[] = [
 		{
 			title: 'Event Registration',
-			image:
-				'https://www.cssdesignawards.com/articles/2016/201601/article277/20160121205325.jpg',
+			image: 'https://www.cssdesignawards.com/articles/2016/201601/article277/20160121205325.jpg',
 			conf: {
 				url: '',
 			},
 		},
 		{
 			title: 'Event Feefback',
-			image:
-				'https://miro.medium.com/max/3200/1*t8dFBveZe-TVjhtZkppevg.jpeg',
+			image: 'https://miro.medium.com/max/3200/1*t8dFBveZe-TVjhtZkppevg.jpeg',
 			conf: {
 				url: '',
 			},
@@ -56,7 +54,8 @@ const Template = () => {
 		},
 		{
 			title: 'Menu Restaurant',
-			image: 'https://damiandrozdowicz.com/cms/resources/modern-web-design-inspiration-culture-pl-w800.png',
+			image:
+				'https://damiandrozdowicz.com/cms/resources/modern-web-design-inspiration-culture-pl-w800.png',
 			conf: {
 				url: '',
 			},
@@ -91,9 +90,17 @@ const Template = () => {
 			</section>
 			<section className={Styles.body}>
 				<h1>Plantillas recientes</h1>
-				<div className={Styles.cont_temp} >
+				<div className={Styles.cont_temp}>
 					{tempTmp.map((template: Template, index: number) => {
-						return <CardTemplate key={index} image={template.image} title={template.title} style={{marginRight: '30px',marginBottom: '30px'}} />
+						return (
+							<CardTemplate
+								key={index}
+								image={template.image}
+								title={template.title}
+								style={{ marginRight: '30px', marginBottom: '30px' }}
+								// id={template.}
+							/>
+						)
 					})}
 				</div>
 			</section>

@@ -563,10 +563,17 @@ const Create = () => {
 												defaultChecked={extra.required}
 											/>
 										</div>
-										<Delete
-											onClick={deleteExtra(`${extra.title}_${extra.type}_${i}`)}
-											className={Styles.button_delete}
-										/>
+										<div className={Styles.extra_buttons}>
+											{extra.options.length === 0 ? (
+												<Add className={`${Styles.button_delete} ${Styles.extra_add}`} onClick={addNewOptionalExtra(i)} />
+											) : (
+												''
+											)}
+											<Delete
+												onClick={deleteExtra(`${extra.title}_${extra.type}_${i}`)}
+												className={Styles.button_delete}
+											/>
+										</div>
 									</div>
 									<div className={Styles.extra_options}>
 										{extra.options.map((option: ExtraOpcional, j: number) => {

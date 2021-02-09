@@ -16,6 +16,7 @@ import Products from 'Pages/Products/Products'
 import NewProduct from 'Pages/NewProduct/NewProduct'
 import EditProduct from 'Pages/EditProduct/EditProduct'
 import Landing from 'Pages/Landing/Landing'
+import LiveTracking from 'Pages/LiveTracking/LiveTracking'
 
 // RUTAS
 import ROUTES from 'Env/Routes'
@@ -44,6 +45,7 @@ const Router = () => {
 			<Route exact path={ROUTES.editProduct} component={EditProduct} />
 			<Route exact path={ROUTES.admission} component={Admission} />
 			<Route exact path={ROUTES.template} component={Template} />
+			<Route exact path={ROUTES.liveTracking} component={LiveTracking} />
 		</Switch>
 	)
 }

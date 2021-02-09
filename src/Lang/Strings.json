@@ -155,7 +155,7 @@
 		},
 		"appBar": {
 			"search": "Búsqueda",
-			"routes": ["Formularios", "Catalogo de productos", "Calendario"]
+			"routes": ["Formularios", "Catalogo de productos", "Calendario", "Live Tracking"]
 		},
 		"sendMethods": {
 			"whts": "Número de WhatsApp",
@@ -720,7 +720,7 @@
 		},
 		"appBar": {
 			"search": "Search",
-			"routes": ["Forms", "Product catalog", "Calendar"]
+			"routes": ["Forms", "Product catalog", "Calendar","Live Tracking"]
 		},
 		"sendMethods": {
 			"whts": "WhatsApp number",

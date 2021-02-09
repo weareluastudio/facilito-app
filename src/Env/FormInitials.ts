@@ -4,6 +4,7 @@ export const initialFormData: Form = {
 		name: '',
 		picture: null,
 		user: '',
+		url: ''
 	},
 	includePersonalData: {
 		phone: false,

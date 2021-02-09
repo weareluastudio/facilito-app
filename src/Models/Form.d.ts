@@ -3,6 +3,7 @@ interface Form {
 		picture: string | null
 		name: string
 		user: string
+		url: string
 	}
 	banner: string
 	includePersonalData: FormPersonalData
