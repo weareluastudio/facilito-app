@@ -1,8 +1,8 @@
 // REACT
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 
 // ESTILOS
-import Styles from './ProductCard.module.scss'
+import Styles from '../ProductCard.module.scss'
 
 // MATERIAL
 import ButtonGroup from '@material-ui/core/ButtonGroup'
@@ -19,14 +19,10 @@ import { useStrings } from 'Hooks/Context'
 
 // VIEWER
 import SwipeViewer from 'Components/SwipeViewer/SwipeViewer'
-import FormControl from '@material-ui/core/FormControl'
-import InputLabel from '@material-ui/core/InputLabel'
-import Select from '@material-ui/core/Select'
-import MenuItem from '@material-ui/core/MenuItem'
-import FormGroup from '@material-ui/core/FormGroup'
-import FormControlLabel from '@material-ui/core/FormControlLabel'
-import Checkbox from '@material-ui/core/Checkbox'
-import Counter from './Counter'
+
+import ExtraLimited from './ExtraLimited'
+import ExtraMultiple from './ExtraMultiple'
+import ExtraSelect from './ExtraSelect'
 
 interface ProductBackdropProps {
 	onAddProduct: (product: ProductSelected, index: number) => unknown
@@ -40,14 +36,9 @@ interface ProductBackdropProps {
 const ProductBackdrop = (props: ProductBackdropProps) => {
 	// STRINGS
 	const lang = useStrings()
-
 	// CONTADOR DE PRODUCTOS
 	const [productsCounter, setProductsCounter] = useState<number>(0)
-	const [extrasCounter, setExtrasCounter] = useState<(Extra | null)[]>(
-		props.currentProduct?.product.extras
-			? props.currentProduct?.product.extras?.map(() => null)
-			: []
-	)
+	const [extrasCounter, setExtrasCounter] = useState<ExtraItem[][]>([])
 
 	// AGREGAR A CONTADOR
 	const handleProductCounter = (add: number) => () => {
@@ -66,22 +57,21 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	const sendProduct = async () => {
 		if (props.currentProduct?.product) {
 			// CREAR PRODUCTO A ENVIAR
-			const extras = extrasCounter.filter(Boolean) as Extra[]
+			const extras = extrasCounter.filter(Boolean).flat() as ExtraItem[]
 			const price: number =
 				(props.currentProduct?.product.isPromo
 					? props.currentProduct?.product.promoPrice
 					: props.currentProduct?.product.price) || 0
+			const extrasPrice = extras
+				.map((pExtra) => pExtra.price)
+				.reduce((fExtra: number, nExtra: number) => fExtra + nExtra, 0)
 
 			// PRODUCTO
 			const cartProduct: ProductSelected = {
 				product: props.currentProduct?.product,
 				count: productsCounter,
 				extras,
-				totalPrice:
-					price * productsCounter +
-					extras
-						.map((extra: Extra) => extra.type * productsCounter)
-						.reduce((price: number, nextPrice: number) => price + nextPrice, 0),
+				totalPrice: price * productsCounter + extrasPrice,
 			}
 
 			// ENVIAR
@@ -99,24 +89,13 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 		}
 	}
 
-	// AGREGAR UN EXTRA
-	// const handleProductExtra = (index: number, extra: Extra) => (
-	// 	_ev: ChangeEvent<HTMLInputElement>,
-	// 	checked: boolean
-	// ) => {
-	// 	// AGREGAR
-	// 	const extrasCounterCopy = [...extrasCounter]
-	// 	extrasCounterCopy[index] = checked ? extra : null
-
-	// 	// ACTUALIZAR
-	// 	setExtrasCounter(extrasCounterCopy)
-	// }
-
-	// ASIGNAR EXTRAS
-	const extras = props.currentProduct?.product.extras
-	useEffect(() => {
-		setExtrasCounter(extras ? extras.map(() => null) : [])
-	}, [extras])
+	// AGREGAR EXTRA SELECCIÓN UNICA
+	const addExtra = (index: number) => (extra: ExtraItem[]) => {
+		setExtrasCounter((extras: ExtraItem[][]) => {
+			extras[index] = extra
+			return extras
+		})
+	}
 
 	return (
 		<Backdrop className={Styles.productBackdrop} open={Boolean(props.currentProduct)}>
@@ -171,33 +150,11 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 											<div className={Styles.productExtra} key={`extra_${key}`}>
 												<span>{extra.title}</span>
 												{extra.type === 0 ? (
-													<FormControl fullWidth>
-														<InputLabel id='extra_self_label'>{extra.title}</InputLabel>
-														<Select
-															fullWidth
-															labelId='extra_self_label_select'
-															id='extra_self_select'>
-															{extra.options.map((exOption: ExtraOpcional, exOptIndex: number) => (
-																<MenuItem key={`ex_option_${exOptIndex}`} value={exOption.price}>
-																	{exOption.name}
-																</MenuItem>
-															))}
-														</Select>
-													</FormControl>
+													<ExtraSelect extra={extra} onSelect={addExtra(key)} />
 												) : extra.type === 1 ? (
-													<FormControl component='fieldset'>
-														<FormGroup>
-															{extra.options.map((exOption: ExtraOpcional, exMO: number) => (
-																<FormControlLabel
-																	key={`exMo_${exMO}`}
-																	control={<Checkbox name={exOption.name} />}
-																	label={exOption.name}
-																/>
-															))}
-														</FormGroup>
-													</FormControl>
+													<ExtraMultiple extra={extra} onSelect={addExtra(key)} />
 												) : (
-													<Counter max={extra.cant || 0} />
+													<ExtraLimited extra={extra} onSelect={addExtra(key)} />
 												)}
 											</div>
 										)

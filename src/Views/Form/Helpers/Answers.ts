@@ -1,6 +1,6 @@
 // TOOLS
 import { En } from 'Env/Strings'
-import { parseDate } from 'Utils/Tools'
+import { answerStringDate } from 'Utils/Tools'
 
 // REDUCIR RESPUESTAS
 export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En) => {
@@ -52,9 +52,9 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 								`extras_${key}`
 							].answer[productIndex]
 								.map(
-									(ex: Extra) =>
-										`\n    + ${ex.title}${ex.type > 0 ? ' - ' : ''}${ex.type > 0 ? badge : ''} ${
-											ex.type > 0 ? ex.type.toFixed(2) : ''
+									(ex: ExtraItem) =>
+										`\n    + ${ex.title}${ex.price > 0 ? ' - ' : ''}${ex.price > 0 ? badge : ''} ${
+											ex.price > 0 ? ex.price.toFixed(2) : ''
 										}`
 								)
 								.join('')}`
@@ -78,9 +78,11 @@ export const reduceDates = (filteredData: any) => {
 	Object.keys(customDates).forEach((key: string) => {
 		if (key.startsWith('date')) {
 			customDates[key].quest = '📆 ' + customDates[key].quest
-			customDates[key].answer = `${parseDate(customDates[key].answer).toLocaleDateString(
-				'en-GB'
-			)}, ${parseDate(customDates[key].answer).toLocaleTimeString('en-US')}`
+			customDates[key].answer = `${answerStringDate(customDates[key].answer[0])}${
+				customDates[key].answer.length === 2
+					? `- ${answerStringDate(customDates[key].answer[1])}`
+					: ''
+			}`
 		} else if (key.startsWith('short')) customDates[key].quest = '🗒 ' + customDates[key].quest
 		else if (key.startsWith('long')) customDates[key].quest = '📄 ' + customDates[key].quest
 		else if (key.startsWith('radios')) customDates[key].quest = '🔘 ' + customDates[key].quest

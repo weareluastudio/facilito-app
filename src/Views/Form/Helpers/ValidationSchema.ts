@@ -88,7 +88,7 @@ export const getValidation = (
 				yupCondition = Yup.array()
 				if (component.required) yupCondition = yupCondition.min(1, lang.form.validation.required)
 			} else if (component.name === 'date')
-				yupCondition = Yup.date().typeError(lang.form.validation.date)
+				yupCondition = Yup.array().typeError(lang.form.validation.date)
 
 			// OBLIGATORIO
 			if (component.required) yupCondition = yupCondition?.required(lang.form.validation.required)

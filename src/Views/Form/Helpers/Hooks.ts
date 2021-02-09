@@ -8,15 +8,15 @@ import { setGeoRefs } from './Tools'
 
 // FETCH
 export const useFormSchemaLoader = (
+	companyUrl: string,
 	url: string,
-	setFormData: React.Dispatch<React.SetStateAction<Form | undefined>>,
+	setFormData: React.Dispatch<React.SetStateAction<[string | undefined, Form | undefined]>>,
 	user: User | null,
-	isAnonymous: boolean,
-	companyID?: string
+	isAnonymous: boolean
 ) => {
 	useEffect(() => {
-		if ((user !== null || isAnonymous) && companyID) findFormByURL(companyID, url).then(setFormData)
-	}, [companyID, url, user, isAnonymous, setFormData])
+		if (user !== null || isAnonymous) findFormByURL(companyUrl, url).then(setFormData)
+	}, [url, user, isAnonymous, setFormData, companyUrl])
 }
 
 // COLOR DE FONDO

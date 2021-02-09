@@ -30,6 +30,7 @@ export const useCloudForm = (
 			name: company?.name || '',
 			picture: company?.picture || null,
 			user: user?.email || '',
+			url: company?.url || '',
 		}
 
 		// CREAR
@@ -49,6 +50,7 @@ export const useCloudForm = (
 						name: company?.name || '',
 						picture: company?.picture || null,
 						user: user?.email || '',
+						url: company?.url || '',
 					}
 					formData.current.badge = company?.badge || 'Q'
 					formData.current.lang = company?.lang || 'es'

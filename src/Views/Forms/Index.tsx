@@ -98,6 +98,16 @@ const Index = () => {
 
 		return answers
 	}, [listForms])
+
+	// CERRAR
+	const deleteForm = (index: number) => () => {
+		setListForms((prevList: FormInterface) => {
+			const tmpForms = prevList.forms.filter((_f, fIndex: number) => fIndex !== index)
+			const tmpAnswers = prevList.answers.filter((_f, fIndex: number) => fIndex !== index)
+			return { forms: tmpForms, answers: tmpAnswers }
+		})
+	}
+
 	computeAnswers()
 
 	return (
@@ -152,6 +162,7 @@ const Index = () => {
 					{listForms.forms.map((form: Form, key: number) => {
 						return (
 							<FormViewResults
+								onDelete={deleteForm(key)}
 								key={key}
 								id={form.id}
 								respuestas={listForms.answers[key] ? listForms.answers[key].data.length : 0}

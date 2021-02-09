@@ -66,12 +66,24 @@ export const formsListener = async (
 	const answersCol = businessCol.doc(companyID).collection('answers')
 
 	// FORMULARIOS
-	const forms = (await formsCol.get()).docs.map((doc) => doc.data()) as Form[]
+	const forms = (await formsCol.get()).docs
+		.sort((fDoc, nDoc) => {
+			if (fDoc.id < nDoc.id) return -1
+			else if (fDoc.id > nDoc.id) return 1
+			else return 0
+		})
+		.map((doc) => doc.data()) as Form[]
 
 	// LISTENER
 	return answersCol.onSnapshot((snap) => {
 		// RESPUESTAS
-		const answers = snap.docs.map((doc) => doc.data()) as FormAnswer[]
+		const answers = snap.docs
+			.sort((fDoc, nDoc) => {
+				if (fDoc.id < nDoc.id) return -1
+				else if (fDoc.id > nDoc.id) return 1
+				else return 0
+			})
+			.map((doc) => doc.data()) as FormAnswer[]
 
 		// ENVIAR
 		const formInterface: FormInterface = {
@@ -103,14 +115,27 @@ export const unPublishForm = async (companyID: string, id: string) => {
 }
 
 // BUSCAR ID POR URL
-export const findFormByURL = async (companyID: string, url: string) => {
-	// LEER
-	const businessCol = await getCollection('business')
-	const formsCol = businessCol.doc(companyID).collection('forms').where('url', '==', url).limit(1)
-	const forms = (await formsCol.get()).docs.map((doc) => doc.data()) as [Form]
+export const findFormByURL = async (companyUrl: string, url: string) => {
+	// FIREBASE
+	const frb = await import('Keys/Firebase')
+	await import('firebase/firestore')
+
+	// DATABASE
+	const db = frb.default.firestore()
+
+	// COLECCIÓN
+	const collection = db
+		.collectionGroup('forms')
+		.where('url', '==', url)
+		.where('company.url', '==', companyUrl)
+		.limit(1)
+	const docs = (await collection.get()).docs
+	const companyId = docs.map((doc) => doc.ref.parent.parent?.id) as string[]
+	const forms = docs.map((doc) => doc.data()) as Form[]
+	const response = [companyId[0], forms[0]] as [string, Form]
 
 	// RETORNAR
-	return forms[0]
+	return response
 }
 
 // ENVIAR MENSAJE A WHATSAPP

@@ -5,7 +5,7 @@ import React, { useRef, useState } from 'react'
 import Langs from 'Lang/Strings.json'
 
 // ASSETS
-import Logo from 'Assets/brand/logo.png'
+//import Logo from 'Assets/brand/logo.png'
 
 // HOOKS
 import { useFormSchemaLoader, useBackground, useGeoComponents } from './Helpers/Hooks'
@@ -16,7 +16,7 @@ import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 import Styles from './Form.module.scss'
 
 // COMPONENTES
-import CircularProgress from '@material-ui/core/CircularProgress'
+//import CircularProgress from '@material-ui/core/CircularProgress'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormikForm from './Components/FormikForm'
 
@@ -31,6 +31,7 @@ import { ThemeProvider } from '@material-ui/core/styles'
 import MainContext from 'Context/MainContext'
 import { useBusinessLoader } from 'Hooks/Business'
 import { useCompanyProducts } from 'Hooks/Products'
+import Splash from 'Components/Splash/Splash'
 
 // PROPIEDADES
 interface FormProps {
@@ -49,7 +50,10 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	const user = useUser()
 
 	// DATOS DEL FORMULARIO
-	const [formData, setFormData] = useState<Form | undefined>()
+	const [formData, setFormData] = useState<[string | undefined, Form | undefined]>([
+		undefined,
+		undefined,
+	])
 
 	// EMPRESA
 	const [formCompany, setFormCompany] = useState<Business | undefined>()
@@ -64,20 +68,20 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	const geoRef: React.MutableRefObject<FormAnswerItemContainer | {}> = useRef({})
 
 	// LENGUAJE
-	const lang = formData?.lang === 'es' ? Langs.es : Langs.en
+	const lang = formData[1] ? (formData[1].lang === 'es' ? Langs.es : Langs.en) : Langs.es
 
 	// ABRIR O CERRAR DRAWER
 	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
 
 	// CARGAR FORMULARIO
-	useFormSchemaLoader(url, setFormData, user, isAnonymous, formCompany?.id)
+	useFormSchemaLoader(companyURL, url, setFormData, user, isAnonymous)
 
 	// COLORES
-	const defColors = splitBackgroundColors(formData?.background || '')
+	const defColors = splitBackgroundColors(formData[1] ? formData[1].background : '')
 	useMetaTheme(defColors[0])
 
 	// COLOR DE FONDO
-	useBackground(formData)
+	useBackground(formData[1])
 
 	// LEER EMPRESA
 	useBusinessLoader(companyURL, setFormCompany, company !== null || isAnonymous)
@@ -85,87 +89,76 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// TITULO
 	useMetaTitle(
 		formData
-			? `📝${formData?.title || ''} - ${formData?.company.name} | Facilito`
+			? `📝${formData[1]?.title || ''} - ${formData[1]?.company.name} | Facilito`
 			: lang.general.title
 	)
 
 	// USAR PRODUCTOS
-	useCompanyProducts(setProducts, formCompany?.id)
+	useCompanyProducts(setProducts, formData[1]?.components, formCompany?.id)
 
 	// ENVIAR
 	const sendFormEvent = (data: unknown) =>
 		sendForm(
 			data,
 			lang,
-			formData,
+			formData[1],
 			defColors,
 			formCompany?.tokens || [],
 			geoRef,
 			formCompany?.id,
-			formData?.id
+			formData[1]?.id
 		)
 
 	// USAR COMPONENTES DE LOCALIZACIÓN
-	useGeoComponents(formData?.components || [], geoRef, lang)
+	useGeoComponents(formData[1]?.components || [], geoRef, lang)
 
-	// OCULTAR
-	const hiddenText: boolean = formData ? formData.public === false : false
-	const loadedForm: boolean = company
-		? formData !== undefined && company.url === companyURL
-		: formData !== undefined
+	// CARGAR FORMULARIO
+	const isPublicForm: boolean = formData[1]?.public || false
+	const formLoaded: boolean = formData !== undefined
+	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
 
-	const readyToLoad: boolean = formData !== undefined && formData?.public
+	return (
+		<>
+			<Splash />
+			{formData[1] && readyToLoad && (
+				<MainContext.Provider
+					value={{
+						darkMode: false,
+						badge: formData[1].badge,
+						setBadge: () => {},
+						lang,
+						langCode: formData[1].lang,
+						setLangCode: () => {},
+					}}>
+					{/* TEMA PERSONALIZADO */}
+					<ThemeProvider theme={generateTheme(defColors)}>
+						<div className={Styles.container}>
+							<div className={Styles.viewContent}>
+								{/* HEADER */}
+								<FormHeader
+									formTitle={formData[1].title}
+									formDescription={formData[1].description}
+									banner={formData[1].banner}
+									company={formData[1].company}
+									previewMode
+									clientMode
+								/>
 
-	if (formData && readyToLoad && (company !== null || isAnonymous))
-		return (
-			<MainContext.Provider
-				value={{
-					darkMode: false,
-					badge: formData.badge,
-					setBadge: () => {},
-					lang,
-					langCode: formData.lang,
-					setLangCode: () => {},
-				}}>
-				{/* TEMA PERSONALIZADO */}
-				<ThemeProvider theme={generateTheme(defColors)}>
-					<div className={Styles.container}>
-						<div className={Styles.viewContent}>
-							{/* HEADER */}
-							<FormHeader
-								formTitle={formData.title}
-								formDescription={formData.description}
-								banner={formData.banner}
-								company={formData.company}
-								previewMode
-								clientMode
-							/>
-
-							{/* FORMULARIO */}
-							<FormikForm
-								formData={formData}
-								sendFormEvent={sendFormEvent}
-								openDrawer={openDrawer}
-								handleDrawer={handleDrawer}
-								products={products}
-							/>
+								{/* FORMULARIO */}
+								<FormikForm
+									formData={formData[1]}
+									sendFormEvent={sendFormEvent}
+									openDrawer={openDrawer}
+									handleDrawer={handleDrawer}
+									products={products}
+								/>
+							</div>
 						</div>
-					</div>
-				</ThemeProvider>
-			</MainContext.Provider>
-		)
-	// SPLASH SCREEN
-	else
-		return (
-			<div className={`${Styles.splash}`}>
-				<img src={Logo} alt='Logo' />
-				<div className={Styles.splashLoad}>
-					{hiddenText && lang.form.hiddenForm}
-					{!loadedForm && lang.newForm.splash}
-					{!hiddenText && <CircularProgress />}
-				</div>
-			</div>
-		)
+					</ThemeProvider>
+				</MainContext.Provider>
+			)}
+		</>
+	)
 }
 
 export default FormView

@@ -115,10 +115,12 @@ export interface Components {
 }
 
 export interface DateClass {
+    interval:         string;
     title:            string;
     validation:       string;
     days:             string[];
     clientTime:       Wait;
+    rangeClient:      string[];
     range:            string;
     rangeTitles:      string[];
     time:             string;
@@ -161,6 +163,7 @@ export interface ComponentsProducts {
     alert:         Wait;
     info:          Info;
     wait:          Wait;
+    select:        string;
     cart:          string;
     cartConfirmed: string;
 }
@@ -169,6 +172,7 @@ export interface Info {
     category: string;
     price:    string;
     sku:      string;
+    select:   string;
 }
 
 export interface Stepper {

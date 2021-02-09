@@ -15,7 +15,7 @@ import InfoOutlined from '@material-ui/icons/InfoOutlined'
 
 // COMPONENTES
 import ProductCard from 'Components/ProductCard/ProductCard'
-import ProductBackdrop from 'Components/ProductCard/ProductBackdrop'
+import ProductBackdrop from 'Components/ProductCard/Components/ProductBackdrop'
 
 interface ProductComponent extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
@@ -42,7 +42,6 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 		const products = props.value || []
 		const tmpProductList = [...productList]
 
-		// @ts-ignore
 		const extras = props.formValues
 			? props.formValues[`extras_${props.name}_${props.id}`] || []
 			: []

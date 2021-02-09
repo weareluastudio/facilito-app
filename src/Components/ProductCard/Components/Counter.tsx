@@ -2,10 +2,11 @@
 import Button from '@material-ui/core/Button'
 import ButtonGroup from '@material-ui/core/ButtonGroup'
 import React, { useState } from 'react'
-import Styles from './ProductCard.module.scss'
+import Styles from '../ProductCard.module.scss'
 
 interface CounterProps {
 	max: number
+	onChangeVal?: (value: number) => any
 }
 
 const Counter = (props: CounterProps) => {
@@ -15,6 +16,7 @@ const Counter = (props: CounterProps) => {
 	const handleProductCounter = (add: number) => () => {
 		const added = Math.min(Math.max(0, productsCounter + add), props.max)
 		setProductsCounter(added)
+		props.onChangeVal && props.onChangeVal(added)
 	}
 
 	return (

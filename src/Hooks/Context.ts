@@ -47,7 +47,7 @@ export const useSetLangCodeCtx = () => {
 
 export const useBadge = () => {
 	const { badge } = useContext(MainContext)
-	return badge
+	return badge.replace('QGTQ', 'GTQ')
 }
 
 export const useSetBadgeCtx = () => {

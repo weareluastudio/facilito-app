@@ -91,6 +91,13 @@ export const parseDate: (date: unknown) => Date = (date: unknown) => {
 	}
 }
 
+// STRING DE FECHA
+export const answerStringDate = (date: Date) => {
+	return `${parseDate(date).toLocaleDateString('en-GB')}, ${parseDate(date).toLocaleTimeString(
+		'en-US'
+	)}`
+}
+
 // CORTAR DE INTERFAZ
 export function extractFormComponent(original: FormContainerProps) {
 	// COPIAR

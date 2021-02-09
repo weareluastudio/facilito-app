@@ -2,6 +2,7 @@ interface Form {
 	company: {
 		picture: string | null
 		name: string
+		url: string
 		user: string
 	}
 	banner: string

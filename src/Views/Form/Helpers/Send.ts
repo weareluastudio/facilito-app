@@ -113,8 +113,13 @@ export const sendForm = async (
 				)
 
 				// AGREGAR DURACIÓN
-				const endDate: Date = new Date(parseDate(filterData[formKey].answer).getTime())
-				const startDate: Date = new Date(endDate.getTime())
+				const dates: Date[] = filterData[formKey].answer as Date[]
+				const endDate: Date = new Date(
+					parseDate(dates.length === 2 ? dates[1] : dates[0]).getTime()
+				)
+				const startDate: Date = new Date(parseDate(dates[0]).getTime())
+
+				// ASIGNAR DURACIÓN
 				endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
 
 				// CREAR EVENTO

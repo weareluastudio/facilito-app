@@ -57,8 +57,10 @@
 				"info": {
 					"category": "Categoría: ",
 					"price": "Precio: ",
-					"sku": "SKU"
+					"sku": "SKU",
+					"select": "Te queda"
 				},
+				"select": "Seleccionar",
 				"cart": "Agregar a carrito",
 				"cartConfirmed": "Confirmar"
 			},
@@ -67,14 +69,16 @@
 				"new": "texto"
 			},
 			"date": {
+				"interval": "Habilitar intervalos",
 				"title": "Selecciona los dias de la semana disponibles:",
 				"validation": "Ingresa una fecha valida entre {{ from }} a {{ to }}",
 				"days": ["Todos", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
 				"range": "También puedes seleccionar un rango de dias disponibles:",
 				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (horas)", "Ocupaciones"],
+				"rangeClient": ["Desde", "Hasta"],
 				"time": "Selecciona las horas disponibles:",
 				"clientTime": {
-					"title": "Seleccionar hora",
+					"title": "Seleccionar horarios",
 					"body": "Aquí tienes una lista de horas disponibles, selecciona una y haz click en \"Aceptar\""
 				},
 				"label": "Seleccionar fecha",
@@ -605,12 +609,14 @@
 				"info": {
 					"category": "Categories: ",
 					"price": "Price: ",
-					"sku": "SKU"
+					"sku": "SKU",
+					"select": "Extras left"
 				},
 				"wait": {
 					"title": "Loading products ...",
 					"body": "Wait a minute, all your products are loading, this usually doesn't take long."
 				},
+				"select": "Select",
 				"cart": "Add to cart",
 				"cartConfirmed": "Confirm"
 			},
@@ -619,6 +625,7 @@
 				"new": "text"
 			},
 			"date": {
+				"interval": "Enable intervals",
 				"title": "Select the days of the week available:",
 				"validation": "Select a valid date between {{ from }} and {{ to }}",
 				"days": [
@@ -635,6 +642,7 @@
 					"title": "Select hours",
 					"body": "Here you have a list of available hours, select one and click on \"Accept \""
 				},
+				"rangeClient": ["From", "To"],
 				"range": "You can also select a range of available days:",
 				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (hours)", "Reservations"],
 				"time": "Select the available hours:",
