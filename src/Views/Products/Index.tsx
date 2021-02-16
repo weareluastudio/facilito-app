@@ -46,8 +46,17 @@ import {
 	removeProductBusiness,
 	updateBusinessCategories,
 } from 'Utils/Business'
+import SelectForm from 'Components/InputForm/SelectForm'
 
 const windowWidth = window.innerWidth * 0.87 - 60
+
+const optionsSelect = [
+	{ name: 'Todos', value: 0 },
+	{ name: 'Nombre A-Z', value: 1 },
+	{ name: 'Nombre Z-A', value: 2 },
+	{ name: 'Categoria A-Z', value: 3 },
+	{ name: 'Categoria Z-A', value: 4 },
+]
 
 // COMPONENTE
 const Index = () => {
@@ -55,8 +64,8 @@ const Index = () => {
 	const [products, setProducts] = useState<Product[]>([])
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 	const [editMenu, setEditMenu] = useState<[HTMLElement | null, number]>([null, 0])
-	const openEditMenu = Boolean(editMenu[0])
 	const [categories, setCategories] = useState<string[]>([])
+	const openEditMenu = Boolean(editMenu[0])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -66,19 +75,16 @@ const Index = () => {
 
 	// REFERENCIA
 	const list = useRef<HTMLElement | null>(null)
+	const refProducts = useRef<Product[]>([])
 
 	// CONTEX COMPANY
 	const setCompany = useSetCompanyCtx()
 
 	// ENVIAR A CREATE
-	const sendCreate = () => {
-		history.push(ROUTES.newProduct)
-	}
+	const sendCreate = () => history.push(ROUTES.newProduct)
 
 	// ENVIAR A VISITOR
-	const sendVisitor = () => {
-		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
-	}
+	const sendVisitor = () => history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 
 	useEffect(() => {
 		// LISTADO DE PROMESAS
@@ -87,6 +93,7 @@ const Index = () => {
 			getProducts(company.id).then((products?: Product[]) => {
 				if (products) {
 					setProducts(products)
+					refProducts.current = products
 				}
 			})
 		}
@@ -96,14 +103,76 @@ const Index = () => {
 
 	// ABRIR SIDE
 	const openDrawerEv = () => setOpenDrawer(true)
+
 	// CERRAR
 	const toggleDrawer = () => setOpenDrawer(false)
+
 	// ABRIR MENU
 	const openEditMenuEv = (ev: HTMLElement | null, i: number) => () => {
 		setEditMenu([ev, i])
 	}
 	// CERRAR
 	const closeEditMenu = () => setEditMenu([null, 0])
+
+	// FILTRO DE PRODUCTOS
+	const changeFilter = (e: any) => {
+		const value: number = parseInt(e.target.value)
+		let tmp: Product[] = []
+
+		switch (value) {
+			case 0:
+				setProducts(refProducts.current)
+				break
+			case 1:
+				tmp = refProducts.current.sort((a: any, b: any) => {
+					if (a.title > b.title) {
+						return 1
+					}
+					if (a.title < b.title) {
+						return -1
+					}
+					return 0
+				})
+				setProducts([...tmp])
+				break
+			case 2:
+				tmp = refProducts.current.sort((a: any, b: any) => {
+					if (a.title < b.title) {
+						return 1
+					}
+					if (a.title > b.title) {
+						return -1
+					}
+					return 0
+				})
+				setProducts([...tmp])
+				break
+			case 3:
+				tmp = refProducts.current.sort((a: any, b: any) => {
+					if (a.category > b.category) {
+						return 1
+					}
+					if (a.category < b.category) {
+						return -1
+					}
+					return 0
+				})
+				setProducts([...tmp])
+				break
+			case 4:
+				tmp = refProducts.current.sort((a: any, b: any) => {
+					if (a.category < b.category) {
+						return 1
+					}
+					if (a.category > b.category) {
+						return -1
+					}
+					return 0
+				})
+				setProducts([...tmp])
+				break
+		}
+	}
 
 	// EDITAR LA CATEGORIA
 	const editCategory = (i: number, id: string) => () => {
@@ -234,6 +303,13 @@ const Index = () => {
 						<p>{`${products.length} ${lang.products.product_1} ${company?.name}`}</p>
 					</div>
 					<div className={Styles.cont_buttons}>
+						<SelectForm
+							name=''
+							onChange={(e: any) => changeFilter(e)}
+							defautlValue='0'
+							options={optionsSelect}
+							width='150px'
+						/>
 						<ButtonFA
 							background='#fff'
 							color='#1AA5BB'
@@ -308,17 +384,19 @@ const Index = () => {
 							<Close />
 						</Button>
 					</div>
-					{categories.map((cat: string, i: number) => {
-						return (
-							<div key={`${cat}_${i}`} className={Styles.cont_categoris_draw}>
-								<div className={Styles.info}>
-									<BorderColor onClick={editCategory(i, `${cat}_${i}`)} />
-									{cat}
+					<div className={Styles.cont_contegories}>
+						{categories.map((cat: string, i: number) => {
+							return (
+								<div key={`${cat}_${i}`} className={Styles.cont_categoris_draw}>
+									<div className={Styles.info}>
+										<BorderColor onClick={editCategory(i, `${cat}_${i}`)} />
+										{cat}
+									</div>
+									<Delete onClick={deleteCategory(i, `${cat}_${i}`)} />
 								</div>
-								<Delete onClick={deleteCategory(i, `${cat}_${i}`)} />
-							</div>
-						)
-					})}
+							)
+						})}
+					</div>
 				</div>
 			</Drawer>
 			<Menu

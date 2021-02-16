@@ -539,7 +539,9 @@
 			"add_title_product": "Añade un titulo a tu producto",
 			"add_dec_product": "Añade una descripción a tu producto",
 			"add_title_cat": "Añade un titulo a tu nueva categoria",
-			"no_category": "Sin categoría"
+			"no_category": "Sin categoría",
+			"type_variable": "Tipo de variable",
+			"value": "Valor"
 		},
 		"create_product_messajes": {
 			"max_img": "Máximo de imagenes",
@@ -1104,7 +1106,9 @@
 			"add_title_product": "Add a title to your product",
 			"add_dec_product": "Add a description to your product",
 			"add_title_cat": "Add the title of your new category",
-			"no_category": "Without category"
+			"no_category": "Without category",
+			"type_variable": "Type of variable",
+			"value": "Value"
 		},
 		"create_product_messajes": {
 			"max_img": "Maximum of images",

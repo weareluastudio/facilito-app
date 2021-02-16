@@ -31,6 +31,7 @@
 
 .container {
 	width: 100%;
+	height: auto;
 	@include flexPosition(column, center, center);
 
 	.loading {
@@ -145,5 +146,129 @@
 }
 
 .body {
-    
+	width: 87%;
+	height: auto;
+	@include flexPosition(column, space-between, flex-start);
+	background-color: #fff;
+	padding: 21px 30px;
+	margin: 0 auto;
+	border-radius: 20px;
+	position: absolute;
+	top: 351px;
+	z-index: 2;
+	padding-bottom: 50px;
+	box-shadow: 4px 4px 20px #0000001a;
+
+	@include mobile {
+		top: 360px;
+		font-size: 0.8em;
+		padding: 20px 15px;
+	}
+
+	h1 {
+		color: #511f73;
+		font-size: 1.5em;
+	}
+
+	.header_options {
+		width: 50%;
+		@include flexPosition(row, space-between, center);
+		margin: 25px 0px;
+
+		@include mobile() {
+			width: 100%;
+		}
+	}
+
+	.body_cont_tacking {
+		width: 100%;
+		@include flexPosition(row, space-between, center);
+		flex-wrap: wrap;
+
+		.tracking_option {
+			width: 45%;
+			@include flexPosition(row, space-between, center);
+			margin: 10px 0px;
+			padding: 0px 20px 0px 0px;
+			background: #f2f2f2;
+			border-radius: 10px;
+
+			@include mobile() {
+				width: 100%;
+				padding: 0px 10px 0px 0px;
+			}
+
+			.cont_data {
+				width: 80%;
+				@include flexPosition(row, flex-start, center);
+				& > * {
+					margin-right: 25px;
+				}
+			}
+
+			.indice {
+				height: 90px;
+				width: 30px;
+				@include flexPosition(row, center, center);
+				background: #058fed;
+				border-top-left-radius: 10px;
+				border-bottom-left-radius: 10px;
+
+				h1 {
+					color: white;
+				}
+			}
+
+			animation-name: slidein;
+			animation-duration: 1s;
+		}
+
+		@keyframes slidein {
+			from {
+				opacity: 0;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
+
+		.cont_buttons {
+			width: 115px;
+			@include flexPosition(row, space-between, center);
+		}
+	}
+
+	.button_save {
+		@include flexPosition(row, center, center);
+		background: #1aa5bb;
+		color: white;
+		height: 40px;
+		width: 50px;
+		border-radius: 10px;
+
+		&:hover {
+			background: #16899b;
+		}
+	}
+
+	.button_delete {
+		@include flexPosition(row, center, center);
+		background-color: red;
+		color: white;
+		height: 40px;
+		width: 50px;
+		border-radius: 10px;
+
+		&:hover {
+			background-color: rgb(189, 1, 1);
+		}
+	}
+}
+
+.footer {
+	height: 50px;
+	min-height: 50px;
+	position: absolute;
+	z-index: 2;
 }

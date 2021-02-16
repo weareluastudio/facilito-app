@@ -1,0 +1,88 @@
+@mixin flexPosition($dir, $pos, $alg) {
+	display: flex;
+	flex-direction: $dir;
+	justify-content: $pos;
+	align-items: $alg;
+}
+
+@mixin mobile {
+	@media only screen and (max-width: 600px) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media only screen and (max-width: 768px) {
+		@content;
+	}
+}
+
+@mixin desktop {
+	@media only screen and (max-width: 992px) {
+		@content;
+	}
+}
+
+@mixin large {
+	@media only screen and (max-width: 1200px) {
+		@content;
+	}
+}
+
+.container {
+	width: 100%;
+	@include flexPosition(column, center, center);
+}
+
+.cont_stock {
+	width: 100%;
+	max-height: 500px;
+	@include flexPosition(row, flex-start, center);
+	flex-wrap: wrap;
+	overflow-y: auto;
+	background: #f2f2f2;
+	padding: 10px;
+	border-radius: 10px;
+
+	.cont_img {
+		width: 100px;
+		height: 80px;
+		position: relative;
+        margin: 0px 10px 10px 0px;
+
+		.icon_delete {
+			position: absolute;
+			top: 5px;
+			right: 5px;
+			z-index: 2;
+			color: white;
+			opacity: 0;
+		}
+
+		img {
+			width: 100px;
+			height: 80px;
+			border-radius: 10px;
+		}
+
+		&:hover {
+			.icon_delete {
+				opacity: 1;
+			}
+		}
+	}
+}
+
+.cont_actions {
+	width: 100%;
+	@include flexPosition(row, flex-end, center);
+
+    label {
+        @include flexPosition(row, space-between, center);
+        background: #1aa5bb;
+        color: #fff;
+        margin: 10px 0px 8px 0px;
+        padding: 10px 15px;
+        border-radius: 10px;
+    }
+}

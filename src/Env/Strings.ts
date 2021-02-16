@@ -229,6 +229,8 @@ export interface CreateProduct {
     add_dec_product:     string;
     add_title_cat:       string;
     no_category:         string;
+    type_variable:       string;
+    value:               string;
 }
 
 export interface CreateProductMessajes {

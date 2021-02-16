@@ -120,3 +120,16 @@ interface BitlyRequest {
 	companyID: string
 	companyURL: string
 }
+
+interface LiveTracking {
+	formID: srtring
+	formURL?: string
+	companyID: string
+	companyURL?: string
+	options: LiveTrackingOption[]
+}
+
+interface LiveTrackingOption {
+	name: string
+	state: boolean
+}
