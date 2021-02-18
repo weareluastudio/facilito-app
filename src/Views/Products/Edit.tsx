@@ -484,7 +484,7 @@ const Edit = () => {
 												defaultValue={extra.title}
 											/>
 											<SelectForm
-												name={lang.create_product.united}
+												name={lang.create_product.type_variable}
 												onChange={(e: any) => computeDataExtras(e, 'type', i)}
 												width='30%'
 												defautlValue={extra.type + ''}
@@ -494,7 +494,7 @@ const Edit = () => {
 													{ name: lang.create_product.cant, value: 2 },
 												]}
 											/>
-											{extra.type === 2 ? (
+											{extra.type === 2 || extra.type === 1 ? (
 												<InputForm
 													name={lang.create_product.cant}
 													placeholder='0'
@@ -535,14 +535,14 @@ const Edit = () => {
 														className={Styles.option}
 														key={`${option.name}_${option.price}_${i}_${j}`}>
 														<InputForm
-															name='Nombre'
+															name={lang.create_product.value}
 															placeholder={option.name}
 															onChange={(e: any) => computeDataOptional(e, 'name', i, j)}
 															width='40%'
 															defaultValue={option.name}
 														/>
 														<InputForm
-															name='Valor'
+															name={lang.products.price}
 															placeholder={option.price + ''}
 															onChange={(e: any) => computeDataOptional(e, 'value', i, j)}
 															width='30%'

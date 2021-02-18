@@ -534,7 +534,7 @@ const Create = () => {
 											defaultValue={extra.title}
 										/>
 										<SelectForm
-											name={lang.create_product.united}
+											name={lang.create_product.type_variable}
 											onChange={(e: any) => computeDataExtras(e, 'type', i)}
 											width='30%'
 											defautlValue={extra.type + ''}
@@ -544,7 +544,7 @@ const Create = () => {
 												{ name: lang.create_product.cant, value: 2 },
 											]}
 										/>
-										{extra.type === 2 ? (
+										{extra.type === 2 || extra.type === 1 ? (
 											<InputForm
 												name={lang.create_product.cant}
 												placeholder='0'
@@ -556,7 +556,7 @@ const Create = () => {
 											''
 										)}
 										<div className={Styles.extra_required}>
-											<p>Obligatorio</p>
+											<p>{lang.components.tooltips.required}</p>
 											<Switch
 												color='primary'
 												onChange={(e: any) => computeDataExtras(e, 'required', i)}
@@ -565,7 +565,10 @@ const Create = () => {
 										</div>
 										<div className={Styles.extra_buttons}>
 											{extra.options.length === 0 ? (
-												<Add className={`${Styles.button_delete} ${Styles.extra_add}`} onClick={addNewOptionalExtra(i)} />
+												<Add
+													className={`${Styles.button_delete} ${Styles.extra_add}`}
+													onClick={addNewOptionalExtra(i)}
+												/>
 											) : (
 												''
 											)}
@@ -582,15 +585,15 @@ const Create = () => {
 													className={Styles.option}
 													key={`${option.name}_${option.price}_${i}_${j}`}>
 													<InputForm
-														name='Nombre'
+														name={lang.create_product.value}
 														placeholder={lang.create_product.name_optional}
 														onChange={(e: any) => computeDataOptional(e, 'name', i, j)}
 														width='40%'
 														defaultValue={option.name}
 													/>
 													<InputForm
-														name='Valor'
-														placeholder='Valor'
+														name={lang.products.price}
+														placeholder={lang.products.price}
 														onChange={(e: any) => computeDataOptional(e, 'value', i, j)}
 														width='30%'
 														defaultValue={option.price}

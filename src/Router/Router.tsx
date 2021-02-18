@@ -26,6 +26,7 @@ import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
 import Edit from 'Views/Forms/Edit'
 import Template from 'Views/Form/Templates/Template'
+import Setting from 'Views/LiveTracking/Setting';
 
 const Router = () => {
 	return (
@@ -46,6 +47,7 @@ const Router = () => {
 			<Route exact path={ROUTES.admission} component={Admission} />
 			<Route exact path={ROUTES.template} component={Template} />
 			<Route exact path={ROUTES.liveTracking} component={LiveTracking} />
+			<Route exact path={ROUTES.settingLiveTracking} component={Setting} />
 		</Switch>
 	)
 }

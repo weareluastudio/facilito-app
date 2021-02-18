@@ -9,7 +9,7 @@ import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import InputForm from 'Components/InputForm/InputForm'
 import SelectForm from 'Components/InputForm/SelectForm'
 import TextareaForm from 'Components/InputForm/TextareaForm'
-import Color from 'Components/Color/Color'
+// import Color from 'Components/Color/Color'
 
 // HOOKS
 import { useCompany, useLangCode, useSetCompanyCtx } from 'Hooks/Context'
@@ -29,6 +29,7 @@ import savePicture from 'Utils/Storage'
 // RUTAS
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
+import SelectTopic from 'Components/SelectTopic/SelectTopic'
 
 // COMPONENTE
 const Edit = () => {
@@ -171,11 +172,11 @@ const Edit = () => {
 	// PERSONALIZACION
 	const changeColor = () => {
 		window.Alert({
-			title: lang.form_edit.edit_color,
-			body: lang.form_edit.set_color,
+			title: 'Cambia el tema',
+			body: 'Puedes elegir entre un color o una imagen',
 			type: 'confirm',
 			customElements: (
-				<Color
+				<SelectTopic
 					onBackground={(e: string) => changeBackgroundColor(e)}
 					colorInitial={
 						company?.background ||
@@ -210,9 +211,7 @@ const Edit = () => {
 
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
-			<section
-				className={Styles.header}
-				style={{background: color}}>
+			<section className={Styles.header} style={{ background: color }}>
 				<div className={Styles.header_info}>
 					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
 					<div className={Styles.header_info_text}>

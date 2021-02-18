@@ -1,0 +1,32 @@
+@mixin flexPosition($dir, $pos, $alg) {
+	display: flex;
+	flex-direction: $dir;
+	justify-content: $pos;
+	align-items: $alg;
+}
+
+.container {
+	width: 100%;
+	@include flexPosition(column, center, center);
+}
+
+.header {
+	width: 100%;
+	@include flexPosition(row, flex-start, center);
+	margin-top: 20px;
+	cursor: pointer;
+    border-bottom: 1px solid #F2F2F2;
+    padding-bottom: 5px;
+
+	div {
+        margin-right: 5px;
+		@include flexPosition(row, center, center);
+        padding: 5px 10px;
+        border: 1px solid #A6A6A6;
+        border-radius: 5px;
+	}
+}
+
+.cont_state {
+	width: 100%;
+}
