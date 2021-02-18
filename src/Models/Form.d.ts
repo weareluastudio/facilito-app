@@ -4,6 +4,7 @@ interface Form {
 		name: string
 		url: string
 		user: string
+		url: string
 	}
 	banner: string
 	includePersonalData: FormPersonalData
@@ -102,7 +103,7 @@ interface FormAnswerItemContainer {
 
 interface FormInterface {
 	forms: Form[]
-	answers: FormAnswer[]
+	answers: (FormAnswer | undefined)[]
 }
 
 type FormInputValue = string | string[] | boolean[] | number | (Date | null)[] | Product[] | boolean

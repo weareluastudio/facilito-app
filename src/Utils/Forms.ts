@@ -66,29 +66,36 @@ export const formsListener = async (
 	const answersCol = businessCol.doc(companyID).collection('answers')
 
 	// FORMULARIOS
-	const forms = (await formsCol.get()).docs
-		.sort((fDoc, nDoc) => {
-			if (fDoc.id < nDoc.id) return -1
-			else if (fDoc.id > nDoc.id) return 1
-			else return 0
-		})
-		.map((doc) => doc.data()) as Form[]
-
-	// LISTENER
-	return answersCol.onSnapshot((snap) => {
-		// RESPUESTAS
-		const answers = snap.docs
+	const formDocs = (await formsCol.get()).docs
+	const formSchemas = Object.fromEntries(
+		formDocs
 			.sort((fDoc, nDoc) => {
 				if (fDoc.id < nDoc.id) return -1
 				else if (fDoc.id > nDoc.id) return 1
 				else return 0
 			})
-			.map((doc) => doc.data()) as FormAnswer[]
+			.map((doc) => [doc.id, doc.data()]) as [string, Form][]
+	)
+
+	// LISTENER
+	return answersCol.onSnapshot((snap) => {
+		// RESPUESTAS
+		const totalAnswers = Object.fromEntries(
+			snap.docs.map((doc) => [doc.id, doc.data()]) as [string, FormAnswer][]
+		)
+
+		// FILTRAR
+		let answers: FormAnswer[] = []
+		let forms: Form[] = []
+		Object.keys(formSchemas).forEach((key: string) => {
+			answers.push(totalAnswers[key])
+			forms.push(formSchemas[key])
+		})
 
 		// ENVIAR
 		const formInterface: FormInterface = {
-			forms: forms.sort(),
-			answers: answers.sort(),
+			forms,
+			answers,
 		}
 
 		// ENVIAR
@@ -269,4 +276,14 @@ export const changeReservations = async (dateKeys: string[], companyID: string, 
 		// ASIGNAR
 		await formDoc.set(currentForm)
 	}
+}
+
+// TRAER FORMS PARA TEMPLATES
+export const readTemplates = async () => {
+	// LEER
+	const businessCol = await getCollection('business')
+	const formDoc = businessCol.doc('plantillasfacilito').collection('forms')
+	const form = (await formDoc.get()).docs.map((doc) => doc.data()) as { [id: string]: Form }[]
+
+	return form
 }

@@ -1,5 +1,12 @@
 // REACT
-import React, { useState, useCallback, useRef, MutableRefObject } from 'react'
+import React, {
+	useState,
+	useCallback,
+	useRef,
+	MutableRefObject,
+	useEffect,
+	ChangeEvent,
+} from 'react'
 
 // COMPONENTES
 import FormViewResults from 'Components/CreateForm/FormViewResult'
@@ -23,11 +30,17 @@ import Styles from './Forms.module.scss'
 // MATERIAL UI
 import Visibility from '@material-ui/icons/Visibility'
 import Business from '@material-ui/icons/Business'
+import { Add } from '@material-ui/icons'
 
 // HOOKS
 import { useForms } from 'Hooks/Form'
-import { parseDate } from 'Utils/Tools'
 import { usePush } from 'Hooks/FCM'
+import { parseDate } from 'Utils/Tools'
+import { readTemplates } from 'Utils/Forms'
+import { TextField } from '@material-ui/core'
+import saveFormSchema from 'Utils/Forms'
+import { useUser } from 'Hooks/Context'
+import { stringToUrl } from './../../Utils/Tools'
 
 // ESTADO PARA LAS RESPUESTAS MES A MES
 const dateToday = new Date()
@@ -43,11 +56,13 @@ const Index = () => {
 		forms: [],
 		answers: [],
 	})
+	const [templates, setTemplates] = useState<any>([])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
 	const history = useHistory()
 	const company = useCompany()
+	const user = useUser()
 
 	// REFERENCIA DE FORMULARIOS
 	const refForms: MutableRefObject<Form[]> = useRef<Form[]>([])
@@ -57,9 +72,16 @@ const Index = () => {
 	usePush(company?.id)
 	refForms.current = listForms.forms
 
+	useEffect(() => {
+		readTemplates().then((res) => {
+			setTemplates([...res])
+			console.log('res', res)
+		})
+	}, [])
+
 	const optionsSelect = [
-		{ name: 'De más antiguos a más recientes', value: 0 },
-		{ name: 'De más recientes a más antiguos', value: 1 },
+		{ name: lang.forms.old_recent, value: 0 },
+		{ name: lang.forms.recent_old, value: 1 },
 	]
 
 	// FILTRO DE FORMULARIOS
@@ -86,7 +108,7 @@ const Index = () => {
 		const data = new Date()
 		const mes = data.getMonth()
 		const forms: any = listForms.answers
-			.map((form: FormAnswer) => form?.dates)
+			.map((form: FormAnswer | undefined) => form?.dates)
 			.filter(Boolean)
 			.flat()
 		let answers: any = []
@@ -109,6 +131,38 @@ const Index = () => {
 	}
 
 	computeAnswers()
+
+	// AGREGAR UN TEMPLATE
+	const addWithTemplate = (form: Form) => () => {
+		let titleForm: string = ''
+
+		// MOSTRAR
+		window.Alert({
+			title: 'Crear formulario con plantilla',
+			body: 'Dale un nombre a tu formulario',
+			type: 'confirm',
+			onConfirm: () => {
+				if (company && user) {
+					const tmpForm = { ...form }
+					const { picture, name, url } = company
+					tmpForm.company = { picture: picture || null, name, url: url, user: user.email }
+					tmpForm.title = titleForm
+					tmpForm.id = tmpForm.url = stringToUrl(titleForm)
+					saveFormSchema(company.id, tmpForm).then(() => {
+						history.push(ROUTES.newForm.replace(':formID', tmpForm.id))
+					})
+				}
+			},
+			customElements: (
+				<TextField
+					label='Nombre del formulario'
+					helperText='No incluyas símbolos ni espacios en blanco'
+					fullWidth={true}
+					onChange={(e: ChangeEvent<HTMLInputElement>) => (titleForm = e.target.value)}
+				/>
+			),
+		})
+	}
 
 	return (
 		<div className={Styles.container}>
@@ -154,24 +208,41 @@ const Index = () => {
 			<section className={Styles.make_forms}>
 				<div className={Styles.make_forms_titles}>
 					<h1 style={{ fontWeight: 'normal' }}>{lang.forms['create-form']}</h1>
-					<h1>{lang.forms.form_recent}</h1>
+					<h1>Templates</h1>
 				</div>
 				<div className={Styles.make_forms_view}>
-					<CreateForm />
-					<div style={{ width: '60px' }} />
-					{listForms.forms.map((form: Form, key: number) => {
-						return (
-							<FormViewResults
-								onDelete={deleteForm(key)}
-								key={key}
-								id={form.id}
-								respuestas={listForms.answers[key] ? listForms.answers[key].data.length : 0}
-								state={form.public}
-								title={form.title}
-								metodos={form.answersConnection?.methods}
-							/>
-						)
-					})}
+					<div className={Styles.cont_templates}>
+						<CreateForm />
+						<div style={{ width: '10px' }} />
+						<div className={Styles.cont_templates_unit}>
+							{templates.map((templ: Form, index: number) => {
+								return (
+									<div key={index} className={Styles.template}>
+										<img src={templ.banner} alt={templ.title} />
+										<p>{templ.title}</p>
+										<div className={Styles.footer} onClick={addWithTemplate(templ)}>
+											<Add />
+										</div>
+									</div>
+								)
+							})}
+						</div>
+					</div>
+					<div className={Styles.forms_unit}>
+						{listForms.forms.map((form: Form, key: number) => {
+							return (
+								<FormViewResults
+									onDelete={deleteForm(key)}
+									key={key}
+									id={form.id}
+									respuestas={listForms.answers[key]?.data.length || 0}
+									state={form.public}
+									title={form.title}
+									metodos={form.answersConnection?.methods}
+								/>
+							)
+						})}{' '}
+					</div>
 				</div>
 			</section>
 		</div>

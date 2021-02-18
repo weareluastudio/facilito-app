@@ -455,7 +455,9 @@
 			"form_recent": "Formularios recientes",
 			"answers": "Respuestas",
 			"hidden": "OCULTO",
-			"public": "PUBLICADO"
+			"public": "PUBLICADO",
+			"old_recent": "De más antiguos a más recientes",
+			"recent_old": "De más recientes a más antiguos"
 		},
 		"summary": {
 			"title": "Resumen de respuestas",
@@ -487,7 +489,9 @@
 			"url_business1": "URL personalizada",
 			"url_business2": "no se permiten espacios vacíos",
 			"saving_business": "Aplicar y guardar cambios",
-			"view_visitor": "Ver como visitante"
+			"view_visitor": "Ver como visitante",
+			"edit_color": "Customize color",
+			"set_color": "Choose 2 colors and inclination for your profile"
 		},
 		"products": {
 			"cat_products": "Catálogo de productos",
@@ -1020,7 +1024,9 @@
 			"form_recent": "Recent forms",
 			"public": "PUBLISHED",
 			"hidden": "HIDDEN",
-			"answers": "Answers"
+			"answers": "Answers",
+			"old_recent": "From oldest to most recent",
+			"recent_old": "From most recent to oldest"
 		},
 		"summary": {
 			"title": "Summary of responses",
@@ -1049,7 +1055,9 @@
 			"url_business1": "Custom URL",
 			"url_business2": "empty spaces are not allowed",
 			"saving_business": "Apply and save changes",
-			"view_visitor": "View as visitor"
+			"view_visitor": "View as visitor",
+			"edit_color": "Customize color",
+			"set_color": "Choose 2 colors and inclination for your profile"
 		},
 		"products": {
 			"cat_products": "Product catalog",

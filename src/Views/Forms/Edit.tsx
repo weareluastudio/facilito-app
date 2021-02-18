@@ -171,8 +171,8 @@ const Edit = () => {
 	// PERSONALIZACION
 	const changeColor = () => {
 		window.Alert({
-			title: 'Personaliza el color',
-			body: 'Elige 2 colores y la inclinacion para tu perfil.',
+			title: lang.form_edit.edit_color,
+			body: lang.form_edit.set_color,
 			type: 'confirm',
 			customElements: (
 				<Color

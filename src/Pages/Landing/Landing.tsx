@@ -4,9 +4,11 @@ import React, { useEffect, useState } from 'react'
 const Landing = () => {
 	const [page, setPage] = useState<null | string>(null)
 	useEffect(() => {
-		fetch('/landing/index.html')
-			.then((result) => {
-				return result.text()
+		fetch('/landing/css/facilito-app.webflow.css')
+			.then(async () => {
+				await fetch('/landing/css/normalize.css')
+				await fetch('/landing/css/webflow.css')
+				return (await fetch('/landing/index.html')).text()
 			})
 			.then(setPage)
 

@@ -34,9 +34,12 @@
 	padding: 15px;
 
 	h1 {
+		width: 100%;
 		margin-top: 15px;
-		white-space:nowrap;
+		text-align: center;
+		white-space: nowrap;
 		text-overflow: ellipsis;
+		overflow: hidden;
 	}
 
 	.state_form {

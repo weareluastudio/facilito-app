@@ -274,6 +274,11 @@
 						box-sizing: border-box;
 						font-weight: bold;
 					}
+
+					.extra_buttons {
+						@include flexPosition(row, space-between, center);
+						width: 85px;
+					}
 				}
 
 				.extra_options {

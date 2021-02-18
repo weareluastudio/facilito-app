@@ -306,6 +306,8 @@ export interface FormEdit {
     url_business2:     string;
     saving_business:   string;
     view_visitor:      string;
+    edit_color:        string;
+    set_color:         string;
 }
 
 export interface Forms {
@@ -318,6 +320,8 @@ export interface Forms {
     public:             string;
     hidden:             string;
     answers:            string;
+    old_recent:         string;
+    recent_old:         string;
 }
 
 export interface General {
