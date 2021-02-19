@@ -33,7 +33,7 @@ import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
 import { orderAnswers, parseDate, printHTML, hourToString } from 'Utils/Tools'
-import { updateAnswerState } from 'Utils/Answers'
+import { deleteAnswer, updateAnswerState } from 'Utils/Answers'
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
 
@@ -72,11 +72,11 @@ const Answers = (props: RouteComponentProps) => {
 		setMenuAnchor([ev.currentTarget.parentElement?.parentElement?.parentElement || null, index])
 
 	// BORRAR RESPUESTAS
-	const updateAnswer = (index: number, state: FormAnswerState) =>
+	const updateAnswer = (index: number, state: string) =>
 		updateAnswerState(index, state, form?.id, company?.id)
 
 	// CAMBIAR ESTADO
-	const handleMenuState = (answerState: FormAnswerState) => () => {
+	const handleMenuState = (answerState: string) => () => {
 		updateAnswer(menuAnchor[1], answerState)
 		handleCloseMenu()
 	}
@@ -97,6 +97,20 @@ const Answers = (props: RouteComponentProps) => {
 			body: '',
 			type: 'confirm',
 			customElements: <ShowAnswer answer={answer} components={form?.components || []} />,
+		})
+	}
+
+	// DELETE ANSWER
+	const confirmDeleteAnswer = (index: number) => () => {
+		window.Alert({
+			title: 'Eliminar respuesta',
+			body: 'Esta respuesta se eliminara de forma permanete',
+			type: 'confirm',
+			onConfirm: () => {
+				deleteAnswer(index, form?.id, company?.id).then((res: any) => {
+					console.log('Se resolvio,', res)
+				})
+			},
 		})
 	}
 
@@ -203,15 +217,7 @@ const Answers = (props: RouteComponentProps) => {
 												? parseDate(answers.dates[index]).toLocaleString('en-GB')
 												: ''}
 										</p>
-										<p>
-											{answers.states
-												? answers.states[index] === 'new'
-													? 'Pendiente'
-													: answers.states[index] === 'canceled'
-													? 'Cancelado'
-													: 'Confirmado'
-												: 'Pendiente'}
-										</p>
+										<p>{answers.states[index]}</p>
 										<div className={Styles.cont_actions}>
 											<Visibility
 												style={{
@@ -219,10 +225,20 @@ const Answers = (props: RouteComponentProps) => {
 													width: '20px',
 													marginRight: '5px',
 													color: '#3C3C3C',
+													cursor: 'pointer',
 												}}
 												onClick={showAnswers(answers.data[index])}
 											/>
-											<Delete style={{ height: '20px', width: '20px', color: '#3C3C3C' }} />
+											<div onClick={confirmDeleteAnswer(index)}>
+												<Delete
+													style={{
+														height: '20px',
+														width: '20px',
+														color: '#3C3C3C',
+														cursor: 'pointer',
+													}}
+												/>
+											</div>
 											<Print
 												onClick={printAnswer(answers.data[index])}
 												style={{
@@ -230,6 +246,7 @@ const Answers = (props: RouteComponentProps) => {
 													height: '20px',
 													width: '20px',
 													color: '#3C3C3C',
+													cursor: 'pointer',
 												}}
 											/>
 											<div onClick={handleOpenMenu(index)}>
@@ -239,6 +256,7 @@ const Answers = (props: RouteComponentProps) => {
 														height: '20px',
 														width: '20px',
 														color: '#3C3C3C',
+														cursor: 'pointer',
 													}}
 												/>
 											</div>

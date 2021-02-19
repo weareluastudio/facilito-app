@@ -13,12 +13,14 @@ const getFormDoc = async (companyID: string, formID: string) => {
 }
 
 // GUARDAR FORMULARIO
-const saveFormSchema = async (companyID: string, form: Form) => {
-	// LEER
-	const formDoc = await getFormDoc(companyID, form.id)
+const saveFormSchema = async (companyID: string, form: Partial<Form>) => {
+	if (form.id) {
+		// LEER
+		const formDoc = await getFormDoc(companyID, form.id)
 
-	// GUARDAR
-	if (formDoc) await formDoc.set(form, { merge: true })
+		// GUARDAR
+		if (formDoc) await formDoc.set(form, { merge: true })
+	}
 }
 
 export default saveFormSchema
@@ -251,7 +253,7 @@ export const readTemplates = async () => {
 	// LEER
 	const businessCol = await getCollection('business')
 	const formDoc = businessCol.doc('plantillasfacilito').collection('forms')
-	const form = (await formDoc.get()).docs.map((doc) => doc.data()) as {[id:string]:Form}[]
+	const form = (await formDoc.get()).docs.map((doc) => doc.data()) as { [id: string]: Form }[]
 
 	return form
 }

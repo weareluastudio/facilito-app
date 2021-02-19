@@ -113,11 +113,12 @@ export const useNotifications = (
 								formChanged.answers[index].data.length - 1
 							].personal_name_0.answer.toString() || ''
 
-						// AGREGAR A LA LISTA DE NOTIFICACIONES
-						notificationList.push({
-							title: 'Nueva respuesta',
-							body: `${name} ha respondido el formulario "${form.title}"`,
-						})
+						if (form)
+							// AGREGAR A LA LISTA DE NOTIFICACIONES
+							notificationList.push({
+								title: 'Nueva respuesta',
+								body: `${name} ha respondido el formulario "${form.title}"`,
+							})
 					})
 				}
 

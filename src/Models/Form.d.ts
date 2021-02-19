@@ -20,6 +20,7 @@ interface Form {
 	bitly?: string
 	badge: string
 	lang: 'es' | 'en'
+	tracking?: { name: string; color?: string }[]
 }
 
 interface FormUrl {
@@ -85,10 +86,10 @@ interface WriteFormComponent extends BlockComponent {
 interface FormAnswer {
 	data: FormAnswerItemContainer[]
 	dates: Date[]
-	states: FormAnswerState[]
+	states: string[]
 }
 
-type FormAnswerState = 'confirmed' | 'new' | 'canceled'
+// type FormAnswerState = 'confirmed' | 'new' | 'canceled'
 
 interface FormAnswerItem {
 	[index: string]: FormInputValue

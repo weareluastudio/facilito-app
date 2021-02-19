@@ -1,51 +1,41 @@
 // REACT
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 
 // ESTILOS
 import Styles from './Setting.module.scss'
 
 // HOOKS
-import { useCompany } from 'Hooks/Context'
-
-// RUTAS
-import ROUTES from 'Env/Routes'
+import { useCompany, useStrings } from 'Hooks/Context'
 
 // COMPONENTES
 import InputForm from 'Components/InputForm/InputForm'
 
 // ICONOS
 import Business from '@material-ui/icons/Business'
-import { useHistory } from 'react-router-dom'
-import { Clear } from '@material-ui/icons'
+// import { useHistory } from 'react-router-dom'
+import { Clear, Save } from '@material-ui/icons'
 import { Add } from '@material-ui/icons'
+import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+import saveFormSchema from 'Utils/Forms'
+import { RouteComponentProps } from 'react-router-dom';
 
-const Setting = () => {
+const Setting: React.FC<RouteComponentProps> = (props: RouteComponentProps) => {
 	// ESTADO
-	const [states, setStates] = useState<LiveTrackingOption[]>([])
+	const [states, setStates] = useState<{ name: string; color?: string }[]>([])
 
 	// COMPANY
 	const company = useCompany()
+	const lang = useStrings()
 
-	// HISTORY
-	const history = useHistory()
-
-	useEffect(() => {
-		console.log(ROUTES.settingLiveTracking, history.location.pathname)
-	})
-
-	// COMPUTAR LOS DATOS DE LOS OPCIONALES EXTRAS
-	const computeDataOptional = (e: any, type: 'name', key1: number) => {
+	// COMPUTAR LOS DATOS
+	const computeDataOptional = (e: any, key1: number) => {
 		let val: any = ''
 		val = e.target.value
 
-		switch (type) {
-			case 'name':
-				setStates((state) => {
-					state[key1].name = val
-					return state
-				})
-				break
-		}
+		setStates((state) => {
+			state[key1].name = val
+			return state
+		})
 	}
 
 	// ANADIR UN NUEVO OPCIONAL
@@ -55,10 +45,9 @@ const Setting = () => {
 		// Evaluar si hay mas de 5 arrays
 		if (states.length <= 4) {
 			if (i !== undefined) {
-				tmp.splice(i + 1, 0, { name: '', state: false })
-				console.log('viene?', i, tmp)
+				tmp.splice(i + 1, 0, { name: '' })
 			} else {
-				tmp.push({ name: '', state: false })
+				tmp.push({ name: '' })
 			}
 		}
 		setStates([...tmp])
@@ -67,11 +56,17 @@ const Setting = () => {
 	// ELIMINAR UN OPCIONAL
 	const unsetOptional = (key: string) => () => {
 		const tmp = [...states]
-		const opTmp: LiveTrackingOption[] = tmp.filter((e: LiveTrackingOption, index: number) => {
+		const opTmp: {name: string, color?: string}[] = tmp.filter((e: {name: string, color?: string}, index: number) => {
 			return `${e.name}_${index}` !== key
 		})
 
 		setStates([...opTmp])
+	}
+
+	// GUARDAR LOS DATOS DEL TRACKING
+	const saveDataTracking = () => {
+		//@ts-ignore
+		if (company && company.id) saveFormSchema(company?.id, {tracking: states, id: props.match.params.formID})
 	}
 
 	return (
@@ -91,6 +86,13 @@ const Setting = () => {
 						<p>{company?.category}</p>
 					</div>
 				</div>
+				<ButtonFA
+					name={lang.create_product.save}
+					icon={<Save />}
+					onClick={saveDataTracking}
+					color='#FFFFFF'
+					background='#F0F0F01a'
+				/>
 			</section>
 			<section className={Styles.body}>
 				<h1>Configura tu live tracking</h1>
@@ -102,7 +104,7 @@ const Setting = () => {
 					</div>
 				</div>
 				<div className={Styles.body_cont_tacking}>
-					{states.map((state: LiveTrackingOption, i: number) => {
+					{states.map((state:  {name: string, color?: string}, i: number) => {
 						return (
 							<div className={Styles.tracking_option} key={`${state.name}_${i}`}>
 								<div className={Styles.cont_data}>
@@ -112,15 +114,12 @@ const Setting = () => {
 									<InputForm
 										name='Nombre'
 										placeholder='Nombre del stado'
-										onChange={(e: any) => computeDataOptional(e, 'name', i)}
+										onChange={(e: any) => computeDataOptional(e, i)}
 										width='40%'
 										defaultValue={state.name}
 									/>
 								</div>
 								<div className={Styles.cont_buttons}>
-									<div className={Styles.button_save} onClick={setNewOptional(i)}>
-										<Add />
-									</div>
 									<div
 										className={Styles.button_delete}
 										onClick={unsetOptional(`${state.name}_${i}`)}>
