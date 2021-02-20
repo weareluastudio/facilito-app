@@ -385,6 +385,7 @@ export const orderAnswers = (
 		data.personal_email_0,
 		data.personal_address_0,
 		data.personal_instructions_0,
+		data.products_0,
 	].filter(Boolean) as FormAnswerItem[]
 
 	// AGREGAR DATOS EXTRA

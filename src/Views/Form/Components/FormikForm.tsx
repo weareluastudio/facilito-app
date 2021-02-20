@@ -29,6 +29,8 @@ import { getInitialValues, getValidation } from '../Helpers/ValidationSchema'
 // COMPONENTES
 import FormComponentsList from './FormComponentsList'
 import { getProductsCounter, getTotalPrice } from '../Helpers/Tools'
+import { showProductsAlert } from '../Helpers/Send'
+import FormSearch from './FormSearch'
 
 // PROPIEDADES
 interface FormikFormProps {
@@ -52,93 +54,116 @@ const FormikForm = (props: FormikFormProps) => {
 	// SUBMIT 2
 	const clickOnSubmit = () => submitButton.current && submitButton.current.click()
 
+	// ALERTA DE PRODUCTOS
+	const handleProductsErrors = (totalPrice: number) => () =>
+		showProductsAlert(totalPrice, lang, props.formData?.checkout)
+
 	if (props.formData) {
 		// INITIAL VALUES
 		const initial = getInitialValues(
 			props.formData?.components,
-			props.formData?.includePersonalData
+			props.formData?.includePersonalData,
+			props.formData.checkout
 		)
 
 		// SCHEMA DE VALIDACIÓN
 		const validation = getValidation(
 			props.formData?.components,
 			props.formData?.includePersonalData,
-			lang
+			lang,
+			props.formData.checkout
 		)
 		return (
-			<Formik initialValues={initial} validationSchema={validation} onSubmit={props.sendFormEvent}>
-				{(formikProps: FormikProps<any>) => {
-					// CALCULAR PRECIO TOTAL
-					const totalPrice: number = getTotalPrice(formikProps.values)
+			<>
+				<Formik
+					initialValues={initial}
+					validationSchema={validation}
+					onSubmit={props.sendFormEvent}>
+					{(formikProps: FormikProps<any>) => {
+						// CALCULAR PRECIO TOTAL
+						const totalPrice: number = getTotalPrice(formikProps.values)
 
-					// CONTADOR DE PRODUCTOS
-					const productsCounter: [number, number] = getProductsCounter(formikProps.values)
+						// CONTADOR DE PRODUCTOS
+						const productsCounter: [number, number] = getProductsCounter(formikProps.values)
 
-					return (
-						<Form className={Styles.form}>
-							<div>
-								{/* BOTÓN SHOPPING CART */}
-								{props.formData?.components.some((component: BlockComponent) =>
-									component.name.startsWith('product')
-								) && (
-									<Badge
-										color='secondary'
-										badgeContent={productsCounter[1]}
-										overlap='circle'
-										className={Styles.shoppingBadge}>
-										<IconButton
-											onClick={props.handleDrawer(true)}
-											className={Styles.shoppingButton}
-											style={{ backgroundColor: theme.palette.primary.main }}>
-											<ShoppingCart />
-										</IconButton>
-									</Badge>
-								)}
+						return (
+							<Form className={Styles.form}>
+								<div>
+									{/* BOTÓN SHOPPING CART */}
+									{props.formData?.components.some((component: BlockComponent) =>
+										component.name.startsWith('product')
+									) && (
+										<Badge
+											color='secondary'
+											badgeContent={productsCounter[1]}
+											overlap='circle'
+											className={Styles.shoppingBadge}>
+											<IconButton
+												onClick={props.handleDrawer(true)}
+												className={Styles.shoppingButton}
+												style={{ backgroundColor: theme.palette.primary.main }}>
+												<ShoppingCart />
+											</IconButton>
+										</Badge>
+									)}
 
-								{/* DRAWER DE PRODUCTOS */}
-								<ProductSidebar
-									setFieldValue={formikProps.setFieldValue}
-									handleDrawer={props.handleDrawer}
-									productsCounter={productsCounter[1]}
-									clickOnSubmit={clickOnSubmit}
-									isSubmitting={formikProps.isSubmitting}
-									openDrawer={props.openDrawer}
-									totalPrice={totalPrice}
-									formData={props.formData}
-									values={formikProps.values}
-								/>
+									{/* DRAWER DE PRODUCTOS */}
+									<ProductSidebar
+										setFieldValue={formikProps.setFieldValue}
+										handleDrawer={props.handleDrawer}
+										productsCounter={productsCounter[1]}
+										clickOnSubmit={clickOnSubmit}
+										isSubmitting={formikProps.isSubmitting}
+										openDrawer={props.openDrawer}
+										totalPrice={totalPrice}
+										formData={props.formData}
+										values={formikProps.values}
+									/>
 
-								{/* COMPONENTES */}
-								<FormComponentsList
-									{...formikProps}
-									formData={props.formData}
-									productsList={props.products}
-								/>
+									{/* BUSCADOR */}
+									<FormSearch
+										className={Styles.search}
+										products={props.products}
+										formValues={formikProps.values}
+										value={formikProps.values['products_0']}
+										components={props.formData?.components || []}
+										setFieldValue={formikProps.setFieldValue}
+									/>
 
-								{/* RESUMEN DE ORDEN */}
-								<FormSummary
-									handleDrawer={props.handleDrawer}
-									productsCounter={productsCounter[1]}
-									totalPrice={totalPrice}
-									cartItems={productsCounter[0]}
-									formData={props.formData}
-								/>
-							</div>
+									{/* COMPONENTES */}
+									<FormComponentsList
+										{...formikProps}
+										formData={props.formData}
+										productsList={props.products}
+									/>
 
-							{/* BOTÓN DE ENVIAR */}
-							<Button
-								type='submit'
-								variant='contained'
-								color='primary'
-								ref={submitButton}
-								disabled={formikProps.isSubmitting}
-								className={Styles.submit}>
-								{lang.form.submit}
-							</Button>
-						</Form>
-					)
-				}}
-			</Formik>
+									{/* RESUMEN DE ORDEN */}
+									<FormSummary
+										setFieldValue={formikProps.setFieldValue}
+										handleDrawer={props.handleDrawer}
+										productsCounter={productsCounter[1]}
+										totalPrice={totalPrice}
+										cartItems={productsCounter[0]}
+										formData={props.formData}
+									/>
+								</div>
+
+								{/* BOTÓN DE ENVIAR */}
+								<Button
+									type='submit'
+									variant='contained'
+									color='primary'
+									ref={submitButton}
+									disabled={formikProps.isSubmitting}
+									onClick={handleProductsErrors(totalPrice)}
+									className={Styles.submit}>
+									{lang.form.submit}
+								</Button>
+							</Form>
+						)
+					}}
+				</Formik>
+			</>
 		)
 	} else return <></>
 }

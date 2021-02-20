@@ -82,10 +82,10 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 				// REINICIAR
 				setProductsCounter(0)
 				setExtrasCounter([])
-			}
 
-			// CERRAR
-			props.closeBackdropProduct()
+				// CERRAR
+				props.closeBackdropProduct()
+			} else window.Alert({ ...lang.components.products.emptyError, type: 'error' })
 		}
 	}
 

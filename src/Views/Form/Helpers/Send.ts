@@ -16,6 +16,12 @@ import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
 import { setGeoRefs } from './Tools'
 
+// ALERTA DE ERROR
+export const showProductsAlert = (totalPrice: number, lang: En, checkout?: FormCheckout) => {
+	if (checkout?.noEmptyCart && (totalPrice === 0 || !totalPrice))
+		window.Alert({ ...lang.form.notEmpty, type: 'error' })
+}
+
 export const sendForm = async (
 	data: any,
 	lang: En,
@@ -46,8 +52,6 @@ export const sendForm = async (
 	// PRODUCTOS
 	const productIds: [string, number, string, number][] = []
 	const dataIDS: string[] = Object.keys(data)
-	let haveProducts: boolean = false
-	let totalPrice: number = 0
 
 	// REFERENCIA DE WINDOW
 	let windowReference: Window | null = null
@@ -63,28 +67,19 @@ export const sendForm = async (
 		)
 
 		// PRODUCTOS
-		if (id.startsWith('summary')) totalPrice += data[id]
 		if (id.startsWith('product')) {
 			if (typeof data[id] === 'object')
 				data[id].forEach((pData: any[]) =>
 					productIds.push([pData[4], pData[3], pData[5], pData[6]])
 				)
-			haveProducts = true
 		}
 
 		// CREAR OBJETO
 		dataCopy[id] = {
 			answer: data[id],
-			quest: compQuest ? compQuest?.label : '',
+			quest: id === 'total' ? lang.form.summary.orderTotal : compQuest ? compQuest?.label : '',
 		}
 	})
-
-	// AGREGAR TOTAL
-	if (haveProducts)
-		dataCopy.total = {
-			quest: lang.form.summary.orderTotal,
-			answer: `${formData?.badge || 'Q'}${totalPrice.toFixed(2)}`,
-		}
 
 	// ELIMINAR DATOS PERSONALES
 	if (Object.keys(geoReferences.current).length > 0)
@@ -146,7 +141,7 @@ export const sendForm = async (
 
 	// ENVIAR
 	if (formId && companyID) {
-		await saveFormAnswer(companyID, formId, reduceDates(filterData)).then(async () => {
+		await saveFormAnswer(companyID, formId, reduceDates(filterData, lang)).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({

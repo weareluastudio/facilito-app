@@ -20,7 +20,15 @@ interface Form {
 	id: string
 	bitly?: string
 	badge: string
+	checkout?: FormCheckout
 	lang: 'es' | 'en'
+}
+
+interface FormCheckout {
+	[index: string]: boolean
+	showTaxes: boolean
+	noEmptyCart: boolean
+	allowSelectCategory: boolean
 }
 
 interface FormUrl {
@@ -60,6 +68,8 @@ interface FormContainerProps extends BlockComponent {
 	onChange?: (component: keyof BlockComponent, value: FormInputValue) => unknown
 	onChangePersonalOptions?: (options: FormPersonalData) => unknown
 	personalOptions?: FormPersonalData
+	checkoutOptions?: FormCheckout
+	onChangeCheckoutOptions?: (options: FormCheckout) => unknown
 	onRequired?: (required: boolean) => unknown
 	onFile?: (url: string) => unknown
 	onDelete?: EmptyFunction

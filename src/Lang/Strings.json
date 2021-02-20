@@ -45,6 +45,20 @@
 				"back": "Atrás"
 			},
 			"products": {
+				"checkout": "Abrir configuración de checkout",
+				"checkoutAlert": {
+					"title": "Checkout",
+					"body": "Configura el comportamiento del carrito y el checkout en tus formularios."
+				},
+				"checkoutOptions": [
+					"Mostrar selección de categoría",
+					"Mostrar que los impuestos y delivery no están incluidos",
+					"Requerir un producto como mínimo"
+				],
+				"emptyError": {
+					"title": "Ocurrió un error",
+					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
+				},
 				"add": ["Seleccionar categoría", "Buscar producto"],
 				"alert": {
 					"title": "Buscar productos",
@@ -120,11 +134,16 @@
 				"items": "Items en carrito",
 				"desc": "Descripción",
 				"products": "Productos",
+				"searched": "Productos buscados",
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Total de tu orden",
-				"payMethod": "Pago en efectivo"
+				"payMethod": "Pago en efectivo",
+				"taxes": "Impuestos y delivery no incluidos"
 			},
-
+			"notEmpty": {
+				"title": "Ocurrió un error",
+				"body": "Debes agregar al menos un producto a tu carrito para poder enviar tu pedido, intenta de nuevo"
+			},
 			"geo": "Ubicación",
 			"hiddenForm": "Este formulario no es publico.",
 			"notification": "Hola, hay una nueva respuesta de {{ name }} para el formulario \"{{ form }}\", ¿Deseas verlo ahora?",
@@ -607,6 +626,20 @@
 			"hideGeo": "Hide map",
 			"labels": ["Short answer", "Paragraph", "Options", "Checkbox", "Dropdown", "Dates"],
 			"products": {
+				"checkout": "Open checkout settings",
+				"checkoutAlert": {
+					"title": "Checkout",
+					"body": "Set options for your shopping cart and checkout in yours forms."
+				},
+				"emptyError": {
+					"title": "An error occurred",
+					"body": "Select at least one product to add to the cart or close this window."
+				},
+				"checkoutOptions": [
+					"Show category selection",
+					"Show that taxes and delivery are not included",
+					"Require at least one product"
+				],
 				"add": ["Select category", "Search products"],
 				"alert": {
 					"title": "Search products",
@@ -691,9 +724,16 @@
 				"items": "Items on cart",
 				"desc": "Description",
 				"products": "Products",
+				"searched": "Searched products",
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Order total",
-				"payMethod": "Payment in cash"
+				"payMethod": "Payment in cash",
+				"taxes": "Taxes and delivery are not included."
+			},
+
+			"notEmpty": {
+				"title": "An error occurred",
+				"body": "You must add at least one product to your cart to be able to send your order correctly, try again"
 			},
 			"geo": "Location",
 			"validation": {

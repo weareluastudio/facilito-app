@@ -4,6 +4,8 @@ import React from 'react'
 // ROUTER
 import { Switch, Route } from 'react-router-dom'
 
+import withAlerts from '@weareluastudio/lualert'
+
 // PAGINAS
 import Admission from 'Pages/Admission/Admission'
 import Calendar from 'Pages/Calendar/Calendar'
@@ -26,7 +28,7 @@ import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
 import Edit from 'Views/Forms/Edit'
 import Template from 'Views/Form/Templates/Template'
-import Setting from 'Views/LiveTracking/Setting';
+import Setting from 'Views/LiveTracking/Setting'
 
 const Router = () => {
 	return (
@@ -52,4 +54,10 @@ const Router = () => {
 	)
 }
 
-export default Router
+export default withAlerts(Router, {
+	confirmText: 'Aceptar',
+	cancelText: 'Cancelar',
+	confirmColor: '#511F73',
+	blurred: true,
+	zIndex: 5002,
+})

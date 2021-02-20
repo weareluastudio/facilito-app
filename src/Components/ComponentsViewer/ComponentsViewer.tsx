@@ -23,6 +23,8 @@ interface ComponentsViewerProps {
 	onChange: (index: number, component: keyof BlockComponent, val: FormInputValue) => unknown
 	onRequired: (index: number, required: boolean) => unknown
 	onChangePersonalOptions: (options: FormPersonalData) => unknown
+	onChangeCheckoutOptions: (options: FormCheckout) => unknown
+	checkoutOptions?: FormCheckout
 	onFile: (index: number, src: string) => unknown
 	personalOptions: FormPersonalData
 	onDelete: (index: number) => unknown
@@ -93,6 +95,8 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 														onRequired={changeRequired(key)}
 														personalOptions={props.personalOptions}
 														active={componentProps.id === activeComponent}
+														onChangeCheckoutOptions={props.onChangeCheckoutOptions}
+														checkoutOptions={props.checkoutOptions}
 														onChangePersonalOptions={props.onChangePersonalOptions}
 													/>
 												</div>

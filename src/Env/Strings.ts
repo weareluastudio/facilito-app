@@ -159,13 +159,17 @@ export interface Placeholder {
 }
 
 export interface ComponentsProducts {
-    add:           string[];
-    alert:         Wait;
-    info:          Info;
-    wait:          Wait;
-    select:        string;
-    cart:          string;
-    cartConfirmed: string;
+    checkout:        string;
+    checkoutAlert:   Wait;
+    emptyError:      Wait;
+    checkoutOptions: string[];
+    add:             string[];
+    alert:           Wait;
+    info:            Info;
+    wait:            Wait;
+    select:          string;
+    cart:            string;
+    cartConfirmed:   string;
 }
 
 export interface Info {
@@ -260,6 +264,7 @@ export interface Customize {
 
 export interface Form {
     summary:       FormSummary;
+    notEmpty:      Wait;
     geo:           string;
     validation:    Validation;
     cart:          Cart;
@@ -286,9 +291,11 @@ export interface FormSummary {
     items:      string;
     desc:       string;
     products:   string;
+    searched:   string;
     totalOf:    string;
     orderTotal: string;
     payMethod:  string;
+    taxes:      string;
 }
 
 export interface Validation {

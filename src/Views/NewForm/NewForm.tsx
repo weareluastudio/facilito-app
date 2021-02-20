@@ -37,7 +37,7 @@ import {
 	addSelfComponent,
 	saveComponentProps,
 } from './Helpers/ComponentTools'
-import { updatePersonalInputs, updateUrl } from './Helpers/FormProps'
+import { updateCheckoutOptions, updatePersonalInputs, updateUrl } from './Helpers/FormProps'
 import { initialCustomFormState } from './Helpers/Initials'
 import { saveFormOnCloud } from './Helpers/Cloud'
 import { useCloudForm } from './Helpers/Hooks'
@@ -147,6 +147,10 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	const setPersonalInputs = (personalOptions: FormPersonalData) =>
 		updatePersonalInputs(formData, personalOptions, components)
 
+	// CAMBIAR OPCIONES DE CHECKOUT
+	const setCheckoutOptions = (checkoutOptions: FormCheckout) =>
+		updateCheckoutOptions(formData, checkoutOptions, setFormProps, company?.id)
+
 	// ACTUALIZAR ID DE FORMULARIO
 	const setUrl = (newUrl: string) =>
 		updateUrl(newUrl, formData, company, saveCurrentForm, setFormProps, enableUrl)
@@ -235,6 +239,8 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 									<ComponentsViewer
 										personalOptions={formData.current.includePersonalData}
 										onChangePersonalOptions={setPersonalInputs}
+										onChangeCheckoutOptions={setCheckoutOptions}
+										checkoutOptions={formData.current.checkout}
 										onRequired={changeRequiredComponent}
 										onChange={saveCompProps}
 										onDelete={deleteComp}

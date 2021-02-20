@@ -11,7 +11,6 @@ import { useUpdate } from 'Hooks/Fx'
 
 // PROVIDERS
 import { ThemeProvider } from '@material-ui/core'
-import withAlerts from '@weareluastudio/lualert'
 import AuthProvider from 'Providers/Auth'
 import MainProvider from 'Providers/Main'
 import { theme } from 'Providers/Theme'
@@ -40,10 +39,4 @@ const App: React.FC = () => {
 	)
 }
 
-export default withAlerts(App, {
-	confirmText: 'Aceptar',
-	cancelText: 'Cancelar',
-	confirmColor: '#511F73',
-	blurred: true,
-	zIndex: 5002,
-})
+export default App

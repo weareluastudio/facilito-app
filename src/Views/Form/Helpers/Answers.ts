@@ -72,7 +72,7 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 }
 
 // TRADUCIR FECHAS
-export const reduceDates = (filteredData: any) => {
+export const reduceDates = (filteredData: any, lang: En) => {
 	// COPIAR
 	const customDates = { ...filteredData }
 	Object.keys(customDates).forEach((key: string) => {
@@ -88,8 +88,10 @@ export const reduceDates = (filteredData: any) => {
 		else if (key.startsWith('radios')) customDates[key].quest = '🔘 ' + customDates[key].quest
 		else if (key.startsWith('checkboxes')) customDates[key].quest = '☑️ ' + customDates[key].quest
 		else if (key.startsWith('select')) customDates[key].quest = '🗂 ' + customDates[key].quest
-		else if (key.startsWith('products')) customDates[key].quest = '🛒 ' + customDates[key].quest
-		else if (key.startsWith('total')) customDates[key].quest = '💰 ' + customDates[key].quest
+		else if (key.startsWith('products')) {
+			if (key === 'products_0') customDates[key].quest = '🛒 ' + lang.form.summary.searched
+			else customDates[key].quest = '🛒 ' + customDates[key].quest
+		} else if (key.startsWith('total')) customDates[key].quest = '💰 ' + customDates[key].quest
 	})
 
 	// RETORNO
