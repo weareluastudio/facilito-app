@@ -152,8 +152,21 @@
 				"name": "De ",
 				"guest": "Invitado",
 				"desc": "Resumen de compra:",
+				"wait": {
+					"title": "Espera un momento",
+					"body": "Se esta procesando tu pago, no salgas de esta pagina o no se completara tu orden"
+				},
+				"error": {
+					"title": "Ocurrió un error",
+					"body": "Tu pago no se proceso correctamente, intenta nuevamente. Asegurate de tener los fondos necesarios y tu tarjeta habilitada"
+				},
 				"payTitle": "Método de pago:",
-				"pay": ["Pago en efectivo"]
+				"alert": {
+					"title": "Agregar tarjeta",
+					"body": "Llena el siguiente formulario para procesar tu pago, tus datos son confidenciales y no serán compartidos con nadie."
+				},
+				"fields": ["Titular de tarjeta", "Numero de tarjeta", "Mes", "Año", "CVV2"],
+				"pay": ["Pago en efectivo", "Pago con tarjeta"]
 			},
 			"validation": {
 				"required": "Este campo es obligatorio",
@@ -747,7 +760,20 @@
 				"guest": "Guest",
 				"desc": "Your summary:",
 				"payTitle": "Pay method:",
-				"pay": ["Cash"]
+				"error": {
+					"title": "An error occurred",
+					"body": "Your payment was not processed correctly, please try again. Make sure you have the necessary funds and your card enabled"
+				},
+				"wait": {
+					"title": "Wait a minute",
+					"body": "Your payment is being processed, do not leave this page or your order will not be completed"
+				},
+				"alert": {
+					"title": "Card payment",
+					"body": "Fill out the following form to process your payment, your data is confidential and will not be shared with anyone."
+				},
+				"fields": ["Name on card", "Card number", "Month", "Year", "CVV2"],
+				"pay": ["Cash", "Card"]
 			},
 
 			"hiddenForm": "This form is not public.",

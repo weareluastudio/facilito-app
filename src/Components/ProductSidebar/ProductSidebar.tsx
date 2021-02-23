@@ -63,7 +63,7 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 				/>
 
 				{/* MÉTODOS DE PAGO */}
-				<PayMethods />
+				<PayMethods setFieldValue={props.setFieldValue} value={props.values['payMethod']} />
 
 				{/* TOTAL */}
 				<div className={Styles.totalPrice}>

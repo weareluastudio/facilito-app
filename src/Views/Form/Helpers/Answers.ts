@@ -92,6 +92,7 @@ export const reduceDates = (filteredData: any, lang: En) => {
 			if (key === 'products_0') customDates[key].quest = '🛒 ' + lang.form.summary.searched
 			else customDates[key].quest = '🛒 ' + customDates[key].quest
 		} else if (key.startsWith('total')) customDates[key].quest = '💰 ' + customDates[key].quest
+		else if (key.startsWith('payMethod')) customDates[key].quest = '💵 ' + customDates[key].quest
 	})
 
 	// RETORNO

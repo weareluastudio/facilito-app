@@ -63,6 +63,7 @@ const FormikForm = (props: FormikFormProps) => {
 		const initial = getInitialValues(
 			props.formData?.components,
 			props.formData?.includePersonalData,
+			lang,
 			props.formData.checkout
 		)
 
@@ -145,6 +146,7 @@ const FormikForm = (props: FormikFormProps) => {
 										totalPrice={totalPrice}
 										cartItems={productsCounter[0]}
 										formData={props.formData}
+										payMethodValue={formikProps.values['payMethod']}
 									/>
 								</div>
 

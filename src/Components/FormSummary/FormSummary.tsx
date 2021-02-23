@@ -18,6 +18,7 @@ interface FormSummaryProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
 	setFieldValue: (name: string, value: string | null) => unknown
 	productsCounter: number
+	payMethodValue: any
 	totalPrice: number
 	cartItems: number
 	formData?: Form
@@ -54,7 +55,11 @@ const FormSummary = (props: FormSummaryProps) => {
 					</li>
 				</ul>
 
-				<PayMethods className={Styles.payMethods} />
+				<PayMethods
+					value={props.payMethodValue}
+					setFieldValue={props.setFieldValue}
+					className={Styles.payMethods}
+				/>
 
 				{props.formData?.checkout?.showTaxes && (
 					<p>
@@ -66,8 +71,7 @@ const FormSummary = (props: FormSummaryProps) => {
 				<div className={Styles.totalPrice}>
 					<span>{lang.form.summary.orderTotal}</span>
 					<span>
-						{props.formData?.badge}
-						{totalPrice.toFixed(2)}
+						{props.formData?.badge} {totalPrice.toFixed(2)}
 					</span>
 				</div>
 			</div>

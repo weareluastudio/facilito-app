@@ -283,6 +283,10 @@ export interface Cart {
     guest:    string;
     desc:     string;
     payTitle: string;
+    error:    Wait;
+    wait:     Wait;
+    alert:    Wait;
+    fields:   string[];
     pay:      string[];
 }
 

@@ -15,6 +15,7 @@ import { parseDate } from 'Utils/Tools'
 import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
 import { setGeoRefs } from './Tools'
+import paymentAlert from '../Components/CardPayment'
 
 // ALERTA DE ERROR
 export const showProductsAlert = (totalPrice: number, lang: En, checkout?: FormCheckout) => {
@@ -32,6 +33,10 @@ export const sendForm = async (
 	companyID?: string,
 	formId?: string
 ) => {
+	// PROCESAR PAGO PARA MAMMAMARIA
+	if (data['payMethod'] === lang.form.cart.pay[1] && companyID === 'mammamaria')
+		await paymentAlert(lang, data.total.replace(formData?.badge, '').substr(1))
+
 	// ALERTA DE INICIO
 	window.Alert({
 		...lang.form.sendAlert,
@@ -77,7 +82,14 @@ export const sendForm = async (
 		// CREAR OBJETO
 		dataCopy[id] = {
 			answer: data[id],
-			quest: id === 'total' ? lang.form.summary.orderTotal : compQuest ? compQuest?.label : '',
+			quest:
+				id === 'total'
+					? lang.form.summary.orderTotal
+					: id === 'payMethod'
+					? lang.form.cart.payTitle.replace(':', '')
+					: compQuest
+					? compQuest?.label
+					: '',
 		}
 	})
 
