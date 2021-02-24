@@ -23,7 +23,7 @@
 		"@types/react-swipeable-views": "^0.13.0",
 		"@types/react-window": "^1.8.2",
 		"@types/yup": "^0.29.9",
-		"@weareluastudio/lualert": "1.4.1",
+		"@weareluastudio/lualert": "1.5.0",
 		"browser-image-compression": "^1.0.14",
 		"date-fns": "^2.0.0-beta.5",
 		"firebase": "^8.0.2",

@@ -17,6 +17,7 @@ interface ButtonFAProps {
 	icon?: any
 	onClick?: any
 	className?: string
+	disabled?: boolean
 }
 
 const ButtonFA: React.FC<ButtonFAProps> = (props: ButtonFAProps) => {
@@ -25,7 +26,8 @@ const ButtonFA: React.FC<ButtonFAProps> = (props: ButtonFAProps) => {
 			<Button
 				onClick={props.onClick}
 				style={{ color: props.color, background: props.background }}
-				className={`${Styles.button} ${props.className}`}>
+				className={`${Styles.button} ${props.className}`}
+				disabled={props.disabled ? props.disabled : false}>
 				{props.icon ? props.icon : ''}
 				{props.name ? <p style={{ marginLeft: props.icon ? '8px' : '0px' }}>{props.name}</p> : ''}
 			</Button>

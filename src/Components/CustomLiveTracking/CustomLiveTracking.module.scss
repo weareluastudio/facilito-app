@@ -1,0 +1,22 @@
+@mixin flexPosition($dir, $pos, $alg) {
+	display: flex;
+	flex-direction: $dir;
+	justify-content: $pos;
+	align-items: $alg;
+}
+
+.container {
+	@include flexPosition(column, flex-start, flex-start);
+	width: 100%;
+
+	.cont_tracking {
+		@include flexPosition(column, flex-start, flex-start);
+		width: 100%;
+        margin-top: 20px ;
+	}
+
+	.cont_button {
+		@include flexPosition(row, center, center);
+		width: 100%;
+	}
+}

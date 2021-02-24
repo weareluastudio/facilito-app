@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, MouseEvent } from 'react'
+import React, { useState } from 'react'
 import { renderToString } from 'react-dom/server'
 
 // COMPONENTES
@@ -33,9 +33,8 @@ import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
 import { orderAnswers, parseDate, printHTML, hourToString } from 'Utils/Tools'
-import { deleteAnswer, updateAnswerState } from 'Utils/Answers'
-import Menu from '@material-ui/core/Menu'
-import MenuItem from '@material-ui/core/MenuItem'
+import { deleteAnswer } from 'Utils/Answers'
+import CustomLiveTracking from 'Components/CustomLiveTracking/CustomLiveTracking'
 
 // TAMAñO DE LA PANTALLA
 const windowWidth = window.innerWidth * 0.82
@@ -46,9 +45,6 @@ const Answers = (props: RouteComponentProps) => {
 	// RESPUESTAS
 	const [answers, setAnswers] = useState<FormAnswer | null>(null)
 	const [form, setForm] = useState<Form | undefined>()
-
-	// MENU
-	const [menuAnchor, setMenuAnchor] = useState<[HTMLElement | null, number]>([null, 0])
 
 	// LENGUAJE
 	const lang = useStrings()
@@ -63,22 +59,23 @@ const Answers = (props: RouteComponentProps) => {
 	// @ts-ignore
 	const id = props.match.params.formID
 
-	// CERRAR MENU
-	const handleCloseMenu = () =>
-		setMenuAnchor((prevAnchor: [HTMLElement | null, number]) => [null, prevAnchor[1]])
-
 	// ABRIR MENU
-	const handleOpenMenu = (index: number) => (ev: MouseEvent<HTMLElement>) =>
-		setMenuAnchor([ev.currentTarget.parentElement?.parentElement?.parentElement || null, index])
-
-	// BORRAR RESPUESTAS
-	const updateAnswer = (index: number, state: string) =>
-		updateAnswerState(index, state, form?.id, company?.id)
-
-	// CAMBIAR ESTADO
-	const handleMenuState = (answerState: string) => () => {
-		updateAnswer(menuAnchor[1], answerState)
-		handleCloseMenu()
+	const handleOpenMenu = (index: number, step: number) => () => {
+		window.Alert({
+			title: '',
+			body: '',
+			type: 'confirm',
+			customElements: (
+				<CustomLiveTracking
+					tracking={form?.tracking}
+					index={index}
+					step={step}
+					formId={id}
+					companyID={company?.id}
+				/>
+			),
+			onHide: () => window.hideAlert(),
+		})
 	}
 
 	// FORMULARIO
@@ -217,7 +214,13 @@ const Answers = (props: RouteComponentProps) => {
 												? parseDate(answers.dates[index]).toLocaleString('en-GB')
 												: ''}
 										</p>
-										<p>{answers.states[index]}</p>
+										<p>
+											{form?.tracking
+												? form?.tracking[
+														typeof answers.states[index] === 'string' ? 0 : answers.states[index]
+												  ].name
+												: ''}
+										</p>
 										<div className={Styles.cont_actions}>
 											<Visibility
 												style={{
@@ -249,7 +252,11 @@ const Answers = (props: RouteComponentProps) => {
 													cursor: 'pointer',
 												}}
 											/>
-											<div onClick={handleOpenMenu(index)}>
+											<div
+												onClick={handleOpenMenu(
+													index,
+													typeof answers.states[index] === 'string' ? 0 : answers.states[index]
+												)}>
 												<Settings
 													style={{
 														marginBottom: '-5px',
@@ -269,21 +276,6 @@ const Answers = (props: RouteComponentProps) => {
 						''
 					)}
 				</ul>
-				<Menu
-					id='answer-state'
-					anchorEl={menuAnchor[0]}
-					keepMounted
-					open={Boolean(menuAnchor[0])}
-					onClose={handleCloseMenu}
-					getContentAnchorEl={null}
-					anchorOrigin={{
-						vertical: 'top',
-						horizontal: 'right',
-					}}>
-					<MenuItem onClick={handleMenuState('new')}>Pendiente</MenuItem>
-					<MenuItem onClick={handleMenuState('confirmed')}>Confirmado</MenuItem>
-					<MenuItem onClick={handleMenuState('canceled')}>Cancelado</MenuItem>
-				</Menu>
 			</div>
 		</div>
 	)

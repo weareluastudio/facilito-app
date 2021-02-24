@@ -25,7 +25,7 @@ export const saveFormAnswer = async (
 
 	// AGREGAR
 	answersData.data.push(form)
-	answersData.states.push('new')
+	answersData.states.push(0)
 	answersData.dates.push(new Date())
 
 	// GUARDAR
@@ -55,7 +55,7 @@ export const answersListener = async (
 // ACTUALIZAR RESPUESTA
 export const updateAnswerState = async (
 	index: number,
-	newState: string,
+	newState: number,
 	formID?: string,
 	companyID?: string
 ) => {

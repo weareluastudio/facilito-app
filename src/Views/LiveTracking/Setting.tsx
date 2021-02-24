@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 // ESTILOS
 import Styles from './Setting.module.scss'
@@ -17,15 +17,23 @@ import { Clear, Save } from '@material-ui/icons'
 import { Add } from '@material-ui/icons'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import saveFormSchema from 'Utils/Forms'
-import { RouteComponentProps } from 'react-router-dom';
+import { RouteComponentProps } from 'react-router-dom'
+import useFormSchema from 'Hooks/Form'
 
 const Setting: React.FC<RouteComponentProps> = (props: RouteComponentProps) => {
 	// ESTADO
 	const [states, setStates] = useState<{ name: string; color?: string }[]>([])
+	const [form, setForm] = useState<Form | undefined>(undefined)
 
 	// COMPANY
 	const company = useCompany()
 	const lang = useStrings()
+	//@ts-ignore
+	useFormSchema(props.match.params.formID, setForm, true, company?.id)
+
+	useEffect(() => {
+		setStates(form?.tracking || [])
+	}, [form])
 
 	// COMPUTAR LOS DATOS
 	const computeDataOptional = (e: any, key1: number) => {
@@ -56,17 +64,27 @@ const Setting: React.FC<RouteComponentProps> = (props: RouteComponentProps) => {
 	// ELIMINAR UN OPCIONAL
 	const unsetOptional = (key: string) => () => {
 		const tmp = [...states]
-		const opTmp: {name: string, color?: string}[] = tmp.filter((e: {name: string, color?: string}, index: number) => {
-			return `${e.name}_${index}` !== key
-		})
+		const opTmp: { name: string; color?: string }[] = tmp.filter(
+			(e: { name: string; color?: string }, index: number) => {
+				return `${e.name}_${index}` !== key
+			}
+		)
 
 		setStates([...opTmp])
 	}
 
 	// GUARDAR LOS DATOS DEL TRACKING
 	const saveDataTracking = () => {
-		//@ts-ignore
-		if (company && company.id) saveFormSchema(company?.id, {tracking: states, id: props.match.params.formID})
+		window.Alert({
+			title: 'Deseas guardar el Live-Tracking?',
+			body: 'Los datos se guardaron con exito',
+			type: 'confirm',
+			onConfirm: () => {
+				if (company && company.id)
+					//@ts-ignore
+					saveFormSchema(company?.id, { tracking: states, id: props.match.params.formID })
+			},
+		})
 	}
 
 	return (
@@ -104,7 +122,7 @@ const Setting: React.FC<RouteComponentProps> = (props: RouteComponentProps) => {
 					</div>
 				</div>
 				<div className={Styles.body_cont_tacking}>
-					{states.map((state:  {name: string, color?: string}, i: number) => {
+					{states.map((state: { name: string; color?: string }, i: number) => {
 						return (
 							<div className={Styles.tracking_option} key={`${state.name}_${i}`}>
 								<div className={Styles.cont_data}>
