@@ -42,13 +42,14 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 		if (key.startsWith('multiple')) delete tmpData[key]
 		if (key.startsWith('extras')) delete tmpData[key]
 		if (key.startsWith('link')) delete tmpData[key]
+		if (key.startsWith('coupons')) delete tmpData[key]
 		if (key.startsWith('products')) {
 			const answer = tmpData[key].answer
 			if (answer && typeof answer === 'object') {
 				tmpData[key].answer = answer
 					.map(
 						(resp: (string | number)[], productIndex: number) =>
-							`${resp[0]} - ${badge}${parseFloat(resp[1].toString()).toFixed(2)} ${tmpData[
+							`${resp[0]} - ${badge} ${parseFloat(resp[1].toString()).toFixed(2)} ${tmpData[
 								`extras_${key}`
 							].answer[productIndex]
 								.map(
@@ -93,6 +94,7 @@ export const reduceDates = (filteredData: any, lang: En) => {
 			else customDates[key].quest = '🛒 ' + customDates[key].quest
 		} else if (key.startsWith('total')) customDates[key].quest = '💰 ' + customDates[key].quest
 		else if (key.startsWith('payMethod')) customDates[key].quest = '💵 ' + customDates[key].quest
+		else if (key.startsWith('coupon')) customDates[key].quest = '🎟️ ' + customDates[key].quest
 	})
 
 	// RETORNO

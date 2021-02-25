@@ -116,7 +116,7 @@ const FormikForm = (props: FormikFormProps) => {
 										clickOnSubmit={clickOnSubmit}
 										isSubmitting={formikProps.isSubmitting}
 										openDrawer={props.openDrawer}
-										totalPrice={totalPrice}
+										totalPrice={formikProps.values['total']}
 										formData={props.formData}
 										values={formikProps.values}
 									/>
@@ -142,7 +142,6 @@ const FormikForm = (props: FormikFormProps) => {
 									<FormSummary
 										setFieldValue={formikProps.setFieldValue}
 										handleDrawer={props.handleDrawer}
-										productsCounter={productsCounter[1]}
 										totalPrice={totalPrice}
 										cartItems={productsCounter[0]}
 										formData={props.formData}

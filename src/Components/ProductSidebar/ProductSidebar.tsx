@@ -26,7 +26,7 @@ interface ProductSidebarProps {
 	clickOnSubmit: EmptyFunction
 	isSubmitting: boolean
 	openDrawer: boolean
-	totalPrice: number
+	totalPrice: string
 	formData?: Form
 	values: any
 }
@@ -68,10 +68,7 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 				{/* TOTAL */}
 				<div className={Styles.totalPrice}>
 					<span>{lang.form.summary.orderTotal}</span>
-					<span>
-						{props.formData?.badge}
-						{props.totalPrice.toFixed(2)}
-					</span>
+					<span>{props.totalPrice || `${props.formData?.badge} 0.00`}</span>
 				</div>
 
 				{/* BOTÓN DE ENVIAR */}

@@ -116,7 +116,15 @@ interface FormInterface {
 	answers: (FormAnswer | undefined)[]
 }
 
-type FormInputValue = string | string[] | boolean[] | number | (Date | null)[] | Product[] | boolean
+type FormInputValue =
+	| string
+	| string[]
+	| boolean[]
+	| number
+	| (Date | null)[]
+	| Product[]
+	| boolean
+	| Coupon[]
 
 interface CustomFormState {
 	title: string

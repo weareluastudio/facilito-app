@@ -385,13 +385,14 @@ export const orderAnswers = (
 		data.personal_email_0,
 		data.personal_address_0,
 		data.personal_instructions_0,
-		data.products_0,
-		data.payMethod,
 	].filter(Boolean) as FormAnswerItem[]
 
 	// AGREGAR DATOS EXTRA
 	// @ts-ignore
 	orderedAnswers.splice(multiIndex, 0, personalObj)
+	orderedAnswers.push(data.products_0)
+	orderedAnswers.push(data.payMethod)
+	orderedAnswers.push(data.coupon)
 	orderedAnswers.push(data.total)
 
 	// RETORNAR

@@ -16,7 +16,6 @@ import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 import Styles from './Form.module.scss'
 
 // COMPONENTES
-//import CircularProgress from '@material-ui/core/CircularProgress'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormikForm from './Components/FormikForm'
 

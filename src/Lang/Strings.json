@@ -28,7 +28,8 @@
 				"copy": "Duplicar",
 				"required": "Obligatorio",
 				"products": "Productos",
-				"geo": "Localización"
+				"geo": "Localización",
+				"coupon": "Cupón"
 			},
 			"labels": [
 				"Respuesta corta",
@@ -43,6 +44,20 @@
 			"stepper": {
 				"next": "Siguiente",
 				"back": "Atrás"
+			},
+			"coupon": {
+				"percent": "% en tu compra",
+				"alert": {
+					"title": "Agregar cupón",
+					"body": "Aquí puedes editar tu cupón y también compartir como imagen"
+				},
+				"preview": "de descuento",
+				"form": {
+					"id": "Código del cupón",
+					"percent": "Descuento",
+					"count": "Cantidad",
+					"enable": "Habilitado"
+				}
 			},
 			"products": {
 				"checkout": "Abrir configuración de checkout",
@@ -59,7 +74,7 @@
 					"title": "Ocurrió un error",
 					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
 				},
-				"add": ["Seleccionar categoría", "Buscar producto"],
+				"add": ["Categoría", "Buscar producto"],
 				"alert": {
 					"title": "Buscar productos",
 					"body": "Utiliza el siguiente buscador para seleccionar un producto y agregarlo a tu bloque de productos, solo puedes seleccionar un producto a la vez."
@@ -133,8 +148,21 @@
 				"title": "Resumen de orden",
 				"items": "Items en carrito",
 				"desc": "Descripción",
-				"products": "Productos",
+				"products": "Valor",
 				"searched": "Productos buscados",
+				"coupon": "¿Tienes un cupón?",
+				"couponAlert": {
+					"title": "Agregar cupón",
+					"body": "Escribe aquí el código de tu cupón y recibe una promoción directamente al precio total, solo es posible agregar un cupón por pedido."
+				},
+				"couponSuccess": {
+					"title": "Cupón cargado",
+					"body": "Tu cupón si es valido para esta compra, disfrutalo."
+				},
+				"couponError": {
+					"title": "Cupón invalido",
+					"body": "Tu cupón ya no es valido para esta compra o ya caduco"
+				},
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Total de tu orden",
 				"payMethod": "Pago en efectivo",
@@ -380,7 +408,7 @@
 					"name": "category",
 					"type": "text",
 					"data": [
-						"Seleccionar categoría",
+						"Categoría",
 						"Alimentos y Bebidas",
 						"Animales y Mascotas",
 						"Arte",
@@ -628,13 +656,27 @@
 				"copy": "Duplicate",
 				"required": "Required",
 				"products": "Products",
-				"geo": "Localization"
+				"geo": "Localization",
+				"coupon": "Coupon"
 			},
 			"stepper": {
 				"next": "Next",
 				"back": "Back"
 			},
-
+			"coupon": {
+				"percent": "% in your purchase",
+				"alert": {
+					"title": "Add coupon",
+					"body": "Here you can edit your coupon and also share as an image"
+				},
+				"preview": "discount",
+				"form": {
+					"id": "Coupon code",
+					"percent": "Discount",
+					"count": "Quantity",
+					"enable": "Enabled"
+				}
+			},
 			"requestGeo": "Send customer location",
 			"hideGeo": "Hide map",
 			"labels": ["Short answer", "Paragraph", "Options", "Checkbox", "Dropdown", "Dates"],
@@ -735,8 +777,21 @@
 			"summary": {
 				"title": "Order summary",
 				"items": "Items on cart",
+				"coupon": "Do you have a coupon?",
+				"couponAlert": {
+					"title": "Add coupon",
+					"body": "Write your coupon code here and receive a promotion directly to the total price, it is only possible to add one coupon per order."
+				},
+				"couponSuccess": {
+					"title": "Coupon loaded",
+					"body": "Your coupon is valid for this purchase, enjoy it."
+				},
+				"couponError": {
+					"title": "Invalid coupon",
+					"body": "Your coupon is no longer valid for this purchase or has expired"
+				},
 				"desc": "Description",
-				"products": "Products",
+				"products": "Value",
 				"searched": "Searched products",
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Order total",

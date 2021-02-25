@@ -7,7 +7,7 @@ export interface En {
     general:                 General;
     admission:               Admission;
     components:              Components;
-    form:                    Form;
+    form:                    EnForm;
     calendar:                Calendar;
     appBar:                  AppBar;
     sendMethods:             SendMethods;
@@ -99,6 +99,7 @@ export interface Calendar {
 export interface Components {
     tooltips:        Tooltips;
     stepper:         Stepper;
+    coupon:          Coupon;
     requestGeo:      string;
     hideGeo:         string;
     labels:          string[];
@@ -112,6 +113,20 @@ export interface Components {
     linkHelper:      string;
     titleHelper:     string;
     helper:          string;
+}
+
+export interface Coupon {
+    percent: string;
+    alert:   Wait;
+    preview: string;
+    form:    CouponForm;
+}
+
+export interface CouponForm {
+    id:      string;
+    percent: string;
+    count:   string;
+    enable:  string;
 }
 
 export interface DateClass {
@@ -196,6 +211,7 @@ export interface Tooltips {
     required: string;
     products: string;
     geo:      string;
+    coupon:   string;
 }
 
 export interface CreateProduct {
@@ -262,7 +278,7 @@ export interface Customize {
     banner:      string;
 }
 
-export interface Form {
+export interface EnForm {
     summary:       FormSummary;
     notEmpty:      Wait;
     geo:           string;
@@ -291,15 +307,19 @@ export interface Cart {
 }
 
 export interface FormSummary {
-    title:      string;
-    items:      string;
-    desc:       string;
-    products:   string;
-    searched:   string;
-    totalOf:    string;
-    orderTotal: string;
-    payMethod:  string;
-    taxes:      string;
+    title:         string;
+    items:         string;
+    coupon:        string;
+    couponAlert:   Wait;
+    couponSuccess: Wait;
+    couponError:   Wait;
+    desc:          string;
+    products:      string;
+    searched:      string;
+    totalOf:       string;
+    orderTotal:    string;
+    payMethod:     string;
+    taxes:         string;
 }
 
 export interface Validation {

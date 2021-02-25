@@ -30,7 +30,8 @@ export const saveFormOnCloud = async (
 					} else if (component.name === 'date') {
 						if (!component.time || !component.duration || component.duration === 0)
 							emptyError = true
-					} else if (component.helper.length === 0 && !component.values) emptyError = true
+					} else if (component.name === 'coupons') emptyError = false
+					else if (component.helper.length === 0 && !component.values) emptyError = true
 					if (component.values && component.values[0] === '') emptyError = true
 				} else if (!component.alt || component.alt?.length === 0) emptyError = true
 			}

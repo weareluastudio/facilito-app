@@ -37,6 +37,7 @@ import Geolocation from './Geolocation'
 import DatePicker from './DatePicker'
 import TextInput from './TextInput'
 import FormMedia from './Media'
+import Coupon from './Coupon'
 
 const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
@@ -109,6 +110,7 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		props.name === 'title' ||
 		props.name === 'video' ||
 		props.name === 'image' ||
+		props.name === 'coupons' ||
 		props.name === 'geo'
 
 	return (
@@ -208,6 +210,8 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						preview={!props.active}
 						required={required}
 					/>
+				) : props.name === 'coupons' ? (
+					<Coupon {...props} onWrite={sendComponent} preview={!props.active} required={required} />
 				) : props.name === 'geo' ? (
 					<Geolocation {...props} preview={!props.active} onWrite={sendComponent} />
 				) : props.name === 'multiple' ? (

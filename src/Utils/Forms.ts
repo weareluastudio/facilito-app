@@ -280,6 +280,35 @@ export const changeReservations = async (dateKeys: string[], companyID: string, 
 	}
 }
 
+// CAMBIAR CANTIDAD DE CUPONES
+export const changeCouponsCount = async (couponCode: string, companyID: string, id: string) => {
+	// LEER
+	const formDoc = await getFormDoc(companyID, id)
+	const currentForm = (await formDoc.get()).data() as Form
+
+	if (currentForm) {
+		// CAMBIAR CUPONES
+		currentForm.components.forEach((component: BlockComponent, compIndex: number) => {
+			component.coupons?.forEach((coupon: Coupon, coupIndex: number) => {
+				if (coupon.id.trim().toUpperCase() === couponCode.trim().toUpperCase()) {
+					if (
+						currentForm.components[compIndex].coupons &&
+						// @ts-ignore
+						currentForm.components[compIndex].coupons[coupIndex]
+					)
+						// @ts-ignore
+						currentForm.components[compIndex].coupons[coupIndex].count =
+							// @ts-ignore
+							(currentForm.components[compIndex].coupons[coupIndex].count || 1) - 1
+				}
+			})
+		})
+
+		// ASIGNAR
+		await formDoc.set(currentForm)
+	}
+}
+
 // TRAER FORMS PARA TEMPLATES
 export const readTemplates = async () => {
 	// LEER

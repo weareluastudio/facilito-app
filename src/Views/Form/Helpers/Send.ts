@@ -2,6 +2,7 @@ import { En } from 'Env/Strings'
 
 // UTILS
 import {
+	changeCouponsCount,
 	changeReservations,
 	sendAnswersToEmail,
 	sendAnswersToWhatsapp,
@@ -87,6 +88,8 @@ export const sendForm = async (
 					? lang.form.summary.orderTotal
 					: id === 'payMethod'
 					? lang.form.cart.payTitle.replace(':', '')
+					: id === 'coupon'
+					? lang.components.tooltips.coupon
 					: compQuest
 					? compQuest?.label
 					: '',
@@ -213,6 +216,14 @@ export const sendForm = async (
 					await changeReservations(dateKeys, companyID, formId)
 				}
 			}
+
+			// GUARDAR CUPONES
+			if (filterData.coupon)
+				await changeCouponsCount(
+					filterData.coupon.answer.toString().split(' - ')[0],
+					companyID,
+					formId
+				)
 
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))

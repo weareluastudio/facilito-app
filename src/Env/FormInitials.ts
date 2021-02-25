@@ -127,6 +127,13 @@ export const formComponentsList: FormContainerProps[] = [
 		id: Math.round(Math.random() * 100000),
 	},
 
+	// CUPONES
+	{
+		...defFormComponent,
+		name: 'coupons',
+		id: Math.round(Math.random() * 100000),
+	},
+
 	// MULTIPLE
 	{
 		...defFormComponent,

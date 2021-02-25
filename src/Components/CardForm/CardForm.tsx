@@ -49,18 +49,19 @@ const CardForm = (props: CardFormProps) => {
 
 	// FOCUS EN INPUT
 	const handleInputFocus = (optName?: string) => (ev: React.FocusEvent<HTMLInputElement>) => {
-		ev.persist()
+		// ASIGNAR VALOR
+		const { name } = ev.target
 
 		// ACTUALIZAR
-		setState((prevState: CardData) => ({ ...prevState, focus: optName || ev.target.name }))
+		setState((prevState: CardData) => ({ ...prevState, focus: optName || name }))
 	}
 
 	// CAMBIAR INPUT
 	const handleInputChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
-		ev.persist()
-
 		// ASIGNAR VALOR
 		const { name, value } = ev.target
+
+		// ACTUALIZAR
 		setState((prevState: CardData) => ({ ...prevState, [name]: value }))
 	}
 
@@ -116,7 +117,8 @@ const CardForm = (props: CardFormProps) => {
 						variant='outlined'
 						type='text'
 						name='name'
-						placeholder={lang.form.cart.fields[0]}
+						label={lang.form.cart.fields[0]}
+						placeholder='John Doe'
 						onChange={handleInputChange}
 						onFocus={handleInputFocus()}
 						InputProps={{
@@ -132,7 +134,8 @@ const CardForm = (props: CardFormProps) => {
 						variant='outlined'
 						type='tel'
 						name='number'
-						placeholder={lang.form.cart.fields[1]}
+						label={lang.form.cart.fields[1]}
+						placeholder='4988 4388 4388 4305'
 						onChange={handleInputChange}
 						onFocus={handleInputFocus()}
 						InputProps={{
@@ -154,7 +157,8 @@ const CardForm = (props: CardFormProps) => {
 							name='month'
 							onChange={handleExpiry(true)}
 							onFocus={handleInputFocus('expiry')}
-							placeholder={lang.form.cart.fields[2]}
+							label={lang.form.cart.fields[2]}
+							placeholder='MM'
 						/>
 						<TextField
 							fullWidth
@@ -166,7 +170,8 @@ const CardForm = (props: CardFormProps) => {
 							onChange={handleExpiry(false)}
 							name='year'
 							onFocus={handleInputFocus('expiry')}
-							placeholder={lang.form.cart.fields[3]}
+							label={lang.form.cart.fields[3]}
+							placeholder='YY'
 						/>
 						<TextField
 							fullWidth
@@ -176,7 +181,8 @@ const CardForm = (props: CardFormProps) => {
 								maxLength: 4,
 							}}
 							name='cvc'
-							placeholder={lang.form.cart.fields[4]}
+							label={lang.form.cart.fields[4]}
+							placeholder='123'
 							onChange={handleInputChange}
 							onFocus={handleInputFocus()}
 							InputProps={{

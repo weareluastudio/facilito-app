@@ -55,7 +55,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	const user = useUser()
 
 	// LISTA DE COMPONENTES
-	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[12]])
+	const [components, setComponents] = useState<FormContainerProps[]>([formComponentsList[13]])
 
 	// SPLASH
 	const [openSplash, setOpenSplash] = useState<boolean>(true)
@@ -68,7 +68,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// REFERENCIA DE COMPONENTES
 	const componentsList: MutableRefObject<BlockComponent[]> = useRef([
-		extractFormComponent(formComponentsList[12]),
+		extractFormComponent(formComponentsList[13]),
 	])
 
 	// REFERENCIA DE VIEWER DE COMPONENTES
