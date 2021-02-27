@@ -1,38 +1,69 @@
-import React from 'react'
-
+import React, { ChangeEvent } from 'react'
 // ESTYLOS
 import Styles from './StockImages.module.scss'
-
 // ICONOS
 import { Delete } from '@material-ui/icons'
-
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useCompany, useSetCompanyCtx, useStrings } from 'Hooks/Context'
+// UTILS
+import savePicture from 'Utils/Storage'
+import { updateBusiness } from 'Utils/Business'
 
 // COMPONENTES
 
+export interface StockImagesProps {
+	callback?: any
+}
 
-export interface StockImagesProps {}
+const StockImages: React.FC<StockImagesProps> = (props: StockImagesProps) => {
+	// LENGUAJE
+	const lang = useStrings()
+	const company = useCompany()
+	const updateCompany = useSetCompanyCtx()
 
-const StockImages: React.SFC<StockImagesProps> = () => {
+	// GUARDAR FOTO EN BACKGROUND
+	const saveImageGallery = (e: ChangeEvent<HTMLInputElement>) => {
+		const tmpBusiness = company
+		const files = e.target.files
+		if (files && files[0] && company?.id && tmpBusiness) {
+			window.Alert({
+				title: 'Espera...',
+				body: 'Espera mientras se sube la imagen',
+				type: 'window',
+				fixed: true,
+			})
+			savePicture(
+				files[0],
+				company?.id,
+				`picture_${tmpBusiness.gallery.length || 0}`,
+				'gallery'
+			).then((url: string) => {
+				tmpBusiness.gallery.push(url)
+				updateBusiness(tmpBusiness)
+				updateCompany(tmpBusiness)
+				props.callback()
+			})
+		}
+		e.target.value = ''
+	}
 
-    // LENGUAJE
-    const lang = useStrings()
-
-	const fotografies = [
-		'https://images.pexels.com/photos/2916324/pexels-photo-2916324.jpeg?auto=compress',
-		'https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress',
-		'https://images.pexels.com/photos/39644/robonaut-machines-dexterous-humanoid-39644.jpeg?auto=compress',
-		'https://images.pexels.com/photos/411207/pexels-photo-411207.jpeg?auto=compress',
-		'https://images.pexels.com/photos/4065885/pexels-photo-4065885.jpeg?auto=compress',
-	]
+	// SETEAR AL BACKGROUND
+	const setImageBackground = (pos: number) => () => {
+		const tmpBusiness = company
+		if (tmpBusiness) {
+			const img = tmpBusiness.gallery[pos]
+			tmpBusiness.backgroundImage = img
+			updateBusiness(tmpBusiness)
+			updateCompany(tmpBusiness)
+		}
+	}
 
 	return (
 		<section className={Styles.container}>
 			<div className={Styles.cont_stock}>
-				{fotografies.map((url: string, index: number) => {
+				{company?.gallery.map((url: string, index: number) => {
 					return (
-						<div className={Styles.cont_img}>
+						<div className={Styles.cont_img} onClick={setImageBackground(index)}>
 							<Delete className={Styles.icon_delete} />
 							<img src={url} alt={'picture_' + index} key={`${url}_${index}`} />
 						</div>
@@ -40,14 +71,14 @@ const StockImages: React.SFC<StockImagesProps> = () => {
 				})}
 			</div>
 			<div className={Styles.cont_actions}>
-				<label htmlFor='user_image'>{lang.create_product.replace_picture}</label>
+				<label htmlFor='gallery_image'>{lang.create_product.replace_picture}</label>
 				<input
 					type='file'
 					accept='image/*'
 					multiple={true}
-					id='user_image'
+					id='gallery_image'
 					style={{ display: 'none' }}
-					onChange={(e: any)=> console.log(e)}
+					onChange={saveImageGallery}
 				/>
 			</div>
 		</section>

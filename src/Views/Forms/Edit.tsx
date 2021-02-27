@@ -42,6 +42,7 @@ const Edit = () => {
 		badge: 'Q',
 		id: '',
 		lang: 'es',
+		gallery: [],
 	})
 	const [color, setColor] = useState<string>(
 		'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box'
@@ -178,6 +179,7 @@ const Edit = () => {
 			customElements: (
 				<SelectTopic
 					onBackground={(e: string) => changeBackgroundColor(e)}
+					callback={changeColor}
 					colorInitial={
 						company?.background ||
 						'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box'

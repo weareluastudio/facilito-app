@@ -14,6 +14,7 @@ export interface SelectTopicProps {
 	onBackground: any
 	colorInitial: string
 	onChange?: any
+	callback?: any
 }
 
 const SelectTopic: React.SFC<SelectTopicProps> = (props: SelectTopicProps) => {
@@ -51,7 +52,7 @@ const SelectTopic: React.SFC<SelectTopicProps> = (props: SelectTopicProps) => {
 					<>
 						<h1 style={{ marginTop: '20px' }}>Selecione una fotografia</h1>
 						<p style={{ marginBottom: '20px' }}>Puedes añadir o cambiar la fotografia de tema</p>
-						<StockImages />
+						<StockImages callback={props.callback} />
 					</>
 				) : (
 					''

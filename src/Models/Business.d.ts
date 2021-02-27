@@ -17,6 +17,8 @@ interface Business {
 	badge: string
 	lang: 'es' | 'en'
 	background?: string 
+	backgroundImage?: string // Imagen de fondo
+	gallery: string[]
 }
 
 interface Admission {
