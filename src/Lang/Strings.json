@@ -47,16 +47,18 @@
 			},
 			"coupon": {
 				"percent": "% en tu compra",
+				"discLabel": "Código aquí",
 				"alert": {
 					"title": "Agregar cupón",
 					"body": "Aquí puedes editar tu cupón y también compartir como imagen"
 				},
+				"typeLabel": "Tipo de cupón",
+				"typeOptions": ["Descuento", "Multiples", "Productos"],
 				"preview": "de descuento",
 				"form": {
 					"id": "Código del cupón",
 					"percent": "Descuento",
-					"count": "Cantidad",
-					"enable": "Habilitado"
+					"count": "Cantidad"
 				}
 			},
 			"products": {
@@ -665,16 +667,18 @@
 			},
 			"coupon": {
 				"percent": "% in your purchase",
+				"discLabel": "Code here",
 				"alert": {
 					"title": "Add coupon",
 					"body": "Here you can edit your coupon and also share as an image"
 				},
+				"typeLabel": "Coupon type",
+				"typeOptions": ["Discount", "Multiple", "Products"],
 				"preview": "discount",
 				"form": {
 					"id": "Coupon code",
 					"percent": "Discount",
-					"count": "Quantity",
-					"enable": "Enabled"
+					"count": "Quantity"
 				}
 			},
 			"requestGeo": "Send customer location",
