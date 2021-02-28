@@ -1,5 +1,5 @@
 // REACT
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 // PAQUETES DE LENGUAJES
 import Langs from 'Lang/Strings.json'
@@ -110,6 +110,21 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	// USAR COMPONENTES DE LOCALIZACIÓN
 	useGeoComponents(formData[1]?.components || [], geoRef, lang)
+
+	// HOOK PARA CARD
+	useEffect(() => {
+		// AGREGAR SCRIPT
+		const script = document.createElement('script')
+		script.src = 'https://sealserver.trustwave.com/seal.js?code=365396c865934bcf9a407d844e339ed1'
+		document.body.appendChild(script)
+
+		// REMOVER SCRIPT
+		return () => {
+			try {
+				document.body.removeChild(script)
+			} catch {}
+		}
+	}, [])
 
 	// CARGAR FORMULARIO
 	const isPublicForm: boolean = formData[1]?.public || false
