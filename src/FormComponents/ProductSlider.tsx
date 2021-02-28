@@ -1,5 +1,5 @@
 // REACT
-import React, { useEffect, useState, MouseEvent, ChangeEvent } from 'react'
+import React, { useState, MouseEvent, ChangeEvent } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -21,7 +21,6 @@ import Settings from '@material-ui/icons/Settings'
 import Search from '@material-ui/icons/Search'
 
 // UTILS
-import { getProducts } from 'Utils/Products'
 import Skeleton from '@material-ui/lab/Skeleton/Skeleton'
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
@@ -31,6 +30,7 @@ import Select from '@material-ui/core/Select'
 import FormGroup from '@material-ui/core/FormGroup'
 import FormControlLabel from '@material-ui/core/FormControlLabel'
 import Checkbox from '@material-ui/core/Checkbox'
+import { useCompanyProducts } from 'Hooks/Products'
 
 const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
@@ -195,33 +195,9 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		})
 	}
 
-	const compProducts: string[] | undefined = company?.products
-	const companyID: string | undefined = company?.id
-	useEffect(() => {
-		const readProducts = async () => {
-			// LEER PRODUCTOS
-			const productsIds = compProducts || []
-			const allProducts = await getProducts(companyID)
-
-			// ASIGNAR PRODUCTOS
-			const reqProducts: Product[] = productsIds
-				.map((id: string) => {
-					// BUSCAR
-					let current: number = -1
-					allProducts?.forEach((product: Product, pIndex: number) => {
-						if (product.sku === id) current = pIndex
-					})
-
-					// RETORNAR
-					if (current >= 0 && allProducts) return allProducts[current]
-					else return undefined
-				})
-				.filter(Boolean) as Product[]
-
-			setCompanyProducts(reqProducts)
-		}
-		readProducts()
-	}, [compProducts, companyID])
+	// OBTENER TODOS LOS PRODUCTOS
+	// @ts-ignore
+	useCompanyProducts(setCompanyProducts, [{ name: 'product' }], company?.id)
 
 	return (
 		<>

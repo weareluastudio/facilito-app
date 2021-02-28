@@ -115,7 +115,16 @@ const Coupon = (props: FormContainerProps) => {
 									<div className={Styles.productContentOpt} onClick={openCoupon(true, key)}>
 										<p>{coupon.id}</p>
 										<span>
-											{coupon.percent}% {lang.components.coupon.preview}
+											{(coupon.type === 'discount' || coupon.type === 'product') &&
+												`${coupon.percent}% ${
+													coupon.type === 'discount'
+														? lang.components.coupon.preview
+														: lang.components.coupon.previewProducts
+												}`}
+											{coupon.type === 'multiple' &&
+												`${coupon.multiples ? coupon.multiples[0] : 0}x${
+													coupon.multiples ? coupon.multiples[1] : 0
+												} ${lang.components.coupon.percent}`}
 										</span>
 									</div>
 								) : (

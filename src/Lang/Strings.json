@@ -46,7 +46,7 @@
 				"back": "Atrás"
 			},
 			"coupon": {
-				"percent": "% en tu compra",
+				"percent": "en tu compra",
 				"discLabel": "Código aquí",
 				"alert": {
 					"title": "Agregar cupón",
@@ -55,7 +55,9 @@
 				"typeLabel": "Tipo de cupón",
 				"typeOptions": ["Descuento", "Multiples", "Productos"],
 				"preview": "de descuento",
+				"previewProducts": "de producto",
 				"form": {
+					"multiples": ["Cantidad", "Valor"],
 					"id": "Código del cupón",
 					"percent": "Descuento",
 					"count": "Cantidad"
@@ -666,7 +668,7 @@
 				"back": "Back"
 			},
 			"coupon": {
-				"percent": "% in your purchase",
+				"percent": "in your purchase",
 				"discLabel": "Code here",
 				"alert": {
 					"title": "Add coupon",
@@ -675,7 +677,9 @@
 				"typeLabel": "Coupon type",
 				"typeOptions": ["Discount", "Multiple", "Products"],
 				"preview": "discount",
+				"previewProducts": "of product",
 				"form": {
+					"multiples": ["Size", "Value"],
 					"id": "Coupon code",
 					"percent": "Discount",
 					"count": "Quantity"

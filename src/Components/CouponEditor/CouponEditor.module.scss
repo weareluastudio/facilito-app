@@ -2,11 +2,22 @@
 	margin-top: 20px;
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 
 	.preview {
 		position: relative;
 		width: 300px;
 		transition: opacity 0.2s ease-in-out;
+
+		& > div {
+			p {
+				text-align: center;
+				width: 70%;
+				height: 2em;
+				overflow: hidden;
+				text-overflow: -o-ellipsis-lastline;
+			}
+		}
 
 		.settings {
 			display: flex;
@@ -93,6 +104,21 @@
 
 		.discountOptions {
 			width: 100%;
+		}
+
+		.multipleOptions {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: 15px;
+		}
+
+		.productOptions {
+			position: relative;
+			margin-top: -17px;
+
+			& > div:first-child {
+				margin-bottom: 5px;
+			}
 		}
 	}
 }
