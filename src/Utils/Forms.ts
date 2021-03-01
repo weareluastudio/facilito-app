@@ -5,77 +5,31 @@ import { getCallable } from './Functions'
 import { sendMail, orderAnswers } from './Tools'
 
 // LEER FORMULARIO
-const getFormDoc = async (companyID: string) => {
+const getFormDoc = async (companyID: string, formID: string) => {
 	// LEER
-	const formsCol = await getCollection('forms')
-	const companyDoc = formsCol.doc(companyID)
-	return companyDoc
+	const businessCol = await getCollection('business')
+	const formDoc = businessCol.doc(companyID).collection('forms').doc(formID)
+	return formDoc
 }
 
 // GUARDAR FORMULARIO
 const saveFormSchema = async (companyID: string, form: Form) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
-	if (formDoc) {
-		const formData: { [x: string]: FormContainer } = {
-			[form.id]: {
-				schema: form,
-			},
-		}
+	const formDoc = await getFormDoc(companyID, form.id)
 
-		// GUARDAR
-		await formDoc.set(formData, { merge: true })
-	}
+	// GUARDAR
+	if (formDoc) await formDoc.set(form, { merge: true })
 }
 
 export default saveFormSchema
 
-// GUARDAR FORMULARIO
-export const saveFormAnswer = async (companyID: string, id: string, form: any) => {
-	// LEER
-	const formDoc = await getFormDoc(companyID)
-	const formFrb = (await formDoc.get()).data()
-
-	if (formFrb) {
-		const formDataContainer: FormContainer = formFrb[id] as FormContainer
-
-		// VALORES POR DEFECTO
-		const defAnswers: FormAnswer = { data: [], dates: [], states: [] }
-		const answersData = formDataContainer.answers || defAnswers
-
-		// AGREGAR
-		answersData.data.push(form)
-		answersData.states.push('new')
-		answersData.dates.push(new Date())
-
-		// GUARDAR
-		await formDoc.set(
-			{
-				[id]: {
-					answers: answersData,
-				},
-			},
-			{ merge: true }
-		)
-	}
-}
-
 // REMPLAZAR DOC ID
-export const replaceFormID = async (companyID: string, id: string, newUrl: string) => {
+export const replaceFormURL = async (companyID: string, id: string, newUrl: string) => {
 	// LEER
-	const formsCol = await getFormDoc(companyID)
+	const formsCol = await getFormDoc(companyID, id)
 
 	// AGREGAR NUEVO
-	await formsCol.set(
-		{
-			[id]: {
-				schema: {
-					url: newUrl,
-				},
-			},
-		},
-		{ merge: true }
-	)
+	await formsCol.set({ url: newUrl }, { merge: true })
 }
 
 // GUARDAR FORMULARIO
@@ -85,157 +39,83 @@ export const saveFormSendMethods = async (
 	answersConnection: ConnectionMethods
 ) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
+	const formDoc = await getFormDoc(companyID, id)
 
 	// GUARDAR
-	await formDoc.set(
-		{
-			[id]: {
-				schema: {
-					answersConnection,
-				},
-			},
-		},
-		{ merge: true }
-	)
+	await formDoc.set({ answersConnection }, { merge: true })
 }
 
 // LEER FORMULARIO
 export const readFormSchema = async (companyID: string, id: string) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
-	const formsCol = (await formDoc.get()).data()
+	const formDoc = await getFormDoc(companyID, id)
+	const form = (await formDoc.get()).data() as Form
 
-	if (formsCol && formsCol[id]) {
-		const formData = formsCol[id].schema
-
-		// GUARDAR
-		return formData
-	}
+	// RETORNAR
+	if (form) return form
 }
 
 // ESCUCHAR POR FORMULARIOS
-export const formsListener = async (companyID: string, setForms: (forms: FormInterface) => any) => {
+export const formsListener = async (
+	companyID: string,
+	setForms: (forms: FormInterface) => unknown
+) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
+	const businessCol = await getCollection('business')
+	const formsCol = businessCol.doc(companyID).collection('forms')
+	const answersCol = businessCol.doc(companyID).collection('answers')
+
+	// FORMULARIOS
+	const forms = (await formsCol.get()).docs.map((doc) => doc.data()) as Form[]
 
 	// LISTENER
-	return formDoc.onSnapshot((snap) => {
-		const formCol = snap.data()
-		if (formCol) {
-			const keys: string[] = Object.keys(formCol).sort((docA: string, docB: string) =>
-				docA < docB ? -1 : 1
-			)
-			const formInterface: FormInterface = {
-				forms: keys.map((formID: string) => formCol[formID].schema),
-				answers: keys.map((formID: string) => formCol[formID].answers),
-			}
+	return answersCol.onSnapshot((snap) => {
+		// RESPUESTAS
+		const answers = snap.docs.map((doc) => doc.data()) as FormAnswer[]
 
-			// ENVIAR
-			setForms(formInterface)
+		// ENVIAR
+		const formInterface: FormInterface = {
+			forms: forms.sort(),
+			answers: answers.sort(),
 		}
+
+		// ENVIAR
+		setForms(formInterface)
 	})
 }
 
 // PUBLICAR FORMULARIO
 export const publishForm = async (companyID: string, id: string) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
+	const formDoc = await getFormDoc(companyID, id)
 
 	// GUARDAR
-	await formDoc.set(
-		{
-			[id]: {
-				schema: {
-					public: true,
-				},
-			},
-		},
-		{ merge: true }
-	)
+	await formDoc.set({ public: true }, { merge: true })
 }
 
 // ANULAR PUBLICACIÓN FORMULARIO
 export const unPublishForm = async (companyID: string, id: string) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
+	const formDoc = await getFormDoc(companyID, id)
 
 	// GUARDAR
-	await formDoc.set(
-		{
-			[id]: {
-				schema: {
-					public: false,
-				},
-			},
-		},
-		{ merge: true }
-	)
-}
-
-// LEER EL FORMULARIO EN TIEMPO REAL
-export const answersListener = async (
-	companyID: string,
-	id: string,
-	data: (form: FormAnswer) => any
-) => {
-	if (companyID.length > 0) {
-		// LEER
-		const formDoc = await getFormDoc(companyID)
-
-		return formDoc.onSnapshot((snap) => {
-			// OBTENER
-			const forms = snap.data()
-
-			// ENVIAR
-			if (forms) {
-				const formAnswers = forms[id].answers as FormAnswer
-				data(formAnswers)
-			}
-		})
-	}
-}
-
-// ACTUALIZAR RESPUESTA
-export const updateAnswerState = async (
-	index: number,
-	newState: FormAnswerState,
-	formID?: string,
-	companyID?: string
-) => {
-	if (companyID && formID) {
-		// LEER
-		const formDoc = await getFormDoc(companyID)
-		const formData = (await formDoc.get()).data() as { [x: string]: FormContainer }
-
-		// ACTUALIZAR ESTADO
-		const states = formData[formID].answers?.states || []
-		states[index] = newState
-
-		// GUARDAR
-		return formDoc.set(formData, { merge: true })
-	}
+	await formDoc.set({ public: false }, { merge: true })
 }
 
 // BUSCAR ID POR URL
 export const findFormByURL = async (companyID: string, url: string) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
-	const forms = (await formDoc.get()).data()
-	let tmpForm: Form | undefined
-
-	// RECORRER
-	if (forms)
-		for (let formKey in forms)
-			if (forms[formKey].schema.url === url) tmpForm = forms[formKey].schema
+	const businessCol = await getCollection('business')
+	const formsCol = businessCol.doc(companyID).collection('forms').where('url', '==', url).limit(1)
+	const forms = (await formsCol.get()).docs.map((doc) => doc.data()) as [Form]
 
 	// RETORNAR
-	return tmpForm
+	return forms[0]
 }
 
 // ENVIAR MENSAJE A WHATSAPP
 export const sendAnswersToWhatsapp = async (
-	data: any,
+	data: FormAnswerItemContainer,
 	companyName: string,
 	formTitle: string,
 	components: FormComponent[],
@@ -271,7 +151,7 @@ export const senPushNotification = async (pushData: PushData) => {
 
 // ENVIAR MENSAJE A CORREO
 export const sendAnswersToEmail = async (
-	data: any,
+	data: FormAnswerItemContainer,
 	companyName: string,
 	formTitle: string,
 	components: FormComponent[],
@@ -289,6 +169,7 @@ export const sendAnswersToEmail = async (
 				const answer = reqAnswer.answer
 				if (typeof answer === 'string') {
 					return `<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
+						.toString()
 						.replace(/\n/g, '<br/>')
 						.replace(/\s\s\s\s\+\s/g, '&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;')}</p>\n`
 				} else return ''
@@ -302,14 +183,10 @@ export const sendAnswersToEmail = async (
 // BORRAR FORMULARIO
 export const deleteForm = async (companyID: string, id: string) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
-	const formsCols = (await formDoc.get()).data()
+	const formDoc = await getFormDoc(companyID, id)
 
 	// BORRAR
-	if (formsCols) {
-		delete formsCols[id]
-		await formDoc.set(formsCols)
-	}
+	if (formDoc) return formDoc.delete()
 }
 
 // BORRAR FORMULARIO DE STORAGE
@@ -336,12 +213,10 @@ export const deleteFormFromStorage = async (companyID: string, id: string) => {
 // CAMBIAR RESERVACIONES
 export const changeReservations = async (dateKeys: string[], companyID: string, id: string) => {
 	// LEER
-	const formDoc = await getFormDoc(companyID)
-	const formsCols = (await formDoc.get()).data()
+	const formDoc = await getFormDoc(companyID, id)
+	const currentForm = (await formDoc.get()).data() as Form
 
-	if (formsCols) {
-		const currentForm = formsCols[id].schema as Form
-
+	if (currentForm) {
 		// CAMBIAR RESERVACIONES
 		dateKeys.forEach((key: string) => {
 			// INDEX
@@ -367,7 +242,6 @@ export const changeReservations = async (dateKeys: string[], companyID: string, 
 		})
 
 		// ASIGNAR
-		formsCols[id].schema = currentForm
-		await formDoc.set(formsCols)
+		await formDoc.set(currentForm)
 	}
 }

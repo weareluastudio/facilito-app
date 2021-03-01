@@ -32,8 +32,8 @@ import { getProductsCounter, getTotalPrice } from '../Helpers/Tools'
 
 // PROPIEDADES
 interface FormikFormProps {
-	handleDrawer: (open: boolean) => any
-	sendFormEvent: (data: any) => any
+	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
+	sendFormEvent: (data: unknown) => void
 	formData: Form | undefined
 	openDrawer: boolean
 	products: Product[]

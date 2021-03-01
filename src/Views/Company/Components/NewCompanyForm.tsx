@@ -19,10 +19,10 @@ import { useStrings } from 'Hooks/Context'
 interface NewCompanyFormProps {
 	phone: string
 	isNewCompany: boolean
-	preventReload: (ev: FormEvent) => any
-	changeForm: (newCompany: boolean) => any
-	saveOnBusinessDataEv: (data: InputData) => any
-	savePhoneOnBusinessDataEv: (phone: string) => any
+	preventReload: (ev: FormEvent) => unknown
+	changeForm: (newCompany: boolean) => (ev: React.MouseEvent) => unknown
+	saveOnBusinessDataEv: (data: InputData) => unknown
+	savePhoneOnBusinessDataEv: (phone: string) => unknown
 }
 
 const NewCompanyForm = (props: NewCompanyFormProps) => {

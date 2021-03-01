@@ -1,0 +1,48 @@
+@mixin flexPosition($dir, $pos, $alg) {
+	display: flex;
+	flex-direction: $dir;
+	justify-content: $pos;
+	align-items: $alg;
+}
+
+@mixin tam {
+	width: 100%;
+	height: auto;
+}
+
+.container {
+	width: 250px;
+	height: 275px;
+	@include flexPosition(column, space-between, center);
+    border: 2px solid #cacaca;
+    border-radius: 15px;
+
+	img {
+		width: 100%;
+        height: 200px;
+        object-fit: fill;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+	}
+
+	.information {
+		@include flexPosition(row, space-between, center);
+		@include tam;
+        padding: 15px;
+        cursor: pointer;
+
+		.cont_info {
+			@include flexPosition(column, space-between, flex-start);
+			@include tam;
+
+			.descript {
+				@include flexPosition(row, flex-start, center);
+                @include tam;
+                
+                p{
+                    color: gray;
+                }
+			}
+		}
+	}
+}

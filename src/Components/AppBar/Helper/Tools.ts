@@ -4,7 +4,10 @@ export const evaluatePath: (path: string) => [boolean, boolean] = (path: string)
 	if (/\/f\/.+\/respuestas/.test(path)) return [true, false]
 	else if (/\/f\/.+\/.+$/.test(path)) return [false, false]
 	else if (path === '/formularios') return [true, false]
+	else if (path === '/template') return [true, false]
 	else if (/\/f\/(.+)$/.test(path)) return [true, false]
+	else if (path === '/livetracking') return [true, false]
+	else if (/\/l\/(.+)$/.test(path)) return [true, false]
 	else if (path === '/productos') return [true, false]
 	else if (/\/p\/(.+)$/.test(path)) return [true, false]
 	else if (/\/e\/editar/.test(path)) return [true, false]
@@ -54,7 +57,7 @@ export const badgeList: string[] = ['Q', '$', '€', '£', '$']
 export const badgePrefix: string[] = ['GTQ', 'USD', 'EUR', 'GBP', 'ARS']
 
 // CAMBIAR BADGE
-export const handleBadge = (badgeIndex: number, setBadgeCtx: (badge: string) => any) => {
+export const handleBadge = (badgeIndex: number, setBadgeCtx: (badge: string) => unknown) => {
 	// SUMAR
 	let tmpBadgeIndex: number = badgeIndex + 1
 

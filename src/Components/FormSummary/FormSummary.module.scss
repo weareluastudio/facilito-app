@@ -63,6 +63,14 @@
 			margin-bottom: -7px;
 		}
 	}
+
+	.payMethods {
+		margin: 20px auto;
+		min-width: 200px !important;
+		position: relative;
+		left: 50%;
+		transform: translateX(-50%);
+	}
 }
 
 .jagged:after {

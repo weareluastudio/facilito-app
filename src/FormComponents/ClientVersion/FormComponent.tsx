@@ -15,13 +15,14 @@ import SectionText from './SectionText'
 import DatePicker from './Datepicker'
 import TextInput from './TextInput'
 import FormMedia from './Media'
+import Geolocation from './Geolocation'
 
 // INTERFAZ
 interface FormWriteComponentProps extends WriteFormComponent {
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-	onChange?: (ev: ChangeEvent) => any
-	onDate?: (ev: Date | null) => any
-	onBlur?: (ev: FocusEvent) => any
+	onChange?: (ev: ChangeEvent) => unknown
+	onDate?: (ev: Date | null) => unknown
+	onBlur?: (ev: FocusEvent) => unknown
 	formValues?: any
 	badge?: string
 	productsList: Product[]
@@ -51,6 +52,8 @@ const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteCompon
 					<FormMedia {...props} />
 				) : props.name === 'video' ? (
 					<FormMedia {...props} isVideo />
+				) : props.name === 'geo' ? (
+					<Geolocation {...props} />
 				) : props.name === 'products' ? (
 					<ProductSlider {...props} badge={props.badge || 'Q'} productsList={props.productsList} />
 				) : (

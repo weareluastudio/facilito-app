@@ -9,15 +9,16 @@ import { useStrings } from 'Hooks/Context'
 
 // INTERFACE
 interface PickerProps extends Omit<KeyboardTimePickerProps, 'value' | 'onChange'> {
-	onDates: (dates: (Date | null)[]) => any
-	def: (Date | null)[]
+	[index: string]: unknown
+	onDates?: (dates: (Date | null)[]) => unknown
+	def?: (Date | null)[]
 	range?: boolean
 }
 
 const initialDate = new Date()
 const TimeInput = (props: PickerProps) => {
 	// ESTADO
-	const [selectedDate, handleDateChange] = useState<(Date | null)[]>(props.def || initialDate)
+	const [selectedDate, handleDateChange] = useState<(Date | null)[]>(props.def || [initialDate])
 
 	// STRINGS
 	const lang = useStrings()
@@ -45,12 +46,12 @@ const TimeInput = (props: PickerProps) => {
 			dates[1] = dates[0]
 
 		// ACTUALIZAR
-		props.onDates(dates)
+		props.onDates && props.onDates(dates)
 		handleDateChange(dates)
 	}
 
 	// ELIMINAR PROPS DE COMPONENTE
-	const customProps: any = {
+	const customProps: PickerProps = {
 		...props,
 		onDates: undefined,
 		def: undefined,

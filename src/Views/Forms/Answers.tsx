@@ -33,12 +33,13 @@ import { RouteComponentProps } from 'react-router-dom'
 import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 import useFormSchema from 'Hooks/Form'
 import { orderAnswers, parseDate, printHTML, hourToString } from 'Utils/Tools'
-import { updateAnswerState } from 'Utils/Forms'
+import { updateAnswerState } from 'Utils/Answers'
 import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
 
 // TAMAñO DE LA PANTALLA
 const windowWidth = window.innerWidth * 0.82
+const windowHeight = window.innerHeight * 0.3
 
 // COMPONENTE
 const Answers = (props: RouteComponentProps) => {
@@ -188,7 +189,7 @@ const Answers = (props: RouteComponentProps) => {
 				<ul className={Styles.ul_data}>
 					{answers ? (
 						<List
-							height={200}
+							height={windowHeight}
 							itemCount={answers ? answers.data.length : 0}
 							itemSize={50}
 							width={windowWidth}>

@@ -15,6 +15,7 @@ import Form from 'Pages/Form/Form'
 import Products from 'Pages/Products/Products'
 import NewProduct from 'Pages/NewProduct/NewProduct'
 import EditProduct from 'Pages/EditProduct/EditProduct'
+import Landing from 'Pages/Landing/Landing'
 
 // RUTAS
 import ROUTES from 'Env/Routes'
@@ -23,11 +24,13 @@ import ROUTES from 'Env/Routes'
 import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
 import Edit from 'Views/Forms/Edit'
+import Template from 'Views/Form/Templates/Template'
 
 const Router = () => {
 	return (
 		<Switch>
-			<Route exact path='/' component={Index} />
+			<Route exact path='/' component={Landing} />
+			<Route exact path='/cuenta' component={Index} />
 			<Route exact path={ROUTES.company} component={Company} />
 			<Route exact path={ROUTES.newForm} component={NewForm} />
 			<Route exact path={ROUTES.calendar} component={Calendar} />
@@ -40,6 +43,7 @@ const Router = () => {
 			<Route exact path={ROUTES.newProduct} component={NewProduct} />
 			<Route exact path={ROUTES.editProduct} component={EditProduct} />
 			<Route exact path={ROUTES.admission} component={Admission} />
+			<Route exact path={ROUTES.template} component={Template} />
 		</Switch>
 	)
 }

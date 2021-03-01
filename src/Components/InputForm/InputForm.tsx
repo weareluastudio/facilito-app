@@ -8,7 +8,7 @@ import Styles from './InputForm.module.scss'
 interface InputFormProps {
 	name: string
 	placeholder: string
-	onChange: any
+	onChange: (event: React.ChangeEvent<HTMLInputElement>) => void
 	width?: string
 	defaultValue?: number | string
 	type?: string

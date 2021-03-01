@@ -46,7 +46,7 @@ const defLoginData: LoginData = {
 
 // PROPIEDADES
 interface FormProps {
-	onSigning: () => any
+	onSigning: EmptyFunction
 }
 
 const LoginForm: React.FC<FormProps> = (props: FormProps) => {

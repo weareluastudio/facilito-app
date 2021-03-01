@@ -13,7 +13,7 @@ import BusinessSearch from 'Components/BusinessSearch/BusinessSearch'
 // PROPIEDADES
 interface SelectBusinessFormProps {
 	isNewCompany: boolean
-	changeForm: (isNew: boolean) => any
+	changeForm: (isNew: boolean) => (ev: React.MouseEvent) => unknown
 	selectedBusiness: Business | null
 	setSelectedBusiness: React.Dispatch<React.SetStateAction<Business | null>>
 }

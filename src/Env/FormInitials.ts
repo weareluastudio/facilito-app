@@ -119,6 +119,13 @@ export const formComponentsList: FormContainerProps[] = [
 		id: Math.round(Math.random() * 100000),
 	},
 
+	// LOCALIZACIÓN
+	{
+		...defFormComponent,
+		name: 'geo',
+		id: Math.round(Math.random() * 100000),
+	},
+
 	// MULTIPLE
 	{
 		...defFormComponent,

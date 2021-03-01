@@ -37,7 +37,7 @@ const defLoginData: SigningData = {
 
 // PROPIEDADES
 interface FormProps {
-	onLogin: () => any
+	onLogin: EmptyFunction
 }
 
 const SigningForm: React.FC<FormProps> = (props: FormProps) => {
@@ -49,7 +49,7 @@ const SigningForm: React.FC<FormProps> = (props: FormProps) => {
 	const progressRef: RefObject<HTMLDivElement> = useRef(null)
 
 	// ENVIAR FORMULARIO
-	const handleSubmit = (event: MouseEvent | FormEvent, _unlock?: () => any) => {
+	const handleSubmit = (event: MouseEvent | FormEvent, _unlock?: EmptyFunction) => {
 		// EVITAR RELOAD
 		event.preventDefault()
 

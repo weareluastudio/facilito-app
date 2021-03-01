@@ -16,7 +16,7 @@ interface FlagPhoneInputProps extends Partial<StandardTextFieldProps> {
 	value: string
 	placeholder?: string
 	variant?: 'outlined' | ' filled' | 'standard'
-	onChange: (phone: string) => any
+	onChange: (phone: string) => unknown
 }
 
 const FlagPhoneInput = (props: FlagPhoneInputProps) => {

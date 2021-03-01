@@ -6,7 +6,8 @@ import ROUTES from 'Env/Routes'
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
 import Description from '@material-ui/icons/Description'
 import Event from '@material-ui/icons/Event'
+import { Timeline } from '@material-ui/icons'
 
 // ICONOS
-export const drawerIcons = [<Description />, <ShoppingCart />, <Event />]
-export const routes = [ROUTES.forms, ROUTES.products, ROUTES.calendar]
+export const drawerIcons = [<Description />, <ShoppingCart />, <Event />, <Timeline/>]
+export const routes = [ROUTES.forms, ROUTES.products, ROUTES.calendar, ROUTES.liveTracking]

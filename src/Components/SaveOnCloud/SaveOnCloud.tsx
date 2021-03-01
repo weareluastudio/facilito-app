@@ -18,7 +18,7 @@ import { useTheme } from '@material-ui/core/styles'
 
 // PROPIEDADES
 interface SaveProps {
-	onSave: (ctrl: boolean) => any
+	onSave: (ctrl: boolean) => unknown
 }
 
 const SaveOnCloud = (props: SaveProps) => {

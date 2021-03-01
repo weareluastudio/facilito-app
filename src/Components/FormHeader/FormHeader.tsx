@@ -12,7 +12,7 @@ import { useCompany, useStrings } from 'Hooks/Context'
 
 // PROPS
 interface FormHeaderProps {
-	onChangeDescription?: (text: string) => any
+	onChangeDescription?: (text: string) => unknown
 	formDescription?: string
 	previewMode?: boolean
 	formTitle?: string
@@ -47,8 +47,12 @@ const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {
 				<img src={props.banner} alt='Banner' className={Styles.banner} />
 			) : (
 				<div className={Styles.defBanner}>
-					<p>{lang.newForm.banner.title}</p>
-					<span>{lang.newForm.banner.text}</span>
+					{!props.clientMode && (
+						<>
+							<p>{lang.newForm.banner.title}</p>
+							<span>{lang.newForm.banner.text}</span>
+						</>
+					)}
 				</div>
 			)}
 

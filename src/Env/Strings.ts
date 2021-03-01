@@ -96,17 +96,21 @@ export interface Calendar {
 }
 
 export interface Components {
-    tooltips:    Tooltips;
-    stepper:     Stepper;
-    products:    ComponentsProducts;
-    formInput:   FormInput;
-    date:        DateClass;
-    option:      Option;
-    media:       Media;
-    placeholder: Placeholder;
-    linkHelper:  string;
-    titleHelper: string;
-    helper:      string;
+    tooltips:        Tooltips;
+    stepper:         Stepper;
+    requestGeo:      string;
+    hideGeo:         string;
+    labels:          string[];
+    products:        ComponentsProducts;
+    formInput:       FormInput;
+    date:            DateClass;
+    option:          Option;
+    media:           Media;
+    placeholder:     Placeholder;
+    geoPlaceholders: string[];
+    linkHelper:      string;
+    titleHelper:     string;
+    helper:          string;
 }
 
 export interface DateClass {
@@ -181,6 +185,7 @@ export interface Tooltips {
     copy:     string;
     required: string;
     products: string;
+    geo:      string;
 }
 
 export interface CreateProduct {
@@ -229,6 +234,7 @@ export interface Customize {
 
 export interface Form {
     summary:       FormSummary;
+    geo:           string;
     validation:    Validation;
     cart:          Cart;
     hiddenForm:    string;

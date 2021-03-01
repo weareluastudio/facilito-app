@@ -16,9 +16,6 @@ import { getUser } from 'Utils/User'
 // RUTAS
 import ROUTES from 'Env/Routes'
 
-let tmpPath: string = ROUTES.forms
-let count: number = 0
-
 // ESTADO
 interface ProviderState {
 	user: User | null
@@ -40,15 +37,14 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	// HISTORY
 	const history = useHistory()
 	const path = history.location.pathname
-	if (count === 0) tmpPath = path
-	count++
 
 	// VALIDAR RUTA
 	const company = /e\/.+/.test(path)
+	const admission = /a\/.+/.test(path)
 	const form = /f\/.+\/.+/.test(path)
-	const validate = userData.user === null && path !== '/' && !form && !company
+	const validate = userData.user === null && path !== '/' && !form && !company && !admission
 
-	if (validate) history.replace('/')
+	if (validate) history.replace('/cuenta')
 
 	// ACTUALIZAR COMPANY
 	const setCompany = (business: Business | null) => {
@@ -71,24 +67,22 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 								// VERIFICAR ESTADO DE RUTA
 								if (cUser) {
 									if (user.role) {
-										// REGRESAR A PATH ORIGINAL
-										if (!form && !company && tmpPath !== '/' && tmpPath !== ROUTES.company)
-											history.push(tmpPath)
 										// REDIRECT A FORMULARIOS
-										else if (!form && !company) history.push(ROUTES.forms)
+										if (!form && !company && !admission && history.location.pathname !== '/')
+											history.push(ROUTES.forms)
 									} else history.push(ROUTES.company)
 								}
 							})
 					})
 				} else {
 					// INICIAR ANÓNIMO
-					if ((form || company) && !cUser) signingAnonymously()
+					if ((form || company || admission) && !cUser) signingAnonymously()
 
 					// ACTUALIZAR ESTADO
 					if (cUser?.isAnonymous) setUserData({ user: null, business: null, isAnonymous: true })
 				}
 			},
-			[history, form, company]
+			[history, form, company, admission]
 		)
 	)
 

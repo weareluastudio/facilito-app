@@ -15,11 +15,14 @@ import Close from '@material-ui/icons/Close'
 // STRINGS
 import { useStrings } from 'Hooks/Context'
 
+// TYPES
+import { CheckboxProps } from '@material-ui/core/Checkbox/Checkbox'
+
 export interface EditableOptionProps {
-	InputElement?: React.FC<any>
-	onChange: (value: string) => any
-	onClose: () => any
-	onEnter: () => any
+	InputElement?: React.FC<CheckboxProps>
+	onChange: (value: string) => unknown
+	onClose: EmptyFunction
+	onEnter: EmptyFunction
 	placeholder: string
 	preview?: boolean
 	value: string

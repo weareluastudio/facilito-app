@@ -1,8 +1,10 @@
 // REACT
+import { En } from 'Env/Strings'
 import { useEffect } from 'react'
 
 // HOOKS
 import { findFormByURL } from 'Utils/Forms'
+import { setGeoRefs } from './Tools'
 
 // FETCH
 export const useFormSchemaLoader = (
@@ -26,4 +28,23 @@ export const useBackground = (formData: Form | undefined) => {
 			: `url(${formData?.background}) center center/cover no-repeat fixed`
 		document.body.style.backgroundAttachment = 'fixed'
 	}, [formData])
+}
+
+// USAR LOCALIZACIONES
+export const useGeoComponents = async (
+	formComponents: BlockComponent[],
+	geoReferences: React.MutableRefObject<FormAnswerItemContainer | {}>,
+	lang: En
+) => {
+	useEffect(() => {
+		const requestGeo = async () => {
+			// COMPONENTES DE LOCALIZACIÓN
+			let hasLocations: boolean = formComponents.some(
+				(component: BlockComponent) => component.name === 'geo' && component.switch_1
+			)
+
+			if (hasLocations) await setGeoRefs(formComponents, geoReferences, lang)
+		}
+		requestGeo()
+	}, [formComponents, geoReferences, lang])
 }

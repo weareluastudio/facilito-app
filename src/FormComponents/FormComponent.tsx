@@ -33,6 +33,7 @@ import FormMultipleOptions from './MultipleOption'
 import MultipleInput from './MultipleInput'
 import ProductSlider from './ProductSlider'
 import SectionText from './SectionText'
+import Geolocation from './Geolocation'
 import DatePicker from './DatePicker'
 import TextInput from './TextInput'
 import FormMedia from './Media'
@@ -85,7 +86,7 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 	}
 
 	// CAMBIAR OBLIGATORIO
-	const onRequired = (_ev: ChangeEvent<any>, checked: boolean) => {
+	const onRequired = (_ev: ChangeEvent<unknown>, checked: boolean) => {
 		props.onRequired && props.onRequired(checked)
 		setRequired(checked)
 	}
@@ -105,7 +106,10 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 
 	// OCULTAR OBLIGATORIO
 	const hideRequired: boolean =
-		props.name === 'title' || props.name === 'video' || props.name === 'image'
+		props.name === 'title' ||
+		props.name === 'video' ||
+		props.name === 'image' ||
+		props.name === 'geo'
 
 	return (
 		<div className={Styles.container} ref={inputRef} onAnimationEnd={handleComponent}>
@@ -204,6 +208,8 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 						preview={!props.active}
 						required={required}
 					/>
+				) : props.name === 'geo' ? (
+					<Geolocation {...props} preview={!props.active} onWrite={sendComponent} />
 				) : props.name === 'multiple' ? (
 					<MultipleInput {...props} />
 				) : (

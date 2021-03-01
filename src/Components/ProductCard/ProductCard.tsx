@@ -20,7 +20,7 @@ interface ProductCardProps {
 	productSpace: Product | null
 	badge: string
 	index: number
-	openBackdropProduct: (product: CurrentProduct) => () => any
+	openBackdropProduct: (product: CurrentProduct) => EmptyFunction
 }
 
 const ProductCard = (props: ProductCardProps) => {

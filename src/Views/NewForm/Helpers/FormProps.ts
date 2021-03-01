@@ -1,5 +1,5 @@
 // UTILS
-import { replaceFormID } from 'Utils/Forms'
+import { replaceFormURL } from 'Utils/Forms'
 import { getQRCode } from 'Utils/Tools'
 
 // ACTUALIZAR URL
@@ -7,7 +7,7 @@ export const updateUrl = async (
 	newUrl: string,
 	formData: React.MutableRefObject<Form>,
 	company: Business | null,
-	saveCurrentForm: (ctrl: boolean) => any,
+	saveCurrentForm: (ctrl: boolean) => unknown,
 	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
 	enableUrl: React.MutableRefObject<boolean>
 ) => {
@@ -22,7 +22,7 @@ export const updateUrl = async (
 		delete formData.current.bitly
 
 		// REMPLAZAR
-		await replaceFormID(company.id, id, newUrl)
+		await replaceFormURL(company.id, id, newUrl)
 		// CREAR QR NUEVO
 		const qrUrl = await getQRCode(
 			`${window.location.origin}/f/${company?.url}/${formData.current.url}`

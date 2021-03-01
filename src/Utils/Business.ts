@@ -23,16 +23,14 @@ export const getBusiness = async () => {
 // BUSCAR ID POR URL
 export const findCompanyIdByURL = async (url: string) => {
 	// LEER
-	const business: Business[] | undefined = await getBusiness()
-	let tmpBusiness: Business | undefined
+	const businessCol = await getCollection('business')
+	const businessDoc = businessCol.where('url', '==', url).limit(1)
+	const business: Business[] | undefined = (await businessDoc.get()).docs.map((doc) =>
+		doc.data()
+	) as [Business]
 
-	// RECORRER
-	if (business)
-		for (let businessKey in business)
-			if (business[businessKey].url === url) tmpBusiness = business[businessKey]
-
-	// RETORNAR
-	return tmpBusiness
+	// RETORNAR EMPRESA
+	return business[0]
 }
 
 // OBTENER EMPRESA
@@ -205,7 +203,10 @@ export const sendAdmissionRequestCompany = async (userName: string, business: Bu
 }
 
 // BUSCAR ADMISIÓN
-export const getAdmission = async (id: string, setAdmission: (admission?: Admission) => any) => {
+export const getAdmission = async (
+	id: string,
+	setAdmission: (admission?: Admission) => unknown
+) => {
 	// LEER
 	const admissionRef = await getRealtimeRef('admissions')
 	const admissionDoc = admissionRef.child(id)
