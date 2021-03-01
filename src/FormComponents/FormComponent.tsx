@@ -110,7 +110,6 @@ const FormComponent: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		props.name === 'title' ||
 		props.name === 'video' ||
 		props.name === 'image' ||
-		props.name === 'coupons' ||
 		props.name === 'geo'
 
 	return (

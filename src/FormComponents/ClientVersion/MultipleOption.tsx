@@ -7,9 +7,6 @@ import Styles from './FormComponentClient.module.scss'
 // ICONOS
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
 
-// HOOKS
-import { useStrings } from 'Hooks/Context'
-
 // MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
 import FormHelperText from '@material-ui/core/FormHelperText'
@@ -31,7 +28,6 @@ interface OptionsComponent extends WriteFormComponent {
 
 const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent) => {
 	// STRINGS
-	const lang = useStrings()
 	const id = `${props.name}_${props.id}`
 
 	// CAMBIO EN CHECKBOX
@@ -55,7 +51,7 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 	return (
 		<>
 			<FormControl variant={!props.InputElement ? 'outlined' : undefined}>
-				<h3 className={Styles.optionsLabel}>{props.label || lang.newForm.defValues.multiple}</h3>
+				{props.label && <h3 className={Styles.optionsLabel}>{props.label}</h3>}
 				{props.isRadio ? (
 					<Field name={id} value={props.value}>
 						{({ form }: FieldProps) => (

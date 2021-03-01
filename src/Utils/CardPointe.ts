@@ -1,7 +1,7 @@
 // PAGAR
 export const processPayment = async (data: CardPointeData) => {
 	// FETCH
-	const request = await fetch('https://fts-uat.cardconnect.com/cardconnect/rest/auth/', {
+	const request = await fetch('https://fts.cardconnect.com/cardconnect/rest/auth/', {
 		method: 'PUT',
 		body: JSON.stringify({
 			...data,

@@ -143,6 +143,7 @@ const FormikForm = (props: FormikFormProps) => {
 										setFieldValue={formikProps.setFieldValue}
 										handleDrawer={props.handleDrawer}
 										totalPrice={totalPrice}
+										formValues={formikProps.values}
 										cartItems={productsCounter[0]}
 										formData={props.formData}
 										payMethodValue={formikProps.values['payMethod']}

@@ -9,7 +9,11 @@ import Close from '@material-ui/icons/Close'
 import Add from '@material-ui/icons/Add'
 
 // MATERIAL
+import FormControlLabel from '@material-ui/core/FormControlLabel'
 import IconButton from '@material-ui/core/IconButton'
+import Tooltip from '@material-ui/core/Tooltip'
+import Switch from '@material-ui/core/Switch'
+import Input from '@material-ui/core/Input'
 
 // HOOKS
 import { useTheme } from '@material-ui/core/styles'
@@ -22,6 +26,11 @@ const Coupon = (props: FormContainerProps) => {
 	// LISTA DE CUPONES
 	const [coupons, setCoupons] = useState<(Coupon | null)[]>(
 		props.coupons ? [...props.coupons, null] : [null]
+	)
+
+	// SWITCH DE MOSTRAR
+	const [showCouponSwitch, setShowCouponSwitch] = useState<boolean>(
+		props.switch_1 === undefined ? true : props.switch_1
 	)
 
 	// STRINGS
@@ -94,8 +103,33 @@ const Coupon = (props: FormContainerProps) => {
 		})
 	}
 
+	// GUARDAR SWITCH
+	const handleSwitch = (_ev: React.ChangeEvent<{}>, checked: boolean) => {
+		setShowCouponSwitch(checked)
+		props.onChange && props.onChange('switch_1', checked)
+	}
+
 	return (
 		<>
+			<Input
+				placeholder={lang.components.placeholder.coupon}
+				required
+				defaultValue={props.label}
+				className={`${Styles.label} ${props.preview && Styles.labelPreview}`}
+				id={`${props.name}_${props.id}`}
+				inputProps={{ 'aria-label': 'Answer' }}
+				onChange={props.onWrite && props.onWrite('label')}
+			/>
+			{props.required && props.preview && <span className={Styles.requiredSpan}>＊</span>}
+			<input
+				required
+				onChange={props.onWrite && props.onWrite('helper')}
+				aria-label='Helper'
+				className={`${Styles.label} ${Styles.helper}`}
+				placeholder={lang.components.helper}
+				defaultValue={props.helper}
+				id={`${props.name}_helper_${props.id}`}
+			/>
 			<div
 				className={Styles.sliderContainer}
 				style={props.preview ? { marginBottom: '25px' } : undefined}>
@@ -135,6 +169,18 @@ const Coupon = (props: FormContainerProps) => {
 					})}
 				</div>
 			</div>
+			<Tooltip title={lang.components.coupon.showCoupons} placement='top' arrow>
+				<FormControlLabel
+					className={`${Styles.requestGeo} ${Styles.showCoupon} ${
+						props.preview ? Styles.requestGeoPreview : ''
+					}`}
+					value='start'
+					onChange={handleSwitch}
+					control={<Switch checked={showCouponSwitch} color='primary' />}
+					label={lang.components.coupon.showCoupons}
+					labelPlacement='start'
+				/>
+			</Tooltip>
 		</>
 	)
 }

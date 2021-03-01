@@ -12,7 +12,7 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 		},
 		personal_email_0: data.personal_email_0
 			? {
-					quest: `✉️ ${lang.newForm.personalOptions.fields[1]}`,
+					quest: `📮 ${lang.newForm.personalOptions.fields[1]}`,
 					answer: data.personal_email_0,
 			  }
 			: undefined,
@@ -42,7 +42,6 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 		if (key.startsWith('multiple')) delete tmpData[key]
 		if (key.startsWith('extras')) delete tmpData[key]
 		if (key.startsWith('link')) delete tmpData[key]
-		if (key.startsWith('coupons')) delete tmpData[key]
 		if (key.startsWith('products')) {
 			const answer = tmpData[key].answer
 			if (answer && typeof answer === 'object') {
@@ -87,11 +86,11 @@ export const reduceDates = (filteredData: any, lang: En) => {
 		} else if (key.startsWith('short')) customDates[key].quest = '🗒 ' + customDates[key].quest
 		else if (key.startsWith('long')) customDates[key].quest = '📄 ' + customDates[key].quest
 		else if (key.startsWith('radios')) customDates[key].quest = '🔘 ' + customDates[key].quest
-		else if (key.startsWith('checkboxes')) customDates[key].quest = '☑️ ' + customDates[key].quest
+		else if (key.startsWith('checkboxes')) customDates[key].quest = '✅ ' + customDates[key].quest
 		else if (key.startsWith('select')) customDates[key].quest = '🗂 ' + customDates[key].quest
 		else if (key.startsWith('products')) {
-			if (key === 'products_0') customDates[key].quest = '🛒 ' + lang.form.summary.searched
-			else customDates[key].quest = '🛒 ' + customDates[key].quest
+			if (key === 'products_0') customDates[key].quest = '🏷 ' + lang.form.summary.searched
+			else customDates[key].quest = '🏷 ' + customDates[key].quest
 		} else if (key.startsWith('total')) customDates[key].quest = '💰 ' + customDates[key].quest
 		else if (key.startsWith('payMethod')) customDates[key].quest = '💵 ' + customDates[key].quest
 		else if (key.startsWith('coupon')) customDates[key].quest = '🎟️ ' + customDates[key].quest

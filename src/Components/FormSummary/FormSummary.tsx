@@ -18,6 +18,9 @@ import Code from '@material-ui/icons/Code'
 import TextField from '@material-ui/core/TextField'
 import InputAdornment from '@material-ui/core/InputAdornment'
 
+// TOOLS
+import { findCouponsById } from './Helpers/Tools'
+
 // PROPS
 interface FormSummaryProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
@@ -26,17 +29,21 @@ interface FormSummaryProps {
 	totalPrice: number
 	cartItems: number
 	formData?: Form
+	formValues: any
 }
 
 const FormSummary = (props: FormSummaryProps) => {
 	// CUPÓN
-	const [currentCoupon, setCurrentCoupon] = useState<Coupon | null>(null)
+	const [currentCoupon, setCurrentCoupon] = useState<(Coupon | null)[]>([null])
 
 	// STRINGS
 	const lang = useStrings()
 
 	// BADGE
 	const badge = useBadge()
+
+	// PROPS
+	const { totalPrice, setFieldValue, formValues, formData } = props
 
 	// ALERTA DE CUPONES
 	const showCouponAlert = () => {
@@ -51,28 +58,17 @@ const FormSummary = (props: FormSummaryProps) => {
 			onConfirm: () => {
 				setTimeout(() => {
 					// BUSCAR CUPÓN
-					let validCoupon: Coupon | undefined
-					props.formData?.components.forEach((component: BlockComponent) => {
-						component.coupons?.forEach((coupon: Coupon) => {
-							if (coupon.id.toUpperCase() === couponCode && coupon.enable && coupon.count > 0)
-								validCoupon = coupon
-						})
-					})
+					let validCoupon: Coupon | undefined = findCouponsById(
+						couponCode,
+						formData?.components || []
+					)
 
 					// ALERTAS
-					if (validCoupon)
-						window.Alert({
-							...lang.form.summary.couponSuccess,
-							type: 'confirm',
-							onHide: () => {
-								if (validCoupon) setCurrentCoupon(validCoupon)
-							},
-							cancelBtn: <></>,
-						})
+					if (validCoupon) setCurrentCoupon([validCoupon])
 					else
 						window.Alert({
 							...lang.form.summary.couponError,
-							onHide: () => setCurrentCoupon(null),
+							onHide: () => setCurrentCoupon([null]),
 							type: 'error',
 						})
 				}, 300)
@@ -101,21 +97,94 @@ const FormSummary = (props: FormSummaryProps) => {
 		})
 	}
 
-	// PRECIO DE CUPÓN
-	const couponDiscount = props.totalPrice * ((currentCoupon?.percent || 0) / 100)
+	// PRECIOS DE PRODUCTOS
+	const productsPrice: number[] = Object.keys(formValues)
+		.map((resp: string) => {
+			if (resp.startsWith('product') && formValues[resp] && typeof formValues[resp] === 'object') {
+				const price: number[] = formValues[resp]
+					.map((product: any) => Array(product[3]).fill(product[1] / product[3]))
+					.flat()
+				return price
+			} else return false
+		})
+		.flat()
+		.filter((price: number | boolean) => price !== false) as number[]
 
-	// ENVIAR PRECIO TOTAL
-	const { totalPrice, setFieldValue } = props
+	// PRECIO DE CUPÓN
+	const couponDiscount = currentCoupon.map((coupon: Coupon | null) => {
+		if (coupon) {
+			return coupon.type === 'discount'
+				? totalPrice * ((coupon?.percent || 0) / 100)
+				: coupon.type === 'multiple'
+				? coupon.multiples
+					? productsPrice.length >= coupon.multiples[0]
+						? productsPrice
+								.map((price: number, prIndex: number) => {
+									if (coupon.multiples && prIndex < coupon.multiples[1]) return price
+									else return 0
+								})
+								.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
+						: 0
+					: 0
+				: totalPrice
+		} else return 0
+	})
+	const discountTotal = couponDiscount.reduce(
+		(discount: number, nextDisc: number) => discount + nextDisc,
+		0
+	)
+
+	// MOSTRAR CUPÓN INDIVIDUAL
+	const shouldCouponAlert: boolean | undefined = formData?.components.every(
+		(component: BlockComponent) => {
+			if (component.name === 'coupons') {
+				return !component.switch_1
+			} else return true
+		}
+	)
+
+	// PROPS DE FORM
+	const singleDiscount: number = couponDiscount[0]
+
+	// ENVIAR A FORM
 	useEffect(() => {
 		if (totalPrice === 0) setFieldValue && setFieldValue('total', null)
 		else {
 			if (setFieldValue) {
-				setFieldValue('total', `${badge} ${(totalPrice - couponDiscount).toFixed(2)}`)
-				if (currentCoupon)
-					setFieldValue('coupon', `${currentCoupon.id} - ${currentCoupon.percent}%`)
+				setFieldValue(
+					'total',
+					`${badge} ${(totalPrice - (shouldCouponAlert ? singleDiscount : discountTotal)).toFixed(
+						2
+					)}`
+				)
+				if (currentCoupon[0] && shouldCouponAlert)
+					setFieldValue('coupon', `${currentCoupon[0].id} - ${badge} ${singleDiscount}`)
 			}
 		}
-	}, [totalPrice, setFieldValue, badge, couponDiscount, currentCoupon])
+	}, [
+		totalPrice,
+		setFieldValue,
+		badge,
+		singleDiscount,
+		currentCoupon,
+		shouldCouponAlert,
+		discountTotal,
+	])
+
+	// CAMBIAR PRECIO CON VALORES DE FORM
+	useEffect(() => {
+		// BUSCAR CUPONES EN FORMULARIO
+		const formCoupons = Object.keys(formValues)
+			.map((id: string) => {
+				if (id.startsWith('coupons')) {
+					return findCouponsById(formValues[id], formData?.components || [])
+				} else return undefined
+			})
+			.filter((coupon: Coupon | undefined) => coupon !== undefined) as Coupon[]
+
+		// ACTUALIZAR
+		if (formCoupons.length > 0) setCurrentCoupon(formCoupons)
+	}, [totalPrice, setFieldValue, badge, shouldCouponAlert, formValues, formData])
 
 	if (totalPrice > 0)
 		return (
@@ -134,25 +203,43 @@ const FormSummary = (props: FormSummaryProps) => {
 							+ {badge} {totalPrice.toFixed(2)}
 						</span>
 					</li>
-					<li>
-						<span onClick={showCouponAlert}>
-							{currentCoupon ? currentCoupon.id : lang.form.summary.coupon}
-						</span>
-						{currentCoupon && (
-							<span>
-								- {badge} {couponDiscount.toFixed(2)}
+					{shouldCouponAlert && (
+						<li key={`coupon_summary_alert`}>
+							<span onClick={showCouponAlert}>
+								{currentCoupon[0] ? currentCoupon[0].id : lang.form.summary.coupon}
 							</span>
+							{currentCoupon[0] && (
+								<span>
+									- {badge} {couponDiscount[0].toFixed(2)}
+								</span>
+							)}
+						</li>
+					)}
+
+					{!shouldCouponAlert &&
+						currentCoupon.map((coupon: Coupon | null, index: number) =>
+							coupon ? (
+								<li key={`coupon_summary_${index}`}>
+									<span onClick={shouldCouponAlert ? showCouponAlert : undefined}>
+										{coupon ? coupon.id : lang.form.summary.coupon}
+									</span>
+									{currentCoupon && (
+										<span>
+											- {badge} {couponDiscount[index].toFixed(2)}
+										</span>
+									)}
+								</li>
+							) : null
 						)}
-					</li>
 				</ul>
 
 				<PayMethods
 					value={props.payMethodValue}
-					setFieldValue={props.setFieldValue}
+					setFieldValue={setFieldValue}
 					className={Styles.payMethods}
 				/>
 
-				{props.formData?.checkout?.showTaxes && (
+				{formData?.checkout?.showTaxes && (
 					<p>
 						<InfoOutlined />
 						{lang.form.summary.taxes}
@@ -162,7 +249,7 @@ const FormSummary = (props: FormSummaryProps) => {
 				<div className={Styles.totalPrice}>
 					<span>{lang.form.summary.orderTotal}</span>
 					<span>
-						{badge} {(totalPrice - couponDiscount).toFixed(2)}
+						{badge} {(totalPrice - discountTotal).toFixed(2)}
 					</span>
 				</div>
 			</div>

@@ -118,6 +118,7 @@ export interface Components {
 export interface Coupon {
     percent:         string;
     discLabel:       string;
+    showCoupons:     string;
     alert:           Wait;
     typeLabel:       string;
     typeOptions:     string[];
@@ -169,6 +170,7 @@ export interface Placeholder {
     products:  string;
     options:   string;
     checkbox:  string;
+    coupon:    string;
     link:      string;
     title:     string;
     image:     string;
@@ -283,6 +285,7 @@ export interface Customize {
 }
 
 export interface EnForm {
+    date:          string;
     summary:       FormSummary;
     notEmpty:      Wait;
     geo:           string;
@@ -311,19 +314,18 @@ export interface Cart {
 }
 
 export interface FormSummary {
-    title:         string;
-    items:         string;
-    coupon:        string;
-    couponAlert:   Wait;
-    couponSuccess: Wait;
-    couponError:   Wait;
-    desc:          string;
-    products:      string;
-    searched:      string;
-    totalOf:       string;
-    orderTotal:    string;
-    payMethod:     string;
-    taxes:         string;
+    title:       string;
+    items:       string;
+    coupon:      string;
+    couponAlert: Wait;
+    couponError: Wait;
+    desc:        string;
+    products:    string;
+    searched:    string;
+    totalOf:     string;
+    orderTotal:  string;
+    payMethod:   string;
+    taxes:       string;
 }
 
 export interface Validation {

@@ -46,6 +46,7 @@
 				"back": "Atrás"
 			},
 			"coupon": {
+				"showCoupons": "Mostrar cupones",
 				"percent": "en tu compra",
 				"discLabel": "Código aquí",
 				"alert": {
@@ -133,6 +134,7 @@
 				"short": "Describe tu pregunta aquí, (Respuesta con máximo de 60 caracteres)",
 				"long": "Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)",
 				"products": "Describe el titulo de estos productos",
+				"coupon": "Describe el titulo de tus cupones",
 				"options": "Describe el titulo o pregunta para las opciones",
 				"checkbox": "Describe el titulo o pregunta para las casillas",
 				"link": "Describe el titulo del enlace",
@@ -148,6 +150,7 @@
 			"helper": "Agrega un texto de ayuda"
 		},
 		"form": {
+			"date": "Enviado el ",
 			"summary": {
 				"title": "Resumen de orden",
 				"items": "Items en carrito",
@@ -158,10 +161,6 @@
 				"couponAlert": {
 					"title": "Agregar cupón",
 					"body": "Escribe aquí el código de tu cupón y recibe una promoción directamente al precio total, solo es posible agregar un cupón por pedido."
-				},
-				"couponSuccess": {
-					"title": "Cupón cargado",
-					"body": "Tu cupón si es valido para esta compra, disfrutalo."
 				},
 				"couponError": {
 					"title": "Cupón invalido",
@@ -670,6 +669,7 @@
 			"coupon": {
 				"percent": "in your purchase",
 				"discLabel": "Code here",
+				"showCoupons": "Show coupons",
 				"alert": {
 					"title": "Add coupon",
 					"body": "Here you can edit your coupon and also share as an image"
@@ -769,6 +769,7 @@
 				"products": "Describe the title of these products",
 				"options": "Describe the title or question for the options",
 				"checkbox": "Describe the title or question for the boxes",
+				"coupon": "Describe the title of your coupons.",
 				"link": "Describe the title of the link",
 				"title": "Describe the title of this section.",
 				"image": "Add a description to the image",
@@ -782,6 +783,7 @@
 			"helper": "Add a help text"
 		},
 		"form": {
+			"date": "Sended on ",
 			"summary": {
 				"title": "Order summary",
 				"items": "Items on cart",
@@ -790,10 +792,7 @@
 					"title": "Add coupon",
 					"body": "Write your coupon code here and receive a promotion directly to the total price, it is only possible to add one coupon per order."
 				},
-				"couponSuccess": {
-					"title": "Coupon loaded",
-					"body": "Your coupon is valid for this purchase, enjoy it."
-				},
+
 				"couponError": {
 					"title": "Invalid coupon",
 					"body": "Your coupon is no longer valid for this purchase or has expired"

@@ -40,8 +40,9 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 
 	// VALIDAR RUTA
 	const company = /e\/.+/.test(path)
+	const admission = /a\/.+/.test(path)
 	const form = /f\/.+\/.+/.test(path)
-	const validate = userData.user === null && path !== '/' && !form && !company
+	const validate = userData.user === null && path !== '/' && !form && !company && !admission
 
 	if (validate) history.replace('/cuenta')
 
@@ -67,7 +68,7 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 								if (cUser) {
 									if (user.role) {
 										// REDIRECT A FORMULARIOS
-										if (!form && !company && history.location.pathname !== '/')
+										if (!form && !company && !admission && history.location.pathname !== '/')
 											history.push(ROUTES.forms)
 									} else history.push(ROUTES.company)
 								}
@@ -75,13 +76,13 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 					})
 				} else {
 					// INICIAR ANÓNIMO
-					if ((form || company) && !cUser) signingAnonymously()
+					if ((form || company || admission) && !cUser) signingAnonymously()
 
 					// ACTUALIZAR ESTADO
 					if (cUser?.isAnonymous) setUserData({ user: null, business: null, isAnonymous: true })
 				}
 			},
-			[history, form, company]
+			[history, form, company, admission]
 		)
 	)
 

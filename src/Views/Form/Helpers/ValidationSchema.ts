@@ -93,7 +93,8 @@ export const getValidation = (
 				component.name === 'short' ||
 				component.name === 'long' ||
 				component.name === 'radios' ||
-				component.name === 'select'
+				component.name === 'select' ||
+				component.name === 'coupons'
 			)
 				yupCondition = Yup.string()
 			else if (component.name === 'checkboxes' || component.name === 'products') {
