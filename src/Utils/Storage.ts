@@ -17,7 +17,7 @@ const savePicture = async (file: File, companyID: string, id: number | string, f
 
 	// REF DE URL DESDE CLOUD
 	await ref.put(compressedFile)
-	const url = await compress.getDataUrlFromFile(compressedFile)
+	const url = await ref.getDownloadURL()
 
 	// URL DE DESCARGA
 	return url
