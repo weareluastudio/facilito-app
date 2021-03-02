@@ -54,9 +54,8 @@
 					"body": "Aquí puedes editar tu cupón y también compartir como imagen"
 				},
 				"typeLabel": "Tipo de cupón",
-				"typeOptions": ["Descuento", "Multiples", "Productos"],
+				"typeOptions": ["Descuento", "Promoción"],
 				"preview": "de descuento",
-				"previewProducts": "de producto",
 				"form": {
 					"multiples": ["Cantidad", "Valor"],
 					"id": "Código del cupón",
@@ -675,9 +674,8 @@
 					"body": "Here you can edit your coupon and also share as an image"
 				},
 				"typeLabel": "Coupon type",
-				"typeOptions": ["Discount", "Multiple", "Products"],
+				"typeOptions": ["Discount", "Promotion"],
 				"preview": "discount",
-				"previewProducts": "of product",
 				"form": {
 					"multiples": ["Size", "Value"],
 					"id": "Coupon code",

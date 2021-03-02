@@ -116,15 +116,14 @@ export interface Components {
 }
 
 export interface Coupon {
-    percent:         string;
-    discLabel:       string;
-    showCoupons:     string;
-    alert:           Wait;
-    typeLabel:       string;
-    typeOptions:     string[];
-    preview:         string;
-    previewProducts: string;
-    form:            CouponForm;
+    percent:     string;
+    discLabel:   string;
+    showCoupons: string;
+    alert:       Wait;
+    typeLabel:   string;
+    typeOptions: string[];
+    preview:     string;
+    form:        CouponForm;
 }
 
 export interface CouponForm {

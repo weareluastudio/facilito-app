@@ -13,6 +13,7 @@ import TextField from '@material-ui/core/TextField'
 import MenuItem from '@material-ui/core/MenuItem'
 import Select from '@material-ui/core/Select'
 import Switch from '@material-ui/core/Switch'
+import Chip from '@material-ui/core/Chip'
 
 // ICONOS
 import FormatListNumbered from '@material-ui/icons/FormatListNumbered'
@@ -20,9 +21,8 @@ import FormatListBulleted from '@material-ui/icons/FormatListBulleted'
 import LocalOffer from '@material-ui/icons/LocalOffer'
 
 // HOOKS
-import { useCompany, useLangCode, useStrings } from 'Hooks/Context'
+import { useCompany, useStrings } from 'Hooks/Context'
 import { useCompanyProducts } from 'Hooks/Products'
-import Chip from '@material-ui/core/Chip'
 
 // PROPIEDADES
 interface CouponEditorProps {
@@ -32,7 +32,7 @@ interface CouponEditorProps {
 }
 
 // TIPOS
-const couponTypes: Coupon['type'][] = ['discount', 'multiple', 'product']
+const couponTypes: Coupon['type'][] = ['discount', 'promo']
 
 const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 	// PRODUCTOS DE EMPRESA
@@ -68,7 +68,6 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 
 	// STRINGS
 	const lang = useStrings()
-	const langCode = useLangCode()
 
 	// COMPANY
 	const company = useCompany()
@@ -90,11 +89,15 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 		setCoupon((prevCoupon: Coupon) => {
 			// COPIAR
 			const newCoupon = { ...prevCoupon }
-			const multiples = newCoupon.multiples || []
+			const multiples = newCoupon.factors || []
 
 			// ASIGNAR
-			multiples[index] = Math.min(100, parseInt(value || '0', 10))
-			newCoupon.multiples = multiples
+			const newValue = Math.min(100, parseInt(value || '0', 10))
+			if (index === 1) {
+				if (newValue < multiples[0]) multiples[index] = newValue
+			} else multiples[index] = newValue
+
+			newCoupon.factors = multiples
 
 			// ACTUALIZAR
 			return newCoupon
@@ -156,21 +159,18 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 					<p>
 						{coupon.type === 'discount'
 							? coupon?.percent
-							: coupon.type === 'multiple'
-							? `${coupon.multiples ? coupon.multiples[0] || 1 : 1}x${
-									coupon.multiples ? coupon.multiples[1] || 1 : 1
+							: coupon.type === 'promo'
+							? `${coupon.factors ? coupon.factors[0] || 1 : 1}x${
+									coupon.factors ? coupon.factors[1] || 1 : 1
 							  } `
 							: coupon?.percent}
-						{(coupon.type === 'discount' || coupon.type === 'product') && '% '}
+						{coupon.type === 'discount' && '% '}
 						{lang.components.coupon.percent}
-						{coupon.type === 'product' && (langCode === 'es' ? ' de ' : ' of ')}
-						{coupon.type === 'product' && (coupon.products ? coupon.products[0]?.title : '')}
 					</p>
 					<span style={{ background: color }}>{company?.name} ©</span>
 				</div>
 				<div className={Styles.chips}>
-					{(coupon.type === 'multiple' || coupon.type === 'product') &&
-						coupon.products &&
+					{coupon.products &&
 						coupon.products.map((product: Partial<Product>, prIndex: number) => (
 							<Chip
 								key={`product_chip_${prIndex}`}
@@ -227,7 +227,7 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 					/>
 				</div>
 
-				{companyProducts.length > 0 && (coupon.type === 'product' || coupon.type === 'multiple') && (
+				{companyProducts.length > 0 && (
 					<div className={Styles.productOptions}>
 						<Autocomplete
 							freeSolo
@@ -249,7 +249,7 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 						/>
 					</div>
 				)}
-				{coupon.type === 'multiple' && (
+				{coupon.type === 'promo' && (
 					<div className={Styles.multipleOptions}>
 						<TextField
 							id='coupon-items'
@@ -260,7 +260,7 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 							variant='outlined'
 							placeholder='2'
 							onChange={handleMultipleCoupon(0)}
-							value={coupon.multiples ? coupon.multiples[0] || 0 : 0}
+							value={coupon.factors ? coupon.factors[0] || 0 : 0}
 							label={lang.components.coupon.form.multiples[0]}
 							InputProps={{
 								startAdornment: (
@@ -278,7 +278,7 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 							inputProps={{ maxLength: 3 }}
 							variant='outlined'
 							onChange={handleMultipleCoupon(1)}
-							value={coupon.multiples ? coupon.multiples[1] || 0 : 0}
+							value={coupon.factors ? coupon.factors[1] || 0 : 0}
 							placeholder='1'
 							label={lang.components.coupon.form.multiples[1]}
 							InputProps={{
@@ -291,7 +291,7 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 						/>
 					</div>
 				)}
-				{(coupon.type === 'discount' || coupon.type === 'product') && (
+				{coupon.type === 'discount' && (
 					<div className={Styles.discountOptions}>
 						<TextField
 							id='coupon-per'

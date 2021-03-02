@@ -19,7 +19,7 @@ import TextField from '@material-ui/core/TextField'
 import InputAdornment from '@material-ui/core/InputAdornment'
 
 // TOOLS
-import { findCouponsById } from './Helpers/Tools'
+import { computeCoupon, findCouponsById } from './Helpers/Tools'
 
 // PROPS
 interface FormSummaryProps {
@@ -97,38 +97,8 @@ const FormSummary = (props: FormSummaryProps) => {
 		})
 	}
 
-	// PRECIOS DE PRODUCTOS
-	const productsPrice: number[] = Object.keys(formValues)
-		.map((resp: string) => {
-			if (resp.startsWith('product') && formValues[resp] && typeof formValues[resp] === 'object') {
-				const price: number[] = formValues[resp]
-					.map((product: any) => Array(product[3]).fill(product[1] / product[3]))
-					.flat()
-				return price
-			} else return false
-		})
-		.flat()
-		.filter((price: number | boolean) => price !== false) as number[]
-
-	// PRECIO DE CUPÓN
-	const couponDiscount = currentCoupon.map((coupon: Coupon | null) => {
-		if (coupon) {
-			return coupon.type === 'discount'
-				? totalPrice * ((coupon?.percent || 0) / 100)
-				: coupon.type === 'multiple'
-				? coupon.multiples
-					? productsPrice.length >= coupon.multiples[0]
-						? productsPrice
-								.map((price: number, prIndex: number) => {
-									if (coupon.multiples && prIndex < coupon.multiples[1]) return price
-									else return 0
-								})
-								.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
-						: 0
-					: 0
-				: totalPrice
-		} else return 0
-	})
+	// PRECIO DE CUPÓN Y TOTAL
+	const couponDiscount: number[] = computeCoupon(formValues, currentCoupon, totalPrice)
 	const discountTotal = couponDiscount.reduce(
 		(discount: number, nextDisc: number) => discount + nextDisc,
 		0
