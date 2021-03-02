@@ -12,6 +12,7 @@ interface SelectFormProps {
 	width?: string
 	defautlValue?: string
 	selectDefault?: string
+	value?: string
 }
 
 interface ValueSelect {
@@ -23,7 +24,7 @@ const SelectForm: React.FC<SelectFormProps> = (props: SelectFormProps) => {
 	return (
 		<div className={Styles.container} style={{ width: props.width || '100%' }}>
 			<p>{props.name}</p>
-			<select onChange={props.onChange} defaultValue={props.defautlValue}>
+			<select onChange={props.onChange} defaultValue={props.defautlValue} value={props.value}>
 				{props.selectDefault ? <option value='-'>{props.selectDefault}</option> : ''}
 				{props.options.map((option: ValueSelect, index: number) => {
 					return (
