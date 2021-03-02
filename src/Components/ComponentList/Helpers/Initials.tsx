@@ -3,6 +3,7 @@ import { En } from 'Env/Strings'
 import React from 'react'
 
 // ICONOS
+import ConfirmationNumberOutlined from '@material-ui/icons/ConfirmationNumberOutlined'
 import ShoppingCartOutlined from '@material-ui/icons/ShoppingCartOutlined'
 import ArrowDropDownCircle from '@material-ui/icons/ArrowDropDownCircle'
 import RadioButtonChecked from '@material-ui/icons/RadioButtonChecked'
@@ -46,6 +47,10 @@ export const componentsExtended: FormComponentItemProps[] = [
 		icon: <RoomOutlined />,
 		text: '',
 	},
+	{
+		icon: <ConfirmationNumberOutlined />,
+		text: '',
+	},
 ]
 
 // OBTENER TOOLTIPS
@@ -59,6 +64,7 @@ export const getTooltips = (lang: En) => {
 		lang.components.tooltips.video,
 		lang.components.tooltips.products,
 		lang.components.tooltips.geo,
+		lang.components.tooltips.coupon,
 	]
 	return tooltips
 }
@@ -108,6 +114,7 @@ export const selfComponentsIcons: JSX.Element[] = [
 	<SlideshowRounded />,
 	<ShoppingCartOutlined />,
 	<RoomOutlined />,
+	<ConfirmationNumberOutlined />,
 ]
 
 // COMPONENTES ÚNICOS
@@ -119,4 +126,5 @@ export const selfComponents: FormContainerProps[] = [
 	formComponentsList[9],
 	formComponentsList[10],
 	formComponentsList[11],
+	formComponentsList[12],
 ]

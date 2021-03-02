@@ -4,7 +4,7 @@ export const initialFormData: Form = {
 		name: '',
 		picture: null,
 		user: '',
-		url: ''
+		url: '',
 	},
 	includePersonalData: {
 		phone: false,
@@ -124,6 +124,13 @@ export const formComponentsList: FormContainerProps[] = [
 	{
 		...defFormComponent,
 		name: 'geo',
+		id: Math.round(Math.random() * 100000),
+	},
+
+	// CUPONES
+	{
+		...defFormComponent,
+		name: 'coupons',
 		id: Math.round(Math.random() * 100000),
 	},
 

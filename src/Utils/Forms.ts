@@ -68,17 +68,36 @@ export const formsListener = async (
 	const answersCol = businessCol.doc(companyID).collection('answers')
 
 	// FORMULARIOS
-	const forms = (await formsCol.get()).docs.map((doc) => doc.data()) as Form[]
+	const formDocs = (await formsCol.get()).docs
+	const formSchemas = Object.fromEntries(
+		formDocs
+			.sort((fDoc, nDoc) => {
+				if (fDoc.id < nDoc.id) return -1
+				else if (fDoc.id > nDoc.id) return 1
+				else return 0
+			})
+			.map((doc) => [doc.id, doc.data()]) as [string, Form][]
+	)
 
 	// LISTENER
 	return answersCol.onSnapshot((snap) => {
 		// RESPUESTAS
-		const answers = snap.docs.map((doc) => doc.data()) as FormAnswer[]
+		const totalAnswers = Object.fromEntries(
+			snap.docs.map((doc) => [doc.id, doc.data()]) as [string, FormAnswer][]
+		)
+
+		// FILTRAR
+		let answers: FormAnswer[] = []
+		let forms: Form[] = []
+		Object.keys(formSchemas).forEach((key: string) => {
+			answers.push(totalAnswers[key])
+			forms.push(formSchemas[key])
+		})
 
 		// ENVIAR
 		const formInterface: FormInterface = {
-			forms: forms.sort(),
-			answers: answers.sort(),
+			forms,
+			answers,
 		}
 
 		// ENVIAR
@@ -105,14 +124,27 @@ export const unPublishForm = async (companyID: string, id: string) => {
 }
 
 // BUSCAR ID POR URL
-export const findFormByURL = async (companyID: string, url: string) => {
-	// LEER
-	const businessCol = await getCollection('business')
-	const formsCol = businessCol.doc(companyID).collection('forms').where('url', '==', url).limit(1)
-	const forms = (await formsCol.get()).docs.map((doc) => doc.data()) as [Form]
+export const findFormByURL = async (companyUrl: string, url: string) => {
+	// FIREBASE
+	const frb = await import('Keys/Firebase')
+	await import('firebase/firestore')
+
+	// DATABASE
+	const db = frb.default.firestore()
+
+	// COLECCIÓN
+	const collection = db
+		.collectionGroup('forms')
+		.where('url', '==', url)
+		.where('company.url', '==', companyUrl)
+		.limit(1)
+	const docs = (await collection.get()).docs
+	const companyId = docs.map((doc) => doc.ref.parent.parent?.id) as string[]
+	const forms = docs.map((doc) => doc.data()) as Form[]
+	const response = [companyId[0], forms[0]] as [string, Form]
 
 	// RETORNAR
-	return forms[0]
+	return response
 }
 
 // ENVIAR MENSAJE A WHATSAPP
@@ -241,6 +273,35 @@ export const changeReservations = async (dateKeys: string[], companyID: string, 
 					currentForm.components[index] = component
 				}
 			}
+		})
+
+		// ASIGNAR
+		await formDoc.set(currentForm)
+	}
+}
+
+// CAMBIAR CANTIDAD DE CUPONES
+export const changeCouponsCount = async (couponCode: string, companyID: string, id: string) => {
+	// LEER
+	const formDoc = await getFormDoc(companyID, id)
+	const currentForm = (await formDoc.get()).data() as Form
+
+	if (currentForm) {
+		// CAMBIAR CUPONES
+		currentForm.components.forEach((component: BlockComponent, compIndex: number) => {
+			component.coupons?.forEach((coupon: Coupon, coupIndex: number) => {
+				if (coupon.id.trim().toUpperCase() === couponCode.trim().toUpperCase()) {
+					if (
+						currentForm.components[compIndex].coupons &&
+						// @ts-ignore
+						currentForm.components[compIndex].coupons[coupIndex]
+					)
+						// @ts-ignore
+						currentForm.components[compIndex].coupons[coupIndex].count =
+							// @ts-ignore
+							(currentForm.components[compIndex].coupons[coupIndex].count || 1) - 1
+				}
+			})
 		})
 
 		// ASIGNAR

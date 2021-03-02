@@ -30,3 +30,9 @@ interface Admission {
 	}
 	business: Business
 }
+
+interface BackgroundProfile {
+	background?: string
+	backgroundImage?: string
+	backgroundSize?: string
+}

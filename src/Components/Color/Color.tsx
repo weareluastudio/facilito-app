@@ -19,39 +19,44 @@ const Color = (props: ColorProps) => {
 	const [color, setColor] = useState<string>(props.colorInitial)
 
 	useEffect(() => {
-		const res = props.colorInitial.split('#')
-		const deg = res[0].split('(')
-		setBackground((prevBackground: string[]) => {
-			const tmpBack = [...prevBackground]
-			tmpBack[0] = `#${res[1].substr(0, 6)}`
-			tmpBack[1] = `#${res[2].substr(0, 6)}`
-			tmpBack[2] = deg[1].substr(0, 3)
-			return tmpBack
-		})
+		if (props.colorInitial === 'none') {
+			setBackground(['#346898', '#511f73', '78deg'])
+		} else {
+			const res = props.colorInitial.split('#')
+			const deg = res[0].split('(')
+			setBackground((prevBackground: string[]) => {
+				const tmpBack = [...prevBackground]
+				tmpBack[0] = `#${res[1].substr(0, 6)}`
+				tmpBack[1] = `#${res[2].substr(0, 6)}`
+				tmpBack[2] = deg[1].substr(0, 3)
+				return tmpBack
+			})
+		}
 	}, [props.colorInitial])
 
 	// CAMBIAR COLORES
 	const computeColor = (id: number, value: any) => {
 		const back: string[] = background
+		console.log( props.colorInitial)
 		switch (id) {
 			case 1:
 				back[0] = value.target.value
 				setBackground(back)
 				setColor(
-					`transparent linear-gradient(${background[2]}deg, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
+					`transparent linear-gradient(${background[2]}, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
 				)
 				break
 			case 2:
 				back[1] = value.target.value
 				setBackground(back)
 				setColor(
-					`transparent linear-gradient(${background[2]}deg, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
+					`transparent linear-gradient(${background[2]}, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
 				)
 				break
 		}
 		// ASIGNAR
 		props.onBackground(
-			`transparent linear-gradient(${background[2]}deg, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
+			`transparent linear-gradient(${background[2]}, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
 		)
 	}
 
@@ -100,7 +105,15 @@ const Color = (props: ColorProps) => {
 			) : (
 				''
 			)}
-			<div className={Styles.cont_view} style={{ background: color }} />
+			<div
+				className={Styles.cont_view}
+				style={{
+					background:
+						color === 'none'
+							? 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box'
+							: color,
+				}}
+			/>
 		</div>
 	)
 }

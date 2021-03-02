@@ -12,7 +12,7 @@ import Radio from '@material-ui/core/Radio'
 import FormMultipleOptions from './MultipleOption'
 import ProductSlider from './ProductSlider'
 import SectionText from './SectionText'
-import DatePicker from './Datepicker'
+import DatePicker from './DatePicker'
 import TextInput from './TextInput'
 import FormMedia from './Media'
 import Geolocation from './Geolocation'
@@ -56,9 +56,9 @@ const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteCompon
 					<Geolocation {...props} />
 				) : props.name === 'products' ? (
 					<ProductSlider {...props} badge={props.badge || 'Q'} productsList={props.productsList} />
-				) : (
+				) : props.name !== 'coupons' ? (
 					<TextInput {...props} />
-				)}
+				) : null}
 			</div>
 		</div>
 	)

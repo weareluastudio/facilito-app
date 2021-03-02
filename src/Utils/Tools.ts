@@ -91,6 +91,13 @@ export const parseDate: (date: unknown) => Date = (date: unknown) => {
 	}
 }
 
+// STRING DE FECHA
+export const answerStringDate = (date: Date) => {
+	return `${parseDate(date).toLocaleDateString('en-GB')}, ${parseDate(date).toLocaleTimeString(
+		'en-US'
+	)}`
+}
+
 // CORTAR DE INTERFAZ
 export function extractFormComponent(original: FormContainerProps) {
 	// COPIAR
@@ -383,6 +390,9 @@ export const orderAnswers = (
 	// AGREGAR DATOS EXTRA
 	// @ts-ignore
 	orderedAnswers.splice(multiIndex, 0, personalObj)
+	orderedAnswers.push(data.products_0)
+	orderedAnswers.push(data.payMethod)
+	orderedAnswers.push(data.coupon)
 	orderedAnswers.push(data.total)
 
 	// RETORNAR

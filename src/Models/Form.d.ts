@@ -2,6 +2,7 @@ interface Form {
 	company: {
 		picture: string | null
 		name: string
+		url: string
 		user: string
 		url: string
 	}
@@ -19,8 +20,16 @@ interface Form {
 	id: string
 	bitly?: string
 	badge: string
+	checkout?: FormCheckout
 	lang: 'es' | 'en'
 	tracking?: { name: string; color?: string }[]
+}
+
+interface FormCheckout {
+	[index: string]: boolean
+	showTaxes: boolean
+	noEmptyCart: boolean
+	allowSelectCategory: boolean
 }
 
 interface FormUrl {
@@ -60,6 +69,8 @@ interface FormContainerProps extends BlockComponent {
 	onChange?: (component: keyof BlockComponent, value: FormInputValue) => unknown
 	onChangePersonalOptions?: (options: FormPersonalData) => unknown
 	personalOptions?: FormPersonalData
+	checkoutOptions?: FormCheckout
+	onChangeCheckoutOptions?: (options: FormCheckout) => unknown
 	onRequired?: (required: boolean) => unknown
 	onFile?: (url: string) => unknown
 	onDelete?: EmptyFunction
@@ -103,10 +114,18 @@ interface FormAnswerItemContainer {
 
 interface FormInterface {
 	forms: Form[]
-	answers: FormAnswer[]
+	answers: (FormAnswer | undefined)[]
 }
 
-type FormInputValue = string | string[] | boolean[] | number | (Date | null)[] | Product[] | boolean
+type FormInputValue =
+	| string
+	| string[]
+	| boolean[]
+	| number
+	| (Date | null)[]
+	| Product[]
+	| boolean
+	| Coupon[]
 
 interface CustomFormState {
 	title: string

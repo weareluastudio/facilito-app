@@ -66,6 +66,10 @@ const Index = () => {
 	const [editMenu, setEditMenu] = useState<[HTMLElement | null, number]>([null, 0])
 	const [categories, setCategories] = useState<string[]>([])
 	const openEditMenu = Boolean(editMenu[0])
+	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
+		background:
+			'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+	})
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -87,18 +91,30 @@ const Index = () => {
 	const sendVisitor = () => history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 
 	useEffect(() => {
-		// LISTADO DE PROMESAS
-		if (company && company.products) {
-			// OBTENER TODOS LOS PRODUCTOS
-			getProducts(company.id).then((products?: Product[]) => {
-				if (products) {
-					setProducts(products)
-					refProducts.current = products
-				}
-			})
-		}
+		const config: BackgroundProfile = {}
+		if (company) {
+			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
+			if (company.background === 'none' && company.backgroundImage) {
+				config.backgroundImage = `url(${company.backgroundImage})`
+				config.backgroundSize = 'cover'
+			} else if (company.backgroundImage === 'none' && company.background) {
+				config.background = company.background
+			}
+			setBackgroundProfile({ ...config })
 
-		if (company && company.categories) setCategories([...company.categories])
+			// LISTADO DE PROMESAS
+			if (company.products) {
+				// OBTENER TODOS LOS PRODUCTOS
+				getProducts(company.id).then((products?: Product[]) => {
+					if (products) {
+						setProducts(products)
+						refProducts.current = products
+					}
+				})
+			}
+
+			if (company.categories) setCategories([...company.categories])
+		}
 	}, [company])
 
 	// ABRIR SIDE
@@ -273,14 +289,7 @@ const Index = () => {
 	return (
 		<>
 			<div className={Styles.container}>
-				<section
-					className={Styles.header}
-					style={{
-						background:
-							company && company.background
-								? company.background
-								: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
-					}}>
+				<section className={Styles.header} style={backgroundProfile}>
 					<div className={Styles.header_info}>
 						{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 						<div className={Styles.header_info_text}>

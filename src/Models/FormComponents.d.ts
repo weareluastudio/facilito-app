@@ -11,6 +11,7 @@ interface BlockComponent extends FormComponent {
 	daysOfWeek?: boolean[]
 	time?: (Date | null)[]
 	reservations?: number
+	coupons?: Coupon[]
 	products?: string[]
 	duration?: number
 	values?: string[]

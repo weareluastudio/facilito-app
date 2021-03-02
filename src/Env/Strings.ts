@@ -7,7 +7,7 @@ export interface En {
     general:                 General;
     admission:               Admission;
     components:              Components;
-    form:                    Form;
+    form:                    EnForm;
     calendar:                Calendar;
     appBar:                  AppBar;
     sendMethods:             SendMethods;
@@ -99,6 +99,7 @@ export interface Calendar {
 export interface Components {
     tooltips:        Tooltips;
     stepper:         Stepper;
+    coupon:          Coupon;
     requestGeo:      string;
     hideGeo:         string;
     labels:          string[];
@@ -114,11 +115,29 @@ export interface Components {
     helper:          string;
 }
 
+export interface Coupon {
+    percent:     string;
+    discLabel:   string;
+    alert:       Wait;
+    typeLabel:   string;
+    typeOptions: string[];
+    preview:     string;
+    form:        CouponForm;
+}
+
+export interface CouponForm {
+    id:      string;
+    percent: string;
+    count:   string;
+}
+
 export interface DateClass {
+    interval:         string;
     title:            string;
     validation:       string;
     days:             string[];
     clientTime:       Wait;
+    rangeClient:      string[];
     range:            string;
     rangeTitles:      string[];
     time:             string;
@@ -157,18 +176,24 @@ export interface Placeholder {
 }
 
 export interface ComponentsProducts {
-    add:           string[];
-    alert:         Wait;
-    info:          Info;
-    wait:          Wait;
-    cart:          string;
-    cartConfirmed: string;
+    checkout:        string;
+    checkoutAlert:   Wait;
+    emptyError:      Wait;
+    checkoutOptions: string[];
+    add:             string[];
+    alert:           Wait;
+    info:            Info;
+    wait:            Wait;
+    select:          string;
+    cart:            string;
+    cartConfirmed:   string;
 }
 
 export interface Info {
     category: string;
     price:    string;
     sku:      string;
+    select:   string;
 }
 
 export interface Stepper {
@@ -188,6 +213,7 @@ export interface Tooltips {
     required: string;
     products: string;
     geo:      string;
+    coupon:   string;
 }
 
 export interface CreateProduct {
@@ -254,8 +280,9 @@ export interface Customize {
     banner:      string;
 }
 
-export interface Form {
+export interface EnForm {
     summary:       FormSummary;
+    notEmpty:      Wait;
     geo:           string;
     validation:    Validation;
     cart:          Cart;
@@ -274,17 +301,27 @@ export interface Cart {
     guest:    string;
     desc:     string;
     payTitle: string;
+    error:    Wait;
+    wait:     Wait;
+    alert:    Wait;
+    fields:   string[];
     pay:      string[];
 }
 
 export interface FormSummary {
-    title:      string;
-    items:      string;
-    desc:       string;
-    products:   string;
-    totalOf:    string;
-    orderTotal: string;
-    payMethod:  string;
+    title:         string;
+    items:         string;
+    coupon:        string;
+    couponAlert:   Wait;
+    couponSuccess: Wait;
+    couponError:   Wait;
+    desc:          string;
+    products:      string;
+    searched:      string;
+    totalOf:       string;
+    orderTotal:    string;
+    payMethod:     string;
+    taxes:         string;
 }
 
 export interface Validation {

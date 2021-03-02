@@ -109,8 +109,8 @@ export const useNotifications = (
 					formChanged.forms.forEach((form: Form, index: number) => {
 						// DATOS DE LA RESPUESTA
 						const name: string =
-							formChanged.answers[index].data[
-								formChanged.answers[index].data.length - 1
+							formChanged.answers[index]?.data[
+								(formChanged.answers[index]?.data.length || 1) - 1
 							].personal_name_0.answer.toString() || ''
 
 						if (form)

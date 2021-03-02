@@ -39,6 +39,10 @@ const Edit = () => {
 	const [images, setImages] = useState<string[] | null>(null)
 	const [stock, setStock] = useState<string>('')
 	const [extras, setExtras] = useState<Extra[]>([])
+	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
+		background:
+			'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+	})
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -48,6 +52,20 @@ const Edit = () => {
 
 	const id = history.location.pathname.replace('/p/', '').replaceAll('/editar', '')
 	const companyID: string | undefined = company?.id
+
+	useEffect(() => {
+		const config: BackgroundProfile = {}
+		if (company) {
+			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
+			if (company.background === 'none' && company.backgroundImage) {
+				config.backgroundImage = `url(${company.backgroundImage})`
+				config.backgroundSize = 'cover'
+			} else if (company.backgroundImage === 'none' && company.background) {
+				config.background = company.background
+			}
+			setBackgroundProfile({ ...config })
+		}
+	}, [company])
 
 	useEffect(() => {
 		if (id !== '/') {
@@ -373,14 +391,7 @@ const Edit = () => {
 
 	return (
 		<div className={Styles.container}>
-			<section
-				className={Styles.header}
-				style={{
-					background:
-						company && company.background
-							? company.background
-							: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
-				}}>
+			<section className={Styles.header} style={backgroundProfile}>
 				<div className={Styles.header_info}>
 					{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 					<div className={Styles.header_info_text}>

@@ -21,7 +21,7 @@
 			flex-direction: column;
 			align-items: center;
 			background: #fff;
-			height: 378px;
+			height: 432px;
 			box-shadow: 4px 4px 20px #0000001a;
 			border-radius: 10px;
 			margin-right: 15px;
@@ -153,7 +153,7 @@
 				display: grid;
 				flex-direction: row;
 				grid-template-rows: auto;
-				grid-template-columns: repeat(12, auto);
+				grid-template-columns: repeat(13, auto);
 				column-gap: 10px;
 
 				.itemDrag {

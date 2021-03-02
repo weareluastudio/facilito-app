@@ -136,7 +136,7 @@ const CustomAppBar = (props: CustomAppBarProps) => {
 
 	// CAMBIAR MONEDA
 	const changeBadge = (badge: string) => () => {
-		setBadgeCtx(badge)
+		setBadgeCtx(badge.replace('QGTQ', 'GTQ'))
 		setBadgeAnchor(null)
 	}
 

@@ -28,7 +28,8 @@
 				"copy": "Duplicar",
 				"required": "Obligatorio",
 				"products": "Productos",
-				"geo": "Localización"
+				"geo": "Localización",
+				"coupon": "Cupón"
 			},
 			"labels": [
 				"Respuesta corta",
@@ -44,8 +45,38 @@
 				"next": "Siguiente",
 				"back": "Atrás"
 			},
+			"coupon": {
+				"percent": "% en tu compra",
+				"discLabel": "Código aquí",
+				"alert": {
+					"title": "Agregar cupón",
+					"body": "Aquí puedes editar tu cupón y también compartir como imagen"
+				},
+				"typeLabel": "Tipo de cupón",
+				"typeOptions": ["Descuento", "Multiples", "Productos"],
+				"preview": "de descuento",
+				"form": {
+					"id": "Código del cupón",
+					"percent": "Descuento",
+					"count": "Cantidad"
+				}
+			},
 			"products": {
-				"add": ["Seleccionar categoría", "Buscar producto"],
+				"checkout": "Abrir configuración de checkout",
+				"checkoutAlert": {
+					"title": "Checkout",
+					"body": "Configura el comportamiento del carrito y el checkout en tus formularios."
+				},
+				"checkoutOptions": [
+					"Mostrar selección de categoría",
+					"Mostrar que los impuestos y delivery no están incluidos",
+					"Requerir un producto como mínimo"
+				],
+				"emptyError": {
+					"title": "Ocurrió un error",
+					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
+				},
+				"add": ["Categoría", "Buscar producto"],
 				"alert": {
 					"title": "Buscar productos",
 					"body": "Utiliza el siguiente buscador para seleccionar un producto y agregarlo a tu bloque de productos, solo puedes seleccionar un producto a la vez."
@@ -57,8 +88,10 @@
 				"info": {
 					"category": "Categoría: ",
 					"price": "Precio: ",
-					"sku": "SKU"
+					"sku": "SKU",
+					"select": "Te queda"
 				},
+				"select": "Seleccionar",
 				"cart": "Agregar a carrito",
 				"cartConfirmed": "Confirmar"
 			},
@@ -67,14 +100,16 @@
 				"new": "texto"
 			},
 			"date": {
+				"interval": "Habilitar intervalos",
 				"title": "Selecciona los dias de la semana disponibles:",
 				"validation": "Ingresa una fecha valida entre {{ from }} a {{ to }}",
 				"days": ["Todos", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
 				"range": "También puedes seleccionar un rango de dias disponibles:",
 				"rangeTitles": ["Desde (hh:mm)", "Hasta (hh:mm)", "Duración (horas)", "Ocupaciones"],
+				"rangeClient": ["Desde", "Hasta"],
 				"time": "Selecciona las horas disponibles:",
 				"clientTime": {
-					"title": "Seleccionar hora",
+					"title": "Seleccionar horarios",
 					"body": "Aquí tienes una lista de horas disponibles, selecciona una y haz click en \"Aceptar\""
 				},
 				"label": "Seleccionar fecha",
@@ -115,12 +150,30 @@
 				"title": "Resumen de orden",
 				"items": "Items en carrito",
 				"desc": "Descripción",
-				"products": "Productos",
+				"products": "Valor",
+				"searched": "Productos buscados",
+				"coupon": "¿Tienes un cupón?",
+				"couponAlert": {
+					"title": "Agregar cupón",
+					"body": "Escribe aquí el código de tu cupón y recibe una promoción directamente al precio total, solo es posible agregar un cupón por pedido."
+				},
+				"couponSuccess": {
+					"title": "Cupón cargado",
+					"body": "Tu cupón si es valido para esta compra, disfrutalo."
+				},
+				"couponError": {
+					"title": "Cupón invalido",
+					"body": "Tu cupón ya no es valido para esta compra o ya caduco"
+				},
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Total de tu orden",
-				"payMethod": "Pago en efectivo"
+				"payMethod": "Pago en efectivo",
+				"taxes": "Impuestos y delivery no incluidos"
 			},
-
+			"notEmpty": {
+				"title": "Ocurrió un error",
+				"body": "Debes agregar al menos un producto a tu carrito para poder enviar tu pedido, intenta de nuevo"
+			},
 			"geo": "Ubicación",
 			"hiddenForm": "Este formulario no es publico.",
 			"notification": "Hola, hay una nueva respuesta de {{ name }} para el formulario \"{{ form }}\", ¿Deseas verlo ahora?",
@@ -129,8 +182,21 @@
 				"name": "De ",
 				"guest": "Invitado",
 				"desc": "Resumen de compra:",
+				"wait": {
+					"title": "Espera un momento",
+					"body": "Se esta procesando tu pago, no salgas de esta pagina o no se completara tu orden"
+				},
+				"error": {
+					"title": "Ocurrió un error",
+					"body": "Tu pago no se proceso correctamente, intenta nuevamente. Asegurate de tener los fondos necesarios y tu tarjeta habilitada"
+				},
 				"payTitle": "Método de pago:",
-				"pay": ["Pago en efectivo"]
+				"alert": {
+					"title": "Agregar tarjeta",
+					"body": "Llena el siguiente formulario para procesar tu pago, tus datos son confidenciales y no serán compartidos con nadie."
+				},
+				"fields": ["Titular de tarjeta", "Numero de tarjeta", "Mes", "Año", "CVV2"],
+				"pay": ["Pago en efectivo", "Pago con tarjeta"]
 			},
 			"validation": {
 				"required": "Este campo es obligatorio",
@@ -155,7 +221,7 @@
 		},
 		"appBar": {
 			"search": "Búsqueda",
-			"routes": ["Formularios", "Catalogo de productos", "Calendario", "Live Tracking"]
+			"routes": ["Formularios", "Catalogo de productos", "Calendario"]
 		},
 		"sendMethods": {
 			"whts": "Número de WhatsApp",
@@ -344,7 +410,7 @@
 					"name": "category",
 					"type": "text",
 					"data": [
-						"Seleccionar categoría",
+						"Categoría",
 						"Alimentos y Bebidas",
 						"Animales y Mascotas",
 						"Arte",
@@ -592,17 +658,47 @@
 				"copy": "Duplicate",
 				"required": "Required",
 				"products": "Products",
-				"geo": "Localization"
+				"geo": "Localization",
+				"coupon": "Coupon"
 			},
 			"stepper": {
 				"next": "Next",
 				"back": "Back"
 			},
-
+			"coupon": {
+				"percent": "% in your purchase",
+				"discLabel": "Code here",
+				"alert": {
+					"title": "Add coupon",
+					"body": "Here you can edit your coupon and also share as an image"
+				},
+				"typeLabel": "Coupon type",
+				"typeOptions": ["Discount", "Multiple", "Products"],
+				"preview": "discount",
+				"form": {
+					"id": "Coupon code",
+					"percent": "Discount",
+					"count": "Quantity"
+				}
+			},
 			"requestGeo": "Send customer location",
 			"hideGeo": "Hide map",
 			"labels": ["Short answer", "Paragraph", "Options", "Checkbox", "Dropdown", "Dates"],
 			"products": {
+				"checkout": "Open checkout settings",
+				"checkoutAlert": {
+					"title": "Checkout",
+					"body": "Set options for your shopping cart and checkout in yours forms."
+				},
+				"emptyError": {
+					"title": "An error occurred",
+					"body": "Select at least one product to add to the cart or close this window."
+				},
+				"checkoutOptions": [
+					"Show category selection",
+					"Show that taxes and delivery are not included",
+					"Require at least one product"
+				],
 				"add": ["Select category", "Search products"],
 				"alert": {
 					"title": "Search products",
@@ -611,12 +707,14 @@
 				"info": {
 					"category": "Categories: ",
 					"price": "Price: ",
-					"sku": "SKU"
+					"sku": "SKU",
+					"select": "Extras left"
 				},
 				"wait": {
 					"title": "Loading products ...",
 					"body": "Wait a minute, all your products are loading, this usually doesn't take long."
 				},
+				"select": "Select",
 				"cart": "Add to cart",
 				"cartConfirmed": "Confirm"
 			},
@@ -625,6 +723,7 @@
 				"new": "text"
 			},
 			"date": {
+				"interval": "Enable intervals",
 				"title": "Select the days of the week available:",
 				"validation": "Select a valid date between {{ from }} and {{ to }}",
 				"days": [
@@ -641,6 +740,7 @@
 					"title": "Select hours",
 					"body": "Here you have a list of available hours, select one and click on \"Accept \""
 				},
+				"rangeClient": ["From", "To"],
 				"range": "You can also select a range of available days:",
 				"rangeTitles": ["From (hh: mm)", "To (hh: mm)", "Duration (hours)", "Reservations"],
 				"time": "Select the available hours:",
@@ -681,11 +781,31 @@
 			"summary": {
 				"title": "Order summary",
 				"items": "Items on cart",
+				"coupon": "Do you have a coupon?",
+				"couponAlert": {
+					"title": "Add coupon",
+					"body": "Write your coupon code here and receive a promotion directly to the total price, it is only possible to add one coupon per order."
+				},
+				"couponSuccess": {
+					"title": "Coupon loaded",
+					"body": "Your coupon is valid for this purchase, enjoy it."
+				},
+				"couponError": {
+					"title": "Invalid coupon",
+					"body": "Your coupon is no longer valid for this purchase or has expired"
+				},
 				"desc": "Description",
-				"products": "Products",
+				"products": "Value",
+				"searched": "Searched products",
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Order total",
-				"payMethod": "Payment in cash"
+				"payMethod": "Payment in cash",
+				"taxes": "Taxes and delivery are not included."
+			},
+
+			"notEmpty": {
+				"title": "An error occurred",
+				"body": "You must add at least one product to your cart to be able to send your order correctly, try again"
 			},
 			"geo": "Location",
 			"validation": {
@@ -699,7 +819,20 @@
 				"guest": "Guest",
 				"desc": "Your summary:",
 				"payTitle": "Pay method:",
-				"pay": ["Cash"]
+				"error": {
+					"title": "An error occurred",
+					"body": "Your payment was not processed correctly, please try again. Make sure you have the necessary funds and your card enabled"
+				},
+				"wait": {
+					"title": "Wait a minute",
+					"body": "Your payment is being processed, do not leave this page or your order will not be completed"
+				},
+				"alert": {
+					"title": "Card payment",
+					"body": "Fill out the following form to process your payment, your data is confidential and will not be shared with anyone."
+				},
+				"fields": ["Name on card", "Card number", "Month", "Year", "CVV2"],
+				"pay": ["Cash", "Card"]
 			},
 
 			"hiddenForm": "This form is not public.",
@@ -722,7 +855,7 @@
 		},
 		"appBar": {
 			"search": "Search",
-			"routes": ["Forms", "Product catalog", "Calendar","Live Tracking"]
+			"routes": ["Forms", "Product catalog", "Calendar"]
 		},
 		"sendMethods": {
 			"whts": "WhatsApp number",

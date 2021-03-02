@@ -27,6 +27,7 @@ interface FormViewResultProps {
 	title: string
 	state: boolean
 	respuestas: number
+	onDelete: EmptyFunction
 	metodos?: ('whatsapp' | 'email')[]
 }
 
@@ -106,6 +107,7 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 					</div>
 					<MoreVert onClick={openCloseMenuEv} />
 					<CloseMenu
+						onDelete={props.onDelete}
 						onClose={closeCloseMenu}
 						open={openCloseMenu}
 						anchorEl={closeMenu}

@@ -16,6 +16,7 @@ import Checkbox from '@material-ui/core/Checkbox'
 import Input from '@material-ui/core/Input'
 import TextField from '@material-ui/core/TextField'
 import TimeInput from 'Components/DateInput/TimeInput'
+import Switch from '@material-ui/core/Switch'
 
 // MATERIAL UI PICKERS
 import { LocalizationProvider } from '@material-ui/pickers'
@@ -79,6 +80,11 @@ const DatePicker = (props: FormInputProps) => {
 			)
 	}
 
+	// HABILITAR INTERVALOS
+	const handleInterval = (_ev: ChangeEvent, checked: boolean) => {
+		props.onChange && props.onChange('switch_1', checked)
+	}
+
 	// ENVIAR TIEMPOS
 	const sendTime = (index: keyof BlockComponent) => (date: (Date | null)[]) =>
 		props.onChange && props.onChange(index, date)
@@ -140,6 +146,17 @@ const DatePicker = (props: FormInputProps) => {
 									/>
 								))}
 							</FormGroup>
+							<FormControlLabel
+								value='intervals'
+								control={
+									<Switch
+										defaultChecked={props.switch_1}
+										onChange={handleInterval}
+										color='primary'
+									/>
+								}
+								label={lang.components.date.interval}
+							/>
 						</FormControl>
 						<div className={Styles.gridInputs}>
 							<h3>{lang.components.date.time}</h3>
@@ -164,8 +181,8 @@ const DatePicker = (props: FormInputProps) => {
 										labelId='duration-select'
 										id='duration-select'
 										onChange={handleDuration}
-										defaultValue={props.duration}
-										value={duration}>
+										defaultValue={props.duration || ''}
+										value={duration === 0 ? '' : duration}>
 										{Array(8)
 											.fill({})
 											.map((_s, index: number) => (

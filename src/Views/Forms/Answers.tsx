@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { renderToString } from 'react-dom/server'
 
 // COMPONENTES
@@ -45,6 +45,10 @@ const Answers = (props: RouteComponentProps) => {
 	// RESPUESTAS
 	const [answers, setAnswers] = useState<FormAnswer | null>(null)
 	const [form, setForm] = useState<Form | undefined>()
+	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
+		background:
+			'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+	})
 
 	// LENGUAJE
 	const lang = useStrings()
@@ -54,6 +58,23 @@ const Answers = (props: RouteComponentProps) => {
 
 	// EMPRESA
 	const company = useCompany()
+
+	// COLOCAR IMAGEN O COLOR
+	useEffect(() => {
+		const config: BackgroundProfile = {}
+		if (company) {
+			
+
+			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
+			if (company.background === 'none' && company.backgroundImage) {
+				config.backgroundImage = `url(${company.backgroundImage})`
+				config.backgroundSize = 'cover'
+			} else if (company.backgroundImage === 'none' && company.background) {
+				config.background = company.background
+			}
+			setBackgroundProfile({...config})
+		}
+	}, [company])
 
 	// ID
 	// @ts-ignore
@@ -143,12 +164,7 @@ const Answers = (props: RouteComponentProps) => {
 		<div className={Styles.container}>
 			<section
 				className={Styles.header}
-				style={{
-					background:
-						company && company.background
-							? company.background
-							: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
-				}}>
+				style={backgroundProfile}>
 				<div className={Styles.header_info}>
 					<img src={company?.picture || ''} alt={company?.name || ''} />
 					<div className={Styles.header_info_text}>

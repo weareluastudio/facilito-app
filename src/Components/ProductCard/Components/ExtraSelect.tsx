@@ -1,0 +1,59 @@
+// REACT
+import React, { useState } from 'react'
+
+// HOOKS
+import { useBadge, useStrings } from 'Hooks/Context'
+
+// MATERIAL
+import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
+import Select from '@material-ui/core/Select'
+import MenuItem from '@material-ui/core/MenuItem'
+
+interface ExtraSelectProps {
+	extra: Extra
+	onSelect?: (extra: ExtraItem[]) => unknown
+}
+
+const ExtraSelect = ({ extra, onSelect }: ExtraSelectProps) => {
+	// ESTADO
+	const [selectedExtra, setSelectedExtra] = useState<number | string>('')
+
+	// BADGE
+	const lang = useStrings()
+	const badge = useBadge()
+
+	// SELECCIONAR ITEM
+	const handleSelect = (
+		ev: React.ChangeEvent<{
+			name?: string | undefined
+			value: unknown
+		}>
+	) => {
+		const index: number = ev.target.value as number
+		setSelectedExtra(index)
+		onSelect && onSelect([{ title: extra.options[index].name, price: extra.options[index].price }])
+	}
+
+	return (
+		<FormControl fullWidth>
+			<InputLabel id='extra_self_label'>
+				{lang.components.products.select} {extra.title}
+			</InputLabel>
+			<Select
+				fullWidth
+				labelId='extra_self_label_select'
+				id='extra_self_select'
+				onChange={handleSelect}
+				value={selectedExtra}>
+				{extra.options.map((exOption: ExtraOpcional, exOptIndex: number) => (
+					<MenuItem key={`ex_option_${exOptIndex}`} value={exOptIndex}>
+						{exOption.name} {`+${badge}${exOption.price}`}
+					</MenuItem>
+				))}
+			</Select>
+		</FormControl>
+	)
+}
+
+export default ExtraSelect

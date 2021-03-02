@@ -35,10 +35,12 @@ const StockImages: React.FC<StockImagesProps> = (props: StockImagesProps) => {
 			savePicture(
 				files[0],
 				company?.id,
-				`picture_${tmpBusiness.gallery.length || 0}`,
+				`picture_${tmpBusiness.gallery?.length || 0}`,
 				'gallery'
 			).then((url: string) => {
-				tmpBusiness.gallery.push(url)
+				const gallery = tmpBusiness.gallery || []
+				gallery.push(url)
+				tmpBusiness.gallery = gallery
 				updateBusiness(tmpBusiness)
 				updateCompany(tmpBusiness)
 				props.callback()
@@ -46,12 +48,13 @@ const StockImages: React.FC<StockImagesProps> = (props: StockImagesProps) => {
 		}
 		e.target.value = ''
 	}
-
+	
 	// SETEAR AL BACKGROUND
 	const setImageBackground = (pos: number) => () => {
 		const tmpBusiness = company
 		if (tmpBusiness) {
 			const img = tmpBusiness.gallery[pos]
+			tmpBusiness.background = 'none'
 			tmpBusiness.backgroundImage = img
 			updateBusiness(tmpBusiness)
 			updateCompany(tmpBusiness)
@@ -61,7 +64,7 @@ const StockImages: React.FC<StockImagesProps> = (props: StockImagesProps) => {
 	return (
 		<section className={Styles.container}>
 			<div className={Styles.cont_stock}>
-				{company?.gallery.map((url: string, index: number) => {
+				{company?.gallery?.map((url: string, index: number) => {
 					return (
 						<div className={Styles.cont_img} onClick={setImageBackground(index)}>
 							<Delete className={Styles.icon_delete} />

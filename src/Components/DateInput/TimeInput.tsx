@@ -70,17 +70,23 @@ const TimeInput = (props: PickerProps) => {
 				mask='__:__ _M'
 				value={selectedDate[0]}
 				onChange={sendDate(0)}
+				ampm
+				showToolbar={false}
 				label={lang.components.date.rangeTitles[0]}
-				renderInput={(props) => <TextField {...props} />}
+				renderInput={(props) => <TextField fullWidth {...props} helperText={undefined} />}
 			/>
 			{props.range && (
 				<TimePicker
 					{...customProps}
 					mask='__:__ _M'
+					ampm
 					value={selectedDate[1]}
 					onChange={sendDate(1)}
+					showToolbar={false}
 					label={lang.components.date.rangeTitles[1]}
-					renderInput={(props) => <TextField {...props} />}
+					renderInput={(props) => (
+						<TextField fullWidth {...props} style={{ marginTop: '15px' }} helperText={undefined} />
+					)}
 				/>
 			)}
 		</>

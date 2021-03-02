@@ -7,6 +7,7 @@ import Styles from './FormComponent.module.scss'
 // MATERIAL
 import Autocomplete from '@material-ui/lab/Autocomplete'
 import IconButton from '@material-ui/core/IconButton'
+import Button from '@material-ui/core/Button'
 import TextField from '@material-ui/core/TextField'
 import Input from '@material-ui/core/Input'
 
@@ -16,7 +17,7 @@ import { useCompany, useStrings } from 'Hooks/Context'
 // ICONOS
 import Close from '@material-ui/icons/Close'
 import Add from '@material-ui/icons/Add'
-//import Category from '@material-ui/icons/Category'
+import Settings from '@material-ui/icons/Settings'
 import Search from '@material-ui/icons/Search'
 
 // UTILS
@@ -27,6 +28,9 @@ import MenuItem from '@material-ui/core/MenuItem'
 import FormControl from '@material-ui/core/FormControl'
 import InputLabel from '@material-ui/core/InputLabel'
 import Select from '@material-ui/core/Select'
+import FormGroup from '@material-ui/core/FormGroup'
+import FormControlLabel from '@material-ui/core/FormControlLabel'
+import Checkbox from '@material-ui/core/Checkbox'
 
 const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
@@ -83,6 +87,65 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 			// ENVIAR
 			props.onChange && props.onChange('products', products)
 		}
+	}
+
+	// ALERTA DE CHECKOUT
+	const showCheckoutAlert = () => {
+		// DEFAULT PROPS
+		const checkoutSettings = props.checkoutOptions || {
+			allowSelectCategory: false,
+			showTaxes: false,
+			noEmptyCart: false,
+		}
+
+		// GUARDAR
+		const handleCheckoutSettings = (name: string) => (
+			_ev: React.ChangeEvent<{}>,
+			checked: boolean
+		) => (checkoutSettings[name] = checked)
+
+		window.Alert({
+			...lang.components.products.checkoutAlert,
+			type: 'confirm',
+			onHide: () => window.hideAlert(),
+			onConfirm: () =>
+				props.onChangeCheckoutOptions && props.onChangeCheckoutOptions(checkoutSettings),
+			customElements: (
+				<div style={{ marginTop: '15px' }}>
+					<FormControl component='fieldset'>
+						<FormGroup>
+							<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('allowSelectCategory')}
+										defaultChecked={checkoutSettings.allowSelectCategory}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[0]}
+							/>
+							<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('showTaxes')}
+										defaultChecked={checkoutSettings.showTaxes}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[1]}
+							/>
+							<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('noEmptyCart')}
+										defaultChecked={checkoutSettings.noEmptyCart}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[2]}
+							/>
+						</FormGroup>
+					</FormControl>
+				</div>
+			),
+		})
 	}
 
 	// ALERTA DE PRODUCTOS
@@ -220,6 +283,15 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 					})}
 				</div>
 			</div>
+			<Button
+				style={props.active ? undefined : { display: 'none' }}
+				onClick={showCheckoutAlert}
+				className={Styles.actionBtn}
+				variant='contained'
+				color='primary'>
+				<Settings />
+				{lang.components.products.checkout}
+			</Button>
 			<Menu
 				keepMounted
 				anchorEl={openSearchProducts}

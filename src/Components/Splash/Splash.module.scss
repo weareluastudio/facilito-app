@@ -1,0 +1,87 @@
+@keyframes hideSplash {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+.container {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 10;
+	background: linear-gradient(200deg, #511f73, #1aa5bb);
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 60px 20px;
+	opacity: 1;
+	pointer-events: none;
+	animation: hideSplash 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2.7s 1 normal forwards;
+}
+
+@keyframes header {
+	from {
+		opacity: 0;
+		transform: translateY(60%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.content {
+	height: 100%;
+	width: 100%;
+	max-width: 650px;
+
+	.header {
+		width: 100%;
+		height: 255px;
+		background: #fff;
+		border-radius: 20px;
+		opacity: 0;
+		animation: header 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s 1 normal forwards;
+		margin-bottom: 25px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		img {
+			width: 160px;
+		}
+	}
+
+	.blocks {
+		width: 100%;
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: 150px 150px;
+		column-gap: 20px;
+		row-gap: 20px;
+	}
+
+	.block {
+		width: 100%;
+		background: #fff;
+		border-radius: 20px;
+		opacity: 0;
+		animation: header 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.3s 1 normal forwards;
+
+		&:nth-child(2) {
+			animation: header 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2s 1 normal forwards;
+		}
+	}
+}
+
+@media screen and (max-width: 850px) {
+	.container {
+		padding: 45px 20px;
+	}
+}

@@ -20,7 +20,7 @@ import { useStrings } from 'Hooks/Context'
 interface ProductSidebarProps {
 	setFieldValue: (field: string, value: any) => void
 	productsCounter: number
-	totalPrice: number
+	totalPrice: string
 	formData?: Form
 	values: any
 }
@@ -35,7 +35,7 @@ const ProductSidebarList = (props: ProductSidebarProps) => {
 				{lang.form.cart.desc} ({props.productsCounter})
 			</p>
 			<div className={Styles.shopProductList}>
-				{props.totalPrice > 0 &&
+				{props.totalPrice &&
 					Object.keys(props.values).map((resp: string, key: number) => {
 						if (resp.startsWith('product')) {
 							if (typeof props.values[resp] === 'object')

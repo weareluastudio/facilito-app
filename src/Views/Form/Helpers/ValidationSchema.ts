@@ -20,7 +20,12 @@ export const getPersonalStrings: (personalData: FormPersonalData) => [boolean[],
 	return [personalOptionsList, personalOptionsStr]
 }
 
-export const getInitialValues = (components: BlockComponent[], personalData: FormPersonalData) => {
+export const getInitialValues = (
+	components: BlockComponent[],
+	personalData: FormPersonalData,
+	lang: En,
+	checkout?: FormCheckout
+) => {
 	// MAPA DE IDS
 	const personalOptionsList = getPersonalStrings(personalData)
 	const personalOptions: [
@@ -40,6 +45,12 @@ export const getInitialValues = (components: BlockComponent[], personalData: For
 		})
 		.filter((cp: (string | null)[] | undefined) => cp !== undefined) as [string, string | null][]
 
+	// VALIDAR TOTAL
+	if (checkout?.noEmptyCart) ids.push(['total', null])
+
+	// AGREGAR MÉTODO DE PAGO
+	ids.push(['payMethod', lang.form.cart.pay[0]])
+
 	// PAIR
 	const entries = new Map([...personalOptions, ...ids])
 	const initialVals: any = Object.fromEntries(entries)
@@ -53,7 +64,8 @@ export const getInitialValues = (components: BlockComponent[], personalData: For
 export const getValidation = (
 	components: BlockComponent[],
 	personalData: FormPersonalData,
-	lang: En
+	lang: En,
+	checkout?: FormCheckout
 ) => {
 	// MAPA DE IDS
 	const personalOptionsList = getPersonalStrings(personalData)
@@ -88,7 +100,7 @@ export const getValidation = (
 				yupCondition = Yup.array()
 				if (component.required) yupCondition = yupCondition.min(1, lang.form.validation.required)
 			} else if (component.name === 'date')
-				yupCondition = Yup.date().typeError(lang.form.validation.date)
+				yupCondition = Yup.array().typeError(lang.form.validation.date)
 
 			// OBLIGATORIO
 			if (component.required) yupCondition = yupCondition?.required(lang.form.validation.required)
@@ -99,6 +111,12 @@ export const getValidation = (
 			else return undefined
 		})
 		.filter((cp: any) => cp !== undefined) as [string, any][]
+
+	// VALIDAR TOTAL
+	if (checkout?.noEmptyCart) ids.push(['total', Yup.string().required()])
+
+	// AGREGAR MÉTODO DE PAGO
+	ids.push(['payMethod', Yup.string().required()])
 
 	// VALIDACIÓN
 	const entries = new Map([...personalOptions, ...ids])

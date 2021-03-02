@@ -2,6 +2,7 @@ import { En } from 'Env/Strings'
 
 // UTILS
 import {
+	changeCouponsCount,
 	changeReservations,
 	sendAnswersToEmail,
 	sendAnswersToWhatsapp,
@@ -15,6 +16,13 @@ import { parseDate } from 'Utils/Tools'
 import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
 import { setGeoRefs } from './Tools'
+import paymentAlert from '../Components/CardPayment'
+
+// ALERTA DE ERROR
+export const showProductsAlert = (totalPrice: number, lang: En, checkout?: FormCheckout) => {
+	if (checkout?.noEmptyCart && (totalPrice === 0 || !totalPrice))
+		window.Alert({ ...lang.form.notEmpty, type: 'error' })
+}
 
 export const sendForm = async (
 	data: any,
@@ -26,6 +34,10 @@ export const sendForm = async (
 	companyID?: string,
 	formId?: string
 ) => {
+	// PROCESAR PAGO PARA MAMMAMARIA
+	if (data['payMethod'] === lang.form.cart.pay[1] && companyID === 'mammamaria')
+		await paymentAlert(lang, data.total.replace(formData?.badge, '').substr(1))
+
 	// ALERTA DE INICIO
 	window.Alert({
 		...lang.form.sendAlert,
@@ -46,8 +58,6 @@ export const sendForm = async (
 	// PRODUCTOS
 	const productIds: [string, number, string, number][] = []
 	const dataIDS: string[] = Object.keys(data)
-	let haveProducts: boolean = false
-	let totalPrice: number = 0
 
 	// REFERENCIA DE WINDOW
 	let windowReference: Window | null = null
@@ -63,28 +73,28 @@ export const sendForm = async (
 		)
 
 		// PRODUCTOS
-		if (id.startsWith('summary')) totalPrice += data[id]
 		if (id.startsWith('product')) {
 			if (typeof data[id] === 'object')
 				data[id].forEach((pData: any[]) =>
 					productIds.push([pData[4], pData[3], pData[5], pData[6]])
 				)
-			haveProducts = true
 		}
 
 		// CREAR OBJETO
 		dataCopy[id] = {
 			answer: data[id],
-			quest: compQuest ? compQuest?.label : '',
+			quest:
+				id === 'total'
+					? lang.form.summary.orderTotal
+					: id === 'payMethod'
+					? lang.form.cart.payTitle.replace(':', '')
+					: id === 'coupon'
+					? lang.components.tooltips.coupon
+					: compQuest
+					? compQuest?.label
+					: '',
 		}
 	})
-
-	// AGREGAR TOTAL
-	if (haveProducts)
-		dataCopy.total = {
-			quest: lang.form.summary.orderTotal,
-			answer: `${formData?.badge || 'Q'}${totalPrice.toFixed(2)}`,
-		}
 
 	// ELIMINAR DATOS PERSONALES
 	if (Object.keys(geoReferences.current).length > 0)
@@ -113,8 +123,13 @@ export const sendForm = async (
 				)
 
 				// AGREGAR DURACIÓN
-				const endDate: Date = new Date(parseDate(filterData[formKey].answer).getTime())
-				const startDate: Date = new Date(endDate.getTime())
+				const dates: Date[] = filterData[formKey].answer as Date[]
+				const endDate: Date = new Date(
+					parseDate(dates.length === 2 ? dates[1] : dates[0]).getTime()
+				)
+				const startDate: Date = new Date(parseDate(dates[0]).getTime())
+
+				// ASIGNAR DURACIÓN
 				endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
 
 				// CREAR EVENTO
@@ -141,7 +156,7 @@ export const sendForm = async (
 
 	// ENVIAR
 	if (formId && companyID) {
-		await saveFormAnswer(companyID, formId, reduceDates(filterData)).then(async () => {
+		await saveFormAnswer(companyID, formId, reduceDates(filterData, lang)).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
@@ -201,6 +216,14 @@ export const sendForm = async (
 					await changeReservations(dateKeys, companyID, formId)
 				}
 			}
+
+			// GUARDAR CUPONES
+			if (filterData.coupon)
+				await changeCouponsCount(
+					filterData.coupon.answer.toString().split(' - ')[0],
+					companyID,
+					formId
+				)
 
 			// ENVIAR A WHATSAPP
 			if (formData?.answersConnection?.methods.includes('whatsapp'))
