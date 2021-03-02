@@ -296,22 +296,30 @@ const Create = () => {
 			})
 		} else {
 			window.Alert({
-				title: 'Producto guardado correctamente',
-				body: 'Tu producto se guardo exitosamente',
-				type: 'confirm',
-				onConfirm: () => {
-					console.log('Producto:--', producto)
-					saveProduct(producto, company?.id).then((id?: string) => {
-						if (id) {
-							addBusinessProducts(id, company?.id || '')
-							if (companyTmp) {
-								companyTmp.products?.push(id)
-								loading.current = true
-								setCompany(companyTmp)
-							}
-						}
+				title: 'Espera...',
+				body: 'Espera mientras se guarda el producto.',
+				type: 'window',
+				fixed: true,
+			})
+			saveProduct(producto, company?.id).then((id?: string) => {
+				if (id)
+					addBusinessProducts(id, company?.id || '').then(() => {
+						window.Alert({
+							title: 'Producto guardado correctamente',
+							body: 'Tu producto se guardo exitosamente',
+							type: 'confirm',
+							onConfirm: () => {
+								if (id) {
+									if (companyTmp) {
+										companyTmp.products?.push(id)
+										loading.current = true
+										setCompany(companyTmp)
+									}
+								}
+								window.hideAlert()
+							},
+						})
 					})
-				},
 			})
 		}
 	}

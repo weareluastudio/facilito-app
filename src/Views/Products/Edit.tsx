@@ -249,8 +249,12 @@ const Edit = () => {
 				}
 				return state
 			})
-
-			console.log('Producto antes de actualizar', producto)
+			window.Alert({
+				title: 'Espera...',
+				body: 'Espera mientras se guarda el producto.',
+				type: 'window',
+				fixed: true,
+			})
 			updateProduct(producto, true, company?.id, id).then(() => {
 				window.Alert({
 					title: 'Producto actualizado correctamente',
@@ -260,6 +264,7 @@ const Edit = () => {
 						setTimeout(() => {
 							history.push(ROUTES.products)
 						}, 500)
+						window.hideAlert()
 					},
 				})
 			})
