@@ -95,7 +95,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		const checkoutSettings = props.checkoutOptions || {
 			allowSelectCategory: false,
 			showTaxes: false,
-			noEmptyCart: false,
+			noEmptyCart: true,
 		}
 
 		// GUARDAR
@@ -131,15 +131,6 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 									/>
 								}
 								label={lang.components.products.checkoutOptions[1]}
-							/>
-							<FormControlLabel
-								control={
-									<Checkbox
-										onChange={handleCheckoutSettings('noEmptyCart')}
-										defaultChecked={checkoutSettings.noEmptyCart}
-									/>
-								}
-								label={lang.components.products.checkoutOptions[2]}
 							/>
 						</FormGroup>
 					</FormControl>

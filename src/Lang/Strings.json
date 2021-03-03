@@ -57,7 +57,7 @@
 				"typeOptions": ["Descuento", "Promoción"],
 				"preview": "de descuento",
 				"form": {
-					"multiples": ["Cantidad", "Valor"],
+					"multiples": ["Valor mayor", "Valor menor"],
 					"id": "Código del cupón",
 					"percent": "Descuento",
 					"count": "Cantidad"
@@ -71,8 +71,7 @@
 				},
 				"checkoutOptions": [
 					"Mostrar selección de categoría",
-					"Mostrar que los impuestos y delivery no están incluidos",
-					"Requerir un producto como mínimo"
+					"Mostrar que los impuestos y delivery no están incluidos"
 				],
 				"emptyError": {
 					"title": "Ocurrió un error",
@@ -685,7 +684,7 @@
 				"typeOptions": ["Discount", "Promotion"],
 				"preview": "discount",
 				"form": {
-					"multiples": ["Size", "Value"],
+					"multiples": ["Higher value", "Lower value"],
 					"id": "Coupon code",
 					"percent": "Discount",
 					"count": "Quantity"
@@ -706,8 +705,7 @@
 				},
 				"checkoutOptions": [
 					"Show category selection",
-					"Show that taxes and delivery are not included",
-					"Require at least one product"
+					"Show that taxes and delivery are not included"
 				],
 				"add": ["Select category", "Search products"],
 				"alert": {
