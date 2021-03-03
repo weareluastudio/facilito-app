@@ -99,7 +99,7 @@ const CustomizeMenu = (props: CustomizeMenuProps) => {
 
 			// SUBIR A CLOUD
 			if (company?.id)
-				savePicture(files[0], company?.id, `${props.id}_${prefix}`, 'forms').then((src: string) => {
+				savePicture(files[0], company?.id, prefix, `forms/${props.id}`).then((src: string) => {
 					if (src) {
 						// REGRESAR
 						window.hideAlert()

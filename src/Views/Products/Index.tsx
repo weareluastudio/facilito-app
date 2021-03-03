@@ -40,7 +40,12 @@ import { FixedSizeList as List } from 'react-window'
 import { useSetCompanyCtx } from 'Hooks/Context'
 
 // UTILS
-import { changeCategoryProducts, deleteProduct, getProducts } from 'Utils/Products'
+import {
+	changeCategoryProducts,
+	deleteProduct,
+	deleteProductFromStorage,
+	getProducts,
+} from 'Utils/Products'
 import {
 	deleteBusinessCategory,
 	removeProductBusiness,
@@ -63,9 +68,8 @@ const Index = () => {
 	// ESTADO
 	const [products, setProducts] = useState<Product[]>([])
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
-	const [editMenu, setEditMenu] = useState<[HTMLElement | null, number]>([null, 0])
+	const [editMenu, setEditMenu] = useState<[boolean, number]>([false, 0])
 	const [categories, setCategories] = useState<string[]>([])
-	const openEditMenu = Boolean(editMenu[0])
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -85,6 +89,9 @@ const Index = () => {
 
 	// ENVIAR A VISITOR
 	const sendVisitor = () => history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+
+	// REFERENCIAS
+	const cursorRef: React.RefObject<HTMLDivElement> = useRef(null)
 
 	useEffect(() => {
 		// LISTADO DE PROMESAS
@@ -108,11 +115,17 @@ const Index = () => {
 	const toggleDrawer = () => setOpenDrawer(false)
 
 	// ABRIR MENU
-	const openEditMenuEv = (ev: HTMLElement | null, i: number) => () => {
-		setEditMenu([ev, i])
+	const openEditMenuEv = (i: number) => (ev: React.MouseEvent<HTMLElement>) => {
+		const rect = ev?.currentTarget.getBoundingClientRect()
+		if (cursorRef.current) {
+			cursorRef.current.style.top = rect.top + 200 + 'px'
+			cursorRef.current.style.left = rect.left + 100 + 'px'
+		}
+		setEditMenu([true, i])
 	}
+
 	// CERRAR
-	const closeEditMenu = () => setEditMenu([null, 0])
+	const closeEditMenu = () => setEditMenu([false, 0])
 
 	// FILTRO DE PRODUCTOS
 	const changeFilter = (e: any) => {
@@ -261,17 +274,21 @@ const Index = () => {
 			title: '¿Seguro que quieres eliminar este producto?',
 			body: 'El producto se eliminara de forma permanente',
 			type: 'confirm',
-			onConfirm: () => {
-				deleteProduct(products[editMenu[1]].sku, company?.id)
-				removeProductBusiness(products[editMenu[1]].sku, company?.id || '')
+			onConfirm: async () => {
+				await deleteProduct(products[editMenu[1]].sku, company?.id)
+				await removeProductBusiness(products[editMenu[1]].sku, company?.id)
+				await deleteProductFromStorage(products[editMenu[1]].sku, company?.id)
 				setProducts(productTmp.filter((pro: Product) => pro.sku !== products[editMenu[1]].sku))
 			},
 		})
 		closeEditMenu()
 	}
 
+	// OBTENER POSITION
+
 	return (
 		<>
+			<div style={{ pointerEvents: 'none', position: 'absolute' }} ref={cursorRef} />
 			<div className={Styles.container}>
 				<section
 					className={Styles.header}
@@ -366,7 +383,9 @@ const Index = () => {
 											{product.active ? <CheckCircle /> : <Cancel />}
 											{product.active ? 'Activo' : 'Inactivo'}
 										</p>
-										<MoreVert onClick={openEditMenuEv(list.current, index)} />
+										<div onClick={openEditMenuEv(index)}>
+											<MoreVert />
+										</div>
 									</li>
 								)
 							}}
@@ -401,14 +420,10 @@ const Index = () => {
 			</Drawer>
 			<Menu
 				keepMounted
-				anchorEl={editMenu[0]}
-				open={openEditMenu}
+				anchorEl={cursorRef.current}
+				open={editMenu[0]}
 				onClose={closeEditMenu}
 				id='close-menu'
-				anchorOrigin={{
-					vertical: 'center',
-					horizontal: 'right',
-				}}
 				transformOrigin={{
 					vertical: 'top',
 					horizontal: 'right',

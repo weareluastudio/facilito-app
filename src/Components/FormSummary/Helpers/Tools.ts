@@ -74,15 +74,22 @@ export const computeCoupon = (
 
 								console.log(productsPrice)
 								// VALIDAR FACTORES
-								if (validProductsPrice.length >= coupon.factors[0])
-									return validProductsPrice
+								if (validProductsPrice.length >= coupon.factors[0]) {
+									/// CALCULAR DESCUENTO
+									const productsTotalDiscount: number = validProductsPrice
 										.map((vPrPrice: [number, string]) => vPrPrice[0])
 										.filter(
 											(_price: number, prIndex: number) =>
-												prIndex < (coupon.factors ? coupon.factors[1] : 0)
+												prIndex < (coupon.factors ? coupon.factors[0] - coupon.factors[1] : 0)
 										)
 										.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
-								else return 0
+
+									// CALCULAR CANTIDAD DE DESCUENTOS
+									return (
+										productsTotalDiscount *
+										Math.floor(validProductsPrice.length / (coupon.factors ? coupon.factors[0] : 1))
+									)
+								} else return 0
 							} else return 0
 						})
 						.reduce((price: number, nextPrice: number) => price + nextPrice, 0)

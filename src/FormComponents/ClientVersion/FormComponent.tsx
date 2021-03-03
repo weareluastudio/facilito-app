@@ -11,11 +11,11 @@ import Radio from '@material-ui/core/Radio'
 // COMPONENTS
 import FormMultipleOptions from './MultipleOption'
 import ProductSlider from './ProductSlider'
+import Geolocation from './Geolocation'
 import SectionText from './SectionText'
 import DatePicker from './DatePicker'
 import TextInput from './TextInput'
 import FormMedia from './Media'
-import Geolocation from './Geolocation'
 import Coupon from './Coupon'
 
 // INTERFAZ

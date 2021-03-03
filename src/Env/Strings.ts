@@ -285,6 +285,8 @@ export interface Customize {
 
 export interface EnForm {
     date:          string;
+    public:        Wait;
+    private:       Wait;
     summary:       FormSummary;
     notEmpty:      Wait;
     geo:           string;

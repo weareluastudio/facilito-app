@@ -150,6 +150,14 @@
 		},
 		"form": {
 			"date": "Enviado el ",
+			"public": {
+				"title": "Error al cargar",
+				"body": "Este formulario no es público y aún esta en construcción, intenta de nuevo mas tarde o notifica al creador."
+			},
+			"private": {
+				"title": "Previsualizar",
+				"body": "Este es un formulario que solo los miembros autorizados de tu empresa pueden ver. Publica el formulario para que todos lo puedan ver."
+			},
 			"summary": {
 				"title": "Resumen de orden",
 				"items": "Items en carrito",
@@ -782,6 +790,14 @@
 		},
 		"form": {
 			"date": "Sended on ",
+			"public": {
+				"title": "Error loading",
+				"body": "This form is not public and is still under construction, please try again later or notify the creator."
+			},
+			"private": {
+				"title": "Form preview",
+				"body": "This is a form that only authorized members of your company can see. Post the form for everyone to see."
+			},
 			"summary": {
 				"title": "Order summary",
 				"items": "Items on cart",

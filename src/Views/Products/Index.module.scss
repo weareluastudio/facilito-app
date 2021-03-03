@@ -135,7 +135,7 @@
 		width: auto;
 		@include flexPosition(row, space-between, center);
 
-		& > *{
+		& > * {
 			margin-left: 25px;
 		}
 	}
@@ -180,7 +180,7 @@
 				overflow: hidden;
 			}
 
-			& > svg:last-child {
+			& > div:last-child {
 				width: auto;
 				justify-self: flex-end;
 			}
@@ -220,7 +220,7 @@
 	.categoris_drawer {
 		@include flexPosition(row, space-between, center);
 		width: 100%;
-		border-bottom: 2px solid #D0D0D0;
+		border-bottom: 2px solid #d0d0d0;
 		padding: 28px;
 		margin-bottom: 10px;
 	}
@@ -239,15 +239,14 @@
 			border: 3px solid #346898;
 			border-radius: 10px;
 			margin: 8px 0px;
-	
+
 			.info {
 				@include flexPosition(row, flex-start, center);
-	
+
 				& > * {
 					margin-right: 10px;
 				}
 			}
 		}
 	}
-
 }

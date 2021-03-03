@@ -131,10 +131,29 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	const formLoaded: boolean = formData !== undefined
 	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
 
+	useEffect(() => {
+		// ALERTA DE QUE NO ES PUBLICO
+		if (formLoaded && !isPublicForm) {
+			if (company) {
+				if (company?.url === companyURL)
+					window.Alert({ ...lang.form.private, type: 'confirm', cancelBtn: <></> })
+				else window.Alert({ ...lang.form.public, fixed: true, type: 'window' })
+			} else if (isAnonymous) window.Alert({ ...lang.form.public, fixed: true, type: 'window' })
+		}
+	}, [
+		formLoaded,
+		isPublicForm,
+		lang.form.public,
+		companyURL,
+		company,
+		lang.form.private,
+		isAnonymous,
+	])
+
 	return (
 		<>
 			<Splash />
-			{formData[1] && readyToLoad && (
+			{formData[1] && (readyToLoad || company?.url === companyURL) && (
 				<MainContext.Provider
 					value={{
 						darkMode: false,
