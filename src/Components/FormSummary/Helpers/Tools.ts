@@ -71,8 +71,6 @@ export const computeCoupon = (
 								const validProductsPrice = productsPrice.filter(
 									(prPrice: [number, string]) => prPrice[1] === product.sku
 								)
-
-								console.log(productsPrice)
 								// VALIDAR FACTORES
 								if (validProductsPrice.length >= coupon.factors[0]) {
 									/// CALCULAR DESCUENTO

@@ -1,14 +1,16 @@
 // REACT
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 
 // PAQUETES DE LENGUAJES
 import Langs from 'Lang/Strings.json'
 
-// ASSETS
-//import Logo from 'Assets/brand/logo.png'
-
 // HOOKS
-import { useFormSchemaLoader, useBackground, useGeoComponents } from './Helpers/Hooks'
+import {
+	useFormSchemaLoader,
+	useBackground,
+	useGeoComponents,
+	usePublicAlert,
+} from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
 import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 
@@ -111,44 +113,13 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// USAR COMPONENTES DE LOCALIZACIÓN
 	useGeoComponents(formData[1]?.components || [], geoRef, lang)
 
-	// HOOK PARA CARD
-	useEffect(() => {
-		// AGREGAR SCRIPT
-		const script = document.createElement('script')
-		script.src = 'https://sealserver.trustwave.com/seal.js?code=365396c865934bcf9a407d844e339ed1'
-		document.body.appendChild(script)
-
-		// REMOVER SCRIPT
-		return () => {
-			try {
-				document.body.removeChild(script)
-			} catch {}
-		}
-	}, [])
-
 	// CARGAR FORMULARIO
 	const isPublicForm: boolean = formData[1]?.public || false
 	const formLoaded: boolean = formData !== undefined
 	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
 
-	useEffect(() => {
-		// ALERTA DE QUE NO ES PUBLICO
-		if (formLoaded && !isPublicForm) {
-			if (company) {
-				if (company?.url === companyURL)
-					window.Alert({ ...lang.form.private, type: 'confirm', cancelBtn: <></> })
-				else window.Alert({ ...lang.form.public, fixed: true, type: 'window' })
-			} else if (isAnonymous) window.Alert({ ...lang.form.public, fixed: true, type: 'window' })
-		}
-	}, [
-		formLoaded,
-		isPublicForm,
-		lang.form.public,
-		companyURL,
-		company,
-		lang.form.private,
-		isAnonymous,
-	])
+	// ALERTA DE QUE NO ES PUBLICO
+	usePublicAlert(formLoaded, isPublicForm, company, companyURL, lang, isAnonymous)
 
 	return (
 		<>

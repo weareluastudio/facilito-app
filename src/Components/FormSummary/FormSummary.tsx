@@ -121,12 +121,8 @@ const FormSummary = (props: FormSummaryProps) => {
 		if (totalPrice === 0) setFieldValue && setFieldValue('total', null)
 		else {
 			if (setFieldValue) {
-				setFieldValue(
-					'total',
-					`${badge} ${(totalPrice - (shouldCouponAlert ? singleDiscount : discountTotal)).toFixed(
-						2
-					)}`
-				)
+				const finalDiscount = (shouldCouponAlert ? singleDiscount : discountTotal) || 0
+				setFieldValue('total', `${badge} ${(totalPrice - finalDiscount).toFixed(2)}`)
 				if (currentCoupon[0] && shouldCouponAlert)
 					setFieldValue('coupon', `${currentCoupon[0].id} - ${badge} ${singleDiscount}`)
 			}

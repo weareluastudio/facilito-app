@@ -1,13 +1,19 @@
 // REACT
-import React from 'react'
+import React, { Component } from 'react'
 import { RouteComponentProps } from 'react-router-dom'
 
 // VIEWS
 import FormView from 'Views/Form/Form'
 
-const Form = (props: RouteComponentProps) => {
-	// @ts-ignore
-	return <FormView url={props.match.params.formURL} companyURL={props.match.params.companyURL} />
+export default class Form extends Component<RouteComponentProps> {
+	render() {
+		return (
+			<FormView
+				// @ts-ignore
+				url={this.props.match.params.formURL}
+				// @ts-ignore
+				companyURL={this.props.match.params.companyURL}
+			/>
+		)
+	}
 }
-
-export default Form
