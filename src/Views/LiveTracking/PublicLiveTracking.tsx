@@ -1,38 +1,56 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 // ESTILOS
 import Styles from './PublicLiveTracking.module.scss'
 
-export interface PublicLiveTrackingProps {}
+// ROUTE PROPS
+import { RouteComponentProps } from 'react-router-dom'
 
-const PublicLiveTracking: React.FC<PublicLiveTrackingProps> = () => {
+// HOOKS
+import { useFormListenerByURL } from 'Hooks/Form'
+
+import * as QS from 'query-string'
+import { useAnswersIndex } from './../../Hooks/Form'
+import { Step, StepLabel, Stepper } from '@material-ui/core'
+
+// INTERFACE DE URL
+interface URLProperties {
+	companyURL: string
+	formURL: string
+}
+
+const PublicLiveTracking: React.FC<RouteComponentProps<URLProperties>> = (
+	props: RouteComponentProps<URLProperties>
+) => {
+	const [form, setForm] = useState<[Form | null, string]>([null, ''])
+	const [stateAnswer, setStateAnswer] = useState<number>(-1)
+
+	const { companyURL, formURL } = props.match.params
+
+	useFormListenerByURL(companyURL, formURL, setForm)
+
 	// EJEMPLO DE DATOS TRACKING
-	const data = [
-		{ name: 'Preparando' },
-		{ name: 'En cocina' },
-		{ name: 'Cocinando' },
-		{ name: 'Listo para llevar' },
-		{ name: 'Entregado' },
-	]
+	const data = form[0]?.tracking || []
 
-	// POSICION DEL LIVE-TRACKING
-	const pos: number = 2
+	const index: number = +(QS.parseUrl(props.location.search).query.index || -1)
+
+	useAnswersIndex(setStateAnswer, index, form[0]?.id, form[1])
+
+	console.log('res:', data[0], stateAnswer)
 
 	return (
 		<section className={Styles.container}>
 			<h1>Facilito Live-Tracking</h1>
 			<div className={Styles.cont_live}>
-				{data.map((dat_: { name: string; color?: string }, index: number) => {
-					return (
-						<div className={Styles.tracking} key={index}>
-							<p>{dat_.name}</p>
-							<div
-								className={Styles.active}
-								style={{ background: index < pos ? 'red' : 'green' }}
-							/>
-						</div>
-					)
-				})}
+				<Stepper activeStep={stateAnswer + 1} alternativeLabel className={Styles.stepper}>
+					{data.map((dat_: { name: string; color?: string }, index: number) => {
+						return (
+							<Step key={`${dat_}_${index}`}>
+								<StepLabel>{dat_.name}</StepLabel>
+							</Step>
+						)
+					})}
+				</Stepper>
 			</div>
 		</section>
 	)
