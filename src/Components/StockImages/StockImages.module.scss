@@ -78,11 +78,13 @@
 	@include flexPosition(row, flex-end, center);
 
     label {
-        @include flexPosition(row, space-between, center);
+        @include flexPosition(row, center, center);
+		width: 190px;
         background: #1aa5bb;
         color: #fff;
         margin: 10px 0px 8px 0px;
         padding: 10px 15px;
-        border-radius: 10px;
+        border-radius: 5px;
+
     }
 }

@@ -40,7 +40,7 @@ const PublicLiveTracking: React.FC<RouteComponentProps<URLProperties>> = (
 
 	return (
 		<section className={Styles.container}>
-			<h1>Facilito Live-Tracking</h1>
+			<h1>Facilito Order Tracking</h1>
 			<div className={Styles.cont_live}>
 				<Stepper activeStep={stateAnswer + 1} alternativeLabel className={Styles.stepper}>
 					{data.map((dat_: { name: string; color?: string }, index: number) => {

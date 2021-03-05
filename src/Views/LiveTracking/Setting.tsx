@@ -125,12 +125,12 @@ const Setting: React.FC<RouteComponentProps> = (props: RouteComponentProps) => {
 				/>
 			</section>
 			<section className={Styles.body}>
-				<h1>Configura tu live tracking</h1>
-				<p>Aqui podras configurar el livetracking para las respuestas de este formulario</p>
+				<h1>Configura tu Order Tracking</h1>
+				<p>Aqui podras configurar el Order Tracking para las respuestas de este formulario</p>
 				<div className={Styles.header_options}>
 					<p>Agrega estados ( maximo 5 )</p>
 					<div className={Styles.button_save} onClick={setNewOptional()}>
-						<Add />
+						Agregar <Add />
 					</div>
 				</div>
 				<div className={Styles.body_cont_tacking}>
@@ -145,8 +145,9 @@ const Setting: React.FC<RouteComponentProps> = (props: RouteComponentProps) => {
 										name='Nombre'
 										placeholder='Nombre del stado'
 										onChange={(e: any) => computeDataOptional(e, i)}
-										width='40%'
+										width='80%'
 										defaultValue={state.name}
+										marginBottom='5px'
 									/>
 								</div>
 								<div className={Styles.cont_buttons}>

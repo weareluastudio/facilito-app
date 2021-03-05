@@ -1,4 +1,4 @@
-import React, { ChangeEvent } from 'react'
+import React, { useState, ChangeEvent, useEffect } from 'react'
 // ESTYLOS
 import Styles from './StockImages.module.scss'
 // ICONOS
@@ -13,13 +13,30 @@ import { updateBusiness } from 'Utils/Business'
 
 export interface StockImagesProps {
 	callback?: any
+	onBackgroundImage: any 
 }
 
+const imagesSplash = [
+	'https://images.unsplash.com/photo-1593642634402-b0eb5e2eebc9?ixid=MXwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80',
+	'https://images.unsplash.com/39/lIZrwvbeRuuzqOoWJUEn_Photoaday_CSD%20(1%20of%201)-5.jpg?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80',
+	'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80',
+]
+
 const StockImages: React.FC<StockImagesProps> = (props: StockImagesProps) => {
+	const [images, setImages] = useState<string[]>(imagesSplash)
+
 	// LENGUAJE
 	const lang = useStrings()
 	const company = useCompany()
 	const updateCompany = useSetCompanyCtx()
+
+	useEffect(() => {
+		if (company && company.gallery) {
+			setImages((state) => {
+				return [...state, ...company.gallery]
+			})
+		}
+	}, [company])
 
 	// GUARDAR FOTO EN BACKGROUND
 	const saveImageGallery = (e: ChangeEvent<HTMLInputElement>) => {
@@ -48,27 +65,40 @@ const StockImages: React.FC<StockImagesProps> = (props: StockImagesProps) => {
 		}
 		e.target.value = ''
 	}
-	
+
 	// SETEAR AL BACKGROUND
 	const setImageBackground = (pos: number) => () => {
 		const tmpBusiness = company
-		if (tmpBusiness) {
-			const img = tmpBusiness.gallery[pos]
-			tmpBusiness.background = 'none'
-			tmpBusiness.backgroundImage = img
-			updateBusiness(tmpBusiness)
-			updateCompany(tmpBusiness)
-		}
+		window.Alert({
+			title: 'Quieres cambiar la imagen de portada?',
+			body: 'Presiona aceptar para cambiar la imagen.',
+			type: 'confirm',
+			onConfirm: () => {
+				if (tmpBusiness) {
+					const img = images[pos]
+					tmpBusiness.background = 'none'
+					tmpBusiness.backgroundImage = img
+					updateBusiness(tmpBusiness)
+					updateCompany(tmpBusiness)
+					props.onBackgroundImage(img)
+				}
+			},
+		})
 	}
 
 	return (
 		<section className={Styles.container}>
 			<div className={Styles.cont_stock}>
-				{company?.gallery?.map((url: string, index: number) => {
+				{images.map((url: string, index: number) => {
 					return (
-						<div className={Styles.cont_img} onClick={setImageBackground(index)}>
+						<div className={Styles.cont_img}>
 							<Delete className={Styles.icon_delete} />
-							<img src={url} alt={'picture_' + index} key={`${url}_${index}`} />
+							<img
+								src={url}
+								alt={'picture_' + index}
+								key={`${url}_${index}`}
+								onClick={setImageBackground(index)}
+							/>
 						</div>
 					)
 				})}

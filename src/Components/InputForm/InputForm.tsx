@@ -13,12 +13,13 @@ interface InputFormProps {
 	defaultValue?: number | string
 	type?: string
 	value?: string | number
+	marginBottom?: string
 }
 
 const InputForm: React.FC<InputFormProps> = (props: InputFormProps) => {
 	return (
 		<div className={Styles.container} style={{ width: props.width || '100%' }}>
-			<p>{props.name}</p>
+			<p style={{ marginBottom: props.marginBottom || '15px' }}>{props.name}</p>
 			{props.value ? (
 				<input
 					key={props.value}
