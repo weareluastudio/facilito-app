@@ -50,7 +50,10 @@ const MultipleInput: React.FC<FormInputProps> = (props: FormInputProps) => {
 
 	return (
 		<>
-			<FormControl component='fieldset' className={Styles.multipleInputs}>
+			<FormControl
+				component='fieldset'
+				style={props.active ? { marginBottom: '10px' } : undefined}
+				className={Styles.multipleInputs}>
 				<FormLabel component='legend'>{lang.newForm.personalOptions.title}</FormLabel>
 				<FormGroup>
 					<FormControlLabel

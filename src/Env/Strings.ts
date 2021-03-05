@@ -181,6 +181,7 @@ export interface Placeholder {
 export interface ComponentsProducts {
     checkout:        string;
     checkoutAlert:   Wait;
+    checkoutInputs:  string[];
     emptyError:      Wait;
     checkoutOptions: string[];
     add:             string[];

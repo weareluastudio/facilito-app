@@ -36,7 +36,7 @@ export const sendForm = async (
 ) => {
 	// PROCESAR PAGO PARA MAMMAMARIA
 	if (data['payMethod'] === lang.form.cart.pay[1] && companyID === 'mammamaria')
-		await paymentAlert(lang, data.total.replace(formData?.badge, '').substr(1))
+		await paymentAlert(lang, data.total.replace(formData?.badge, '').substr(1), companyID)
 
 	// ALERTA DE INICIO
 	window.Alert({
@@ -218,9 +218,14 @@ export const sendForm = async (
 			}
 
 			// GUARDAR CUPONES
-			if (filterData.coupon)
+			if (Object.keys(filterData).some((key: string) => key.startsWith('coupon')))
 				await changeCouponsCount(
-					filterData.coupon.answer.toString().split(' - ')[0],
+					[
+						filterData.coupon?.answer.toString().split(' - ')[0],
+						...Object.keys(filterData)
+							.filter((key: string) => key.startsWith('coupon'))
+							.map((key: string) => filterData[key]?.answer.toString()),
+					].filter(Boolean),
 					companyID,
 					formId
 				)

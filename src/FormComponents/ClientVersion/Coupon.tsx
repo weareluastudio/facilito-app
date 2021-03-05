@@ -13,6 +13,9 @@ import Select from '@material-ui/core/Select'
 // ICONOS
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
 
+// HOOKS
+import { useStrings } from 'Hooks/Context'
+
 // PROPIEDADES
 interface CouponComponent extends WriteFormComponent {
 	onChange?: (ev: React.ChangeEvent<any>) => unknown
@@ -23,6 +26,9 @@ interface CouponComponent extends WriteFormComponent {
 const Coupon = (props: CouponComponent) => {
 	// ID
 	const id = `${props.name}_${props.id}`
+
+	// STRINGS
+	const lang = useStrings()
 
 	if (props.switch_1)
 		return (
@@ -41,7 +47,12 @@ const Coupon = (props: CouponComponent) => {
 					className={Styles.selectBox}>
 					{props.coupons?.map((option: Coupon, key: number) => (
 						<MenuItem key={`${id}_option_${key}`} value={option.id.toUpperCase()}>
-							{option.id.toUpperCase()}
+							{option.id.toUpperCase()} -{' '}
+							{option.type === 'discount' && `${option.percent}% ${lang.components.coupon.preview}`}
+							{option.type === 'promo' &&
+								`${option.factors ? option.factors[0] : 0}x${
+									option.factors ? option.factors[1] : 0
+								} ${lang.components.coupon.percent}`}
 						</MenuItem>
 					))}
 				</Select>

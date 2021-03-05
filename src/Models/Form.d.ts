@@ -25,10 +25,20 @@ interface Form {
 }
 
 interface FormCheckout {
-	[index: string]: boolean
-	showTaxes: boolean
+	[index: string]: boolean | number
+	taxesNotIncluded: boolean
+	shippingNotIncluded: boolean
+	minimumPurchase: number
+	taxesPercentage: number
+	cardPercentage: number
+	shippingPrices?: ShippingPrice[]
 	noEmptyCart: boolean
 	allowSelectCategory: boolean
+}
+
+interface ShippingPrice {
+	name: string
+	price: number
 }
 
 interface FormUrl {
@@ -96,10 +106,8 @@ interface WriteFormComponent extends BlockComponent {
 interface FormAnswer {
 	data: FormAnswerItemContainer[]
 	dates: Date[]
-	states: FormAnswerState[]
+	states: number[]
 }
-
-type FormAnswerState = 'confirmed' | 'new' | 'canceled'
 
 interface FormAnswerItem {
 	[index: string]: FormInputValue

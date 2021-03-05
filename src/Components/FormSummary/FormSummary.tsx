@@ -124,7 +124,10 @@ const FormSummary = (props: FormSummaryProps) => {
 				const finalDiscount = (shouldCouponAlert ? singleDiscount : discountTotal) || 0
 				setFieldValue('total', `${badge} ${(totalPrice - finalDiscount).toFixed(2)}`)
 				if (currentCoupon[0] && shouldCouponAlert)
-					setFieldValue('coupon', `${currentCoupon[0].id} - ${badge} ${singleDiscount}`)
+					setFieldValue(
+						'coupon',
+						`${currentCoupon[0].id.toUpperCase()} - ${badge} ${singleDiscount}`
+					)
 			}
 		}
 	}, [
@@ -205,7 +208,7 @@ const FormSummary = (props: FormSummaryProps) => {
 					className={Styles.payMethods}
 				/>
 
-				{formData?.checkout?.showTaxes && (
+				{formData?.checkout?.taxesNotIncluded && (
 					<p>
 						<InfoOutlined />
 						{lang.form.summary.taxes}

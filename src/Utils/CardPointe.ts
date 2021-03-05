@@ -1,8 +1,8 @@
 // PAGAR
-export const processPayment = async (data: CardPointeData) => {
+export const processPayment = async (data: CardPointeData, companyID: string) => {
 	// FETCH
 	const request = await fetch(
-		'https://us-central1-facilito-app.cloudfunctions.net/cardPointePayment',
+		`https://us-central1-facilito-app.cloudfunctions.net/cardPointePayment/?companyID=${companyID}`,
 		{
 			method: 'POST',
 			body: JSON.stringify(data),

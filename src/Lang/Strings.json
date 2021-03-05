@@ -67,12 +67,15 @@
 				"checkout": "Abrir configuración de checkout",
 				"checkoutAlert": {
 					"title": "Checkout",
-					"body": "Configura el comportamiento del carrito y el checkout en tus formularios."
+					"body": "Configura el comportamiento del carrito, el checkout y productos en este formulario."
 				},
-				"checkoutOptions": [
-					"Mostrar selección de categoría",
-					"Mostrar que los impuestos y delivery no están incluidos"
+				"checkoutInputs": [
+					"Tarifas de envío",
+					"Porcentaje de impuesto",
+					"Porcentaje de tarjeta",
+					"Monto mínimo de compra"
 				],
+				"checkoutOptions": ["Selección por categoría", "Impuesto no incluido", "Envío no incluido"],
 				"emptyError": {
 					"title": "Ocurrió un error",
 					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
@@ -699,14 +702,18 @@
 					"title": "Checkout",
 					"body": "Set options for your shopping cart and checkout in yours forms."
 				},
+
+				"checkoutInputs": [
+					"Shipping prices",
+					"Tax percentage",
+					"Card percentage",
+					"Minimum purchase amount"
+				],
 				"emptyError": {
 					"title": "An error occurred",
 					"body": "Select at least one product to add to the cart or close this window."
 				},
-				"checkoutOptions": [
-					"Show category selection",
-					"Show that taxes and delivery are not included"
-				],
+				"checkoutOptions": ["Category selection", "Taxes not included", "Shipping not included"],
 				"add": ["Select category", "Search products"],
 				"alert": {
 					"title": "Search products",

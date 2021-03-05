@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -104,10 +104,14 @@ const Coupon = (props: FormContainerProps) => {
 	}
 
 	// GUARDAR SWITCH
-	const handleSwitch = (_ev: React.ChangeEvent<{}>, checked: boolean) => {
+	const handleSwitch = (_ev: React.ChangeEvent<{}>, checked: boolean) =>
 		setShowCouponSwitch(checked)
-		props.onChange && props.onChange('switch_1', checked)
-	}
+
+	// ENVIAR ESTADO DE SWITCH
+	const { onChange } = props
+	useEffect(() => {
+		onChange && onChange('switch_1', showCouponSwitch)
+	}, [onChange, showCouponSwitch])
 
 	return (
 		<>
@@ -172,6 +176,7 @@ const Coupon = (props: FormContainerProps) => {
 					}`}
 					value='start'
 					onChange={handleSwitch}
+					style={props.active ? undefined : { display: 'none' }}
 					control={<Switch checked={showCouponSwitch} color='primary' />}
 					label={lang.components.coupon.showCoupons}
 					labelPlacement='start'

@@ -143,6 +143,8 @@
 
 		.showCoupon {
 			align-self: flex-start;
+			margin-bottom: -20px;
+			margin-left: 20px;
 		}
 
 		.requestGeoPreview {
@@ -185,12 +187,15 @@
 		}
 
 		.actionBtn {
-			margin-top: 30px;
-			align-self: flex-end;
+			position: absolute;
+			bottom: 13px;
+			right: 270px;
+			width: 45px;
+			height: 45px;
 
 			svg {
-				margin-right: 10px;
-				margin-left: -5px;
+				width: 30px;
+				height: 30px;
 			}
 		}
 
@@ -451,6 +456,44 @@
 
 .copyAnim {
 	animation: copyFrames 0.5s linear 1;
+}
+
+.checkoutOptions {
+	display: grid !important;
+	grid-template-columns: auto auto;
+	justify-content: space-between;
+	column-gap: 20px;
+	width: 100%;
+}
+
+.checkoutInputs {
+	width: 180px;
+	display: grid;
+	grid-template-rows: auto auto auto;
+	row-gap: 20px;
+
+	& > button:nth-child(1) {
+		height: 50px;
+	}
+}
+
+.checkoutChecks {
+	width: max-content;
+
+	& > label:nth-child(1) {
+		margin-top: 5px;
+	}
+
+	& > label {
+		margin: 0;
+		margin-left: -12px;
+		width: max-content;
+		justify-content: flex-end;
+
+		& > span:nth-child(2) {
+			width: 173px;
+		}
+	}
 }
 
 // ANIMACIÓN DE BORRAR

@@ -6,7 +6,7 @@ import { En } from 'Env/Strings'
 import { processPayment } from 'Utils/CardPointe'
 
 // MOSTRAR ALERTA DE PAGO
-const paymentAlert = (lang: En, totalPrice: string) =>
+const paymentAlert = (lang: En, totalPrice: string, companyID?: string) =>
 	new Promise((resolve, reject) => {
 		// DATOS
 		let tmpCardData: CardPointeData | null = null
@@ -21,8 +21,8 @@ const paymentAlert = (lang: En, totalPrice: string) =>
 				if (tmpCardData)
 					setTimeout(() => {
 						window.Alert({ ...lang.form.cart.wait, type: 'window', fixed: true })
-						if (tmpCardData)
-							processPayment(tmpCardData)
+						if (tmpCardData && companyID)
+							processPayment(tmpCardData, companyID)
 								.then(resolve)
 								.catch(() => {
 									window.Alert({ ...lang.form.cart.error, type: 'error' })
