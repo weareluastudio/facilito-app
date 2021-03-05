@@ -19,6 +19,7 @@ import NewProduct from 'Pages/NewProduct/NewProduct'
 import EditProduct from 'Pages/EditProduct/EditProduct'
 import Landing from 'Pages/Landing/Landing'
 import LiveTracking from 'Pages/LiveTracking/LiveTracking'
+import PublicLiveTracking from 'Views/LiveTracking/PublicLiveTracking'
 
 // RUTAS
 import ROUTES from 'Env/Routes'
@@ -50,6 +51,7 @@ const Router = () => {
 			<Route exact path={ROUTES.template} component={Template} />
 			<Route exact path={ROUTES.liveTracking} component={LiveTracking} />
 			<Route exact path={ROUTES.settingLiveTracking} component={Setting} />
+			<Route exact path={ROUTES.publicLiveTracking} component={PublicLiveTracking} />
 		</Switch>
 	)
 }

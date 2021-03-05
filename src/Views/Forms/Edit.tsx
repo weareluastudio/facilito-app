@@ -42,10 +42,12 @@ const Edit = () => {
 		badge: 'Q',
 		id: '',
 		lang: 'es',
+		gallery: [],
 	})
-	const [color, setColor] = useState<string>(
-		'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box'
-	)
+	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
+		background:
+			'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+	})
 
 	// COMPANY
 	const company = useCompany()
@@ -64,9 +66,18 @@ const Edit = () => {
 	const changeCompany: MutableRefObject<boolean> = useRef(false)
 
 	useEffect(() => {
+		const config: BackgroundProfile = {}
 		if (company) {
 			setDataBusiness(company)
-			if (company.background) setColor(company.background)
+
+			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
+			if (company.background === 'none' && company.backgroundImage) {
+				config.backgroundImage = `url(${company.backgroundImage})`
+				config.backgroundSize = 'cover'
+			} else if (company.backgroundImage === 'none' && company.background) {
+				config.background = company.background
+			}
+			setBackgroundProfile({...config})
 		}
 	}, [company, dataBusiness])
 
@@ -133,7 +144,7 @@ const Edit = () => {
 
 	// ENVIAR A "VER COMO VISITANTE"
 	const sendVisitor = () => {
-		history.push(ROUTES.visitor.replace(':companyIRL', company?.url || ''))
+		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
 	}
 
 	// SERVICIO DE IMPRESIÓN
@@ -178,6 +189,7 @@ const Edit = () => {
 			customElements: (
 				<SelectTopic
 					onBackground={(e: string) => changeBackgroundColor(e)}
+					callback={changeColor}
 					colorInitial={
 						company?.background ||
 						'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box'
@@ -189,9 +201,14 @@ const Edit = () => {
 
 	// CAMBIAR COLOR DE FONDO
 	const changeBackgroundColor = (e: string) => {
+
+		console.log(e)
 		const dbtmp = dataBusiness
+		dbtmp.backgroundImage = 'none'
 		dbtmp.background = e
-		setColor(e)
+		const config: BackgroundProfile = {}
+		config.background = e
+		setBackgroundProfile({...config})
 		setDataBusiness(dbtmp)
 	}
 
@@ -211,7 +228,7 @@ const Edit = () => {
 
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
-			<section className={Styles.header} style={{ background: color }}>
+			<section className={Styles.header} style={backgroundProfile}>
 				<div className={Styles.header_info}>
 					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
 					<div className={Styles.header_info_text}>

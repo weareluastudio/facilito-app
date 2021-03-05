@@ -57,6 +57,10 @@ const Create = () => {
 	const [stock, setStock] = useState<string>('inf')
 	const [categories, setCategories] = useState<string[]>([])
 	const [extras, setExtras] = useState<Extra[]>([])
+	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
+		background:
+			'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+	})
 
 	// REFERENCIAS
 	const loading: MutableRefObject<boolean> = useRef(false)
@@ -68,6 +72,8 @@ const Create = () => {
 	const setCompany = useSetCompanyCtx()
 	const badge = useBadge()
 
+	const [valueCategory, setValueCategory] = useState<string>(lang.create_product.no_category)
+
 	useEffect(() => {
 		if (company && company.categories) {
 			setCategories(company.categories)
@@ -75,6 +81,18 @@ const Create = () => {
 	}, [company, categories])
 
 	useEffect(() => {
+		const config: BackgroundProfile = {}
+		if (company) {
+			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
+			if (company.background === 'none' && company.backgroundImage) {
+				config.backgroundImage = `url(${company.backgroundImage})`
+				config.backgroundSize = 'cover'
+			} else if (company.backgroundImage === 'none' && company.background) {
+				config.background = company.background
+			}
+			setBackgroundProfile({ ...config })
+		}
+
 		let time: any = null
 		if (loading.current === true)
 			time = setTimeout(() => {
@@ -117,6 +135,7 @@ const Create = () => {
 					state.category = val
 					return state
 				})
+				setValueCategory(val)
 				break
 			case 'picture':
 				const numberFiles: number = value.target.files.length
@@ -208,7 +227,10 @@ const Create = () => {
 	}
 
 	// Nueva categoria
-	const newCategory = (e: any) => setCategoryName({ value: e.target.value.trim() })
+	const newCategory = (e: any) => {
+		setCategoryName({ value: e.target.value.trim() })
+		setValueCategory(e.target.value.trim())
+	}
 
 	// SETEAR LA NUEVA CATEGORIA
 	const setNewCategory = () => {
@@ -222,6 +244,10 @@ const Create = () => {
 			type: 'confirm',
 			onConfirm: () => {
 				setCategory(false)
+				setProducto((state) => {
+					state.category = valueCategory
+					return state
+				})
 			},
 		})
 	}
@@ -291,21 +317,30 @@ const Create = () => {
 			})
 		} else {
 			window.Alert({
-				title: lang.create_product_messajes.fields[6],
-				body: lang.create_product_messajes.fields[7],
-				type: 'confirm',
-				onConfirm: () => {
-					saveProduct(producto, company?.id).then((id?: string) => {
-						if (id) {
-							addBusinessProducts(id, company?.id || '')
-							if (companyTmp) {
-								companyTmp.products?.push(id)
-								loading.current = true
-								setCompany(companyTmp)
-							}
-						}
+				title: 'Espera...',
+				body: 'Espera mientras se guarda el producto.',
+				type: 'window',
+				fixed: true,
+			})
+			saveProduct(producto, company?.id).then((id?: string) => {
+				if (id)
+					addBusinessProducts(id, company?.id || '').then(() => {
+						window.Alert({
+							title: 'Producto guardado correctamente',
+							body: 'Tu producto se guardo exitosamente',
+							type: 'confirm',
+							onConfirm: () => {
+								if (id) {
+									if (companyTmp) {
+										companyTmp.products?.push(id)
+										loading.current = true
+										setCompany(companyTmp)
+									}
+								}
+								window.hideAlert()
+							},
+						})
 					})
-				},
 			})
 		}
 	}
@@ -421,14 +456,7 @@ const Create = () => {
 
 	return (
 		<div className={Styles.container}>
-			<section
-				className={Styles.header}
-				style={{
-					background:
-						company && company.background
-							? company.background
-							: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
-				}}>
+			<section className={Styles.header} style={backgroundProfile}>
 				<div className={Styles.header_info}>
 					{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 					<div className={Styles.header_info_text}>
@@ -476,7 +504,7 @@ const Create = () => {
 									return { name: category, value: category }
 								})}
 								width='70%'
-								selectDefault={lang.create_product.no_category}
+								value={valueCategory}
 							/>
 							<ButtonFA
 								name={lang.create_product.add}
@@ -488,6 +516,8 @@ const Create = () => {
 							/>
 						</div>
 						<hr style={{ display: category === false ? 'none' : 'flex' }} />
+
+						{/* AGREGAR CATEGORIA */}
 						<div
 							className={`${Styles.cont_input_info} ${Styles.cont_input_info_add}`}
 							style={{ display: category === false ? 'none' : 'flex' }}>

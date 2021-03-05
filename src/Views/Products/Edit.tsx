@@ -35,10 +35,16 @@ const Edit = () => {
 	// ESTADO
 	const [producto, setProducto] = useState<Product | null>(null)
 	const [category, setCategory] = useState<boolean>(false)
+	const [categories, setCategories] = useState<string[]>([])
 	const [categoryName, setCategoryName] = useState<string>('')
 	const [images, setImages] = useState<string[] | null>(null)
 	const [stock, setStock] = useState<string>('')
 	const [extras, setExtras] = useState<Extra[]>([])
+	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
+		background:
+			'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+	})
+	const [valueCategory, setValueCategory] = useState<string>('')
 
 	// LENGUAJE, HISTORY, EMPRESA
 	const lang = useStrings()
@@ -50,12 +56,34 @@ const Edit = () => {
 	const companyID: string | undefined = company?.id
 
 	useEffect(() => {
+		const config: BackgroundProfile = {}
+		if (company) {
+			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
+			if (company.background === 'none' && company.backgroundImage) {
+				config.backgroundImage = `url(${company.backgroundImage})`
+				config.backgroundSize = 'cover'
+			} else if (company.backgroundImage === 'none' && company.background) {
+				config.background = company.background
+			}
+			setBackgroundProfile({ ...config })
+		}
+	}, [company])
+
+	// SETEAR CATEGORIAS
+	useEffect(() => {
+		if (company && company.categories) {
+			setCategories(company.categories)
+		}
+	}, [company, categories])
+
+	useEffect(() => {
 		if (id !== '/') {
 			getProduct(id, companyID).then((res?: Product) => {
 				if (res) {
 					setProducto(res)
 					setImages([...res.picture])
 					setStock(res.stockOption)
+					setValueCategory(res.category)
 					if (res.extras) setExtras(res.extras)
 				}
 			})
@@ -101,6 +129,7 @@ const Edit = () => {
 					if (state) state.category = val
 					return state
 				})
+				setValueCategory(val)
 				break
 			case 'picture':
 				const numberFiles: number = value.target.files.length
@@ -195,16 +224,34 @@ const Edit = () => {
 	// Nueva categoria
 	const newCategory = (e: any) => {
 		setCategoryName(e.target.value.trim())
+		setValueCategory(e.target.value.trim())
 	}
 
 	// SETEAR LA NUEVA CATEGORIA
 	const setNewCategory = () => {
+		const tmp = categories
+		categories.push(categoryName)
+		setCategories(tmp)
+		addBusinessCategory(categoryName, company?.id || '')
 		addBusinessCategory(categoryName, company?.id || '')
 		window.Alert({
 			title: lang.create_product_messajes.cat_succeful,
 			body: `${lang.create_product_messajes.cat_succeful1} "${categoryName}" ${lang.create_product_messajes.cat_succeful2}`,
 			type: 'confirm',
+			onConfirm: () => {
+				setCategory(false)
+				setProducto((state) => {
+					if (state) state.category = valueCategory
+					return state
+				})
+			},
 		})
+	}
+
+	// QUITAR LA OPCION DE CATEGORIA
+	const unsetCategory = () => {
+		setCategory(false)
+		setCategoryName('')
 	}
 
 	// Activar categoria
@@ -249,7 +296,12 @@ const Edit = () => {
 				}
 				return state
 			})
-
+			window.Alert({
+				title: 'Espera...',
+				body: 'Espera mientras se guarda el producto.',
+				type: 'window',
+				fixed: true,
+			})
 			updateProduct(producto, true, company?.id, id).then(() => {
 				window.Alert({
 					title: lang.create_product_messajes.fields[8],
@@ -259,6 +311,7 @@ const Edit = () => {
 						setTimeout(() => {
 							history.push(ROUTES.products)
 						}, 500)
+						window.hideAlert()
 					},
 				})
 			})
@@ -373,14 +426,7 @@ const Edit = () => {
 
 	return (
 		<div className={Styles.container}>
-			<section
-				className={Styles.header}
-				style={{
-					background:
-						company && company.background
-							? company.background
-							: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
-				}}>
+			<section className={Styles.header} style={backgroundProfile}>
 				<div className={Styles.header_info}>
 					{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 					<div className={Styles.header_info_text}>
@@ -426,7 +472,7 @@ const Edit = () => {
 									onChange={(e: any) => computeProduct(e, 'category')}
 									options={dataFilter}
 									width='70%'
-									defautlValue={producto.category}
+									value={valueCategory}
 								/>
 								<ButtonFA
 									name={lang.create_product.add}
@@ -437,6 +483,8 @@ const Edit = () => {
 								/>
 							</div>
 							<hr style={{ display: category === false ? 'none' : 'flex' }} />
+
+							{/* AGREGAR CATEGORIA */}
 							<div
 								className={`${Styles.cont_input_info} ${Styles.cont_input_info_add}`}
 								style={{ display: category === false ? 'none' : 'flex' }}>
@@ -446,13 +494,12 @@ const Edit = () => {
 									onChange={(e: any) => newCategory(e)}
 									width='70%'
 								/>
-								<ButtonFA
-									name={lang.create_product.save}
-									background='#511F73'
-									color='#fff'
-									icon={<Save />}
-									onClick={setNewCategory}
-								/>
+								<div className={Styles.button_save_category} onClick={setNewCategory}>
+									<Save />
+								</div>
+								<div className={Styles.button_delete_category} onClick={unsetCategory}>
+									<Clear />
+								</div>
 							</div>
 						</div>
 

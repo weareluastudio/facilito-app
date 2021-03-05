@@ -7,7 +7,7 @@ import Styles from './ShowAnswer.module.scss'
 
 // INTERFACE PROPS
 interface ShowAnswerProps {
-	answer: { [id: string]: FormAnswerItem }
+	answer: FormAnswerItemContainer
 	components: FormComponent[]
 }
 

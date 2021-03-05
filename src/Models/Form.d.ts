@@ -22,6 +22,7 @@ interface Form {
 	badge: string
 	checkout?: FormCheckout
 	lang: 'es' | 'en'
+	tracking?: { name: string; color?: string }[]
 }
 
 interface FormCheckout {

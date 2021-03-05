@@ -336,3 +336,35 @@ export const readTemplates = async () => {
 
 	return form
 }
+
+// LEER FORMULARIO EN TIEMPO REAL
+export const readFormRealTimeByURL = async (
+	companyURL: string,
+	formURL: string,
+	res: (val: [Form, string]) => unknown
+) => {
+	// FIREBASE
+	const frb = await import('Keys/Firebase')
+	await import('firebase/firestore')
+
+	// DATABASE
+	const db = frb.default.firestore()
+
+	// COLECCIÓN
+	const collection = db
+		.collectionGroup('forms')
+		.where('url', '==', formURL)
+		.where('company.url', '==', companyURL)
+		.limit(1)
+	const docs = (await collection.get()).docs
+	const companyId = docs.map((doc) => doc.ref.parent.parent?.id) as string[]
+	const forms = docs.map((doc) => doc.ref)
+	if (forms && forms[0]) {
+		return forms[0].onSnapshot((snap) => {
+			const data = snap.data() as Form
+			res([data, companyId[0]])
+		})
+	} else {
+		return () => {}
+	}
+}

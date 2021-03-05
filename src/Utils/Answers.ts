@@ -55,7 +55,7 @@ export const answersListener = async (
 // ACTUALIZAR RESPUESTA
 export const updateAnswerState = async (
 	index: number,
-	newState: FormAnswerState,
+	newState: number,
 	formID?: string,
 	companyID?: string
 ) => {
@@ -70,5 +70,19 @@ export const updateAnswerState = async (
 
 		// GUARDAR
 		return answerDoc.set(answerData, { merge: true })
+	}
+}
+
+// BORRAR RESPUESTA
+export const deleteAnswer = async (index: number, formID?: string, companyID?: string) => {
+	if (companyID && formID) {
+		// LEER
+		const answerDoc = await getAnswerDoc(companyID, formID)
+		const companyAnswers = (await answerDoc.get()).data() as FormAnswer
+		companyAnswers.data = companyAnswers.data.filter((_res: any, i: number) => index !== i)
+		companyAnswers.dates = companyAnswers.dates.filter((_res: any, i: number) => index !== i)
+		companyAnswers.states = companyAnswers.states.filter((_res: any, i: number) => index !== i)
+		return answerDoc.set(companyAnswers)
+		
 	}
 }

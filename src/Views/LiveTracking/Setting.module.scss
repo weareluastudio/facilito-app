@@ -208,7 +208,7 @@
 
 			.indice {
 				height: 90px;
-				width: 30px;
+				width: 90px;
 				@include flexPosition(row, center, center);
 				background: #058fed;
 				border-top-left-radius: 10px;
@@ -236,6 +236,23 @@
 		.cont_buttons {
 			width: 115px;
 			@include flexPosition(row, space-between, center);
+		}
+	}
+
+	.ul_data {
+		width: 100%;
+
+		.data_answer {
+			@include flexPosition(row, space-between, center);
+			padding: 0px 20px;
+
+			* {
+				width: 16%;
+			}
+		}
+
+		.cont_actions {
+			@include flexPosition(row, flex-start, center);
 		}
 	}
 

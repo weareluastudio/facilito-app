@@ -32,7 +32,10 @@ import { useBusinessLoader } from 'Hooks/Business'
 const Visitor = (props: RouteComponentProps) => {
 	const [stateForm, setStateForms] = useState<Form[]>([])
 	const [company, setCompany] = useState<Business | undefined>()
-
+	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
+		background:
+			'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+	})
 	// LENGUAJE
 	const lang = useStrings()
 
@@ -59,8 +62,19 @@ const Visitor = (props: RouteComponentProps) => {
 	useBusinessLoader(url, setCompany, user !== null || isAnonymous)
 
 	useEffect(() => {
+		const config: BackgroundProfile = {}
+
 		// LISTADO DE PROMESAS
 		if (company && company.forms && company.id) {
+			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
+			if (company.background === 'none' && company.backgroundImage) {
+				config.backgroundImage = `url(${company.backgroundImage})`
+				config.backgroundSize = 'cover'
+			} else if (company.backgroundImage === 'none' && company.background) {
+				config.background = company.background
+			}
+			setBackgroundProfile({ ...config })
+
 			const listPromises = company.forms.map((id: string) => {
 				return readFormSchema(company.id, id)
 			})
@@ -88,13 +102,7 @@ const Visitor = (props: RouteComponentProps) => {
 	return (
 		<div
 			className={`${Styles.container} ${Styles.background}`}
-			style={{
-				background:
-					company && company.background
-						? company.background
-						: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
-				justifyContent: 'center',
-			}}>
+			style={{ ...backgroundProfile, justifyContent: 'center' }}>
 			{company ? (
 				<div className={Styles.cont_company}>
 					<img src={company?.picture} alt={company?.name} />

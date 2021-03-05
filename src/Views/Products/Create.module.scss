@@ -152,8 +152,7 @@
 					padding: 10px 15px;
 				}
 
-				.cont_buttons_category {
-					@include flexPosition(row, center, center);
+				
 
 					.button_save_category {
 						@include flexPosition(row, center, center);
@@ -194,7 +193,7 @@
 							}
 						}
 					}
-				}
+				
 			}
 
 			.cont_input_info_add {

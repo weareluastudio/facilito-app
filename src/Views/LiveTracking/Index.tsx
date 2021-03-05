@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 // ESTILOS
 import Styles from './Index.module.scss'
@@ -23,6 +23,10 @@ const Index = () => {
 		forms: [],
 		answers: [],
 	})
+	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
+		background:
+			'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
+	})
 
 	// COMPANY
 	const company = useCompany()
@@ -33,6 +37,20 @@ const Index = () => {
 	// OBTENER FORMULARIOS
 	useForms(setListForms, company?.id)
 
+	useEffect(() => {
+		const config: BackgroundProfile = {}
+		if (company) {
+			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
+			if (company.background === 'none' && company.backgroundImage) {
+				config.backgroundImage = `url(${company.backgroundImage})`
+				config.backgroundSize = 'cover'
+			} else if (company.backgroundImage === 'none' && company.background) {
+				config.background = company.background
+			}
+			setBackgroundProfile({ ...config })
+		}
+	}, [company])
+
 	// ENVIAR A CONFIGURACIONES
 	const sendSettings = (formID: string) => () => {
 		history.push(ROUTES.settingLiveTracking.replace(':formID', formID))
@@ -40,14 +58,7 @@ const Index = () => {
 
 	return (
 		<div className={Styles.container}>
-			<section
-				className={Styles.header}
-				style={{
-					background:
-						company && company.background
-							? company.background
-							: 'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box',
-				}}>
+			<section className={Styles.header} style={backgroundProfile}>
 				<div className={Styles.header_info}>
 					{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 					<div className={Styles.header_info_text}>
