@@ -68,7 +68,7 @@ const Index = () => {
 				</div>
 			</section>
 			<div className={Styles.div_center}>
-				<h1>Live Tracking</h1>
+				<h1>Order Tracking</h1>
 				<p>Como funciona? Elige un formulario y seteale los estados del Live Tracking que deseas</p>
 			</div>
 			<section className={Styles.make_forms}>

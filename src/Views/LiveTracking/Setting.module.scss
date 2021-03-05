@@ -172,11 +172,15 @@
 
 	.header_options {
 		width: 50%;
-		@include flexPosition(row, space-between, center);
+		@include flexPosition(row, flex-start, center);
 		margin: 25px 0px;
 
 		@include mobile() {
 			width: 100%;
+		}
+
+		&>*{
+			margin-right: 25px;
 		}
 	}
 
@@ -234,7 +238,7 @@
 		}
 
 		.cont_buttons {
-			width: 115px;
+			width: 50px;
 			@include flexPosition(row, space-between, center);
 		}
 	}
@@ -257,12 +261,13 @@
 	}
 
 	.button_save {
-		@include flexPosition(row, center, center);
+		@include flexPosition(row, space-between, center);
 		background: #1aa5bb;
 		color: white;
 		height: 40px;
-		width: 50px;
+		width: 130px;
 		border-radius: 10px;
+		padding: 0px 20px;
 
 		&:hover {
 			background: #16899b;

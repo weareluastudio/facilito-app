@@ -64,6 +64,7 @@ const Edit = () => {
 
 	// REFERENCIAS
 	const changeCompany: MutableRefObject<boolean> = useRef(false)
+	const state: MutableRefObject<string> = useRef('color')
 
 	useEffect(() => {
 		const config: BackgroundProfile = {}
@@ -77,7 +78,7 @@ const Edit = () => {
 			} else if (company.backgroundImage === 'none' && company.background) {
 				config.background = company.background
 			}
-			setBackgroundProfile({...config})
+			setBackgroundProfile({ ...config })
 		}
 	}, [company, dataBusiness])
 
@@ -85,6 +86,11 @@ const Edit = () => {
 	const dataFilter = lang.business.newBrand.category.data!.map((category: string) => {
 		return { name: category, value: category }
 	})
+
+	// CAMBIAR LA REFERENCIA DE STATE
+	const setState = (e: string) => {
+		state.current = e
+	}
 
 	// CAMBIAR LOS VALORES DE LA EMPRESA
 	const changeDataCompany = (data: any, name: string) => {
@@ -180,6 +186,8 @@ const Edit = () => {
 		e.target.value = ''
 	}
 
+	const background = company?.background
+
 	// PERSONALIZACION
 	const changeColor = () => {
 		window.Alert({
@@ -188,10 +196,15 @@ const Edit = () => {
 			type: 'confirm',
 			customElements: (
 				<SelectTopic
+					onBackgroundImage={(e: string) => changeBackgroundImage(e)}
 					onBackground={(e: string) => changeBackgroundColor(e)}
+					state={state.current}
+					setState={(e: string) => {
+						setState(e)
+					}}
 					callback={changeColor}
 					colorInitial={
-						company?.background ||
+						background ||
 						'transparent linear-gradient(78deg, #346898 0%, #511f73 100%) 0% 0% no-repeat padding-box'
 					}
 				/>
@@ -201,15 +214,21 @@ const Edit = () => {
 
 	// CAMBIAR COLOR DE FONDO
 	const changeBackgroundColor = (e: string) => {
-
-		console.log(e)
 		const dbtmp = dataBusiness
 		dbtmp.backgroundImage = 'none'
 		dbtmp.background = e
 		const config: BackgroundProfile = {}
 		config.background = e
-		setBackgroundProfile({...config})
+		setBackgroundProfile({ ...config })
 		setDataBusiness(dbtmp)
+	}
+
+	// CAMBIAR IMAGEN DE FONDO
+	const changeBackgroundImage = (e: string) => {
+		const config: BackgroundProfile = {}
+		config.backgroundImage = `url(${e})`
+		config.backgroundSize = 'cover'
+		setBackgroundProfile({ ...config })
 	}
 
 	useEffect(() => {
