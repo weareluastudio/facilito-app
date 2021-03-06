@@ -90,7 +90,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// TITULO
 	useMetaTitle(
 		formData
-			? `📝${formData[1]?.title || ''} - ${formData[1]?.company.name} | Facilito`
+			? `📝${formData[1]?.title || ''} - ${formCompany?.name} | Facilito`
 			: lang.general.title
 	)
 
@@ -103,6 +103,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			data,
 			lang,
 			formData[1],
+			formCompany,
 			defColors,
 			formCompany?.tokens || [],
 			geoRef,
@@ -143,7 +144,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 									formTitle={formData[1].title}
 									formDescription={formData[1].description}
 									banner={formData[1].banner}
-									company={formData[1].company}
+									company={formCompany}
 									previewMode
 									clientMode
 								/>

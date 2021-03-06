@@ -75,6 +75,10 @@
 					"Porcentaje de tarjeta",
 					"Monto mínimo de compra"
 				],
+				"shippingBtn": "Agregar método",
+				"shippingLabel": "Nombre",
+				"shippingPriceLabel": "Precio",
+				"shippingAlert": "Configura los métodos de envío y precios correspondientes disponibles para tus clientes.",
 				"checkoutOptions": ["Selección por categoría", "Impuesto no incluido", "Envío no incluido"],
 				"emptyError": {
 					"title": "Ocurrió un error",
@@ -709,6 +713,10 @@
 					"Card percentage",
 					"Minimum purchase amount"
 				],
+				"shippingBtn": "Add method",
+				"shippingLabel": "Name",
+				"shippingPriceLabel": "Price",
+				"shippingAlert": "Configure the shipping methods available to your customers.",
 				"emptyError": {
 					"title": "An error occurred",
 					"body": "Select at least one product to add to the cart or close this window."

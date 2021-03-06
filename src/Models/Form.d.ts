@@ -1,10 +1,7 @@
 interface Form {
 	company: {
-		picture: string | null
-		name: string
 		url: string
 		user: string
-		url: string
 	}
 	banner: string
 	includePersonalData: FormPersonalData

@@ -192,9 +192,12 @@
 			right: 270px;
 			width: 45px;
 			height: 45px;
+			display: flex;
+			padding: 0;
 
 			svg {
 				width: 30px;
+				margin: 0;
 				height: 30px;
 			}
 		}
@@ -468,17 +471,22 @@
 
 .checkoutInputs {
 	width: 180px;
-	display: grid;
-	grid-template-rows: auto auto auto;
-	row-gap: 20px;
 
 	& > button:nth-child(1) {
 		height: 50px;
+	}
+
+	& > div {
+		margin-top: 20px;
 	}
 }
 
 .checkoutChecks {
 	width: max-content;
+
+	& > div:last-child {
+		width: 202px;
+	}
 
 	& > label:nth-child(1) {
 		margin-top: 5px;

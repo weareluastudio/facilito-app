@@ -27,8 +27,6 @@ export const useCloudForm = (
 		formData.current.badge = company?.badge || 'Q'
 		formData.current.lang = company?.lang || 'es'
 		formData.current.company = {
-			name: company?.name || '',
-			picture: company?.picture || null,
 			user: user?.email || '',
 			url: company?.url || '',
 		}
@@ -47,8 +45,6 @@ export const useCloudForm = (
 					formData.current = form
 					componentsList.current = form.components
 					formData.current.company = {
-						name: company?.name || '',
-						picture: company?.picture || null,
 						user: user?.email || '',
 						url: company?.url || '',
 					}

@@ -28,6 +28,7 @@ export const sendForm = async (
 	data: any,
 	lang: En,
 	formData: Form | undefined,
+	formCompany: Business | undefined,
 	defColors: string[],
 	companyTokens: string[],
 	geoReferences: React.MutableRefObject<FormAnswerItemContainer | {}>,
@@ -231,10 +232,10 @@ export const sendForm = async (
 				)
 
 			// ENVIAR A WHATSAPP
-			if (formData?.answersConnection?.methods.includes('whatsapp'))
+			if (formCompany && formData?.answersConnection?.methods.includes('whatsapp'))
 				await sendAnswersToWhatsapp(
 					filterData,
-					formData.company.name,
+					formCompany.name,
 					formData.title,
 					formData.components,
 					lang,
@@ -246,7 +247,7 @@ export const sendForm = async (
 				})
 
 			// ENVIAR A EMAIL
-			if (formData?.answersConnection?.methods.includes('email')) {
+			if (formCompany && formData?.answersConnection?.methods.includes('email')) {
 				const emails = [
 					formData.answersConnection?.email.toString(),
 					filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
@@ -254,7 +255,7 @@ export const sendForm = async (
 
 				await sendAnswersToEmail(
 					filterData,
-					formData.company.name,
+					formCompany.name,
 					formData.title,
 					formData.components,
 					lang,

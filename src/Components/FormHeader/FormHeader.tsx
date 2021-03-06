@@ -18,10 +18,7 @@ interface FormHeaderProps {
 	formTitle?: string
 	clientMode?: boolean
 	banner: string
-	company?: {
-		picture: string | null
-		name: string
-	}
+	company?: Business
 }
 
 const FormHeader: React.FC<FormHeaderProps> = (props: FormHeaderProps) => {

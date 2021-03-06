@@ -38,6 +38,9 @@ import Add from '@material-ui/icons/Add'
 // UTILS
 import { useCompanyProducts } from 'Hooks/Products'
 
+// COMPONENTES
+import ShippingMethods from 'Components/ShippingMethods/ShippingMethods'
+
 const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) => {
 	// STRINGS
 	const lang = useStrings()
@@ -109,6 +112,10 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 			noEmptyCart: true,
 		}
 
+		// GUARDAR MÉTODOS DE ENVÍO
+		const saveCheckoutShippings = (shippingsList: ShippingPrice[]) =>
+			(checkoutSettings.shippingPrices = shippingsList)
+
 		// GUARDAR CHECKS
 		const handleCheckoutSettings = (name: string) => (
 			_ev: React.ChangeEvent<{}>,
@@ -118,6 +125,23 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 		// GUARDAR INPUTS
 		const saveCheckoutInputs = (ev: React.ChangeEvent<HTMLInputElement>) =>
 			(checkoutSettings[ev.target.name] = +ev.target.value)
+
+		// ALERTA DE MÉTODOS DE ENVÍO
+		const shippingMethods = () =>
+			window.Alert({
+				title: lang.components.products.checkoutInputs[0],
+				body: lang.components.products.shippingAlert,
+				onHide: () => setTimeout(showCheckoutAlert, 300),
+				onConfirm: () => onChangeCheckoutOptions && onChangeCheckoutOptions(checkoutSettings),
+				type: 'confirm',
+				cancelBtn: <></>,
+				customElements: (
+					<ShippingMethods
+						defaultList={checkoutSettings.shippingPrices}
+						onChange={saveCheckoutShippings}
+					/>
+				),
+			})
 
 		window.Alert({
 			...lang.components.products.checkoutAlert,
@@ -129,7 +153,11 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 				<div style={{ marginTop: '15px' }}>
 					<FormControl component='fieldset' className={Styles.checkoutOptions}>
 						<FormGroup className={Styles.checkoutInputs}>
-							<Button variant='contained' color='primary' startIcon={<Motorcycle />}>
+							<Button
+								onClick={shippingMethods}
+								variant='contained'
+								color='primary'
+								startIcon={<Motorcycle />}>
 								{lang.components.products.checkoutInputs[0]}
 							</Button>
 							<TextField

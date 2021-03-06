@@ -300,8 +300,6 @@ export const changeCouponsCount = async (couponCodes: string[], companyID: strin
 	const formDoc = await getFormDoc(companyID, id)
 	const currentForm = (await formDoc.get()).data() as Form
 
-	console.log(couponCodes)
-
 	if (currentForm) {
 		// CAMBIAR CUPONES
 		currentForm.components.forEach((component: BlockComponent, compIndex: number) => {

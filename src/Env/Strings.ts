@@ -179,18 +179,22 @@ export interface Placeholder {
 }
 
 export interface ComponentsProducts {
-    checkout:        string;
-    checkoutAlert:   Wait;
-    checkoutInputs:  string[];
-    emptyError:      Wait;
-    checkoutOptions: string[];
-    add:             string[];
-    alert:           Wait;
-    info:            Info;
-    wait:            Wait;
-    select:          string;
-    cart:            string;
-    cartConfirmed:   string;
+    checkout:           string;
+    checkoutAlert:      Wait;
+    checkoutInputs:     string[];
+    shippingBtn:        string;
+    shippingLabel:      string;
+    shippingPriceLabel: string;
+    shippingAlert:      string;
+    emptyError:         Wait;
+    checkoutOptions:    string[];
+    add:                string[];
+    alert:              Wait;
+    info:               Info;
+    wait:               Wait;
+    select:             string;
+    cart:               string;
+    cartConfirmed:      string;
 }
 
 export interface Info {
