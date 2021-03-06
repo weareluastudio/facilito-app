@@ -11,7 +11,8 @@ import { useBadge, useStrings } from 'Hooks/Context'
 import PayMethods from 'Components/ProductSidebar/Components/PayMethods/PayMethods'
 
 // ICONOS
-import InfoOutlined from '@material-ui/icons/InfoOutlined'
+import LocalShippingOutlinedIcon from '@material-ui/icons/LocalShippingOutlined'
+import MoneyOff from '@material-ui/icons/MoneyOff'
 import Code from '@material-ui/icons/Code'
 
 // MATERIAL
@@ -20,11 +21,13 @@ import InputAdornment from '@material-ui/core/InputAdornment'
 
 // TOOLS
 import { computeCoupon, findCouponsById } from './Helpers/Tools'
+import ShippingMethods from 'Components/ProductSidebar/Components/ShippingMethods/ShippingMethods'
 
 // PROPS
 interface FormSummaryProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
 	setFieldValue: (name: string, value: string | null) => unknown
+	shippingMethodValue: any
 	payMethodValue: any
 	totalPrice: number
 	cartItems: number
@@ -35,6 +38,7 @@ interface FormSummaryProps {
 const FormSummary = (props: FormSummaryProps) => {
 	// CUPÓN
 	const [currentCoupon, setCurrentCoupon] = useState<(Coupon | null)[]>([null])
+	const [inputCoupon, setInputCoupon] = useState<Coupon | null>(null)
 
 	// STRINGS
 	const lang = useStrings()
@@ -64,11 +68,26 @@ const FormSummary = (props: FormSummaryProps) => {
 					)
 
 					// ALERTAS
-					if (validCoupon) setCurrentCoupon([validCoupon])
-					else
+					if (validCoupon) {
+						if (
+							props.formData?.components.some(
+								(component: BlockComponent) =>
+									component.switch_1 &&
+									component.coupons?.some(
+										(coupon: Coupon) => coupon.id.toUpperCase() === couponCode.toUpperCase()
+									)
+							)
+						)
+							window.Alert({
+								...lang.form.summary.couponErrorReused,
+								onHide: () => setInputCoupon(null),
+								type: 'error',
+							})
+						else setInputCoupon(validCoupon)
+					} else
 						window.Alert({
 							...lang.form.summary.couponError,
-							onHide: () => setCurrentCoupon([null]),
+							onHide: () => setInputCoupon(null),
 							type: 'error',
 						})
 				}, 300)
@@ -115,6 +134,14 @@ const FormSummary = (props: FormSummaryProps) => {
 
 	// PROPS DE FORM
 	const singleDiscount: number = couponDiscount[0]
+	const taxesPrice: number = totalPrice * ((formData?.checkout?.taxesPercentage || 0) / 100)
+	const shippingPrice: number = props.formData?.checkout?.shippingPrices?.length
+		? +props.formValues['shippingMethod']?.split(' - ')[1].replace(badge, '')
+		: 0
+	const cardPrice: number =
+		props.payMethodValue === lang.form.cart.pay[1]
+			? totalPrice * ((formData?.checkout?.cardPercentage || 0) / 100)
+			: 0
 
 	// ENVIAR A FORM
 	useEffect(() => {
@@ -122,7 +149,12 @@ const FormSummary = (props: FormSummaryProps) => {
 		else {
 			if (setFieldValue) {
 				const finalDiscount = (shouldCouponAlert ? singleDiscount : discountTotal) || 0
-				setFieldValue('total', `${badge} ${(totalPrice - finalDiscount).toFixed(2)}`)
+				setFieldValue(
+					'total',
+					`${badge} ${(totalPrice - finalDiscount + taxesPrice + cardPrice + shippingPrice).toFixed(
+						2
+					)}`
+				)
 				if (currentCoupon[0] && shouldCouponAlert)
 					setFieldValue(
 						'coupon',
@@ -132,6 +164,9 @@ const FormSummary = (props: FormSummaryProps) => {
 		}
 	}, [
 		totalPrice,
+		shippingPrice,
+		taxesPrice,
+		cardPrice,
 		setFieldValue,
 		badge,
 		singleDiscount,
@@ -172,19 +207,6 @@ const FormSummary = (props: FormSummaryProps) => {
 							+ {badge} {totalPrice.toFixed(2)}
 						</span>
 					</li>
-					{shouldCouponAlert && (
-						<li key={`coupon_summary_alert`}>
-							<span onClick={showCouponAlert}>
-								{currentCoupon[0] ? currentCoupon[0].id : lang.form.summary.coupon}
-							</span>
-							{currentCoupon[0] && (
-								<span>
-									- {badge} {couponDiscount[0].toFixed(2)}
-								</span>
-							)}
-						</li>
-					)}
-
 					{!shouldCouponAlert &&
 						currentCoupon.map((coupon: Coupon | null, index: number) =>
 							coupon ? (
@@ -200,25 +222,70 @@ const FormSummary = (props: FormSummaryProps) => {
 								</li>
 							) : null
 						)}
+
+					{formData?.checkout?.taxesPercentage && (
+						<li>
+							<span>{lang.components.products.checkoutInputs[1]}</span>
+							<span>
+								+ {badge} {taxesPrice.toFixed(2)}
+							</span>
+						</li>
+					)}
+
+					{props.payMethodValue === lang.form.cart.pay[1] && formData?.checkout?.cardPercentage && (
+						<li>
+							<span>{lang.components.products.checkoutInputs[2]}</span>
+							<span>
+								+ {badge} {cardPrice.toFixed(2)}
+							</span>
+						</li>
+					)}
+
+					<li key={`coupon_summary_alert`}>
+						<span onClick={showCouponAlert}>
+							{inputCoupon ? inputCoupon.id : lang.form.summary.coupon}
+						</span>
+						{inputCoupon && (
+							<span>
+								- {badge} {couponDiscount[0].toFixed(2)}
+							</span>
+						)}
+					</li>
 				</ul>
 
-				<PayMethods
-					value={props.payMethodValue}
+				<ShippingMethods
+					className={Styles.shippingMethods}
+					value={props.shippingMethodValue}
 					setFieldValue={setFieldValue}
-					className={Styles.payMethods}
+					shippingPrices={formData?.checkout?.shippingPrices}
 				/>
 
-				{formData?.checkout?.taxesNotIncluded && (
-					<p>
-						<InfoOutlined />
-						{lang.form.summary.taxes}
-					</p>
-				)}
+				<div className={Styles.paymentInfo}>
+					<div className={Styles.taxes}>
+						{formData?.checkout?.taxesNotIncluded && (
+							<p>
+								<MoneyOff /> {lang.components.products.checkoutOptions[1]}
+							</p>
+						)}
+						{formData?.checkout?.shippingNotIncluded && (
+							<p>
+								<LocalShippingOutlinedIcon /> {lang.components.products.checkoutOptions[2]}
+							</p>
+						)}
+					</div>
+
+					<PayMethods
+						value={props.payMethodValue}
+						setFieldValue={setFieldValue}
+						className={Styles.payMethods}
+					/>
+				</div>
 
 				<div className={Styles.totalPrice}>
 					<span>{lang.form.summary.orderTotal}</span>
 					<span>
-						{badge} {(totalPrice - discountTotal).toFixed(2)}
+						{badge}{' '}
+						{(totalPrice - discountTotal + cardPrice + taxesPrice + shippingPrice).toFixed(2)}
 					</span>
 				</div>
 			</div>

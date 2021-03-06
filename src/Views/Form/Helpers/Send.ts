@@ -19,9 +19,22 @@ import { setGeoRefs } from './Tools'
 import paymentAlert from '../Components/CardPayment'
 
 // ALERTA DE ERROR
-export const showProductsAlert = (totalPrice: number, lang: En, checkout?: FormCheckout) => {
-	if (checkout?.noEmptyCart && (totalPrice === 0 || !totalPrice))
-		window.Alert({ ...lang.form.notEmpty, type: 'error' })
+export const verifyMinimum = (
+	totalPrice: number,
+	lang: En,
+	badge: string,
+	checkout?: FormCheckout
+) => {
+	if (checkout?.noEmptyCart && totalPrice < (checkout.minimumPurchase || 0)) {
+		window.Alert({
+			title: lang.form.notEmpty.title,
+			body: lang.form.notEmpty.body
+				.replace('{{ badge }}', badge)
+				.replace('{{ price }}', (checkout.minimumPurchase || 0).toString()),
+			type: 'error',
+		})
+		return false
+	} else return true
 }
 
 export const sendForm = async (
@@ -89,6 +102,8 @@ export const sendForm = async (
 					? lang.form.summary.orderTotal
 					: id === 'payMethod'
 					? lang.form.cart.payTitle.replace(':', '')
+					: id === 'shippingMethod'
+					? lang.form.cart.shipping
 					: id === 'coupon'
 					? lang.components.tooltips.coupon
 					: compQuest
@@ -163,6 +178,7 @@ export const sendForm = async (
 				window.Alert({
 					...lang.form.success,
 					type: 'window',
+					fixed: true,
 				})
 			}
 

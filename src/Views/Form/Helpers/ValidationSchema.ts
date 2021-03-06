@@ -23,7 +23,6 @@ export const getPersonalStrings: (personalData: FormPersonalData) => [boolean[],
 export const getInitialValues = (
 	components: BlockComponent[],
 	personalData: FormPersonalData,
-	lang: En,
 	checkout?: FormCheckout
 ) => {
 	// MAPA DE IDS
@@ -47,9 +46,6 @@ export const getInitialValues = (
 
 	// VALIDAR TOTAL
 	if (checkout?.noEmptyCart) ids.push(['total', null])
-
-	// AGREGAR MÉTODO DE PAGO
-	ids.push(['payMethod', lang.form.cart.pay[0]])
 
 	// PAIR
 	const entries = new Map([...personalOptions, ...ids])
@@ -115,9 +111,6 @@ export const getValidation = (
 
 	// VALIDAR TOTAL
 	if (checkout?.noEmptyCart) ids.push(['total', Yup.string().required()])
-
-	// AGREGAR MÉTODO DE PAGO
-	ids.push(['payMethod', Yup.string().required()])
 
 	// VALIDACIÓN
 	const entries = new Map([...personalOptions, ...ids])

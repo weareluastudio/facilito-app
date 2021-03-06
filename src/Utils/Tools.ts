@@ -392,6 +392,7 @@ export const orderAnswers = (
 	orderedAnswers.splice(multiIndex, 0, personalObj)
 	orderedAnswers.push(data.products_0)
 	orderedAnswers.push(data.payMethod)
+	orderedAnswers.push(data.shippingMethod)
 	orderedAnswers.push(data.coupon)
 	orderedAnswers.push(data.total)
 

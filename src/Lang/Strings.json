@@ -179,6 +179,10 @@
 					"title": "Cupón invalido",
 					"body": "Tu cupón ya no es valido para esta compra o ya caduco"
 				},
+				"couponErrorReused": {
+					"title": "Cupón invalido",
+					"body": "Este cupón solo se puede seleccionar desde el formulario, busca la sección y seleccionalo para que se aplique tu oferta."
+				},
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Total de tu orden",
 				"payMethod": "Pago en efectivo",
@@ -186,7 +190,7 @@
 			},
 			"notEmpty": {
 				"title": "Ocurrió un error",
-				"body": "Debes agregar al menos un producto a tu carrito para poder enviar tu pedido, intenta de nuevo"
+				"body": "Debes agregar un mínimo de {{ badge }} {{ price }} a tu carrito para poder enviar tu pedido, intenta de nuevo."
 			},
 			"geo": "Ubicación",
 			"hiddenForm": "Este formulario no es publico.",
@@ -194,6 +198,7 @@
 			"cart": {
 				"title": "Carrito de compras",
 				"name": "De ",
+				"shipping": "Envío",
 				"guest": "Invitado",
 				"desc": "Resumen de compra:",
 				"wait": {
@@ -824,6 +829,11 @@
 					"title": "Invalid coupon",
 					"body": "Your coupon is no longer valid for this purchase or has expired"
 				},
+
+				"couponErrorReused": {
+					"title": "Invalid coupon",
+					"body": "This coupon can only be selected from the form, find the section and select it for your offer to be applied."
+				},
 				"desc": "Description",
 				"products": "Value",
 				"searched": "Searched products",
@@ -835,7 +845,7 @@
 
 			"notEmpty": {
 				"title": "An error occurred",
-				"body": "You must add at least one product to your cart to be able to send your order correctly, try again"
+				"body": "You must add a minimum of {{ badge }} {{ price }} to your cart in order to send your order, try again."
 			},
 			"geo": "Location",
 			"validation": {
@@ -845,6 +855,7 @@
 			},
 			"cart": {
 				"title": "Shopping Cart",
+				"shipping": "Shipping",
 				"name": "From ",
 				"guest": "Guest",
 				"desc": "Your summary:",

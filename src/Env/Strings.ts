@@ -308,6 +308,7 @@ export interface EnForm {
 
 export interface Cart {
     title:    string;
+    shipping: string;
     name:     string;
     guest:    string;
     desc:     string;
@@ -320,18 +321,19 @@ export interface Cart {
 }
 
 export interface FormSummary {
-    title:       string;
-    items:       string;
-    coupon:      string;
-    couponAlert: Wait;
-    couponError: Wait;
-    desc:        string;
-    products:    string;
-    searched:    string;
-    totalOf:     string;
-    orderTotal:  string;
-    payMethod:   string;
-    taxes:       string;
+    title:             string;
+    items:             string;
+    coupon:            string;
+    couponAlert:       Wait;
+    couponError:       Wait;
+    couponErrorReused: Wait;
+    desc:              string;
+    products:          string;
+    searched:          string;
+    totalOf:           string;
+    orderTotal:        string;
+    payMethod:         string;
+    taxes:             string;
 }
 
 export interface Validation {
