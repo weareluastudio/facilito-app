@@ -27,6 +27,7 @@ export const useBackground = (formData: Form | undefined) => {
 			? formData.background
 			: `url(${formData?.background}) center center/cover no-repeat fixed`
 		document.body.style.backgroundAttachment = 'fixed'
+		document.body.style.backgroundSize = 'cover'
 	}, [formData])
 }
 
