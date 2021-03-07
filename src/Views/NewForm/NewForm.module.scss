@@ -42,6 +42,7 @@
 			height: 100%;
 			background: transparent linear-gradient(42deg, var(--blue) 0%, var(--purple) 100%) 0% 0%
 				no-repeat padding-box;
+			background-size: cover;
 			z-index: 1;
 
 			.viewContent {
