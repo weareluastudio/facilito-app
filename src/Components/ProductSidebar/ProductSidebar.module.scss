@@ -137,10 +137,10 @@
 	}
 }
 
-.shopPayMethods {
-	min-width: 100% !important;
+.shippingOrPayMethod {
+	width: 100%;
 }
 
-.shippingMethod {
-	margin-bottom: 20px !important;
+.shippingOrPayMethod:first-of-type {
+	margin-bottom: 20px;
 }

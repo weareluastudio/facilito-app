@@ -4,9 +4,6 @@ import React, { useEffect } from 'react'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
-// ESTILOS
-import Styles from '../../ProductSidebar.module.scss'
-
 // MATERIAL
 import FormControl from '@material-ui/core/FormControl'
 import InputLabel from '@material-ui/core/InputLabel'
@@ -35,7 +32,7 @@ const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 	}, [setFieldValue, defPay])
 
 	return (
-		<FormControl component='fieldset' className={`${Styles.shopPayMethods} ${className}`}>
+		<FormControl component='fieldset' className={className}>
 			<InputLabel id='pay-methods-label-inp'>{lang.form.cart.payTitle}</InputLabel>
 			<Select
 				onChange={handleMethods}

@@ -4,9 +4,6 @@ import React, { useEffect } from 'react'
 // HOOKS
 import { useBadge, useStrings } from 'Hooks/Context'
 
-// ESTILOS
-import Styles from './ShippingMethods.module.scss'
-
 // MATERIAL
 import FormControl from '@material-ui/core/FormControl'
 import InputLabel from '@material-ui/core/InputLabel'
@@ -40,7 +37,7 @@ const ShippingMethods = ({ className, setFieldValue, value, shippingPrices }: Pa
 	}, [setFieldValue, shippingPrices, badge])
 
 	return (
-		<FormControl component='fieldset' className={`${Styles.shippingMethods} ${className}`}>
+		<FormControl component='fieldset' className={className}>
 			<InputLabel id='shipping-methods-label-inp'>
 				{lang.components.products.checkoutInputs[0]}
 			</InputLabel>

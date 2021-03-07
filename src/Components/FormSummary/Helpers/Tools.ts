@@ -94,6 +94,27 @@ export const computeCoupon = (
 
 					// AGREGAR
 					couponDiscount.push(totalDiscount)
+				} else {
+					if (coupon.factors) {
+						// CALCULAR GRUPOS
+						const difference: number = coupon.factors[0] - coupon.factors[1]
+						const totalFactor: [number, string][] = [...productsPrice]
+
+						// CALCULAR PRECIOS
+						let counter: number = 0
+						productsPrice.forEach((_price: [number, string], index: number) => {
+							if (counter <= difference) {
+								totalFactor[index] = [0, '']
+								counter++
+							} else counter = 0
+						})
+
+						// ENVIAR
+						const totalDiscount = totalFactor
+							.map((vPrPrice: [number, string]) => vPrPrice[0])
+							.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
+						couponDiscount.push(totalDiscount)
+					}
 				}
 			}
 		}

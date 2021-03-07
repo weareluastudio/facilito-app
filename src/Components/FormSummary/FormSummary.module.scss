@@ -14,17 +14,11 @@
 		margin-bottom: 10px;
 	}
 
-	.paymentInfo {
-		display: flex;
-		justify-content: space-between;
-		margin: 20px 0;
-	}
-
 	.taxes {
 		display: flex;
 		width: max-content;
 		align-items: flex-start;
-		flex-direction: column;
+		flex-direction: row;
 		align-self: flex-start;
 
 		p {
@@ -34,7 +28,7 @@
 			justify-content: flex-start;
 
 			&:nth-child(1) {
-				margin-bottom: 10px;
+				margin-right: 20px;
 			}
 
 			&:nth-child(2)::before {
@@ -109,11 +103,21 @@
 		}
 	}
 
-	.payMethods {
-		min-width: 200px !important;
-	}
-	.shippingMethods {
-		margin: 20px 0 15px 0 !important;
+	.checkSettings {
+		display: flex;
+		width: 100%;
+		margin: 20px 0 25px 0;
+		justify-content: center;
+		column-gap: 20px;
+
+		.payMethods {
+			min-width: 0%;
+			width: 50%;
+		}
+		.shippingMethods {
+			min-width: 0%;
+			width: 50%;
+		}
 	}
 }
 
@@ -171,16 +175,4 @@
 		97.5% 100%,
 		100% 0
 	);
-}
-
-@media screen and (max-width: 500px) {
-	.jagged {
-		.paymentInfo {
-			flex-direction: column-reverse;
-		}
-
-		.payMethods {
-			margin-bottom: 20px;
-		}
-	}
 }

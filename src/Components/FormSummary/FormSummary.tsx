@@ -253,32 +253,34 @@ const FormSummary = (props: FormSummaryProps) => {
 					</li>
 				</ul>
 
-				<ShippingMethods
-					className={Styles.shippingMethods}
-					value={props.shippingMethodValue}
-					setFieldValue={setFieldValue}
-					shippingPrices={formData?.checkout?.shippingPrices}
-				/>
-
-				<div className={Styles.paymentInfo}>
-					<div className={Styles.taxes}>
-						{formData?.checkout?.taxesNotIncluded && (
-							<p>
-								<MoneyOff /> {lang.components.products.checkoutOptions[1]}
-							</p>
-						)}
-						{formData?.checkout?.shippingNotIncluded && (
-							<p>
-								<LocalShippingOutlinedIcon /> {lang.components.products.checkoutOptions[2]}
-							</p>
-						)}
-					</div>
+				<div className={Styles.checkSettings}>
+					{formData?.checkout?.shippingPrices?.length && (
+						<ShippingMethods
+							className={Styles.shippingMethods}
+							value={props.shippingMethodValue}
+							setFieldValue={setFieldValue}
+							shippingPrices={formData?.checkout?.shippingPrices}
+						/>
+					)}
 
 					<PayMethods
 						value={props.payMethodValue}
 						setFieldValue={setFieldValue}
 						className={Styles.payMethods}
 					/>
+				</div>
+
+				<div className={Styles.taxes}>
+					{formData?.checkout?.taxesNotIncluded && (
+						<p>
+							<MoneyOff /> {lang.components.products.checkoutOptions[1]}
+						</p>
+					)}
+					{formData?.checkout?.shippingNotIncluded && (
+						<p>
+							<LocalShippingOutlinedIcon /> {lang.components.products.checkoutOptions[2]}
+						</p>
+					)}
 				</div>
 
 				<div className={Styles.totalPrice}>

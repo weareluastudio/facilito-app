@@ -64,13 +64,19 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 				/>
 
 				{/* MÉTODOS DE PAGO */}
-				<ShippingMethods
-					className={Styles.shippingMethod}
-					shippingPrices={props.formData?.checkout?.shippingPrices}
+				{props.formData?.checkout?.shippingPrices?.length && (
+					<ShippingMethods
+						className={Styles.shippingOrPayMethod}
+						shippingPrices={props.formData?.checkout?.shippingPrices}
+						setFieldValue={props.setFieldValue}
+						value={props.values['shippingMethod']}
+					/>
+				)}
+				<PayMethods
 					setFieldValue={props.setFieldValue}
-					value={props.values['shippingMethod']}
+					value={props.values['payMethod']}
+					className={Styles.shippingOrPayMethod}
 				/>
-				<PayMethods setFieldValue={props.setFieldValue} value={props.values['payMethod']} />
 
 				{/* TOTAL */}
 				<div className={Styles.totalPrice}>

@@ -116,7 +116,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	// CARGAR FORMULARIO
 	const isPublicForm: boolean = formData[1]?.public || false
-	const formLoaded: boolean = formData !== undefined
+	const formLoaded: boolean = formData[0] !== undefined && formData[1] !== undefined
 	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
 
 	// ALERTA DE QUE NO ES PUBLICO
