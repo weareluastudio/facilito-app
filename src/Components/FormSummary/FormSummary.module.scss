@@ -70,6 +70,7 @@
 
 		li:not(:nth-child(1)) {
 			span:first-child {
+				display: block;
 				text-decoration: underline;
 				cursor: pointer;
 			}
@@ -108,7 +109,6 @@
 		width: 100%;
 		margin: 20px 0 25px 0;
 		justify-content: center;
-		column-gap: 20px;
 
 		.payMethods {
 			min-width: 0%;
@@ -117,6 +117,7 @@
 		.shippingMethods {
 			min-width: 0%;
 			width: 50%;
+			margin-right: 20px;
 		}
 	}
 }
@@ -175,4 +176,33 @@
 		97.5% 100%,
 		100% 0
 	);
+}
+
+@media screen and (max-width: 450px) {
+	.jagged {
+		padding: 30px;
+
+		.taxes {
+			flex-direction: column;
+			p {
+				&:nth-child(1) {
+					margin-right: 0;
+					margin-bottom: 15px;
+				}
+			}
+		}
+
+		.checkSettings {
+			flex-direction: column;
+			column-gap: 0;
+
+			.payMethods {
+				width: 100%;
+			}
+			.shippingMethods {
+				width: 100%;
+				margin-bottom: 20px;
+			}
+		}
+	}
 }

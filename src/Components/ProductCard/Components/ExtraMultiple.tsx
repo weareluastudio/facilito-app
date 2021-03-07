@@ -48,7 +48,7 @@ const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
 	}
 
 	return (
-		<FormControl component='fieldset'>
+		<FormControl component='fieldset' required={extra.required}>
 			<FormGroup>
 				<FormLabel>
 					{lang.components.products.info.select} {extra.cant && extra.cant - selectedChecks}

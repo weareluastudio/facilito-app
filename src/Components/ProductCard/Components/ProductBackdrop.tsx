@@ -105,7 +105,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 						<Close />
 					</IconButton>
 
-					<div className={Styles.productContentBack}>
+					<form onSubmit={sendProduct} className={Styles.productContentBack}>
 						<SwipeViewer
 							images={props.currentProduct.product.picture}
 							alts={props.currentProduct.product.picture.map(
@@ -161,16 +161,15 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 									} else return null
 								})}
 							<Button
-								type='button'
+								type='submit'
 								variant='contained'
 								color='primary'
-								className={Styles.addToCart}
-								onClick={sendProduct}>
+								className={Styles.addToCart}>
 								<Check style={{ marginRight: '10px' }} />
 								{lang.components.products.cartConfirmed}
 							</Button>
 						</div>
-					</div>
+					</form>
 				</>
 			)}
 		</Backdrop>
