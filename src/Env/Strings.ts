@@ -187,6 +187,7 @@ export interface ComponentsProducts {
     shippingPriceLabel: string;
     shippingAlert:      string;
     emptyError:         Wait;
+    requiredError:      Wait;
     checkoutOptions:    string[];
     add:                string[];
     alert:              Wait;

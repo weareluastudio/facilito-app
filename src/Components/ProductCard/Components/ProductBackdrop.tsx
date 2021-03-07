@@ -38,7 +38,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	const lang = useStrings()
 	// CONTADOR DE PRODUCTOS
 	const [productsCounter, setProductsCounter] = useState<number>(0)
-	const [extrasCounter, setExtrasCounter] = useState<ExtraItem[][]>([])
+	const [extrasCounter, setExtrasCounter] = useState<(ExtraItem[] | undefined)[]>([])
 
 	// AGREGAR A CONTADOR
 	const handleProductCounter = (add: number) => () => {
@@ -56,6 +56,12 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	// ENVIAR PRODUCTO
 	const sendProduct = async () => {
 		if (props.currentProduct?.product) {
+			// // VALIDAR EXTRAS
+			let invalidExtras: string[] = []
+			props.currentProduct.product.extras?.forEach((extra: Extra, index: number) => {
+				if (extra.required && !extrasCounter[index]) invalidExtras.push(extra.title)
+			})
+
 			// CREAR PRODUCTO A ENVIAR
 			const extras = extrasCounter.filter(Boolean).flat() as ExtraItem[]
 			const price: number =
@@ -76,22 +82,32 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 
 			// ENVIAR
 			if (cartProduct.count > 0) {
-				// AGREGAR
-				props.onAddProduct(cartProduct, props.currentProduct.index)
+				if (!invalidExtras.length) {
+					// AGREGAR
+					props.onAddProduct(cartProduct, props.currentProduct.index)
 
-				// REINICIAR
-				setProductsCounter(0)
-				setExtrasCounter([])
+					// REINICIAR
+					setProductsCounter(0)
+					setExtrasCounter([])
 
-				// CERRAR
-				props.closeBackdropProduct()
+					// CERRAR
+					props.closeBackdropProduct()
+				} else
+					window.Alert({
+						title: lang.components.products.requiredError.title,
+						body: lang.components.products.requiredError.body.replace(
+							'{{ extras }}',
+							invalidExtras.join(', ')
+						),
+						type: 'error',
+					})
 			} else window.Alert({ ...lang.components.products.emptyError, type: 'error' })
 		}
 	}
 
 	// AGREGAR EXTRA SELECCIÓN UNICA
-	const addExtra = (index: number) => (extra: ExtraItem[]) => {
-		setExtrasCounter((extras: ExtraItem[][]) => {
+	const addExtra = (index: number) => (extra: ExtraItem[] | undefined) => {
+		setExtrasCounter((extras: (ExtraItem[] | undefined)[]) => {
 			extras[index] = extra
 			return extras
 		})
@@ -105,7 +121,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 						<Close />
 					</IconButton>
 
-					<form onSubmit={sendProduct} className={Styles.productContentBack}>
+					<div className={Styles.productContentBack}>
 						<SwipeViewer
 							images={props.currentProduct.product.picture}
 							alts={props.currentProduct.product.picture.map(
@@ -161,15 +177,15 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 									} else return null
 								})}
 							<Button
-								type='submit'
 								variant='contained'
 								color='primary'
+								onClick={sendProduct}
 								className={Styles.addToCart}>
 								<Check style={{ marginRight: '10px' }} />
 								{lang.components.products.cartConfirmed}
 							</Button>
 						</div>
-					</form>
+					</div>
 				</>
 			)}
 		</Backdrop>

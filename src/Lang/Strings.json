@@ -84,6 +84,10 @@
 					"title": "Ocurrió un error",
 					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
 				},
+				"requiredError": {
+					"title": "Ocurrió un error",
+					"body": "Las opciones o extras \"{{ extras }}\" son obligatorios, intenta nuevamente cuando se completen."
+				},
 				"add": ["Categoría", "Buscar producto"],
 				"alert": {
 					"title": "Buscar productos",
@@ -725,6 +729,11 @@
 				"emptyError": {
 					"title": "An error occurred",
 					"body": "Select at least one product to add to the cart or close this window."
+				},
+
+				"requiredError": {
+					"title": "An error occurred",
+					"body": "Options or extras \"{{extras}}\" are required, try again when complete."
 				},
 				"checkoutOptions": ["Category selection", "Taxes not included", "Shipping not included"],
 				"add": ["Select category", "Search products"],
