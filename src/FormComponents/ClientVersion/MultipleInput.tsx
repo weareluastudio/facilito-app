@@ -13,7 +13,10 @@ import TextInput from './TextInput'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
+
+// HELPERS
 import { getPersonalStrings } from 'Views/Form/Helpers/ValidationSchema'
+import FormContext from 'Views/Form/Helpers/Context'
 
 interface MultipleInputProps {
 	onChange?: (ev: ChangeEvent) => unknown
@@ -46,33 +49,34 @@ const MultipleInput = (props: MultipleInputProps) => {
 		<>
 			<div className={Styles.container}>
 				<div className={Styles.content}>
-					<TextInput
-						// @ts-ignore
-						helper={
-							props.errors['personal_name_0'] && props.touches['personal_name_0']
-								? props.errors['personal_name_0']
-								: lang.newForm.personalOptions.nameHelper
-						}
-						value={props.values['personal_name_0'] || ''}
-						error={
-							props.errors['personal_name_0'] && props.touches['personal_name_0'] ? true : false
-						}
-						label={lang.newForm.personalOptions.name}
-						onChange={props.onChange}
-						onBlur={props.onBlur}
-						name='personal_name'
-						id={0}
-						text=''
-						background=''
-						color=''
-						required
-					/>
+					<FormContext.Provider
+						value={{
+							// @ts-ignore
+							helper:
+								props.errors['personal_name_0'] && props.touches['personal_name_0']
+									? props.errors['personal_name_0']
+									: lang.newForm.personalOptions.nameHelper,
+							value: props.values['personal_name_0'] || '',
+							error:
+								props.errors['personal_name_0'] && props.touches['personal_name_0'] ? true : false,
+							label: lang.newForm.personalOptions.name,
+							onChange: props.onChange,
+							onBlur: props.onBlur,
+							name: 'personal_name',
+							id: 0,
+							text: '',
+							background: '',
+							color: '',
+							required: true,
+						}}>
+						<TextInput />
+					</FormContext.Provider>
 				</div>
 			</div>
 			{personalOptions[0].map((option: boolean, key: number) => {
 				const name: string = personalOptions[1][key]
 
-				if (name === 'personal_phone_0')
+				if (name === 'personal_phone_0' && option)
 					return (
 						<div
 							className={Styles.container}
@@ -96,36 +100,39 @@ const MultipleInput = (props: MultipleInputProps) => {
 							</div>
 						</div>
 					)
-				else
+				else if (option)
 					return (
 						<div
 							className={Styles.container}
 							style={{ marginTop: '0px', display: option ? 'block' : 'none' }}
 							key={name}>
 							<div className={Styles.content}>
-								<TextInput
-									// @ts-ignore
-									helper={
-										props.errors[name] && props.touches[name]
-											? props.errors[name]
-											: lang.newForm.personalOptions.helpers[key]
-									}
-									value={props.values[name] || ''}
-									error={props.errors[name] && props.touches[name] ? true : false}
-									label={lang.newForm.personalOptions.fields[key]}
-									onChange={props.onChange}
-									onBlur={props.onBlur}
-									type={key === 0 ? 'number' : key === 1 ? 'email' : 'text'}
-									name={name.slice(0, -2)}
-									id={0}
-									text=''
-									background=''
-									color=''
-									required={option}
-								/>
+								<FormContext.Provider
+									value={{
+										// @ts-ignore
+										helper:
+											props.errors[name] && props.touches[name]
+												? props.errors[name]
+												: lang.newForm.personalOptions.helpers[key],
+										value: props.values[name] || '',
+										error: props.errors[name] && props.touches[name] ? true : false,
+										label: lang.newForm.personalOptions.fields[key],
+										onChange: props.onChange,
+										onBlur: props.onBlur,
+										type: key === 0 ? 'number' : key === 1 ? 'email' : 'text',
+										name: name.slice(0, -2),
+										id: 0,
+										text: '',
+										background: '',
+										color: '',
+										required: option,
+									}}>
+									<TextInput />
+								</FormContext.Provider>
 							</div>
 						</div>
 					)
+				else return null
 			})}
 		</>
 	)

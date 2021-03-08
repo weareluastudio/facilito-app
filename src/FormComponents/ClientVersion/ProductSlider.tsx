@@ -1,5 +1,5 @@
 // REACT
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -16,15 +16,14 @@ import InfoOutlined from '@material-ui/icons/InfoOutlined'
 // COMPONENTES
 import ProductCard from 'Components/ProductCard/ProductCard'
 import ProductBackdrop from 'Components/ProductCard/Components/ProductBackdrop'
+import FormContext from 'Views/Form/Helpers/Context'
 
-interface ProductComponent extends WriteFormComponent {
-	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-	formValues?: any
+interface ProductComponent {
 	badge: string
 	productsList: Product[]
 }
 
-const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
+const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => {
 	// PRODUCTOS
 	const [productList, setProductList] = useState<Product[]>([])
 
@@ -32,6 +31,9 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 	const [currentProduct, setCurrentProduct] = useState<CurrentProduct | null>(null)
 	const openBackdropProduct = (product: CurrentProduct) => () => setCurrentProduct(product)
 	const closeBackdropProduct = () => setCurrentProduct(null)
+
+	// FORM PROPS
+	const props = useContext(FormContext)
 
 	// STRINGS
 	const lang = useStrings()
@@ -80,7 +82,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 
 	// OBTENER PRODUCTOS
 	const productsProps = props.products
-	const products = props.productsList
+	const products = eProps.productsList
 	useEffect(() => {
 		// PRODUCTOS
 		const productsFilter: Product[] = productsProps
@@ -110,7 +112,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 				<div className={Styles.slider}>
 					{productList?.map((productSpace: Product | null, key: number) => (
 						<ProductCard
-							badge={props.badge}
+							badge={eProps.badge}
 							productSpace={productSpace}
 							index={key}
 							key={`product_card_${props.name}_${props.id}_${key}`}
@@ -123,7 +125,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
 			<ProductBackdrop
-				badge={props.badge}
+				badge={eProps.badge}
 				currentProduct={currentProduct}
 				closeBackdropProduct={closeBackdropProduct}
 				name={props.name}

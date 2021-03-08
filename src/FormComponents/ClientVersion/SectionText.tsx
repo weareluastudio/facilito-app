@@ -1,21 +1,25 @@
 // REACT
-import React from 'react'
+import React, { useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
+import FormContext from 'Views/Form/Helpers/Context'
 
-interface SectionTextWriteProps extends WriteFormComponent {
+interface SectionTextWriteProps {
 	isAnchor?: boolean
 }
 
-const SectionText: React.FC<SectionTextWriteProps> = (props: SectionTextWriteProps) => {
+const SectionText: React.FC<SectionTextWriteProps> = (eProps: SectionTextWriteProps) => {
 	// STRINGS
 	const lang = useStrings()
 
-	if (!props.isAnchor)
+	// FORM PROPS
+	const props = useContext(FormContext)
+
+	if (!eProps.isAnchor)
 		return (
 			<>
 				<h2 className={Styles.title}>{props.label || lang.newForm.defValues.title}</h2>

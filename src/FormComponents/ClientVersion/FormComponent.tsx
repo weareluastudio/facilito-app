@@ -1,74 +1,31 @@
 // REACT
-import React, { ChangeEvent, FocusEvent, memo } from 'react'
+import React, { memo, useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
 
-// MATERIAL
-import Checkbox from '@material-ui/core/Checkbox'
-import Radio from '@material-ui/core/Radio'
+// CONTEXTO
+import FormContext from 'Views/Form/Helpers/Context'
+import { useBadge } from 'Hooks/Context'
 
-// COMPONENTS
-import FormMultipleOptions from './MultipleOption'
-import ProductSlider from './ProductSlider'
-import Geolocation from './Geolocation'
-import SectionText from './SectionText'
-import DatePicker from './DatePicker'
-import TextInput from './TextInput'
-import FormMedia from './Media'
-import Coupon from './Coupon'
+// COMPONENTES
+import { getComponent } from 'Views/Form/Components/ComponentSwitcher'
 
-// INTERFAZ
-interface FormWriteComponentProps extends WriteFormComponent {
-	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-	onChange?: (ev: ChangeEvent) => unknown
-	onDate?: (ev: Date | null) => unknown
-	onBlur?: (ev: FocusEvent) => unknown
-	formValues?: any
-	badge?: string
+interface FormComponentProps {
 	productsList: Product[]
 }
+const FormComponent: React.FC<FormComponentProps> = (props: FormComponentProps) => {
+	// BADGE
+	const badge = useBadge()
 
-const FormComponent: React.FC<FormWriteComponentProps> = (props: FormWriteComponentProps) => {
-	if (props.name === 'coupons' && !props.switch_1) return <></>
+	// CONTEXTO
+	const { name, switch_1 } = useContext(FormContext)
+
+	if (name === 'coupons' && !switch_1) return <></>
 	else
 		return (
 			<div className={Styles.container}>
-				<div className={Styles.content}>
-					{props.name === 'short' ? (
-						<TextInput {...props} />
-					) : props.name === 'long' ? (
-						<TextInput {...props} isLong />
-					) : props.name === 'radios' ? (
-						<FormMultipleOptions {...props} InputElement={Radio} isRadio />
-					) : props.name === 'checkboxes' ? (
-						<FormMultipleOptions {...props} InputElement={Checkbox} />
-					) : props.name === 'select' ? (
-						<FormMultipleOptions {...props} />
-					) : props.name === 'link' ? (
-						<SectionText {...props} isAnchor />
-					) : props.name === 'date' ? (
-						<DatePicker {...props} />
-					) : props.name === 'title' ? (
-						<SectionText {...props} />
-					) : props.name === 'image' ? (
-						<FormMedia {...props} />
-					) : props.name === 'video' ? (
-						<FormMedia {...props} isVideo />
-					) : props.name === 'geo' ? (
-						<Geolocation {...props} />
-					) : props.name === 'coupons' ? (
-						<Coupon {...props} />
-					) : props.name === 'products' ? (
-						<ProductSlider
-							{...props}
-							badge={props.badge || 'Q'}
-							productsList={props.productsList}
-						/>
-					) : props.name !== 'coupons' ? (
-						<TextInput {...props} />
-					) : null}
-				</div>
+				<div className={Styles.content}>{getComponent(name, badge, props.productsList)}</div>
 			</div>
 		)
 }

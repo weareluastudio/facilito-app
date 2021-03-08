@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, FocusEvent, RefObject, useEffect, useRef } from 'react'
+import React, { RefObject, useContext, useEffect, useRef } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -9,19 +9,24 @@ import TextField from '@material-ui/core/TextField'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
+import FormContext from 'Views/Form/Helpers/Context'
 
 // PROPIEDADES DE TEXTO
-interface TextComponent extends WriteFormComponent {
-	onChange?: (ev: ChangeEvent) => unknown
-	onBlur?: (ev: FocusEvent) => unknown
-	type?: 'number' | 'email' | 'text'
+interface TextComponent {
+	type?: React.InputHTMLAttributes<unknown>['type']
+	isLong?: boolean
+	name?: string
+	id?: number
 }
-const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
+const TextInput: React.FC<TextComponent> = (eProps: TextComponent) => {
 	// STRINGS
 	const lang = useStrings()
 
 	// REFERENCIA
 	const field: RefObject<HTMLDivElement> = useRef(null)
+
+	// FORM PROPS
+	const props = useContext(FormContext)
 
 	useEffect(() => {
 		// LABEL
@@ -37,7 +42,7 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 			ref={field}
 			label={
 				(props.label ||
-					(props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
+					(eProps.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
 				(props.required ? '*' : '')
 			}
 			error={props.error}
@@ -46,11 +51,11 @@ const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
 			className={Styles.textField}
 			onChange={props.onChange}
 			onBlur={props.onBlur}
-			type={props.type}
-			id={props.name + '_' + props.id}
-			name={props.name + '_' + props.id}
-			multiline={props.isLong}
-			inputProps={props.isLong ? undefined : { maxLength: 60 }}
+			type={eProps.type}
+			id={`${eProps.name || props.name}_${eProps.id || props.id}`}
+			name={`${eProps.name || props.name}_${eProps.id || props.id}`}
+			multiline={eProps.isLong}
+			inputProps={eProps.isLong ? undefined : { maxLength: 60 }}
 		/>
 	)
 }

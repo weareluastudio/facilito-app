@@ -20,6 +20,7 @@ import Styles from './Form.module.scss'
 // COMPONENTES
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormikForm from './Components/FormikForm'
+import Splash from 'Components/Splash/Splash'
 
 // UTILS
 import { generateTheme, splitBackgroundColors } from 'Utils/Tools'
@@ -28,11 +29,12 @@ import { sendForm } from './Helpers/Send'
 // MATERIAL
 import { ThemeProvider } from '@material-ui/core/styles'
 
-// ICONOS
+// CONTEXTO
 import MainContext from 'Context/MainContext'
+
+// HOOKS
 import { useBusinessLoader } from 'Hooks/Business'
 import { useCompanyProducts } from 'Hooks/Products'
-import Splash from 'Components/Splash/Splash'
 
 // PROPIEDADES
 interface FormProps {
@@ -71,6 +73,18 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// LENGUAJE
 	const lang = formData[1] ? (formData[1].lang === 'es' ? Langs.es : Langs.en) : Langs.es
 
+	// COLORES POR DEFECTO
+	const defColors = splitBackgroundColors(formData[1] ? formData[1].background : '')
+
+	// ES UN FORMULARIO PUBLICO
+	const isPublicForm: boolean = formData[1]?.public || false
+
+	// FORMULARIO CARGADO
+	const formLoaded: boolean = formData[0] !== undefined && formData[1] !== undefined
+
+	// ESTA LISTO PARA MOSTRAR
+	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
+
 	// ABRIR O CERRAR DRAWER
 	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
 
@@ -78,7 +92,6 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	useFormSchemaLoader(companyURL, url, setFormData, user, isAnonymous)
 
 	// COLORES
-	const defColors = splitBackgroundColors(formData[1] ? formData[1].background : '')
 	useMetaTheme(defColors[0])
 
 	// COLOR DE FONDO
@@ -97,6 +110,12 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// USAR PRODUCTOS
 	useCompanyProducts(setProducts, formData[1]?.components, formCompany?.id)
 
+	// USAR COMPONENTES DE LOCALIZACIÓN
+	useGeoComponents(formData[1]?.components || [], geoRef, lang)
+
+	// ALERTA DE QUE NO ES PUBLICO
+	usePublicAlert(formLoaded, isPublicForm, company, companyURL, lang, isAnonymous)
+
 	// ENVIAR
 	const sendFormEvent = (data: unknown) =>
 		sendForm(
@@ -110,17 +129,6 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			formCompany?.id,
 			formData[1]?.id
 		)
-
-	// USAR COMPONENTES DE LOCALIZACIÓN
-	useGeoComponents(formData[1]?.components || [], geoRef, lang)
-
-	// CARGAR FORMULARIO
-	const isPublicForm: boolean = formData[1]?.public || false
-	const formLoaded: boolean = formData[0] !== undefined && formData[1] !== undefined
-	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
-
-	// ALERTA DE QUE NO ES PUBLICO
-	usePublicAlert(formLoaded, isPublicForm, company, companyURL, lang, isAnonymous)
 
 	return (
 		<>

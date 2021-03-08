@@ -1,9 +1,12 @@
 // REACT
 import React, { useEffect, useState } from 'react'
+import { RouteComponentProps } from 'react-router-dom'
 import { renderToString } from 'react-dom/server'
 
 // COMPONENTES
+import CustomLiveTracking from 'Components/CustomLiveTracking/CustomLiveTracking'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
 
 // ESTILOS
 import Styles from './Forms.module.scss'
@@ -14,7 +17,9 @@ import { FixedSizeList as List } from 'react-window'
 // LENGUAJE
 import { useHistory } from 'react-router-dom'
 
-import { CSVLink } from 'react-csv'
+// XLSX
+import { ExportSheet } from 'react-xlsx-sheet'
+import XLSX from 'xlsx'
 
 // MATERIAL UI
 import {
@@ -24,16 +29,16 @@ import {
 	Visibility,
 	Settings,
 	Print,
+	GetApp,
 } from '@material-ui/icons'
 
-import { useAnswers } from 'Hooks/Form'
+// HOOKS
 import { useCompany, useStrings } from 'Hooks/Context'
-import { RouteComponentProps } from 'react-router-dom'
-import ShowAnswer from 'Components/ShowAnswer/ShowAnswer'
-import useFormSchema from 'Hooks/Form'
-import { orderAnswers, parseDate, printHTML, hourToString } from 'Utils/Tools'
+import useFormSchema, { useAnswers } from 'Hooks/Form'
+
+// TOOLS
+import { hourToString, orderAnswers, parseDate, printHTML } from 'Utils/Tools'
 import { deleteAnswer } from 'Utils/Answers'
-import CustomLiveTracking from 'Components/CustomLiveTracking/CustomLiveTracking'
 
 // TAMAñO DE LA PANTALLA
 const windowWidth = window.innerWidth * 0.82
@@ -139,8 +144,8 @@ const Answers = (props: RouteComponentProps) => {
 
 	// DATOS A CSV
 	const getCustomData = () => {
-		const ans =
-			answers?.data
+		const ans: FormAnswerItem[] =
+			(answers?.data
 				.map((ans: any, index: number) => {
 					const ansDate: Date = parseDate(answers.dates[index])
 					const composedAns = [
@@ -148,12 +153,13 @@ const Answers = (props: RouteComponentProps) => {
 							quest: lang.answers.date,
 							answer: ansDate.toLocaleDateString('en-GB') + ', ' + hourToString(ansDate),
 						},
-						...orderAnswers(form?.components || [], ans, true),
+						...orderAnswers(form?.components || [], ans),
 					]
 					if (index === 0) return composedAns
 					else return [{ quest: '', answer: '' }, ...composedAns]
 				})
-				.flat() || []
+				.flat()
+				.filter(Boolean) as FormAnswerItem[]) || []
 		return ans
 	}
 
@@ -174,23 +180,24 @@ const Answers = (props: RouteComponentProps) => {
 						onClick={backRuta}></ButtonFA>
 				</div>
 
-				<CSVLink
+				<ExportSheet
 					// @ts-ignore
-					data={getCustomData()}
-					filename={form?.title}
-					headers={[
-						{ label: lang.answers.label[0], key: 'quest' },
-						{ label: lang.answers.label[1], key: 'answer' },
+					xlsx={XLSX}
+					dataSource={getCustomData()}
+					fileName={form?.title || 'data'}
+					header={[
+						{ title: lang.answers.label[0], dataIndex: 'quest' },
+						{ title: lang.answers.label[1], dataIndex: 'answer' },
 					]}>
 					<div className={Styles.cont_buttons} style={{ justifyContent: 'flex-end' }}>
 						<ButtonFA
-							name={lang.create_product.back}
-							icon={<KeyboardBackspace />}
+							name={lang.answers.download_data}
+							icon={<GetApp />}
 							color='#FFFFFF'
 							background='#F0F0F01a'
 							onClick={backRuta}></ButtonFA>
 					</div>
-				</CSVLink>
+				</ExportSheet>
 			</section>
 			<div
 				className={Styles.div_center}

@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -16,14 +16,13 @@ import InfoOutlined from '@material-ui/icons/InfoOutlined'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
-// PROPIEDADES
-interface CouponComponent extends WriteFormComponent {
-	onChange?: (ev: React.ChangeEvent<any>) => unknown
-	onBlur?: (ev: React.FocusEvent) => unknown
-	value?: string[]
-}
+// CONTEXTO
+import FormContext from 'Views/Form/Helpers/Context'
 
-const Coupon = (props: CouponComponent) => {
+const Coupon: React.FC = () => {
+	// FORM PROPS
+	const props = useContext(FormContext)
+
 	// ID
 	const id = `${props.name}_${props.id}`
 
@@ -32,7 +31,7 @@ const Coupon = (props: CouponComponent) => {
 
 	if (props.switch_1)
 		return (
-			<FormControl variant={!props.InputElement ? 'outlined' : undefined}>
+			<FormControl variant='outlined'>
 				{props.label && (
 					<h3 className={Styles.optionsLabel} id={`${props.name}-${props.id}-select-label`}>
 						{props.label}

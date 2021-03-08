@@ -60,8 +60,8 @@ export const getInitialValues = (
 export const getValidation = (
 	components: BlockComponent[],
 	personalData: FormPersonalData,
-	lang: En,
-	checkout?: FormCheckout
+	checkout: FormCheckout | undefined,
+	lang: En
 ) => {
 	// MAPA DE IDS
 	const personalOptionsList = getPersonalStrings(personalData)

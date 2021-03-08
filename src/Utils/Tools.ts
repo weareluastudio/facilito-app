@@ -350,11 +350,7 @@ export const printHTML = (html: string) => {
 }
 
 // ORDENAR RESPUESTAS
-export const orderAnswers = (
-	components: FormComponent[],
-	formData: FormAnswerItemContainer,
-	regex?: boolean
-) => {
+export const orderAnswers = (components: FormComponent[], formData: FormAnswerItemContainer) => {
 	// CREAR TEXTO
 	const data = { ...formData }
 	let multiIndex: number = 0
@@ -371,14 +367,11 @@ export const orderAnswers = (
 		dataKeys.forEach((key: string) => {
 			if (componentKey === key) {
 				const answer: FormAnswerItem = data[key]
-				if (regex) answer.answer = answer.answer.toString().replace(/\+/g, '(+)')
 				orderedAnswers.push(answer)
 			}
 		})
 	})
 	// DATOS PERSONALES
-	if (regex && data.personal_phone_0)
-		data.personal_phone_0.answer = data.personal_phone_0.answer.toString().replace(/\+/g, '(+)')
 	const personalObj = [
 		data.personal_name_0,
 		data.personal_phone_0,

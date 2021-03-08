@@ -1,27 +1,25 @@
 // REACT
-import React, { useEffect, useState } from 'react'
+import React, { useState, memo } from 'react'
 
 // ESTILOS
 import Styles from './FormSummary.module.scss'
 
 // HOOKS
 import { useBadge, useStrings } from 'Hooks/Context'
+import { useSendTotalPrice } from './Hooks/Price'
+import { useFormCoupons } from './Hooks/Coupons'
 
 // COMPONENTES
+import ShippingMethods from 'Components/ProductSidebar/Components/ShippingMethods/ShippingMethods'
 import PayMethods from 'Components/ProductSidebar/Components/PayMethods/PayMethods'
+import { showCouponAlert } from './Components/Coupon'
 
 // ICONOS
 import LocalShippingOutlinedIcon from '@material-ui/icons/LocalShippingOutlined'
 import MoneyOff from '@material-ui/icons/MoneyOff'
-import Code from '@material-ui/icons/Code'
-
-// MATERIAL
-import TextField from '@material-ui/core/TextField'
-import InputAdornment from '@material-ui/core/InputAdornment'
 
 // TOOLS
-import { computeCoupon, findCouponsById } from './Helpers/Tools'
-import ShippingMethods from 'Components/ProductSidebar/Components/ShippingMethods/ShippingMethods'
+import { computeCoupon } from './Helpers/Tools'
 
 // PROPS
 interface FormSummaryProps {
@@ -36,8 +34,10 @@ interface FormSummaryProps {
 }
 
 const FormSummary = (props: FormSummaryProps) => {
-	// CUPÓN
+	// CUPONES DE SELECTS
 	const [currentCoupon, setCurrentCoupon] = useState<(Coupon | null)[]>([null])
+
+	// CUPONES DE INPUT
 	const [inputCoupon, setInputCoupon] = useState<Coupon | null>(null)
 
 	// STRINGS
@@ -49,250 +49,157 @@ const FormSummary = (props: FormSummaryProps) => {
 	// PROPS
 	const { totalPrice, setFieldValue, formValues, formData } = props
 
-	// ALERTA DE CUPONES
-	const showCouponAlert = () => {
-		// VALIDAR CÓDIGO
-		let couponCode: string = ''
-		const saveCoupon = (ev: React.ChangeEvent<HTMLInputElement>) =>
-			(couponCode = ev.target.value.trim().toUpperCase())
-
-		window.Alert({
-			...lang.form.summary.couponAlert,
-			type: 'confirm',
-			onConfirm: () => {
-				setTimeout(() => {
-					// BUSCAR CUPÓN
-					let validCoupon: Coupon | undefined = findCouponsById(
-						couponCode,
-						formData?.components || []
-					)
-
-					// ALERTAS
-					if (validCoupon) {
-						if (
-							props.formData?.components.some(
-								(component: BlockComponent) =>
-									component.switch_1 &&
-									component.coupons?.some(
-										(coupon: Coupon) => coupon.id.toUpperCase() === couponCode.toUpperCase()
-									)
-							)
-						)
-							window.Alert({
-								...lang.form.summary.couponErrorReused,
-								onHide: () => setInputCoupon(null),
-								type: 'error',
-							})
-						else setInputCoupon(validCoupon)
-					} else
-						window.Alert({
-							...lang.form.summary.couponError,
-							onHide: () => setInputCoupon(null),
-							type: 'error',
-						})
-				}, 300)
-			},
-			customElements: (
-				<TextField
-					id='coupon-id'
-					name='id'
-					type='text'
-					fullWidth
-					style={{ marginTop: '20px' }}
-					inputProps={{ maxLength: 10 }}
-					variant='outlined'
-					label={lang.components.coupon.form.id}
-					placeholder='FRI3NDS'
-					onChange={saveCoupon}
-					InputProps={{
-						startAdornment: (
-							<InputAdornment position='start'>
-								<Code color='primary' />
-							</InputAdornment>
-						),
-					}}
-				/>
-			),
-		})
-	}
-
 	// PRECIO DE CUPÓN Y TOTAL
-	const couponDiscount: number[] = computeCoupon(formValues, currentCoupon, totalPrice)
-	const discountTotal = couponDiscount.reduce(
+	const couponDiscount: number[] = computeCoupon(
+		formValues,
+		[...currentCoupon, inputCoupon],
+		totalPrice
+	)
+
+	// CALCULAR TOTAL DE DESCUENTO
+	const discountTotal: number = couponDiscount.reduce(
 		(discount: number, nextDisc: number) => discount + nextDisc,
 		0
 	)
 
-	// MOSTRAR CUPÓN INDIVIDUAL
-	const shouldCouponAlert: boolean | undefined = formData?.components.every(
-		(component: BlockComponent) => {
-			if (component.name === 'coupons') {
-				return !component.switch_1
-			} else return true
-		}
-	)
-
-	// PROPS DE FORM
-	const singleDiscount: number = couponDiscount[0]
+	// PRECIO DE LOS IMPUESTOS
 	const taxesPrice: number = totalPrice * ((formData?.checkout?.taxesPercentage || 0) / 100)
+
+	// PRECIO DEL ENVÍO
 	const shippingPrice: number = props.formData?.checkout?.shippingPrices?.length
 		? +props.formValues['shippingMethod']?.split(' - ')[1].replace(badge, '')
 		: 0
+
+	// PRECIO DE LA TARJETA
 	const cardPrice: number =
 		props.payMethodValue === lang.form.cart.pay[1]
 			? totalPrice * ((formData?.checkout?.cardPercentage || 0) / 100)
 			: 0
 
-	// ENVIAR A FORM
-	useEffect(() => {
-		if (totalPrice === 0) setFieldValue && setFieldValue('total', null)
-		else {
-			if (setFieldValue) {
-				const finalDiscount = (shouldCouponAlert ? singleDiscount : discountTotal) || 0
-				setFieldValue(
-					'total',
-					`${badge} ${(totalPrice - finalDiscount + taxesPrice + cardPrice + shippingPrice).toFixed(
-						2
-					)}`
-				)
-				if (currentCoupon[0] && shouldCouponAlert)
-					setFieldValue(
-						'coupon',
-						`${currentCoupon[0].id.toUpperCase()} - ${badge} ${singleDiscount}`
-					)
-			}
-		}
-	}, [
-		totalPrice,
-		shippingPrice,
-		taxesPrice,
-		cardPrice,
-		setFieldValue,
-		badge,
-		singleDiscount,
-		currentCoupon,
-		shouldCouponAlert,
-		discountTotal,
-	])
+	// STRING DE TOTAL
+	const totalText: string = `${badge} ${(
+		totalPrice -
+		discountTotal +
+		taxesPrice +
+		cardPrice +
+		shippingPrice
+	).toFixed(2)}`
 
-	// CAMBIAR PRECIO CON VALORES DE FORM
-	useEffect(() => {
-		// BUSCAR CUPONES EN FORMULARIO
-		const formCoupons = Object.keys(formValues)
-			.map((id: string) => {
-				if (id.startsWith('coupons')) {
-					return findCouponsById(formValues[id], formData?.components || [])
-				} else return undefined
-			})
-			.filter((coupon: Coupon | undefined) => coupon !== undefined) as Coupon[]
+	// ALERTA DE CUPONES
+	const showCouponAlertEv = () => showCouponAlert(lang, setInputCoupon, setFieldValue, formData)
 
-		// ACTUALIZAR
-		if (formCoupons.length > 0) setCurrentCoupon(formCoupons)
-	}, [totalPrice, setFieldValue, badge, shouldCouponAlert, formValues, formData])
+	// ENVIAR TOTAL A FORM
+	useSendTotalPrice(setFieldValue, totalPrice, totalText)
 
-	if (totalPrice > 0)
-		return (
-			<div className={Styles.jagged}>
-				<h2>{lang.form.summary.title}</h2>
-				<ul>
-					<li>
-						<span>{lang.form.summary.desc}</span>
-						<span>{lang.form.summary.products}</span>
-					</li>
-					<li>
-						<span onClick={props.handleDrawer(true)}>
-							{lang.form.summary.items} ({props.cartItems})
-						</span>
-						<span>
-							+ {badge} {totalPrice.toFixed(2)}
-						</span>
-					</li>
-					{!shouldCouponAlert &&
-						currentCoupon.map((coupon: Coupon | null, index: number) =>
-							coupon ? (
-								<li key={`coupon_summary_${index}`}>
-									<span onClick={shouldCouponAlert ? showCouponAlert : undefined}>
-										{coupon ? coupon.id : lang.form.summary.coupon}
-									</span>
-									{currentCoupon && (
-										<span>
-											- {badge} {couponDiscount[index].toFixed(2)}
-										</span>
-									)}
-								</li>
-							) : null
-						)}
+	// ASIGNAR CUPONES QUE VIENEN DE SELECTS
+	useFormCoupons(setCurrentCoupon, formValues, formData)
 
-					{formData?.checkout?.taxesPercentage && (
-						<li>
-							<span>{lang.components.products.checkoutInputs[1]}</span>
-							<span>
-								+ {badge} {taxesPrice.toFixed(2)}
-							</span>
-						</li>
-					)}
+	return (
+		<div className={Styles.jagged}>
+			<h2>{lang.form.summary.title}</h2>
+			<ul>
+				{/* TÍTULOS */}
+				<li>
+					<span>{lang.form.summary.desc}</span>
+					<span>{lang.form.summary.products}</span>
+				</li>
 
-					{props.payMethodValue === lang.form.cart.pay[1] && formData?.checkout?.cardPercentage && (
-						<li>
-							<span>{lang.components.products.checkoutInputs[2]}</span>
-							<span>
-								+ {badge} {cardPrice.toFixed(2)}
-							</span>
-						</li>
-					)}
-
-					<li key={`coupon_summary_alert`}>
-						<span onClick={showCouponAlert}>
-							{inputCoupon ? inputCoupon.id : lang.form.summary.coupon}
-						</span>
-						{inputCoupon && (
-							<span>
-								- {badge} {couponDiscount[0].toFixed(2)}
-							</span>
-						)}
-					</li>
-				</ul>
-
-				<div className={Styles.checkSettings}>
-					{formData?.checkout?.shippingPrices?.length && (
-						<ShippingMethods
-							className={Styles.shippingMethods}
-							value={props.shippingMethodValue}
-							setFieldValue={setFieldValue}
-							shippingPrices={formData?.checkout?.shippingPrices}
-						/>
-					)}
-
-					<PayMethods
-						value={props.payMethodValue}
-						setFieldValue={setFieldValue}
-						className={Styles.payMethods}
-					/>
-				</div>
-
-				<div className={Styles.taxes}>
-					{formData?.checkout?.taxesNotIncluded && (
-						<p>
-							<MoneyOff /> {lang.components.products.checkoutOptions[1]}
-						</p>
-					)}
-					{formData?.checkout?.shippingNotIncluded && (
-						<p>
-							<LocalShippingOutlinedIcon /> {lang.components.products.checkoutOptions[2]}
-						</p>
-					)}
-				</div>
-
-				<div className={Styles.totalPrice}>
-					<span>{lang.form.summary.orderTotal}</span>
-					<span>
-						{badge}{' '}
-						{(totalPrice - discountTotal + cardPrice + taxesPrice + shippingPrice).toFixed(2)}
+				{/* ITEMS DE CARRITO */}
+				<li>
+					<span onClick={props.handleDrawer(true)}>
+						{lang.form.summary.items} ({props.cartItems})
 					</span>
-				</div>
+					<span>
+						+ {badge} {totalPrice.toFixed(2)}
+					</span>
+				</li>
+
+				{/* PRECIO DE IMPUESTOS */}
+				{formData?.checkout?.taxesPercentage && (
+					<li>
+						<span>{lang.components.products.checkoutInputs[1]}</span>
+						<span>
+							+ {badge} {taxesPrice.toFixed(2)}
+						</span>
+					</li>
+				)}
+
+				{/* PRECIO DE TARJETA */}
+				{props.payMethodValue === lang.form.cart.pay[1] && formData?.checkout?.cardPercentage && (
+					<li>
+						<span>{lang.components.products.checkoutInputs[2]}</span>
+						<span>
+							+ {badge} {cardPrice.toFixed(2)}
+						</span>
+					</li>
+				)}
+
+				{/* LISTA DE CUPONES */}
+				{currentCoupon.map((coupon: Coupon | null, index: number) =>
+					coupon ? (
+						<li key={`coupon_summary_${index}`}>
+							<span>{coupon ? coupon.id : lang.form.summary.coupon}</span>
+							{currentCoupon && (
+								<span>
+									- {badge} {couponDiscount[index].toFixed(2)}
+								</span>
+							)}
+						</li>
+					) : null
+				)}
+
+				{/* INPUT DE CUPON */}
+				<li>
+					<span onClick={showCouponAlertEv}>
+						{inputCoupon ? inputCoupon.id : lang.form.summary.coupon}
+					</span>
+					{inputCoupon && (
+						<span>
+							- {badge} {couponDiscount[couponDiscount.length - 1].toFixed(2)}
+						</span>
+					)}
+				</li>
+			</ul>
+
+			{/* MÉTODOS DE ENVÍO Y PAGO */}
+			<div className={Styles.checkSettings}>
+				{formData?.checkout?.shippingPrices?.length && (
+					<ShippingMethods
+						className={Styles.shippingMethods}
+						value={props.shippingMethodValue}
+						setFieldValue={setFieldValue}
+						shippingPrices={formData?.checkout?.shippingPrices}
+					/>
+				)}
+
+				<PayMethods
+					value={props.payMethodValue}
+					setFieldValue={setFieldValue}
+					className={Styles.payMethods}
+				/>
 			</div>
-		)
-	else return null
+
+			{/* MENSAJES DE IMPUESTO/ENVÍO NO INCLUIDOS */}
+			<div className={Styles.taxes}>
+				{formData?.checkout?.taxesNotIncluded && (
+					<p>
+						<MoneyOff /> {lang.components.products.checkoutOptions[1]}
+					</p>
+				)}
+				{formData?.checkout?.shippingNotIncluded && (
+					<p>
+						<LocalShippingOutlinedIcon /> {lang.components.products.checkoutOptions[2]}
+					</p>
+				)}
+			</div>
+
+			{/* PRECIO TOTAL */}
+			<div className={Styles.totalPrice}>
+				<span>{lang.form.summary.orderTotal}</span>
+				<span>{totalText}</span>
+			</div>
+		</div>
+	)
 }
 
-export default FormSummary
+export default memo(FormSummary)

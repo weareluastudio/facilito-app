@@ -9,30 +9,26 @@ import ShoppingCart from '@material-ui/icons/ShoppingCart'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
-import { useTheme } from '@material-ui/core/styles'
 import Button from '@material-ui/core/Button'
 import Badge from '@material-ui/core/Badge'
 
 // COMPONENTES
 import ProductSidebar from 'Components/ProductSidebar/ProductSidebar'
 import FormSummary from 'Components/FormSummary/FormSummary'
+import FormComponentsList from './FormComponentsList'
+import FormSearch from './FormSearch'
 
 // FORMIK
 import { Form, Formik, FormikProps } from 'formik'
 
 // HOOKS
+import useTheme from '@material-ui/core/styles/useTheme'
 import { useBadge, useStrings } from 'Hooks/Context'
 
-// SCHEMA
-import { getInitialValues, getValidation } from '../Helpers/ValidationSchema'
-
-// COMPONENTES
-import FormComponentsList from './FormComponentsList'
-
 // HELPERS
+import { getInitialValues, getValidation } from '../Helpers/ValidationSchema'
 import { getProductsCounter, getTotalPrice } from '../Helpers/Tools'
 import { verifyMinimum } from '../Helpers/Send'
-import FormSearch from './FormSearch'
 
 // PROPIEDADES
 interface FormikFormProps {
@@ -46,16 +42,20 @@ interface FormikFormProps {
 const FormikForm = (props: FormikFormProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// BADGE
 	const badge = useBadge()
 
 	// TEMA
 	const theme = useTheme()
 
-	// REFERENCIAS
+	// REFERENCIA DE BOTÓN DE ENVIAR
 	const submitButton: RefObject<HTMLButtonElement> = useRef(null)
+
+	// REFERENCIA DEL FORMULARIO
 	const formRef: React.MutableRefObject<FormikProps<any> | null> = useRef(null)
 
-	// SUBMIT 2
+	// BOTÓN DE SUBMIT 2
 	const clickOnSubmit = () => submitButton.current && submitButton.current.click()
 
 	// ALERTA DE PRODUCTOS
@@ -66,7 +66,7 @@ const FormikForm = (props: FormikFormProps) => {
 	}
 
 	if (props.formData) {
-		// INITIAL VALUES
+		// VALORES INICIALES
 		const initial = getInitialValues(
 			props.formData?.components,
 			props.formData?.includePersonalData,
@@ -77,8 +77,8 @@ const FormikForm = (props: FormikFormProps) => {
 		const validation = getValidation(
 			props.formData?.components,
 			props.formData?.includePersonalData,
-			lang,
-			props.formData.checkout
+			props.formData?.checkout,
+			lang
 		)
 
 		// CONTIENE PRODUCTOS
@@ -154,16 +154,18 @@ const FormikForm = (props: FormikFormProps) => {
 									/>
 
 									{/* RESUMEN DE ORDEN */}
-									<FormSummary
-										setFieldValue={formikProps.setFieldValue}
-										handleDrawer={props.handleDrawer}
-										totalPrice={totalPrice}
-										formValues={formikProps.values}
-										cartItems={productsCounter[0]}
-										formData={props.formData}
-										payMethodValue={formikProps.values['payMethod']}
-										shippingMethodValue={formikProps.values['shippingMethod']}
-									/>
+									{totalPrice > 0 && (
+										<FormSummary
+											setFieldValue={formikProps.setFieldValue}
+											handleDrawer={props.handleDrawer}
+											totalPrice={totalPrice}
+											formValues={formikProps.values}
+											cartItems={productsCounter[0]}
+											formData={props.formData}
+											payMethodValue={formikProps.values['payMethod']}
+											shippingMethodValue={formikProps.values['shippingMethod']}
+										/>
+									)}
 								</div>
 
 								{/* BOTÓN DE ENVIAR */}
