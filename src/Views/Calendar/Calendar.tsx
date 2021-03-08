@@ -31,7 +31,10 @@ const CalendarView = () => {
 			if (company.background === 'none' && company.backgroundImage) {
 				config.backgroundImage = `url(${company.backgroundImage})`
 				config.backgroundSize = 'cover'
-			} else if (company.backgroundImage === 'none' && company.background) {
+			} else if (
+				company.background &&
+				(company.background !== 'none' || company.backgroundImage === 'none')
+			) {
 				config.background = company.background
 			}
 			setBackgroundProfile({ ...config })

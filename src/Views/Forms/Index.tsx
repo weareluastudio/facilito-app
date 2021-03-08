@@ -83,17 +83,19 @@ const Index = () => {
 		})
 		const config: BackgroundProfile = {}
 		if (company) {
-
 			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
 			if (company.background === 'none' && company.backgroundImage) {
 				config.backgroundImage = `url(${company.backgroundImage})`
 				config.backgroundSize = 'cover'
-			} else if (company.backgroundImage === 'none' && company.background) {
+			} else if (
+				company.background &&
+				(company.background !== 'none' || company.backgroundImage === 'none')
+			) {
 				config.background = company.background
 			}
-			setBackgroundProfile({...config})
+			setBackgroundProfile({ ...config })
 		}
-	}, [ company])
+	}, [company])
 
 	const optionsSelect = [
 		{ name: lang.forms.old_recent, value: 0 },
@@ -182,9 +184,7 @@ const Index = () => {
 
 	return (
 		<div className={Styles.container}>
-			<section
-				className={Styles.header}
-				style={backgroundProfile}>
+			<section className={Styles.header} style={backgroundProfile}>
 				<div className={Styles.header_info}>
 					{!company?.picture ? <Business /> : <img src={company?.picture} alt={company?.name} />}
 					<div className={Styles.header_info_text}>
