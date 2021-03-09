@@ -49,7 +49,10 @@ export const sendForm = async (
 	formId?: string
 ) => {
 	// PROCESAR PAGO PARA MAMMAMARIA
-	if (data['payMethod'] === lang.form.cart.pay[1] && companyID === 'mammamaria')
+	if (
+		data['payMethod'] === lang.form.cart.pay[1] &&
+		(companyID === 'mammamaria' || companyID === 'frankspizzawestmilford')
+	)
 		await paymentAlert(lang, data.total.replace(formData?.badge, '').substr(1), companyID)
 
 	// ALERTA DE INICIO
