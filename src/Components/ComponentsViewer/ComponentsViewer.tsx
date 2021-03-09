@@ -10,7 +10,7 @@ import { Droppable, Draggable, DroppableProvided } from 'react-beautiful-dnd'
 import NaturalDragAnimation from 'natural-drag-animation-rbdnd'
 
 // COMPONENTES
-import FormComponent from 'FormComponents/FormComponent'
+import FormComponent from 'FormComponents/EditorVersion/FormComponent'
 
 // ICONOS
 import AddToPhotos from '@material-ui/icons/AddToPhotos'

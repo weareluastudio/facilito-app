@@ -21,15 +21,15 @@ import TextFields from '@material-ui/icons/TextFields'
 import Link from '@material-ui/icons/Link'
 
 // COMPONENTES
-import FormMultipleOptions from 'FormComponents/MultipleOption'
-import ProductSlider from 'FormComponents/ProductSlider'
-import MultipleInput from 'FormComponents/MultipleInput'
-import Geolocation from 'FormComponents/Geolocation'
-import SectionText from 'FormComponents/SectionText'
-import DatePicker from 'FormComponents/DatePicker'
-import TextInput from 'FormComponents/TextInput'
-import FormMedia from 'FormComponents/Media'
-import Coupon from 'FormComponents/Coupon'
+import FormMultipleOptions from 'FormComponents/EditorVersion/MultipleOption'
+import ProductSlider from 'FormComponents/EditorVersion/ProductSlider'
+import MultipleInput from 'FormComponents/EditorVersion/MultipleInput'
+import Geolocation from 'FormComponents/EditorVersion/Geolocation'
+import SectionText from 'FormComponents/EditorVersion/SectionText'
+import DatePicker from 'FormComponents/EditorVersion/DatePicker'
+import TextInput from 'FormComponents/EditorVersion/TextInput'
+import FormMedia from 'FormComponents/EditorVersion/Media'
+import Coupon from 'FormComponents/EditorVersion/Coupon'
 
 // OBTENER COMPONENTE
 export const getComponentIcon = (name: string) => {
