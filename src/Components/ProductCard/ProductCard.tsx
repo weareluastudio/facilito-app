@@ -13,12 +13,11 @@ import ShoppingCart from '@material-ui/icons/ShoppingCart'
 import Star from '@material-ui/icons/Star'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useBadge, useStrings } from 'Hooks/Context'
 
 // PROPIEDADES
 interface ProductCardProps {
 	productSpace: Product | null
-	badge: string
 	index: number
 	openBackdropProduct: (product: CurrentProduct) => EmptyFunction
 }
@@ -27,6 +26,7 @@ const ProductCard = (props: ProductCardProps) => {
 	// TEMA Y STRINGS
 	const theme = useTheme()
 	const lang = useStrings()
+	const badge = useBadge()
 
 	return (
 		<div className={Styles.container}>
@@ -46,14 +46,14 @@ const ProductCard = (props: ProductCardProps) => {
 						<span>{props.productSpace.description}</span>
 						{props.productSpace.isPromo && props.productSpace.promoPrice ? (
 							<span className={Styles.promoPrice}>
-								{props.badge} {props.productSpace.promoPrice}
+								{badge} {props.productSpace.promoPrice}
 								<i>
-									{props.badge} {props.productSpace.price}
+									{badge} {props.productSpace.price}
 								</i>
 							</span>
 						) : (
 							<span>
-								{props.badge} {props.productSpace.price}
+								{badge} {props.productSpace.price}
 							</span>
 						)}
 						<Button type='button' variant='contained' color='primary' className={Styles.addToCart}>

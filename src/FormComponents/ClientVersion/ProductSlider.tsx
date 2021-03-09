@@ -14,12 +14,13 @@ import FormHelperText from '@material-ui/core/FormHelperText/FormHelperText'
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
 
 // COMPONENTES
-import ProductCard from 'Components/ProductCard/ProductCard'
 import ProductBackdrop from 'Components/ProductCard/Components/ProductBackdrop'
+import ProductCard from 'Components/ProductCard/ProductCard'
+
+// CONTEXTO
 import FormContext from 'Views/Form/Helpers/Context'
 
 interface ProductComponent {
-	badge: string
 	productsList: Product[]
 }
 
@@ -112,7 +113,6 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 				<div className={Styles.slider}>
 					{productList?.map((productSpace: Product | null, key: number) => (
 						<ProductCard
-							badge={eProps.badge}
 							productSpace={productSpace}
 							index={key}
 							key={`product_card_${props.name}_${props.id}_${key}`}
@@ -125,11 +125,10 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
 			<ProductBackdrop
-				badge={eProps.badge}
 				currentProduct={currentProduct}
 				closeBackdropProduct={closeBackdropProduct}
-				name={props.name}
 				onAddProduct={sendProduct}
+				name={props.name}
 				id={props.id}
 			/>
 		</>

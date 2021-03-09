@@ -16,7 +16,7 @@ import FormMedia from 'FormComponents/ClientVersion//Media'
 import Coupon from 'FormComponents/ClientVersion//Coupon'
 
 // OBTENER COMPONENTE
-export const getComponent = (name: string, badge: string, productsList: Product[]) => {
+export const getComponent = (name: string, productsList: Product[]) => {
 	switch (name) {
 		case 'short':
 			return <TextInput />
@@ -43,7 +43,7 @@ export const getComponent = (name: string, badge: string, productsList: Product[
 		case 'coupons':
 			return <Coupon />
 		case 'products':
-			return <ProductSlider badge={badge || 'QTQ'} productsList={productsList} />
+			return <ProductSlider productsList={productsList} />
 		default:
 			return <TextInput />
 	}

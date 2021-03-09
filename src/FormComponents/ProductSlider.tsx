@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, MouseEvent, ChangeEvent, useCallback } from 'react'
+import React, { useState, MouseEvent, ChangeEvent, useCallback, useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -41,10 +41,16 @@ import { useCompanyProducts } from 'Hooks/Products'
 // COMPONENTES
 import ShippingMethods from 'Components/ShippingMethods/ShippingMethods'
 
-const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) => {
+// CONTEXTO
+import FormContext from 'Views/NewForm/Helpers/Context'
+
+const ProductSlider: React.FC = () => {
 	// STRINGS
 	const lang = useStrings()
 	const company = useCompany()
+
+	// CONTEXTO
+	const props = useContext(FormContext)
 
 	// PRODUCTOS
 	const [companyProducts, setCompanyProducts] = useState<Product[] | null>([])

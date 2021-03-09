@@ -1,5 +1,5 @@
 // REACT
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -22,7 +22,13 @@ import { useStrings } from 'Hooks/Context'
 // COMPONENTES
 import CouponEditor from 'Components/CouponEditor/CouponEditor'
 
-const Coupon = (props: FormContainerProps) => {
+// CONTEXTO
+import FormContext from 'Views/NewForm/Helpers/Context'
+
+const Coupon = () => {
+	// PROPS
+	const props = useContext(FormContext)
+
 	// LISTA DE CUPONES
 	const [coupons, setCoupons] = useState<(Coupon | null)[]>(
 		props.coupons ? [...props.coupons, null] : [null]

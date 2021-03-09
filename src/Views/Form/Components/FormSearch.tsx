@@ -9,7 +9,7 @@ import TextField from '@material-ui/core/TextField'
 import Autocomplete from '@material-ui/lab/Autocomplete'
 
 // HOOKS
-import { useBadge, useStrings } from 'Hooks/Context'
+import { useStrings } from 'Hooks/Context'
 import ProductBackdrop from 'Components/ProductCard/Components/ProductBackdrop'
 
 // PROPIEDADES
@@ -74,7 +74,6 @@ const FormSearch = ({
 
 	// STRINGS
 	const lang = useStrings()
-	const badge = useBadge()
 
 	// AGREGAR PRODUCTOS
 	useEffect(() => {
@@ -117,7 +116,6 @@ const FormSearch = ({
 				)}
 			/>
 			<ProductBackdrop
-				badge={badge}
 				currentProduct={currentProduct}
 				closeBackdropProduct={closeBackdropProduct}
 				name='products'

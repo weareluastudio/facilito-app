@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, useState } from 'react'
+import React, { useState, useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -7,29 +7,37 @@ import Styles from './FormComponent.module.scss'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
-// COMPONENTES
+// MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
 import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
 import FormGroup from '@material-ui/core/FormGroup'
 import FormLabel from '@material-ui/core/FormLabel'
-import Checkbox from '@material-ui/core/Checkbox'
-import Input from '@material-ui/core/Input'
 import TextField from '@material-ui/core/TextField'
-import TimeInput from 'Components/DateInput/TimeInput'
+import MenuItem from '@material-ui/core/MenuItem'
+import Checkbox from '@material-ui/core/Checkbox'
 import Switch from '@material-ui/core/Switch'
+import Select from '@material-ui/core/Select'
+import Input from '@material-ui/core/Input'
 
 // MATERIAL UI PICKERS
 import { LocalizationProvider } from '@material-ui/pickers'
 import DateFnsAdapter from '@material-ui/pickers/adapter/date-fns'
 import esLocale from 'date-fns/locale/es'
 
+// COMPONENTES
+import TimeInput from 'Components/DateInput/TimeInput'
+
 // TOOLS
 import { parseDate } from 'Utils/Tools'
-import InputLabel from '@material-ui/core/InputLabel'
-import Select from '@material-ui/core/Select'
-import MenuItem from '@material-ui/core/MenuItem'
 
-const DatePicker = (props: FormInputProps) => {
+// CONTEXTO
+import FormContext from 'Views/NewForm/Helpers/Context'
+
+const DatePicker = () => {
+	// FORM PROPS
+	const props = useContext(FormContext)
+
 	// ESTADOS
 	const [days, setDays] = useState<boolean[]>(
 		props.daysOfWeek
@@ -42,14 +50,14 @@ const DatePicker = (props: FormInputProps) => {
 	const lang = useStrings()
 
 	// LLENAR TODOS LOS DIAS
-	const setAllDays = (ev: ChangeEvent<HTMLInputElement>) => {
+	const setAllDays = (ev: React.ChangeEvent<HTMLInputElement>) => {
 		setDays(Array(8).fill(ev.target.checked))
 		props.onChange && props.onChange('daysOfWeek', Array(7).fill(ev.target.checked))
 	}
 
 	// ENVIAR DURACIÓN
 	const handleDuration = (
-		ev: ChangeEvent<{
+		ev: React.ChangeEvent<{
 			name?: string | undefined
 			value: unknown
 		}>
@@ -60,7 +68,7 @@ const DatePicker = (props: FormInputProps) => {
 	}
 
 	// SELECCIONAR DIA
-	const setSelectedDay = (index: number) => (ev: ChangeEvent<HTMLInputElement>) => {
+	const setSelectedDay = (index: number) => (ev: React.ChangeEvent<HTMLInputElement>) => {
 		/// COPIAR DIAS
 		const daysCopy = [...days]
 
@@ -81,7 +89,7 @@ const DatePicker = (props: FormInputProps) => {
 	}
 
 	// HABILITAR INTERVALOS
-	const handleInterval = (_ev: ChangeEvent, checked: boolean) => {
+	const handleInterval = (_ev: React.ChangeEvent, checked: boolean) => {
 		props.onChange && props.onChange('switch_1', checked)
 	}
 
@@ -90,8 +98,9 @@ const DatePicker = (props: FormInputProps) => {
 		props.onChange && props.onChange(index, date)
 
 	// ENVIAR DURACIÓN
-	const sendComponentField = (field: keyof BlockComponent) => (ev: ChangeEvent<HTMLInputElement>) =>
-		props.onChange && props.onChange(field, ev.target.valueAsNumber)
+	const sendComponentField = (field: keyof BlockComponent) => (
+		ev: React.ChangeEvent<HTMLInputElement>
+	) => props.onChange && props.onChange(field, ev.target.valueAsNumber)
 
 	// ESTADO INICIAL
 	const defDates: (Date | null)[] = props.time

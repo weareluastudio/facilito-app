@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -21,9 +21,10 @@ import Add from '@material-ui/icons/Add'
 // TYPES
 import { CheckboxProps } from '@material-ui/core/Checkbox'
 import { RadioProps } from '@material-ui/core/Radio'
+import FormContext from 'Views/NewForm/Helpers/Context'
 
 // PROPIEDADES
-interface MultipleOptionsProps extends FormInputProps {
+interface MultipleOptionsProps {
 	InputElement?: React.FC<CheckboxProps | RadioProps>
 }
 
@@ -34,7 +35,6 @@ const initialOption: EditableOptionProps = {
 	onEnter: () => {},
 	placeholder: '',
 	value: '',
-	name: '',
 	id: 0,
 }
 
@@ -44,12 +44,15 @@ const getFilteredValues: (optionsList: EditableOptionProps[]) => string[] = (
 ) => [...optionsList].map((option: EditableOptionProps) => (option || { ...initialOption }).value)
 const cleanEmptys = (optionsList: EditableOptionProps[]) => [...optionsList].filter(Boolean)
 
-const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOptionsProps) => {
+const FormMultipleOptions: React.FC<MultipleOptionsProps> = (eProps: MultipleOptionsProps) => {
 	// STRINGS
 	const lang = useStrings()
 
 	// TEMA
 	const theme = useTheme()
+
+	// FORM PROPS
+	const props = useContext(FormContext)
 
 	// ESTADO
 	const [optionsList, setOptionsList] = useState<EditableOptionProps[]>(
@@ -137,7 +140,7 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 				{optionsList.map((selectProps: EditableOptionProps, key: number) => (
 					<EditableOption
 						{...selectProps}
-						InputElement={props.InputElement}
+						InputElement={eProps.InputElement}
 						id={key}
 						key={`${props.name}_item_${props.id}_${key}`}
 						placeholder={lang.components.option.label + ' ' + (key + 1)}
@@ -145,8 +148,6 @@ const FormMultipleOptions: React.FC<MultipleOptionsProps> = (props: MultipleOpti
 						value={selectProps.value}
 						onClose={removeOption(key)}
 						onChange={sendValues(key)}
-						preview={props.preview}
-						name={props.name}
 					/>
 				))}
 			</div>

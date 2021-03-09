@@ -15,7 +15,7 @@ import Close from '@material-ui/icons/Close'
 import Check from '@material-ui/icons/Check'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useBadge, useStrings } from 'Hooks/Context'
 
 // VIEWER
 import SwipeViewer from 'Components/SwipeViewer/SwipeViewer'
@@ -28,7 +28,6 @@ interface ProductBackdropProps {
 	onAddProduct: (product: ProductSelected, index: number) => unknown
 	currentProduct: CurrentProduct | null
 	closeBackdropProduct: EmptyFunction
-	badge: string
 	name: string
 	id: number
 }
@@ -36,6 +35,10 @@ interface ProductBackdropProps {
 const ProductBackdrop = (props: ProductBackdropProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// BADGE
+	const badge = useBadge()
+
 	// CONTADOR DE PRODUCTOS
 	const [productsCounter, setProductsCounter] = useState<number>(0)
 	const [extrasCounter, setExtrasCounter] = useState<(ExtraItem[] | undefined)[]>([])
@@ -138,7 +141,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 								</p>
 							)}
 							<p>
-								<strong>{lang.components.products.info.price}</strong> {props.badge}
+								<strong>{lang.components.products.info.price}</strong> {badge}
 								{props.currentProduct.product.isPromo
 									? props.currentProduct.product.promoPrice
 									: props.currentProduct.product.price}

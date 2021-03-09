@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, KeyboardEvent } from 'react'
+import React, { ChangeEvent, KeyboardEvent, useContext } from 'react'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
@@ -18,21 +18,25 @@ import { useStrings } from 'Hooks/Context'
 // TYPES
 import { CheckboxProps } from '@material-ui/core/Checkbox/Checkbox'
 
+// CONTEXTO
+import FormContext from 'Views/NewForm/Helpers/Context'
+
 export interface EditableOptionProps {
 	InputElement?: React.FC<CheckboxProps>
 	onChange: (value: string) => unknown
 	onClose: EmptyFunction
 	onEnter: EmptyFunction
 	placeholder: string
-	preview?: boolean
 	value: string
-	name: string
 	id: number
 }
 
 const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// FORM PROPS
+	const formProps = useContext(FormContext)
 
 	// EVENTO DE ENTER
 	const onEnter = (event: KeyboardEvent) => {
@@ -55,17 +59,17 @@ const EditableOption: React.FC<EditableOptionProps> = (props: EditableOptionProp
 		<div className={Styles.container}>
 			{props.InputElement && <props.InputElement color='primary' checked={false} />}
 			<Input
-				autoFocus={!props.preview}
+				autoFocus={!formProps.preview}
 				onKeyDown={onEnter}
 				onChange={sendOptionText}
 				value={props.value}
 				placeholder={props.placeholder}
-				className={`${Styles.input} ${props.preview && Styles.optionPreview}`}
+				className={`${Styles.input} ${formProps.preview && Styles.optionPreview}`}
 				autoComplete='off'
-				id={`${props.name}_option_${props.id}`}
+				id={`${formProps.name}_option_${props.id}`}
 				inputProps={{ 'aria-label': 'Option' }}
 			/>
-			{!props.preview && (
+			{!formProps.preview && (
 				<Tooltip title={lang.components.tooltips.delete} arrow placement='left'>
 					<IconButton onClick={props.onClose}>
 						<Close />
