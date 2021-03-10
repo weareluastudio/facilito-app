@@ -238,6 +238,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 									{/* LISTA DE COMPONENTES */}
 									<ComponentsViewer
 										personalOptions={formData.current.includePersonalData}
+										checkoutOptions={formData.current.checkout}
 										onChangePersonalOptions={setPersonalInputs}
 										onChangeCheckoutOptions={setCheckoutOptions}
 										onRequired={changeRequiredComponent}

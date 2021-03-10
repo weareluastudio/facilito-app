@@ -116,13 +116,18 @@ const FormikForm = (props: FormikFormProps) => {
 								/>
 
 								{/* RESUMEN DE ORDEN */}
-								<FormSummary
-									handleDrawer={props.handleDrawer}
-									productsCounter={productsCounter[1]}
-									totalPrice={totalPrice}
-									cartItems={productsCounter[0]}
-									formData={props.formData}
-								/>
+								{totalPrice > 0 && (
+									<FormSummary
+										setFieldValue={formikProps.setFieldValue}
+										handleDrawer={props.handleDrawer}
+										totalPrice={totalPrice}
+										formValues={formikProps.values}
+										cartItems={productsCounter[0]}
+										formData={props.formData}
+										payMethodValue={formikProps.values['payMethod']}
+										shippingMethodValue={formikProps.values['shippingMethod']}
+									/>
+								)}
 							</div>
 
 							{/* BOTÓN DE ENVIAR */}
