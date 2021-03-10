@@ -100,6 +100,18 @@ const Index = () => {
 	}, [listForms])
 	computeAnswers()
 
+	// BORRAR FORMULARIO
+	const deleteForm = (fIndex: number) => () => {
+		setListForms((prevForms: FormInterface) => {
+			const tmpForms = { ...prevForms }
+			const newForms = prevForms.forms.filter((_form, index: number) => index !== fIndex)
+			const newAns = prevForms.answers.filter((_form, index: number) => index !== fIndex)
+			tmpForms.forms = newForms
+			tmpForms.answers = newAns
+			return tmpForms
+		})
+	}
+
 	return (
 		<div className={Styles.container}>
 			<section
@@ -154,6 +166,7 @@ const Index = () => {
 							<FormViewResults
 								key={key}
 								id={form.id}
+								onDelete={deleteForm(key)}
 								respuestas={listForms.answers[key] ? listForms.answers[key].data.length : 0}
 								state={form.public}
 								title={form.title}

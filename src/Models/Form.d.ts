@@ -18,7 +18,25 @@ interface Form {
 	id: string
 	bitly?: string
 	badge: string
+	checkout?: FormCheckout
 	lang: 'es' | 'en'
+}
+
+interface FormCheckout {
+	[index: string]: boolean | number
+	taxesNotIncluded: boolean
+	shippingNotIncluded: boolean
+	minimumPurchase: number
+	taxesPercentage: number
+	cardPercentage: number
+	shippingPrices?: ShippingPrice[]
+	noEmptyCart: boolean
+	allowSelectCategory: boolean
+}
+
+interface ShippingPrice {
+	name: string
+	price: number
 }
 
 interface FormUrl {
@@ -58,6 +76,8 @@ interface FormContainerProps extends BlockComponent {
 	onChange?: (component: keyof BlockComponent, value: FormInputValue) => unknown
 	onChangePersonalOptions?: (options: FormPersonalData) => unknown
 	personalOptions?: FormPersonalData
+	checkoutOptions?: FormCheckout
+	onChangeCheckoutOptions?: (options: FormCheckout) => unknown
 	onRequired?: (required: boolean) => unknown
 	onFile?: (url: string) => unknown
 	onDelete?: EmptyFunction
@@ -65,7 +85,6 @@ interface FormContainerProps extends BlockComponent {
 	active?: boolean
 	formId?: string
 }
-
 interface FormInputProps extends FormContainerProps {
 	onAddValue?: (props: keyof BlockComponent) => (values: string[]) => unknown
 	onWrite?: (props: keyof BlockComponent) => (ev: React.ChangeEvent) => unknown

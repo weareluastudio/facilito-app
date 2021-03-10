@@ -45,7 +45,31 @@
 				"back": "Atrás"
 			},
 			"products": {
-				"add": ["Seleccionar categoría", "Buscar producto"],
+				"checkout": "Abrir configuración de checkout",
+				"checkoutAlert": {
+					"title": "Checkout",
+					"body": "Configura el comportamiento del carrito, el checkout y productos en este formulario."
+				},
+				"checkoutInputs": [
+					"Tarifas de envío",
+					"Porcentaje de impuesto",
+					"Porcentaje de tarjeta",
+					"Monto mínimo de compra"
+				],
+				"shippingBtn": "Agregar método",
+				"shippingLabel": "Nombre",
+				"shippingPriceLabel": "Precio",
+				"shippingAlert": "Configura los métodos de envío y precios correspondientes disponibles para tus clientes.",
+				"checkoutOptions": ["Selección por categoría", "Impuesto no incluido", "Envío no incluido"],
+				"emptyError": {
+					"title": "Ocurrió un error",
+					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
+				},
+				"requiredError": {
+					"title": "Ocurrió un error",
+					"body": "Las opciones o extras \"{{ extras }}\" son obligatorios, intenta nuevamente cuando se completen."
+				},
+				"add": ["Categoría", "Buscar producto"],
 				"alert": {
 					"title": "Buscar productos",
 					"body": "Utiliza el siguiente buscador para seleccionar un producto y agregarlo a tu bloque de productos, solo puedes seleccionar un producto a la vez."
@@ -57,8 +81,10 @@
 				"info": {
 					"category": "Categoría: ",
 					"price": "Precio: ",
-					"sku": "SKU"
+					"sku": "SKU",
+					"select": "Te queda"
 				},
+				"select": "Seleccionar",
 				"cart": "Agregar a carrito",
 				"cartConfirmed": "Confirmar"
 			},
@@ -565,6 +591,32 @@
 			"hideGeo": "Hide map",
 			"labels": ["Short answer", "Paragraph", "Options", "Checkbox", "Dropdown", "Dates"],
 			"products": {
+				"checkout": "Open checkout settings",
+				"checkoutAlert": {
+					"title": "Checkout",
+					"body": "Set options for your shopping cart and checkout in yours forms."
+				},
+
+				"checkoutInputs": [
+					"Shipping prices",
+					"Tax percentage",
+					"Card percentage",
+					"Minimum purchase amount"
+				],
+				"shippingBtn": "Add method",
+				"shippingLabel": "Name",
+				"shippingPriceLabel": "Price",
+				"shippingAlert": "Configure the shipping methods available to your customers.",
+				"emptyError": {
+					"title": "An error occurred",
+					"body": "Select at least one product to add to the cart or close this window."
+				},
+
+				"requiredError": {
+					"title": "An error occurred",
+					"body": "Options or extras \"{{extras}}\" are required, try again when complete."
+				},
+				"checkoutOptions": ["Category selection", "Taxes not included", "Shipping not included"],
 				"add": ["Select category", "Search products"],
 				"alert": {
 					"title": "Search products",
@@ -573,12 +625,14 @@
 				"info": {
 					"category": "Categories: ",
 					"price": "Price: ",
-					"sku": "SKU"
+					"sku": "SKU",
+					"select": "Extras left"
 				},
 				"wait": {
 					"title": "Loading products ...",
 					"body": "Wait a minute, all your products are loading, this usually doesn't take long."
 				},
+				"select": "Select",
 				"cart": "Add to cart",
 				"cartConfirmed": "Confirm"
 			},

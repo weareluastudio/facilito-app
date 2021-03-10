@@ -1,5 +1,5 @@
 // UTILS
-import { replaceFormURL } from 'Utils/Forms'
+import saveFormSchema, { replaceFormURL } from 'Utils/Forms'
 import { getQRCode } from 'Utils/Tools'
 
 // ACTUALIZAR URL
@@ -49,4 +49,22 @@ export const updatePersonalInputs = (
 	components.forEach((component: FormContainerProps) => {
 		if (component.name.startsWith('date')) formData.current.includePersonalData.email = true
 	})
+}
+
+// ACTUALIZAR INPUTS DE CHECKOUT
+export const updateCheckoutOptions = (
+	formData: React.MutableRefObject<Form>,
+	checkoutOptions: FormCheckout,
+	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
+	companyID?: string
+) => {
+	// ASIGNAR PROPS
+	formData.current.checkout = checkoutOptions
+	formData.current.checkout.noEmptyCart = true
+
+	// GUARDAR Y ACTUALIZAR
+	if (companyID)
+		saveFormSchema(companyID, { checkout: checkoutOptions, id: formData.current.id }).then(() =>
+			setFormProps((prevProps) => prevProps)
+		)
 }

@@ -38,13 +38,19 @@ export const useRestoreProducts = (products: Product[], company: string) => {
 // LEER PRODUCTOS
 export const useCompanyProducts = (
 	setProducts: (products: Product[]) => unknown,
-	companyID?: string
+	components?: FormComponent[],
+	companyID?: string,
+	allowRequest?: boolean
 ) => {
 	useEffect(() => {
 		if (companyID) {
-			getProducts(companyID).then((products?: Product[]) => {
-				if (products) setProducts(products)
-			})
+			if (
+				components?.some((component: FormComponent) => component.name.startsWith('product')) ||
+				allowRequest
+			)
+				getProducts(companyID).then((products?: Product[]) => {
+					if (products) setProducts(products)
+				})
 		}
-	}, [setProducts, companyID])
+	}, [setProducts, companyID, components, allowRequest])
 }

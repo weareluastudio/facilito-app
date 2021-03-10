@@ -9,6 +9,14 @@ const getAnswerDoc = async (companyID: string, formID: string) => {
 	return formDoc
 }
 
+// BORRAR FORMULARIO
+export const deleteAnswersForm = async (companyID: string, formID: string) => {
+	// LEER
+	const businessCol = await getCollection('business')
+	const formDoc = businessCol.doc(companyID).collection('answers').doc(formID)
+	return await formDoc.delete()
+}
+
 // GUARDAR FORMULARIO
 export const saveFormAnswer = async (
 	companyID: string,

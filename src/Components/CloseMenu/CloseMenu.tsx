@@ -11,11 +11,14 @@ import HighlightOff from '@material-ui/icons/HighlightOff'
 // UTILS
 import { deleteForm, deleteFormFromStorage } from 'Utils/Forms'
 import { removeBusinessForm } from 'Utils/Business'
+import { deleteAnswersForm } from 'Utils/Answers'
+import { deleteEventForm } from 'Utils/Events'
 
 // PROPS
 interface CloseMenuProps {
 	anchorEl: HTMLElement | null
 	onClose: EmptyFunction
+	onDelete: EmptyFunction
 	open: boolean
 	urlCompany: string
 	formID: string
@@ -24,6 +27,7 @@ interface CloseMenuProps {
 const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 	// CERRAR SESIÓN
 	const logoutEv = () => {
+		props.onDelete()
 		window.Alert({
 			title: 'Eliminar formulario',
 			body: 'El formulario se eliminara de forma permanente ¿Deseas eliminarlo?',
@@ -32,6 +36,8 @@ const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 				await deleteForm(props.urlCompany, props.formID)
 				await removeBusinessForm(props.formID, props.urlCompany)
 				await deleteFormFromStorage(props.urlCompany, props.formID)
+				await deleteAnswersForm(props.urlCompany, props.formID)
+				await deleteEventForm(props.urlCompany, props.formID)
 			},
 		})
 	}

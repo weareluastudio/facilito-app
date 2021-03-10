@@ -1,431 +1,443 @@
 export interface Strings {
-    es: En;
-    en: En;
+	es: En
+	en: En
 }
 
 export interface En {
-    general:        General;
-    admission:      Admission;
-    components:     Components;
-    form:           Form;
-    calendar:       Calendar;
-    appBar:         AppBar;
-    sendMethods:    SendMethods;
-    customize:      Customize;
-    newForm:        NewForm;
-    signing:        Signing;
-    business:       Business;
-    login:          Login;
-    forms:          Forms;
-    summary:        EnSummary;
-    answers:        Answers;
-    visitor:        Visitor;
-    form_edit:      FormEdit;
-    products:       EnProducts;
-    settings:       Settings;
-    create_product: CreateProduct;
+	general: General
+	admission: Admission
+	components: Components
+	form: Form
+	calendar: Calendar
+	appBar: AppBar
+	sendMethods: SendMethods
+	customize: Customize
+	newForm: NewForm
+	signing: Signing
+	business: Business
+	login: Login
+	forms: Forms
+	summary: EnSummary
+	answers: Answers
+	visitor: Visitor
+	form_edit: FormEdit
+	products: EnProducts
+	settings: Settings
+	create_product: CreateProduct
 }
 
 export interface Admission {
-    title:   string;
-    text:    string;
-    buttons: string[];
-    role:    Role;
-    wait:    Wait;
+	title: string
+	text: string
+	buttons: string[]
+	role: Role
+	wait: Wait
 }
 
 export interface Role {
-    label: string;
-    roles: string[];
+	label: string
+	roles: string[]
 }
 
 export interface Wait {
-    title: string;
-    body:  string;
+	title: string
+	body: string
 }
 
 export interface Answers {
-    label:         string[];
-    date:          string;
-    list:          string;
-    name:          string;
-    send:          string;
-    state:         string;
-    actions:       string;
-    download_data: string;
+	label: string[]
+	date: string
+	list: string
+	name: string
+	send: string
+	state: string
+	actions: string
+	download_data: string
 }
 
 export interface AppBar {
-    search: string;
-    routes: string[];
+	search: string
+	routes: string[]
 }
 
 export interface Business {
-    wait:     Wait;
-    waitYet:  Wait;
-    errors:   string;
-    steps:    string[];
-    next:     string;
-    yetBrand: Brand;
-    newBrand: Brand;
+	wait: Wait
+	waitYet: Wait
+	errors: string
+	steps: string[]
+	next: string
+	yetBrand: Brand
+	newBrand: Brand
 }
 
 export interface Brand {
-    altBtn:      string;
-    title:       string;
-    info:        string;
-    onSend:      Wait;
-    inputs:      Category[];
-    phoneInput?: string;
-    category:    Category;
-    emailMsg?:   string[];
+	altBtn: string
+	title: string
+	info: string
+	onSend: Wait
+	inputs: Category[]
+	phoneInput?: string
+	category: Category
+	emailMsg?: string[]
 }
 
 export interface Category {
-    label:         string;
-    name:          string;
-    type:          string;
-    data?:         string[];
-    field:         string;
-    autocomplete?: string;
+	label: string
+	name: string
+	type: string
+	data?: string[]
+	field: string
+	autocomplete?: string
 }
 
 export interface Calendar {
-    title: string;
-    text:  string;
+	title: string
+	text: string
 }
 
 export interface Components {
-    tooltips:        Tooltips;
-    stepper:         Stepper;
-    requestGeo:      string;
-    hideGeo:         string;
-    labels:          string[];
-    products:        ComponentsProducts;
-    formInput:       FormInput;
-    date:            DateClass;
-    option:          Option;
-    media:           Media;
-    placeholder:     Placeholder;
-    geoPlaceholders: string[];
-    linkHelper:      string;
-    titleHelper:     string;
-    helper:          string;
+	tooltips: Tooltips
+	stepper: Stepper
+	requestGeo: string
+	hideGeo: string
+	labels: string[]
+	products: ComponentsProducts
+	formInput: FormInput
+	date: DateClass
+	option: Option
+	media: Media
+	placeholder: Placeholder
+	geoPlaceholders: string[]
+	linkHelper: string
+	titleHelper: string
+	helper: string
 }
 
 export interface DateClass {
-    title:            string;
-    validation:       string;
-    days:             string[];
-    range:            string;
-    rangeTitles:      string[];
-    time:             string;
-    reservation:      string;
-    errorReservation: Wait;
-    label:            string;
-    buttons:          string[];
+	title: string
+	validation: string
+	days: string[]
+	range: string
+	rangeTitles: string[]
+	time: string
+	reservation: string
+	errorReservation: Wait
+	label: string
+	buttons: string[]
 }
 
 export interface FormInput {
-    required: string;
-    new:      string;
+	required: string
+	new: string
 }
 
 export interface Media {
-    label: string;
+	label: string
 }
 
 export interface Option {
-    label: string;
-    btn:   string;
+	label: string
+	btn: string
 }
 
 export interface Placeholder {
-    short:     string;
-    long:      string;
-    products:  string;
-    options:   string;
-    checkbox:  string;
-    link:      string;
-    title:     string;
-    image:     string;
-    imageHref: string;
-    video:     string;
-    videoHref: string;
+	short: string
+	long: string
+	products: string
+	options: string
+	checkbox: string
+	link: string
+	title: string
+	image: string
+	imageHref: string
+	video: string
+	videoHref: string
 }
 
 export interface ComponentsProducts {
-    add:           string[];
-    alert:         Wait;
-    info:          Info;
-    wait:          Wait;
-    cart:          string;
-    cartConfirmed: string;
+	checkout: string
+	checkoutAlert: Wait
+	checkoutInputs: string[]
+	shippingBtn: string
+	shippingLabel: string
+	shippingPriceLabel: string
+	shippingAlert: string
+	emptyError: Wait
+	requiredError: Wait
+	checkoutOptions: string[]
+	add: string[]
+	alert: Wait
+	info: Info
+	wait: Wait
+	select: string
+	cart: string
+	cartConfirmed: string
 }
 
 export interface Info {
-    category: string;
-    price:    string;
-    sku:      string;
+	category: string
+	price: string
+	sku: string
+	select: string
 }
 
 export interface Stepper {
-    next: string;
-    back: string;
+	next: string
+	back: string
 }
 
 export interface Tooltips {
-    new:      string;
-    link:     string;
-    title:    string;
-    image:    string;
-    video:    string;
-    drag:     string;
-    delete:   string;
-    copy:     string;
-    required: string;
-    products: string;
-    geo:      string;
+	new: string
+	link: string
+	title: string
+	image: string
+	video: string
+	drag: string
+	delete: string
+	copy: string
+	required: string
+	products: string
+	geo: string
 }
 
 export interface CreateProduct {
-    create:              string;
-    back:                string;
-    save_product:        string;
-    title:               string;
-    description:         string;
-    categori:            string;
-    add_extras:          string;
-    add:                 string;
-    new_categori:        string;
-    save:                string;
-    picture_product:     string;
-    recomendate_picture: string;
-    size_max:            string;
-    replace_picture:     string;
-    price_product:       string;
-    price_promo:         string;
-    united:              string;
-    united_name:         string;
-    active:              string;
-    SKU:                 string;
-    stock:               string;
-    stock_infinite:      string;
-    stock_limited:       string;
-    stock_no:            string;
-    state:               string;
-    the_products:        string;
-    product_desta:       string;
-    desta:               string;
-    the_products_desta:  string;
+	create: string
+	back: string
+	save_product: string
+	title: string
+	description: string
+	categori: string
+	add_extras: string
+	add: string
+	new_categori: string
+	save: string
+	picture_product: string
+	recomendate_picture: string
+	size_max: string
+	replace_picture: string
+	price_product: string
+	price_promo: string
+	united: string
+	united_name: string
+	active: string
+	SKU: string
+	stock: string
+	stock_infinite: string
+	stock_limited: string
+	stock_no: string
+	state: string
+	the_products: string
+	product_desta: string
+	desta: string
+	the_products_desta: string
 }
 
 export interface Customize {
-    title:       string;
-    back:        string;
-    bannerTitle: string;
-    imageHelp:   string;
-    bannerHelp:  string;
-    gradient:    string;
-    degrees:     string;
-    image:       string;
-    banner:      string;
+	title: string
+	back: string
+	bannerTitle: string
+	imageHelp: string
+	bannerHelp: string
+	gradient: string
+	degrees: string
+	image: string
+	banner: string
 }
 
 export interface Form {
-    summary:       FormSummary;
-    geo:           string;
-    validation:    Validation;
-    cart:          Cart;
-    hiddenForm:    string;
-    submit:        string;
-    notification:  string;
-    submitSubject: string;
-    submitTitle:   string;
-    sendAlert:     Wait;
-    success:       Wait;
+	summary: FormSummary
+	geo: string
+	validation: Validation
+	cart: Cart
+	hiddenForm: string
+	submit: string
+	notification: string
+	submitSubject: string
+	submitTitle: string
+	sendAlert: Wait
+	success: Wait
 }
 
 export interface Cart {
-    title:    string;
-    name:     string;
-    guest:    string;
-    desc:     string;
-    payTitle: string;
-    pay:      string[];
+	title: string
+	name: string
+	guest: string
+	desc: string
+	payTitle: string
+	pay: string[]
 }
 
 export interface FormSummary {
-    title:      string;
-    items:      string;
-    desc:       string;
-    products:   string;
-    totalOf:    string;
-    orderTotal: string;
-    payMethod:  string;
+	title: string
+	items: string
+	desc: string
+	products: string
+	totalOf: string
+	orderTotal: string
+	payMethod: string
 }
 
 export interface Validation {
-    required: string;
-    date:     string;
-    name:     string;
+	required: string
+	date: string
+	name: string
 }
 
 export interface FormEdit {
-    change_perfil:     string;
-    select_tema:       string;
-    edit_info:         string;
-    name_business:     string;
-    descript_business: string;
-    cat_business:      string;
-    url_business1:     string;
-    url_business2:     string;
-    saving_business:   string;
-    view_visitor:      string;
+	change_perfil: string
+	select_tema: string
+	edit_info: string
+	name_business: string
+	descript_business: string
+	cat_business: string
+	url_business1: string
+	url_business2: string
+	saving_business: string
+	view_visitor: string
 }
 
 export interface Forms {
-    accountMenuOptions: string[];
-    forms:              string;
-    "forms-desc":       string;
-    filter:             string;
-    "create-form":      string;
-    form_recent:        string;
-    public:             string;
-    hidden:             string;
-    answers:            string;
+	accountMenuOptions: string[]
+	forms: string
+	'forms-desc': string
+	filter: string
+	'create-form': string
+	form_recent: string
+	public: string
+	hidden: string
+	answers: string
 }
 
 export interface General {
-    title: string;
+	title: string
 }
 
 export interface Login {
-    facebook:   string;
-    google:     string;
-    welcome:    string;
-    forgot:     string;
-    signing:    string;
-    remember:   string;
-    cta:        string;
-    formInputs: Category[];
+	facebook: string
+	google: string
+	welcome: string
+	forgot: string
+	signing: string
+	remember: string
+	cta: string
+	formInputs: Category[]
 }
 
 export interface NewForm {
-    splash:          string;
-    iFrame:          IFrame;
-    banner:          Calendar;
-    personalOptions: PersonalOptions;
-    cloudLoad:       string;
-    shareMenu:       ShareMenu;
-    idField:         string;
-    options:         string[];
-    optionsAlert:    Wait;
-    publishAlert:    Wait;
-    share:           Wait;
-    shareFrame:      Wait;
-    shareSuccess:    ShareSuccess;
-    publishSuccess:  PublishSuccess;
-    publishMsg:      string;
-    loadImage:       Wait;
-    loadedImage:     string;
-    cloud:           string;
-    title:           string;
-    topbarBtns:      string[];
-    publishConfig:   string;
-    publish:         string;
-    unPublish:       string;
-    emptyAlert:      Wait;
-    defValues:       DefValues;
-    unPublishAlert:  Wait;
-    dnd:             string;
-    description:     string;
-    emptyList:       string;
+	splash: string
+	iFrame: IFrame
+	banner: Calendar
+	personalOptions: PersonalOptions
+	cloudLoad: string
+	shareMenu: ShareMenu
+	idField: string
+	options: string[]
+	optionsAlert: Wait
+	publishAlert: Wait
+	share: Wait
+	shareFrame: Wait
+	shareSuccess: ShareSuccess
+	publishSuccess: PublishSuccess
+	publishMsg: string
+	loadImage: Wait
+	loadedImage: string
+	cloud: string
+	title: string
+	topbarBtns: string[]
+	publishConfig: string
+	publish: string
+	unPublish: string
+	emptyAlert: Wait
+	defValues: DefValues
+	unPublishAlert: Wait
+	dnd: string
+	description: string
+	emptyList: string
 }
 
 export interface DefValues {
-    short:       string;
-    multiple:    string;
-    long:        string;
-    helper:      string;
-    link:        string;
-    title:       string;
-    description: string;
-    select:      string;
+	short: string
+	multiple: string
+	long: string
+	helper: string
+	link: string
+	title: string
+	description: string
+	select: string
 }
 
 export interface IFrame {
-    title:    string;
-    sizesLbl: string;
-    sizes:    string[];
-    preview:  string;
-    copy:     string;
+	title: string
+	sizesLbl: string
+	sizes: string[]
+	preview: string
+	copy: string
 }
 
 export interface PersonalOptions {
-    name:       string;
-    nameHelper: string;
-    helper:     string;
-    title:      string;
-    fields:     string[];
-    helpers:    string[];
+	name: string
+	nameHelper: string
+	helper: string
+	title: string
+	fields: string[]
+	helpers: string[]
 }
 
 export interface PublishSuccess {
-    title:  string;
-    body:   string;
-    see:    string;
-    seeBtn: string;
+	title: string
+	body: string
+	see: string
+	seeBtn: string
 }
 
 export interface ShareMenu {
-    link:   string;
-    insert: string;
-    qr:     string;
+	link: string
+	insert: string
+	qr: string
 }
 
 export interface ShareSuccess {
-    title: string;
-    body:  string;
-    bit:   string;
+	title: string
+	body: string
+	bit: string
 }
 
 export interface EnProducts {
-    cat_products: string;
-    product_1:    string;
-    categoris:    string;
-    new_product:  string;
-    title:        string;
-    categori:     string;
-    price:        string;
-    state:        string;
-    actions:      string;
-    edith:        string;
+	cat_products: string
+	product_1: string
+	categoris: string
+	new_product: string
+	title: string
+	categori: string
+	price: string
+	state: string
+	actions: string
+	edith: string
 }
 
 export interface SendMethods {
-    whts:   string;
-    wError: string;
-    wEmail: string;
-    email:  string;
-    btn:    string;
-    cancel: string;
+	whts: string
+	wError: string
+	wEmail: string
+	email: string
+	btn: string
+	cancel: string
 }
 
 export interface Settings {
-    print: string;
+	print: string
 }
 
 export interface Signing {
-    nameInput: string;
-    create:    string;
+	nameInput: string
+	create: string
 }
 
 export interface EnSummary {
-    title: string;
-    desc:  string;
+	title: string
+	desc: string
 }
 
 export interface Visitor {
-    edit: string;
+	edit: string
 }
