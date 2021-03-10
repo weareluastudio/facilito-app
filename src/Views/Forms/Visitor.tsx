@@ -8,9 +8,6 @@ import Styles from './Forms.module.scss'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import { readFormSchema } from 'Utils/Forms'
 
-// HOOKS
-// import { useCompany } from 'Hooks/Context'
-
 // LENGUAJE
 import { useAnonymous, useStrings } from 'Hooks/Context'
 
@@ -38,9 +35,6 @@ const Visitor = (props: RouteComponentProps) => {
 	})
 	// LENGUAJE
 	const lang = useStrings()
-
-	// COMPANIA
-	// const company = useCompany()
 
 	// HISTORIAL
 	const history = useHistory()
@@ -85,6 +79,7 @@ const Visitor = (props: RouteComponentProps) => {
 			Promise.all(listPromises).then((res: (Form | undefined)[]) => {
 				const newList = res.filter((form: Form | undefined) => form !== undefined) as Form[]
 				setStateForms(newList)
+				console.log(newList, '\n',company.forms)
 			})
 		}
 	}, [company])
