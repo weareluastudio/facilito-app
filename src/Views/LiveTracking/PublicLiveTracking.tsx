@@ -36,11 +36,14 @@ const PublicLiveTracking: React.FC<RouteComponentProps<URLProperties>> = (
 
 	useAnswersIndex(setStateAnswer, index, form[0]?.id, form[1])
 
-	console.log('res:', data[0], stateAnswer)
+	// console.log('res:', form[0])
 
 	return (
 		<section className={Styles.container}>
-			<h1>Facilito Order Tracking</h1>
+			<div className={Styles.header} style={{ background: form[0]?.background }}>
+				<h1>Facilito Order Tracking</h1>
+				<div className={Styles.cont_info_header}></div>
+			</div>
 			<div className={Styles.cont_live}>
 				<Stepper activeStep={stateAnswer + 1} alternativeLabel className={Styles.stepper}>
 					{data.map((dat_: { name: string; color?: string }, index: number) => {
