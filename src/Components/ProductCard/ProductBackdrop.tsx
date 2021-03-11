@@ -113,11 +113,17 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 		setExtrasCounter(extras ? extras.map(() => null) : [])
 	}, [extras])
 
+	// CERRAR
+	const onClose = () => {
+		setProductsCounter(0)
+		props.closeBackdropProduct()
+	}
+
 	return (
 		<Backdrop className={Styles.productBackdrop} open={Boolean(props.currentProduct)}>
 			{props.currentProduct?.product && (
 				<>
-					<IconButton onClick={props.closeBackdropProduct} className={Styles.backdropClose}>
+					<IconButton onClick={onClose} className={Styles.backdropClose}>
 						<Close />
 					</IconButton>
 

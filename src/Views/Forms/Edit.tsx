@@ -132,7 +132,7 @@ const Edit = () => {
 
 	// ENVIAR A "VER COMO VISITANTE"
 	const sendVisitor = () => {
-		history.push(ROUTES.visitor.replace(':companyIRL', company?.url || ''))
+		if (company?.url) history.push(ROUTES.visitor.replace(':companyURL', company.url))
 	}
 
 	// SERVICIO DE IMPRESIÓN
@@ -210,9 +210,7 @@ const Edit = () => {
 
 	return (
 		<div className={Styles.container} style={{ paddingBottom: '36px', marginBottom: '50px' }}>
-			<section
-				className={Styles.header}
-				style={{background: color}}>
+			<section className={Styles.header} style={{ background: color }}>
 				<div className={Styles.header_info}>
 					{company?.picture ? <img src={company.picture} alt={dataBusiness.name} /> : <Business />}
 					<div className={Styles.header_info_text}>

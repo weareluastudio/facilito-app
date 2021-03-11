@@ -27,12 +27,12 @@ interface CloseMenuProps {
 const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 	// CERRAR SESIÓN
 	const logoutEv = () => {
-		props.onDelete()
 		window.Alert({
 			title: 'Eliminar formulario',
 			body: 'El formulario se eliminara de forma permanente ¿Deseas eliminarlo?',
 			type: 'confirm',
 			onConfirm: async () => {
+				props.onDelete()
 				await deleteForm(props.urlCompany, props.formID)
 				await removeBusinessForm(props.formID, props.urlCompany)
 				await deleteFormFromStorage(props.urlCompany, props.formID)

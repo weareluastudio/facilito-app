@@ -16,6 +16,9 @@ import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
 import { setGeoRefs } from './Tools'
 
+// COMPONENTES
+import paymentAlert from '../Components/CardPayment'
+
 export const sendForm = async (
 	data: any,
 	lang: En,
@@ -26,6 +29,13 @@ export const sendForm = async (
 	companyID?: string,
 	formId?: string
 ) => {
+	// PROCESAR PAGO PARA MAMMAMARIA
+	if (
+		data['payMethod'] === lang.form.cart.pay[1] &&
+		(companyID === 'mammamaria' || companyID === 'frankspizzawestmilford')
+	)
+		await paymentAlert(lang, data.total.replace(formData?.badge, '').substr(1), companyID)
+
 	// ALERTA DE INICIO
 	window.Alert({
 		...lang.form.sendAlert,
