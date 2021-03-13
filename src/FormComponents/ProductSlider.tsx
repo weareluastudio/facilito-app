@@ -127,7 +127,9 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 			(checkoutSettings[ev.target.name] = +ev.target.value)
 
 		// ALERTA DE MÉTODOS DE ENVÍO
-		const shippingMethods = () =>
+		const shippingMethods = () => {
+			// GUARDAR
+			if (onChangeCheckoutOptions) onChangeCheckoutOptions(checkoutSettings)
 			window.Alert({
 				title: lang.components.products.checkoutInputs[0],
 				body: lang.components.products.shippingAlert,
@@ -142,6 +144,7 @@ const ProductSlider: React.FC<FormContainerProps> = (props: FormContainerProps) 
 					/>
 				),
 			})
+		}
 
 		window.Alert({
 			...lang.components.products.checkoutAlert,
