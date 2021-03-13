@@ -4,9 +4,6 @@ import React, { useRef, useState } from 'react'
 // PAQUETES DE LENGUAJES
 import Langs from 'Lang/Strings.json'
 
-// ASSETS
-import Logo from 'Assets/brand/logo.png'
-
 // HOOKS
 import { useFormSchemaLoader, useBackground, useGeoComponents } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
@@ -16,7 +13,6 @@ import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 import Styles from './Form.module.scss'
 
 // COMPONENTES
-import CircularProgress from '@material-ui/core/CircularProgress'
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormikForm from './Components/FormikForm'
 
@@ -31,6 +27,7 @@ import { ThemeProvider } from '@material-ui/core/styles'
 import MainContext from 'Context/MainContext'
 import { useBusinessLoader } from 'Hooks/Business'
 import { useCompanyProducts } from 'Hooks/Products'
+import Splash from 'Components/Splash/Splash'
 
 // PROPIEDADES
 interface FormProps {
@@ -108,64 +105,57 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// USAR COMPONENTES DE LOCALIZACIÓN
 	useGeoComponents(formData?.components || [], geoRef, lang)
 
-	// OCULTAR
-	const hiddenText: boolean = formData ? formData.public === false : false
-	const loadedForm: boolean = company
-		? formData !== undefined && company.url === companyURL
-		: formData !== undefined
+	// ES UN FORMULARIO PUBLICO
+	const isPublicForm: boolean = formData?.public || false
 
-	const readyToLoad: boolean = formData !== undefined && formData?.public
+	// FORMULARIO CARGADO
+	const formLoaded: boolean = formData !== undefined && formData !== undefined
 
-	if (formData && readyToLoad && (company !== null || isAnonymous))
-		return (
-			<MainContext.Provider
-				value={{
-					darkMode: false,
-					badge: formData.badge,
-					setBadge: () => {},
-					lang,
-					langCode: formData.lang,
-					setLangCode: () => {},
-				}}>
-				{/* TEMA PERSONALIZADO */}
-				<ThemeProvider theme={generateTheme(defColors)}>
-					<div className={Styles.container}>
-						<div className={Styles.viewContent}>
-							{/* HEADER */}
-							<FormHeader
-								formTitle={formData.title}
-								formDescription={formData.description}
-								banner={formData.banner}
-								company={formData.company}
-								previewMode
-								clientMode
-							/>
+	// ESTA LISTO PARA MOSTRAR
+	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
 
-							{/* FORMULARIO */}
-							<FormikForm
-								formData={formData}
-								sendFormEvent={sendFormEvent}
-								openDrawer={openDrawer}
-								handleDrawer={handleDrawer}
-								products={products}
-							/>
+	return (
+		<>
+			<Splash hide={readyToLoad}/>
+			{formData && (readyToLoad || company?.url === companyURL) && (
+				<MainContext.Provider
+					value={{
+						darkMode: false,
+						badge: formData.badge,
+						setBadge: () => {},
+						lang,
+						langCode: formData.lang,
+						setLangCode: () => {},
+					}}>
+					{/* TEMA PERSONALIZADO */}
+					<ThemeProvider theme={generateTheme(defColors)}>
+						<div className={Styles.container}>
+							<div className={Styles.viewContent}>
+								{/* HEADER */}
+								<FormHeader
+									formTitle={formData.title}
+									formDescription={formData.description}
+									banner={formData.banner}
+									company={formData.company}
+									previewMode
+									clientMode
+								/>
+
+								{/* FORMULARIO */}
+								<FormikForm
+									formData={formData}
+									sendFormEvent={sendFormEvent}
+									openDrawer={openDrawer}
+									handleDrawer={handleDrawer}
+									products={products}
+								/>
+							</div>
 						</div>
-					</div>
-				</ThemeProvider>
-			</MainContext.Provider>
-		)
-	// SPLASH SCREEN
-	else
-		return (
-			<div className={`${Styles.splash}`}>
-				<img src={Logo} alt='Logo' />
-				<div className={Styles.splashLoad}>
-					{hiddenText && lang.form.hiddenForm}
-					{!loadedForm && lang.newForm.splash}
-					{!hiddenText && <CircularProgress />}
-				</div>
-			</div>
-		)
+					</ThemeProvider>
+				</MainContext.Provider>
+			)}
+		</>
+	)
 }
 
 export default FormView

@@ -383,9 +383,18 @@ export const orderAnswers = (
 	// AGREGAR DATOS EXTRA
 	// @ts-ignore
 	orderedAnswers.splice(multiIndex, 0, personalObj)
+	orderedAnswers.push(data.shippingMethod)
+	orderedAnswers.push(data.payMethod)
 	orderedAnswers.push(data.total)
 
 	// RETORNAR
 	const dataAnswers = orderedAnswers.filter(Boolean).flat() as FormAnswerItem[]
 	return dataAnswers
+}
+
+// STRING DE FECHA
+export const answerStringDate = (date: Date) => {
+	return `${parseDate(date).toLocaleDateString('en-GB')}, ${parseDate(date).toLocaleTimeString(
+		'en-US'
+	)}`
 }

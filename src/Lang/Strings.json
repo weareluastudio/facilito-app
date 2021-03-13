@@ -133,9 +133,11 @@
 			"helper": "Agrega un texto de ayuda"
 		},
 		"form": {
+			"date": "Enviado el ",
 			"summary": {
 				"title": "Resumen de orden",
 				"items": "Items en carrito",
+				"searched": "Productos buscados",
 				"desc": "Descripción",
 				"products": "Productos",
 				"totalOf": "Total {{ badge }}",
@@ -704,6 +706,7 @@
 			"helper": "Add a help text"
 		},
 		"form": {
+			"date": "Sended on ",
 			"summary": {
 				"title": "Order summary",
 				"items": "Items on cart",
@@ -711,6 +714,7 @@
 				"products": "Products",
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Order total",
+				"searched": "Searched products",
 				"payMethod": "Payment in cash"
 			},
 			"geo": "Location",

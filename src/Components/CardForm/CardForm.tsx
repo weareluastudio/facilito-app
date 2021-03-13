@@ -39,6 +39,7 @@ const CardForm = (props: CardFormProps) => {
 	const lang = useStrings()
 
 	// ESTADO
+	const [expiry, setExpiry] = useState<string[]>(['', ''])
 	const [state, setState] = useState<CardData>({
 		cvc: '',
 		expiry: '',
@@ -68,20 +69,22 @@ const CardForm = (props: CardFormProps) => {
 	// INPUT DE FECHA
 	const handleExpiry = (isMonth: boolean) => (ev: React.ChangeEvent<HTMLInputElement>) => {
 		// VALOR
-		ev.persist()
-		const value = parseInt(ev.target.value, 10)
-		let formatValue: string = ''
+		const value = Math.min(isMonth ? 12 : 100, Math.max(0, +ev.target.value))
+		let formatValue: string = value.toString()
 		if (value < 10) formatValue = `0${value}`
-		else formatValue = value ? value.toString() : ''
 
 		// ACTUALIZAR
-		setState((prevData: CardData) => {
-			const prevExpiry = prevData.expiry.split('/')
-			const newExpiry = isMonth
-				? `${formatValue || '00'}/${prevExpiry[1] || '00'}`
-				: `${prevExpiry[0] || '00'}/${formatValue || '00'}`
-			return { ...prevData, expiry: newExpiry }
+		setExpiry((prevData: string[]) => {
+			const copy = [...prevData]
+			copy[isMonth ? 0 : 1] = value.toString()
+			return copy
 		})
+
+		// ACTUALIZAR DATOS DE TARJETA
+		setState((prevCard: CardData) => ({
+			...prevCard,
+			expiry: `${isMonth ? formatValue : expiry[0]}/${!isMonth ? formatValue : expiry[1]}`,
+		}))
 	}
 
 	// ENVIAR DATOS
@@ -150,11 +153,9 @@ const CardForm = (props: CardFormProps) => {
 						<TextField
 							fullWidth
 							variant='outlined'
-							type='tel'
-							inputProps={{
-								maxLength: 2,
-							}}
+							type='number'
 							name='month'
+							value={expiry[0]}
 							onChange={handleExpiry(true)}
 							onFocus={handleInputFocus('expiry')}
 							label={lang.form.cart.fields[2]}
@@ -163,10 +164,8 @@ const CardForm = (props: CardFormProps) => {
 						<TextField
 							fullWidth
 							variant='outlined'
-							type='tel'
-							inputProps={{
-								maxLength: 2,
-							}}
+							type='number'
+							value={expiry[1]}
 							onChange={handleExpiry(false)}
 							name='year'
 							onFocus={handleInputFocus('expiry')}

@@ -245,6 +245,7 @@ export interface Customize {
 }
 
 export interface Form {
+    date:          string;
     summary:       FormSummary;
     geo:           string;
     validation:    Validation;
@@ -279,6 +280,7 @@ export interface FormSummary {
     products:   string;
     totalOf:    string;
     orderTotal: string;
+    searched:   string;
     payMethod:  string;
 }
 

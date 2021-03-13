@@ -1,6 +1,6 @@
 // TOOLS
 import { En } from 'Env/Strings'
-import { parseDate } from 'Utils/Tools'
+import { answerStringDate } from 'Utils/Tools'
 
 // REDUCIR RESPUESTAS
 export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En) => {
@@ -72,22 +72,30 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 }
 
 // TRADUCIR FECHAS
-export const reduceDates = (filteredData: any) => {
+export const reduceDates = (filteredData: any, lang: En) => {
 	// COPIAR
 	const customDates = { ...filteredData }
 	Object.keys(customDates).forEach((key: string) => {
 		if (key.startsWith('date')) {
 			customDates[key].quest = '📆 ' + customDates[key].quest
-			customDates[key].answer = `${parseDate(customDates[key].answer).toLocaleDateString(
-				'en-GB'
-			)}, ${parseDate(customDates[key].answer).toLocaleTimeString('en-US')}`
+			customDates[key].answer = `${answerStringDate(customDates[key].answer[0])}${
+				customDates[key].answer.length === 2
+					? `- ${answerStringDate(customDates[key].answer[1])}`
+					: ''
+			}`
 		} else if (key.startsWith('short')) customDates[key].quest = '🗒 ' + customDates[key].quest
 		else if (key.startsWith('long')) customDates[key].quest = '📄 ' + customDates[key].quest
 		else if (key.startsWith('radios')) customDates[key].quest = '🔘 ' + customDates[key].quest
-		else if (key.startsWith('checkboxes')) customDates[key].quest = '☑️ ' + customDates[key].quest
+		else if (key.startsWith('checkboxes')) customDates[key].quest = '✅ ' + customDates[key].quest
 		else if (key.startsWith('select')) customDates[key].quest = '🗂 ' + customDates[key].quest
-		else if (key.startsWith('products')) customDates[key].quest = '🛒 ' + customDates[key].quest
-		else if (key.startsWith('total')) customDates[key].quest = '💰 ' + customDates[key].quest
+		else if (key.startsWith('products')) {
+			if (key === 'products_0') customDates[key].quest = '🏷 ' + lang.form.summary.searched
+			else customDates[key].quest = '🏷 ' + customDates[key].quest
+		} else if (key.startsWith('total')) customDates[key].quest = '💰 ' + customDates[key].quest
+		else if (key.startsWith('payMethod')) customDates[key].quest = '💵 ' + customDates[key].quest
+		else if (key.startsWith('shippingMethod'))
+			customDates[key].quest = '🚘 ' + customDates[key].quest
+		else if (key.startsWith('coupon')) customDates[key].quest = '🎟️ ' + customDates[key].quest
 	})
 
 	// RETORNO

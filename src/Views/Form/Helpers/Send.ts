@@ -85,7 +85,16 @@ export const sendForm = async (
 		// CREAR OBJETO
 		dataCopy[id] = {
 			answer: data[id],
-			quest: compQuest ? compQuest?.label : '',
+			quest:
+				id === 'total'
+					? lang.form.summary.orderTotal
+					: id === 'payMethod'
+					? lang.form.cart.payTitle.replace(':', '')
+					: id === 'shippingMethod'
+					? lang.form.cart.shipping
+					: compQuest
+					? compQuest?.label
+					: '',
 		}
 	})
 
@@ -151,7 +160,7 @@ export const sendForm = async (
 
 	// ENVIAR
 	if (formId && companyID) {
-		await saveFormAnswer(companyID, formId, reduceDates(filterData)).then(async () => {
+		await saveFormAnswer(companyID, formId, reduceDates(filterData, lang)).then(async () => {
 			// ALERTA DE ENVIADOS
 			const successAlert = () => {
 				window.Alert({
