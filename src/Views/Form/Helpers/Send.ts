@@ -132,7 +132,8 @@ export const sendForm = async (
 				)
 
 				// AGREGAR DURACIÓN
-				const endDate: Date = new Date(parseDate(filterData[formKey].answer).getTime())
+				// @ts-ignore
+				const endDate: Date = new Date(parseDate(filterData[formKey].answer[0]).getTime())
 				const startDate: Date = new Date(endDate.getTime())
 				endDate.setMinutes(endDate.getMinutes() + (component?.duration || 0))
 

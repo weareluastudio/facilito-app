@@ -394,7 +394,7 @@ export const orderAnswers = (
 
 // STRING DE FECHA
 export const answerStringDate = (date: Date) => {
-	return `${parseDate(date).toLocaleDateString('en-GB')}, ${parseDate(date).toLocaleTimeString(
+	return `${parseDate(date)?.toLocaleDateString('en-GB')}, ${parseDate(date)?.toLocaleTimeString(
 		'en-US'
 	)}`
 }

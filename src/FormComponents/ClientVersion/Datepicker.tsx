@@ -31,7 +31,7 @@ const DatePicker = (props: DateComponent) => {
 	const onChange = (date: Date | null) => {
 		// ENVIAR NULO
 		const sendNull = () =>
-			props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, null)
+			props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, [null, null])
 
 		// TIEMPOS MÁXIMOS
 		const time = props.time ? [parseDate(props.time[0]), parseDate(props.time[1])] : undefined
@@ -48,9 +48,9 @@ const DatePicker = (props: DateComponent) => {
 				currentSeconds > maxSeconds[0] &&
 				currentSeconds < maxSeconds[1]
 			) {
-				if (props.reservations)
-					props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, date)
-				else window.Alert({ ...lang.components.date.errorReservation, type: 'error' })
+				if (props.reservations) {
+					props.setFieldValue && props.setFieldValue(props.name + '_' + props.id, [date])
+				} else window.Alert({ ...lang.components.date.errorReservation, type: 'error' })
 			} else sendNull()
 		} else sendNull()
 	}
