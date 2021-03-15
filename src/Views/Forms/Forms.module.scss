@@ -435,8 +435,10 @@
 	overflow-x: auto;
 
 	.slider {
-		width: max-content;
+		width: 100%;
 		@include flexPosition(row, center, center);
+		flex-wrap: wrap;
+		margin-bottom: 20px;
 
 		.formCard {
 			@include flexPosition(column, center, center);
@@ -449,7 +451,7 @@
 			padding: 20px;
 			margin-right: 20px;
 			cursor: pointer;
-			transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+			// transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
 
 			&:hover {
 				background-color: #346898;

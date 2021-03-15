@@ -36,8 +36,8 @@
 
 .cont_stock {
 	width: 100%;
-	max-height: 500px;
-	@include flexPosition(row, flex-start, center);
+	max-height: 300px;
+	@include flexPosition(row, space-between, center);
 	flex-wrap: wrap;
 	overflow-y: auto;
 	background: #f2f2f2;
@@ -67,7 +67,8 @@
 
 		&:hover {
 			.icon_delete {
-				opacity: 1;
+				// Mostrar cuando se eliminan las imagenes
+				opacity: 0;
 			}
 		}
 	}
