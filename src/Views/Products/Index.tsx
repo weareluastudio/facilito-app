@@ -46,8 +46,17 @@ import {
 	removeProductBusiness,
 	updateBusinessCategories,
 } from 'Utils/Business'
+import SelectForm from 'Components/InputForm/SelectForm'
 
 const windowWidth = window.innerWidth * 0.87 - 60
+
+const optionsSelect = [
+	{ name: 'Todos', value: 0 },
+	{ name: 'Nombre A-Z', value: 1 },
+	{ name: 'Nombre Z-A', value: 2 },
+	{ name: 'Categoria A-Z', value: 3 },
+	{ name: 'Categoria Z-A', value: 4 },
+]
 
 // COMPONENTE
 const Index = () => {
@@ -66,6 +75,7 @@ const Index = () => {
 
 	// REFERENCIA
 	const list = useRef<HTMLElement | null>(null)
+	const refProducts = useRef<Product[]>([])
 
 	// CONTEX COMPANY
 	const setCompany = useSetCompanyCtx()
@@ -87,6 +97,7 @@ const Index = () => {
 			getProducts(company.id).then((products?: Product[]) => {
 				if (products) {
 					setProducts(products)
+					refProducts.current = products
 				}
 			})
 		}
@@ -201,6 +212,66 @@ const Index = () => {
 		closeEditMenu()
 	}
 
+	// FILTRO DE PRODUCTOS
+	const changeFilter = (e: any) => {
+		const value: number = parseInt(e.target.value)
+		let tmp: Product[] = []
+
+		switch (value) {
+			case 0:
+				setProducts(refProducts.current)
+				break
+			case 1:
+				tmp = refProducts.current.sort((a: any, b: any) => {
+					if (a.title > b.title) {
+						return 1
+					}
+					if (a.title < b.title) {
+						return -1
+					}
+					return 0
+				})
+				setProducts([...tmp])
+				break
+			case 2:
+				tmp = refProducts.current.sort((a: any, b: any) => {
+					if (a.title < b.title) {
+						return 1
+					}
+					if (a.title > b.title) {
+						return -1
+					}
+					return 0
+				})
+				setProducts([...tmp])
+				break
+			case 3:
+				tmp = refProducts.current.sort((a: any, b: any) => {
+					if (a.category > b.category) {
+						return 1
+					}
+					if (a.category < b.category) {
+						return -1
+					}
+					return 0
+				})
+				setProducts([...tmp])
+				break
+			case 4:
+				tmp = refProducts.current.sort((a: any, b: any) => {
+					if (a.category < b.category) {
+						return 1
+					}
+					if (a.category > b.category) {
+						return -1
+					}
+					return 0
+				})
+				setProducts([...tmp])
+				break
+		}
+	}
+
 	return (
 		<>
 			<div className={Styles.container}>
@@ -234,6 +305,13 @@ const Index = () => {
 						<p>{`${products.length} ${lang.products.product_1} ${company?.name}`}</p>
 					</div>
 					<div className={Styles.cont_buttons}>
+					<SelectForm
+							name=''
+							onChange={(e: any) => changeFilter(e)}
+							defautlValue='0'
+							options={optionsSelect}
+							width='150px'
+						/>
 						<ButtonFA
 							background='#fff'
 							color='#1AA5BB'
