@@ -33,7 +33,7 @@ import { verifyMinimum } from '../Helpers/Send'
 // PROPIEDADES
 interface FormikFormProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
-	sendFormEvent: (data: unknown) => void
+	sendFormEvent: (data: unknown, reset: () => unknown) => void
 	formData: Form | undefined
 	openDrawer: boolean
 	products: Product[]
@@ -58,11 +58,14 @@ const FormikForm = (props: FormikFormProps) => {
 	// BOTÓN DE SUBMIT 2
 	const clickOnSubmit = () => submitButton.current && submitButton.current.click()
 
+	// RESET DE BOTÓN
+	const resetForm = () => formRef.current?.setSubmitting(false)
+
 	// ALERTA DE PRODUCTOS
 	const handleProductsErrors = () => (data: any) => {
 		if (verifyMinimum(getTotalPrice(data), lang, badge, props.formData?.checkout))
-			props.sendFormEvent(data)
-		else formRef.current?.setSubmitting(false)
+			props.sendFormEvent(data, resetForm)
+		else resetForm()
 	}
 
 	if (props.formData) {

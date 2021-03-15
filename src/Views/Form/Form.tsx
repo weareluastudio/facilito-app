@@ -117,8 +117,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	usePublicAlert(formLoaded, isPublicForm, company, companyURL, lang, isAnonymous)
 
 	// ENVIAR
-	const sendFormEvent = (data: unknown) =>
+	const sendFormEvent = (data: unknown, reset: () => unknown) =>
 		sendForm(
+			reset,
 			data,
 			lang,
 			formData[1],
@@ -132,7 +133,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	return (
 		<>
-			<Splash />
+			<Splash hide={readyToLoad} />
 			{formData[1] && (readyToLoad || company?.url === companyURL) && (
 				<MainContext.Provider
 					value={{

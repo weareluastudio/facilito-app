@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 
 // COMPONENTES
 import Cards from 'react-credit-cards'
+import ReCAPTCHA from 'react-google-recaptcha'
 
 // MATERIAL
 import InputAdornment from '@material-ui/core/InputAdornment'
@@ -31,7 +32,7 @@ interface CardData {
 // PROPS
 interface CardFormProps {
 	amount: string
-	onChange: (data: CardPointeData) => unknown
+	onChange: (data: CardPointeData, captchaToken: string | null) => unknown
 }
 
 const CardForm = (props: CardFormProps) => {
@@ -39,6 +40,8 @@ const CardForm = (props: CardFormProps) => {
 	const lang = useStrings()
 
 	// ESTADO
+	const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+	const [expiry, setExpiry] = useState<string[]>(['', ''])
 	const [state, setState] = useState<CardData>({
 		cvc: '',
 		expiry: '',
@@ -68,20 +71,21 @@ const CardForm = (props: CardFormProps) => {
 	// INPUT DE FECHA
 	const handleExpiry = (isMonth: boolean) => (ev: React.ChangeEvent<HTMLInputElement>) => {
 		// VALOR
-		ev.persist()
-		const value = parseInt(ev.target.value, 10)
-		let formatValue: string = ''
-		if (value < 10) formatValue = `0${value}`
-		else formatValue = value ? value.toString() : ''
+		const value = Math.min(isMonth ? 12 : 100, Math.max(0, +ev.target.value))
+		let formatValue: string = value.toString().padStart(2, '0')
 
 		// ACTUALIZAR
-		setState((prevData: CardData) => {
-			const prevExpiry = prevData.expiry.split('/')
-			const newExpiry = isMonth
-				? `${formatValue || '00'}/${prevExpiry[1] || '00'}`
-				: `${prevExpiry[0] || '00'}/${formatValue || '00'}`
-			return { ...prevData, expiry: newExpiry }
+		setExpiry((prevData: string[]) => {
+			const copy = [...prevData]
+			copy[isMonth ? 0 : 1] = value.toString().padStart(2, '0')
+			return copy
 		})
+
+		// ACTUALIZAR DATOS DE TARJETA
+		setState((prevCard: CardData) => ({
+			...prevCard,
+			expiry: `${isMonth ? formatValue : expiry[0]}/${!isMonth ? formatValue : expiry[1]}`,
+		}))
 	}
 
 	// ENVIAR DATOS
@@ -91,26 +95,38 @@ const CardForm = (props: CardFormProps) => {
 		// ARREGLAR
 		tmpData.expiry = tmpData.expiry.replace('/', '')
 		tmpData.number = tmpData.number.replace(/ /g, '')
-		props.onChange({
-			name: tmpData.name,
-			cvv2: tmpData.cvc,
-			account: tmpData.number,
-			expiry: tmpData.expiry,
-			amount: props.amount,
-		})
-	}, [state, props])
+
+		// ENVIAR
+		props.onChange(
+			{
+				name: tmpData.name,
+				cvv2: tmpData.cvc,
+				account: tmpData.number,
+				expiry: tmpData.expiry,
+				amount: props.amount,
+			},
+			captchaToken
+		)
+	}, [state, props, captchaToken])
 
 	return (
 		<div>
 			<div className={Styles.container}>
-				<Cards
-					cvc={state.cvc}
-					expiry={state.expiry}
-					// @ts-ignore
-					focused={state.focus}
-					name={state.name}
-					number={state.number}
-				/>
+				<div className={Styles.cardContainer}>
+					<Cards
+						cvc={state.cvc}
+						expiry={state.expiry}
+						// @ts-ignore
+						focused={state.focus}
+						name={state.name}
+						number={state.number}
+					/>
+					<ReCAPTCHA
+						sitekey='6Ld-on8aAAAAAIlp_lmkZpEU7Bj0DKMeKOtY2oNU'
+						onChange={setCaptchaToken}
+					/>
+				</div>
+
 				<form>
 					<TextField
 						fullWidth
@@ -150,11 +166,9 @@ const CardForm = (props: CardFormProps) => {
 						<TextField
 							fullWidth
 							variant='outlined'
-							type='tel'
-							inputProps={{
-								maxLength: 2,
-							}}
+							type='number'
 							name='month'
+							value={expiry[0]}
 							onChange={handleExpiry(true)}
 							onFocus={handleInputFocus('expiry')}
 							label={lang.form.cart.fields[2]}
@@ -163,10 +177,8 @@ const CardForm = (props: CardFormProps) => {
 						<TextField
 							fullWidth
 							variant='outlined'
-							type='tel'
-							inputProps={{
-								maxLength: 2,
-							}}
+							type='number'
+							value={expiry[1]}
 							onChange={handleExpiry(false)}
 							name='year'
 							onFocus={handleInputFocus('expiry')}

@@ -16,7 +16,7 @@ import { parseDate } from 'Utils/Tools'
 import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
 import { setGeoRefs } from './Tools'
-import paymentAlert from '../Components/CardPayment'
+import paymentAlert, { pagaloPaymentAlert } from '../Components/CardPayment'
 
 // ALERTA DE ERROR
 export const verifyMinimum = (
@@ -38,6 +38,7 @@ export const verifyMinimum = (
 }
 
 export const sendForm = async (
+	reset: () => unknown,
 	data: any,
 	lang: En,
 	formData: Form | undefined,
@@ -48,12 +49,15 @@ export const sendForm = async (
 	companyID?: string,
 	formId?: string
 ) => {
-	// PROCESAR PAGO PARA MAMMAMARIA
-	if (
-		data['payMethod'] === lang.form.cart.pay[1] &&
-		(companyID === 'mammamaria' || companyID === 'frankspizzawestmilford')
-	)
-		await paymentAlert(lang, data.total.replace(formData?.badge, '').substr(1), companyID)
+	// PROCESAR PAGO
+	if (data['payMethod'] === lang.form.cart.pay[1]) {
+		// PAGALO
+		await pagaloPaymentAlert(lang, data, formData?.badge || '', reset)
+
+		// PASARELA EXTERNA
+		if (companyID === 'mammamaria' || companyID === 'frankspizzawestmilford')
+			await paymentAlert(reset, lang, data.total.replace(formData?.badge, '').substr(1), companyID)
+	}
 
 	// ALERTA DE INICIO
 	window.Alert({
