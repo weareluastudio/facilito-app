@@ -314,6 +314,7 @@ export interface Cart {
     guest:    string;
     desc:     string;
     payTitle: string;
+    captcha:  Wait;
     error:    Wait;
     wait:     Wait;
     alert:    Wait;

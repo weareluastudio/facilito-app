@@ -23,10 +23,10 @@ const paymentAlert = (reset: () => unknown, lang: En, totalPrice: string, compan
 			...lang.form.cart.alert,
 			type: 'confirm',
 			onConfirm: () => {
-				if (tmpCardData)
-					setTimeout(() => {
+				setTimeout(() => {
+					if (tmpCardData && captchaToken) {
 						window.Alert({ ...lang.form.cart.wait, type: 'window', fixed: true })
-						if (tmpCardData && companyID && captchaToken)
+						if (tmpCardData && companyID)
 							processPayment(tmpCardData, companyID)
 								.then(resolve)
 								.catch(() => {
@@ -34,7 +34,11 @@ const paymentAlert = (reset: () => unknown, lang: En, totalPrice: string, compan
 									reset()
 									reject()
 								})
-					}, 300)
+					} else {
+						window.Alert({ ...lang.form.cart.captcha, type: 'error' })
+						reset()
+					}
+				}, 300)
 			},
 			maxWidth: window.innerWidth <= 700 ? 400 : 650,
 			customElements: <CardForm onChange={saveCardData} amount={totalPrice} />,
@@ -58,8 +62,8 @@ export const pagaloPaymentAlert = (lang: En, data: any, badge: string, reset: ()
 			...lang.form.cart.alert,
 			type: 'confirm',
 			onConfirm: () => {
-				if (tmpCardData && captchaToken)
-					setTimeout(() => {
+				setTimeout(() => {
+					if (tmpCardData && captchaToken) {
 						window.Alert({ ...lang.form.cart.wait, type: 'window', fixed: true })
 						if (tmpCardData)
 							makePaymentWithFormData(data, badge, tmpCardData)
@@ -75,7 +79,11 @@ export const pagaloPaymentAlert = (lang: En, data: any, badge: string, reset: ()
 									reset()
 									reject()
 								})
-					}, 300)
+					} else {
+						window.Alert({ ...lang.form.cart.captcha, type: 'error' })
+						reset()
+					}
+				}, 300)
 			},
 			maxWidth: window.innerWidth <= 700 ? 400 : 650,
 			customElements: (
