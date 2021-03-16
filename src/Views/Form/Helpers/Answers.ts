@@ -65,6 +65,10 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 		if (!tmpData[key]) delete tmpData[key]
 		if (tmpData[key] && !tmpData[key].answer) delete tmpData[key]
 		if (key.startsWith('summary')) delete tmpData[key]
+		if (key.startsWith('discountTotal')) delete tmpData[key]
+		if (key.startsWith('taxesPrice')) delete tmpData[key]
+		if (key.startsWith('cardPrice')) delete tmpData[key]
+		if (key.startsWith('shippingPrice')) delete tmpData[key]
 	})
 
 	// RETORNO

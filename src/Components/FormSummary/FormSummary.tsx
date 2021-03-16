@@ -24,7 +24,7 @@ import { computeCoupon } from './Helpers/Tools'
 // PROPS
 interface FormSummaryProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
-	setFieldValue: (name: string, value: string | null) => unknown
+	setFieldValue: (name: string, value: string | null | number) => unknown
 	shippingMethodValue: any
 	payMethodValue: any
 	totalPrice: number
@@ -89,7 +89,15 @@ const FormSummary = (props: FormSummaryProps) => {
 	const showCouponAlertEv = () => showCouponAlert(lang, setInputCoupon, setFieldValue, formData)
 
 	// ENVIAR TOTAL A FORM
-	useSendTotalPrice(setFieldValue, totalPrice, totalText)
+	useSendTotalPrice(
+		setFieldValue,
+		badge,
+		totalPrice,
+		discountTotal,
+		taxesPrice,
+		cardPrice,
+		shippingPrice
+	)
 
 	// ASIGNAR CUPONES QUE VIENEN DE SELECTS
 	useFormCoupons(setCurrentCoupon, formValues, formData)
@@ -115,7 +123,7 @@ const FormSummary = (props: FormSummaryProps) => {
 				</li>
 
 				{/* PRECIO DE IMPUESTOS */}
-				{formData?.checkout?.taxesPercentage && (
+				{formData?.checkout?.taxesPercentage !== 0 && (
 					<li>
 						<span>{lang.components.products.checkoutInputs[1]}</span>
 						<span>
@@ -125,14 +133,15 @@ const FormSummary = (props: FormSummaryProps) => {
 				)}
 
 				{/* PRECIO DE TARJETA */}
-				{props.payMethodValue === lang.form.cart.pay[1] && formData?.checkout?.cardPercentage && (
-					<li>
-						<span>{lang.components.products.checkoutInputs[2]}</span>
-						<span>
-							+ {badge} {cardPrice.toFixed(2)}
-						</span>
-					</li>
-				)}
+				{props.payMethodValue === lang.form.cart.pay[1] &&
+					formData?.checkout?.cardPercentage !== 0 && (
+						<li>
+							<span>{lang.components.products.checkoutInputs[2]}</span>
+							<span>
+								+ {badge} {cardPrice.toFixed(2)}
+							</span>
+						</li>
+					)}
 
 				{/* LISTA DE CUPONES */}
 				{currentCoupon.map((coupon: Coupon | null, index: number) =>

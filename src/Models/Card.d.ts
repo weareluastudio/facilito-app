@@ -8,6 +8,7 @@ interface CardPointeData {
 
 interface PaymentData {
 	cliente: {
+		currency: string
 		firstName: string
 		lastName: string
 		street1: string
@@ -17,8 +18,8 @@ interface PaymentData {
 		postalCode: string
 		email: string
 		ipAddress: string
-		phone: number
-		total: number
+		phone: string
+		Total: string
 		fecha_transaccion: string
 	}
 
@@ -27,15 +28,15 @@ interface PaymentData {
 		accountNumber: string
 		expirationMonth: string
 		expirationYear: string
-		CVVcard: string
+		CVVCard: string
 	}
 
 	detalle: {
 		id_producto: string
 		nombre: string
-		precio: number
+		precio: string
 		cantidad: number
-		tipo: 'producto'
-		subtotal: number
-	}
+		tipo: 'producto' | 'servicio'
+		Subtotal: string
+	}[]
 }
