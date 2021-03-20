@@ -149,6 +149,10 @@
 			"hiddenForm": "Este formulario no es publico.",
 			"notification": "Hola, hay una nueva respuesta de {{ name }} para el formulario \"{{ form }}\", ¿Deseas verlo ahora?",
 			"cart": {
+				"captcha": {
+					"title": "Ocurrió un error",
+					"body": "Faltó verificar el captcha"
+				},
 				"title": "Carrito de compras",
 				"name": "De ",
 				"shipping": "Envío",
@@ -730,6 +734,10 @@
 				"guest": "Guest",
 				"desc": "Your summary:",
 				"payTitle": "Pay method:",
+				"captcha": {
+					"title": "An error occurred",
+					"body": "It was necessary to verify the captcha"
+				},
 				"error": {
 					"title": "An error occurred",
 					"body": "Your payment was not processed correctly, please try again. Make sure you have the necessary funds and your card enabled"

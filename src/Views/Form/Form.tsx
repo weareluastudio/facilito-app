@@ -90,8 +90,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	useCompanyProducts(setProducts, formData?.components, formCompany?.id)
 
 	// ENVIAR
-	const sendFormEvent = (data: unknown) =>
+	const sendFormEvent = (data: unknown, reset: () => unknown) =>
 		sendForm(
+			reset,
 			data,
 			lang,
 			formData,
@@ -116,7 +117,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 	return (
 		<>
-			<Splash hide={readyToLoad}/>
+			<Splash hide={readyToLoad} />
 			{formData && (readyToLoad || company?.url === companyURL) && (
 				<MainContext.Provider
 					value={{

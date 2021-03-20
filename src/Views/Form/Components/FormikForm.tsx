@@ -33,7 +33,7 @@ import { getProductsCounter, getTotalPrice } from '../Helpers/Tools'
 // PROPIEDADES
 interface FormikFormProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
-	sendFormEvent: (data: unknown) => void
+	sendFormEvent: (data: unknown, reset: () => unknown) => void
 	formData: Form | undefined
 	openDrawer: boolean
 	products: Product[]
@@ -49,8 +49,19 @@ const FormikForm = (props: FormikFormProps) => {
 	// REFERENCIAS
 	const submitButton: RefObject<HTMLButtonElement> = useRef(null)
 
+	// REFERENCIA DEL FORMULARIO
+	const formRef: React.MutableRefObject<FormikProps<any> | null> = useRef(null)
+
 	// SUBMIT 2
 	const clickOnSubmit = () => submitButton.current && submitButton.current.click()
+
+	// RESET DE BOTÓN
+	const resetForm = () => formRef.current?.setSubmitting(false)
+
+	// ALERTA DE PRODUCTOS
+	const handleProductsErrors = (data: any) => {
+		props.sendFormEvent(data, resetForm)
+	}
 
 	if (props.formData) {
 		// INITIAL VALUES
@@ -66,7 +77,11 @@ const FormikForm = (props: FormikFormProps) => {
 			lang
 		)
 		return (
-			<Formik initialValues={initial} validationSchema={validation} onSubmit={props.sendFormEvent}>
+			<Formik
+				innerRef={(ref) => (formRef.current = ref)}
+				initialValues={initial}
+				validationSchema={validation}
+				onSubmit={handleProductsErrors}>
 				{(formikProps: FormikProps<any>) => {
 					// CALCULAR PRECIO TOTAL
 					const totalPrice: number = getTotalPrice(formikProps.values)

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 
 // COMPONENTES
 import Cards from 'react-credit-cards'
+import ReCAPTCHA from 'react-google-recaptcha'
 
 // MATERIAL
 import InputAdornment from '@material-ui/core/InputAdornment'
@@ -31,7 +32,7 @@ interface CardData {
 // PROPS
 interface CardFormProps {
 	amount: string
-	onChange: (data: CardPointeData) => unknown
+	onChange: (data: CardPointeData, captchaToken: string | null) => unknown
 }
 
 const CardForm = (props: CardFormProps) => {
@@ -39,6 +40,7 @@ const CardForm = (props: CardFormProps) => {
 	const lang = useStrings()
 
 	// ESTADO
+	const [captchaToken, setCaptchaToken] = useState<string | null>(null)
 	const [expiry, setExpiry] = useState<string[]>(['', ''])
 	const [state, setState] = useState<CardData>({
 		cvc: '',
@@ -70,13 +72,12 @@ const CardForm = (props: CardFormProps) => {
 	const handleExpiry = (isMonth: boolean) => (ev: React.ChangeEvent<HTMLInputElement>) => {
 		// VALOR
 		const value = Math.min(isMonth ? 12 : 100, Math.max(0, +ev.target.value))
-		let formatValue: string = value.toString()
-		if (value < 10) formatValue = `0${value}`
+		let formatValue: string = value.toString().padStart(2, '0')
 
 		// ACTUALIZAR
 		setExpiry((prevData: string[]) => {
 			const copy = [...prevData]
-			copy[isMonth ? 0 : 1] = value.toString()
+			copy[isMonth ? 0 : 1] = value.toString().padStart(2, '0')
 			return copy
 		})
 
@@ -94,26 +95,38 @@ const CardForm = (props: CardFormProps) => {
 		// ARREGLAR
 		tmpData.expiry = tmpData.expiry.replace('/', '')
 		tmpData.number = tmpData.number.replace(/ /g, '')
-		props.onChange({
-			name: tmpData.name,
-			cvv2: tmpData.cvc,
-			account: tmpData.number,
-			expiry: tmpData.expiry,
-			amount: props.amount,
-		})
-	}, [state, props])
+
+		// ENVIAR
+		props.onChange(
+			{
+				name: tmpData.name,
+				cvv2: tmpData.cvc,
+				account: tmpData.number,
+				expiry: tmpData.expiry,
+				amount: props.amount,
+			},
+			captchaToken
+		)
+	}, [state, props, captchaToken])
 
 	return (
 		<div>
 			<div className={Styles.container}>
-				<Cards
-					cvc={state.cvc}
-					expiry={state.expiry}
-					// @ts-ignore
-					focused={state.focus}
-					name={state.name}
-					number={state.number}
-				/>
+				<div className={Styles.cardContainer}>
+					<Cards
+						cvc={state.cvc}
+						expiry={state.expiry}
+						// @ts-ignore
+						focused={state.focus}
+						name={state.name}
+						number={state.number}
+					/>
+					<ReCAPTCHA
+						sitekey='6Ld-on8aAAAAAIlp_lmkZpEU7Bj0DKMeKOtY2oNU'
+						onChange={setCaptchaToken}
+					/>
+				</div>
+
 				<form>
 					<TextField
 						fullWidth

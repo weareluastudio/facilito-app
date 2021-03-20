@@ -4,6 +4,7 @@ import CardForm from 'Components/CardForm/CardForm'
 // HOOKS
 import { En } from 'Env/Strings'
 import { processPayment } from 'Utils/CardPointe'
+import { generatePaymentFromForm, makePaymentWithForm } from 'Utils/Pagalo'
 
 // MOSTRAR ALERTA DE PAGO
 const paymentAlert = (lang: En, totalPrice: string, companyID?: string) =>
@@ -32,6 +33,55 @@ const paymentAlert = (lang: En, totalPrice: string, companyID?: string) =>
 			},
 			maxWidth: window.innerWidth <= 700 ? 400 : 650,
 			customElements: <CardForm onChange={saveCardData} amount={totalPrice} />,
+		})
+	})
+
+// MOSTRAR ALERTA DE PAGO GENERAL
+export const pagaloPaymentAlert = (lang: En, data: any, badge: string, reset: () => unknown) =>
+	new Promise((resolve, reject) => {
+		// DATOS
+		let tmpCardData: CardPointeData | null = null
+		let captchaToken: string | null = null
+
+		// GUARDAR DATOS
+		const saveCardData = (data: CardPointeData, reqCaptchaToken: string | null) => {
+			tmpCardData = data
+			captchaToken = reqCaptchaToken
+		}
+
+		window.Alert({
+			...lang.form.cart.alert,
+			type: 'confirm',
+			onConfirm: () => {
+				setTimeout(() => {
+					if (tmpCardData && captchaToken) {
+						window.Alert({ ...lang.form.cart.wait, type: 'window', fixed: true })
+						if (tmpCardData)
+							generatePaymentFromForm(data, badge, tmpCardData).then((paymentData: PaymentData) => {
+								makePaymentWithForm(paymentData, 'authorizePayment')
+									.then((resp) => {
+										if (resp?.transactionResponse?.responseCode !== '1') {
+											window.Alert({ ...lang.form.cart.error, type: 'error' })
+											reset()
+											reject()
+										} else resolve(resp)
+									})
+									.catch(() => {
+										window.Alert({ ...lang.form.cart.error, type: 'error' })
+										reset()
+										reject()
+									})
+							})
+					} else {
+						window.Alert({ ...lang.form.cart.captcha, type: 'error' })
+						reset()
+					}
+				}, 300)
+			},
+			maxWidth: window.innerWidth <= 700 ? 400 : 650,
+			customElements: (
+				<CardForm onChange={saveCardData} amount={data.total?.replace(badge, '').substr(1)} />
+			),
 		})
 	})
 
