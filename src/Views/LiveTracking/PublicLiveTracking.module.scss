@@ -48,6 +48,39 @@
 				font-size: 2em;
 			}
 		}
+
+		.cont_info_header {
+			@include flexPosition(column, space-between, center);
+			width: 80%;
+			// height: 100px;
+			border-radius: 10px;
+			background-color: #fff;
+			padding: 60px 20px 20px 20px;
+			position: relative;
+			margin-top: 50px;
+
+			.cont_img {
+				@include flexPosition(row, center, center);
+				width: 120px;
+				height: 120px;
+				position: absolute;
+				top: -60px;
+				background: #fff;
+				border-radius: 60px;
+
+				img {
+					width: 100px;
+					height: 100px;
+					border-radius: 50px;
+				}
+			}
+
+			.cont_info_personal {
+				@include flexPosition(row, space-between, center);
+				width: 100%;
+				margin-top: 20px;
+			}
+		}
 	}
 
 	.cont_live {
@@ -60,6 +93,16 @@
 
 			@include mobile {
 				width: 100%;
+			}
+		}
+
+		@include mobile {
+			@include flexPosition(row, flex-start, flex-start);
+			transform: scale(0.8);
+			width: auto;
+
+			.stepper {
+				width: 50%;
 			}
 		}
 	}
