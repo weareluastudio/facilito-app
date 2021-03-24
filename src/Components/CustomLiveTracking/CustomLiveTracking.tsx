@@ -5,8 +5,15 @@ import Styles from './CustomLiveTracking.module.scss'
 
 // MATERIAL UI
 import { Step, StepLabel, Stepper } from '@material-ui/core'
+
+// COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
+
+// UTILS
 import { updateAnswerState } from 'Utils/Answers'
+
+// TOOLS
+import { sendMail } from './../../Utils/Tools'
 
 export interface CustomLiveTrackingProps {
 	index: number
@@ -14,6 +21,7 @@ export interface CustomLiveTrackingProps {
 	step: number
 	tracking?: { name: string; color?: string }[]
 	companyID?: string
+	email?: string
 }
 
 const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLiveTrackingProps) => {
@@ -21,11 +29,21 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 	const [activeStep, setActiveStep] = useState<number>(props.step + 1)
 	const [send, setSend] = useState<boolean>(false)
 
+	console.log(props.email)
+
 	const computeAddStep = () => {
 		setSend(true)
 		updateAnswerState(props.index, activeStep, props.formId, props.companyID).then(() => {
-			setActiveStep(activeStep + 1)
-			setSend(false)
+			sendMail(
+				`<body><h1>Su estado cambio a ${
+					props.tracking ? props.tracking[activeStep].name : ''
+				}</h1></body>`,
+				'Order Tracking',
+				props.email
+			).then(() => {
+				setActiveStep(activeStep + 1)
+				setSend(false)
+			})
 		})
 	}
 
@@ -46,11 +64,12 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 				<div className={Styles.cont_button}>
 					{props.tracking && activeStep < props.tracking.length ? (
 						<ButtonFA
-							name='next'
+							name={send ? 'cargando...' : 'next'}
 							onClick={computeAddStep}
 							background='dodgerblue'
 							color='#fff'
 							disabled={send}
+							className={send ? Styles.button_send : undefined}
 						/>
 					) : (
 						''

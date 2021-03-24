@@ -30,6 +30,7 @@ export const saveFormAnswer = async (
 
 	// GUARDAR
 	await formDoc.set({ ...answersData }, { merge: true })
+	return answersData.data.length
 }
 
 // LEER EL FORMULARIO EN TIEMPO REAL

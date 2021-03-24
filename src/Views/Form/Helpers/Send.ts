@@ -32,7 +32,9 @@ export const sendForm = async (
 	companyTokens: string[],
 	geoReferences: React.MutableRefObject<FormAnswerItemContainer | {}>,
 	companyID?: string,
-	formId?: string
+	formId?: string,
+	formURL?: string,
+	companyURL?: string
 ) => {
 	// PROCESAR PAGO PARA MAMMAMARIA
 	if (data['payMethod'] === lang.form.cart.pay[1] && companyID === 'mammamaria')
@@ -61,7 +63,9 @@ export const sendForm = async (
 
 	// REFERENCIA DE WINDOW
 	let windowReference: Window | null = null
-	if (formData?.answersConnection?.methods.includes('whatsapp')) windowReference = window.open()
+	let windowReferenceTracking: Window | null = null
+	if (formData?.answersConnection?.methods.includes('whatsapp'))
+		windowReference = window.open('', '_blank')
 
 	// ARREGLAR PREGUNTAS
 	dataIDS.forEach((id: string) => {
@@ -95,6 +99,12 @@ export const sendForm = async (
 					: '',
 		}
 	})
+
+	if (productIds.length > 0) console.log('Entro:', productIds)
+	if (productIds.length > 0) {
+		windowReferenceTracking = window.open('', '_blank')
+		windowReferenceTracking?.focus()
+	}
 
 	// ELIMINAR DATOS PERSONALES
 	if (Object.keys(geoReferences.current).length > 0)
@@ -156,30 +166,28 @@ export const sendForm = async (
 
 	// ENVIAR
 	if (formId && companyID) {
-		await saveFormAnswer(companyID, formId, reduceDates(filterData, lang)).then(async () => {
-			// ALERTA DE ENVIADOS
-			const successAlert = () => {
-				window.Alert({
-					...lang.form.success,
-					type: 'window',
-				})
-			}
+		await saveFormAnswer(companyID, formId, reduceDates(filterData, lang)).then(
+			async (index: number) => {
+				console.log(
+					'Antes de enviar:',
+					`${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
+				)
+				// @ts-ignore
+				if (windowReferenceTracking) windowReferenceTracking.location = `${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
 
-			// ACTUALIZAR STOCK
-			if (productIds.length > 0) {
-				// ACTUALIZAR
-				const stocksReq = productIds.map(async (product: [string, number, string, number]) => {
-					if (product[2] === 'ctn') {
-						return updateProduct(
-							{
-								sku: product[0],
-								count: product[3] - product[1],
-							},
-							true,
-							companyID
-						)
-					} else if (product[2] === 'lim') {
-						if (product[3] >= product[1])
+				// ALERTA DE ENVIADOS
+				const successAlert = () => {
+					window.Alert({
+						...lang.form.success,
+						type: 'window',
+					})
+				}
+
+				// ACTUALIZAR STOCK
+				if (productIds.length > 0) {
+					// ACTUALIZAR
+					const stocksReq = productIds.map(async (product: [string, number, string, number]) => {
+						if (product[2] === 'ctn') {
 							return updateProduct(
 								{
 									sku: product[0],
@@ -188,77 +196,88 @@ export const sendForm = async (
 								true,
 								companyID
 							)
+						} else if (product[2] === 'lim') {
+							if (product[3] >= product[1])
+								return updateProduct(
+									{
+										sku: product[0],
+										count: product[3] - product[1],
+									},
+									true,
+									companyID
+								)
+						}
+					})
+
+					// CAMBIAR PRODUCTOS
+					await Promise.all(stocksReq)
+				}
+
+				// ENVIAR NOTIFICACIÓN PUSH
+				if (formData?.url && formData?.title) {
+					const pushData: PushData = {
+						url: '',
+						title: lang.form.submitSubject,
+						message: lang.form.notification
+							.replace('{{ name }}', filterData.personal_name_0.answer.toString())
+							.replace('{{ form }}', formData?.title),
+						form: formData?.url,
+						tokens: companyTokens,
 					}
-				})
-
-				// CAMBIAR PRODUCTOS
-				await Promise.all(stocksReq)
-			}
-
-			// ENVIAR NOTIFICACIÓN PUSH
-			if (formData?.url && formData?.title) {
-				const pushData: PushData = {
-					url: '',
-					title: lang.form.submitSubject,
-					message: lang.form.notification
-						.replace('{{ name }}', filterData.personal_name_0.answer.toString())
-						.replace('{{ form }}', formData?.title),
-					form: formData?.url,
-					tokens: companyTokens,
+					senPushNotification(pushData)
 				}
-				senPushNotification(pushData)
-			}
 
-			// GUARDAR EVENTOS
-			if (isDatesPresent) {
-				if (formData?.title && companyID) {
-					await saveEvents(companyID, formId, appointments)
-					await changeReservations(dateKeys, companyID, formId)
+				// GUARDAR EVENTOS
+				if (isDatesPresent) {
+					if (formData?.title && companyID) {
+						await saveEvents(companyID, formId, appointments)
+						await changeReservations(dateKeys, companyID, formId)
+					}
 				}
+
+				// GUARDAR CUPONES
+				if (filterData.coupon)
+					await changeCouponsCount(
+						filterData.coupon.answer.toString().split(' - ')[0],
+						companyID,
+						formId
+					)
+
+				// ENVIAR A WHATSAPP
+				if (formData?.answersConnection?.methods.includes('whatsapp'))
+					await sendAnswersToWhatsapp(
+						filterData,
+						formData.company.name,
+						formData.title,
+						formData.components,
+						lang,
+						formData.answersConnection.whatsapp
+					).then((text: string) => {
+						// @ts-ignore
+						if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
+						successAlert()
+					})
+
+				// ENVIAR A EMAIL
+				if (formData?.answersConnection?.methods.includes('email')) {
+					const emails = [
+						formData.answersConnection?.email.toString(),
+						filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
+					].filter(Boolean) as string[]
+
+					await sendAnswersToEmail(
+						filterData,
+						formData.company.name,
+						formData.title,
+						formData.components,
+						lang,
+						emails
+					).then(successAlert)
+				}
+
+				// SALIR
+				else successAlert()
 			}
-
-			// GUARDAR CUPONES
-			if (filterData.coupon)
-				await changeCouponsCount(
-					filterData.coupon.answer.toString().split(' - ')[0],
-					companyID,
-					formId
-				)
-
-			// ENVIAR A WHATSAPP
-			if (formData?.answersConnection?.methods.includes('whatsapp'))
-				await sendAnswersToWhatsapp(
-					filterData,
-					formData.company.name,
-					formData.title,
-					formData.components,
-					lang,
-					formData.answersConnection.whatsapp
-				).then((text: string) => {
-					// @ts-ignore
-					if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
-					successAlert()
-				})
-
-			// ENVIAR A EMAIL
-			if (formData?.answersConnection?.methods.includes('email')) {
-				const emails = [
-					formData.answersConnection?.email.toString(),
-					filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
-				].filter(Boolean) as string[]
-
-				await sendAnswersToEmail(
-					filterData,
-					formData.company.name,
-					formData.title,
-					formData.components,
-					lang,
-					emails
-				).then(successAlert)
-			}
-
-			// SALIR
-			else successAlert()
-		})
+		)
 	}
 }

@@ -10,13 +10,21 @@
 	width: 100%;
 
 	.cont_tracking {
-		@include flexPosition(column, flex-start, flex-start);
+		@include flexPosition(column, center, center);
 		width: 100%;
-        margin-top: 20px ;
+		margin-top: 20px;
+		transform: scale(0.8);
 	}
 
 	.cont_button {
 		@include flexPosition(row, center, center);
 		width: 100%;
 	}
+	
+	.button_send {
+		background: gray;
+		cursor: not-allowed;
+		pointer-events: none;
+	}
 }
+
