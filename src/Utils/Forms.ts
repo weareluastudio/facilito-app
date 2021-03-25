@@ -68,23 +68,43 @@ export const formsListener = async (
 	const answersCol = businessCol.doc(companyID).collection('answers')
 
 	// FORMULARIOS
-	const forms = (await formsCol.get()).docs.map((doc) => doc.data()) as Form[]
+	const formDocs = (await formsCol.get()).docs
+	const formSchemas = Object.fromEntries(
+		formDocs
+			.sort((fDoc, nDoc) => {
+				if (fDoc.id < nDoc.id) return -1
+				else if (fDoc.id > nDoc.id) return 1
+				else return 0
+			})
+			.map((doc) => [doc.id, doc.data()]) as [string, Form][]
+	)
 
 	// LISTENER
 	return answersCol.onSnapshot((snap) => {
 		// RESPUESTAS
-		const answers = snap.docs.map((doc) => doc.data()) as FormAnswer[]
+		const totalAnswers = Object.fromEntries(
+			snap.docs.map((doc) => [doc.id, doc.data()]) as [string, FormAnswer][]
+		)
+
+		// FILTRAR
+		let answers: FormAnswer[] = []
+		let forms: Form[] = []
+		Object.keys(formSchemas).forEach((key: string) => {
+			answers.push(totalAnswers[key])
+			forms.push(formSchemas[key])
+		})
 
 		// ENVIAR
 		const formInterface: FormInterface = {
-			forms: forms.sort(),
-			answers: answers.sort(),
+			forms,
+			answers,
 		}
 
 		// ENVIAR
 		setForms(formInterface)
 	})
 }
+
 
 // PUBLICAR FORMULARIO
 export const publishForm = async (companyID: string, id: string) => {
