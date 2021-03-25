@@ -74,6 +74,7 @@ const Answers = (props: RouteComponentProps) => {
 				config.background = company.background
 			}
 			setBackgroundProfile({ ...config })
+			// renameCompany()
 		}
 	}, [company])
 
