@@ -154,6 +154,7 @@ const FormikForm = (props: FormikFormProps) => {
 										{...formikProps}
 										formData={props.formData}
 										productsList={props.products}
+										allowProductDropdown={props.formData?.checkout?.allowSelectCategory || false}
 									/>
 
 									{/* RESUMEN DE ORDEN */}

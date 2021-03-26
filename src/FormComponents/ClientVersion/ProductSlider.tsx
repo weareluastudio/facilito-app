@@ -19,14 +19,19 @@ import ProductCard from 'Components/ProductCard/ProductCard'
 
 // CONTEXTO
 import FormContext from 'Views/Form/Helpers/Context'
+import Collapse from '@material-ui/core/Collapse'
 
 interface ProductComponent {
 	productsList: Product[]
+	allowProductDropdown: boolean
 }
 
 const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => {
 	// PRODUCTOS
 	const [productList, setProductList] = useState<Product[]>([])
+
+	// COLLAPSE
+	const [collapsed, setCollapsed] = useState<boolean>(false)
 
 	// BACKDROP
 	const [currentProduct, setCurrentProduct] = useState<CurrentProduct | null>(null)
@@ -38,6 +43,9 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 
 	// STRINGS
 	const lang = useStrings()
+
+	// CAMBIAR COLLAPSED
+	const toggleCollapsed = () => setCollapsed(!collapsed)
 
 	// ENVIAR A FORMULARIO
 	const sendProduct = (product: ProductSelected, index: number) => {
@@ -106,21 +114,26 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 
 	return (
 		<>
-			<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
-				{props.label || lang.newForm.defValues.title}
-			</h3>
-			<div className={Styles.sliderContainer}>
-				<div className={Styles.slider}>
-					{productList?.map((productSpace: Product | null, key: number) => (
-						<ProductCard
-							productSpace={productSpace}
-							index={key}
-							key={`product_card_${props.name}_${props.id}_${key}`}
-							openBackdropProduct={openBackdropProduct}
-						/>
-					))}
-				</div>
+			<div onClick={eProps.allowProductDropdown ? toggleCollapsed : undefined}>
+				<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
+					{props.label || lang.newForm.defValues.title}
+				</h3>
 			</div>
+			<Collapse in={eProps.allowProductDropdown ? collapsed : true}>
+				<div className={Styles.sliderContainer}>
+					<div className={Styles.slider}>
+						{productList?.map((productSpace: Product | null, key: number) => (
+							<ProductCard
+								productSpace={productSpace}
+								index={key}
+								key={`product_card_${props.name}_${props.id}_${key}`}
+								openBackdropProduct={openBackdropProduct}
+							/>
+						))}
+					</div>
+				</div>
+			</Collapse>
+
 			<FormHelperText error={props.error} className={Styles.helperOrError}>
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
