@@ -13,7 +13,7 @@ import FormViewResults from 'Components/CreateForm/FormViewResult'
 import SelectFA from 'Components/ButtonFacilito/SelectFacilito'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 import CreateForm from 'Components/CreateForm/CreateForm'
-import Summary from 'Components/Summary/Summary'
+// import Summary from 'Components/Summary/Summary'
 
 // LENGUAJE
 import { useCompany, useStrings } from 'Hooks/Context'
@@ -45,9 +45,9 @@ import { stringToUrl } from './../../Utils/Tools'
 // ESTADO PARA LAS RESPUESTAS MES A MES
 const dateToday = new Date()
 dateToday.setDate(1)
-const localDate = dateToday.toLocaleDateString('en-GB')
+// const localDate = dateToday.toLocaleDateString('en-GB')
 dateToday.setMonth(dateToday.getMonth() + 1)
-const localMonth = dateToday.toLocaleDateString('en-GB')
+// const localMonth = dateToday.toLocaleDateString('en-GB')
 
 // COMPONENTE
 const Index = () => {
@@ -199,10 +199,10 @@ const Index = () => {
 						background='#F0F0F01a'
 					/>
 				</div>
-				<Summary
+				{/* <Summary
 					period={[localDate, localMonth]}
 					qualification={[computeAnswers().length, computeAnswers().length]}
-				/>
+				/> */}
 			</section>
 			<div className={Styles.div_center}>
 				<div className={Styles.center_info}>
