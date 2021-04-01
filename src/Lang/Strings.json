@@ -335,6 +335,10 @@
 				"title": "Espera...",
 				"body": "Se esta subiendo tu archivo, esto dependerá de tu velocidad, no te salgas de la aplicación por favor."
 			},
+			"uploadError": {
+				"title": "Ocurrió un error",
+				"body": "No se pudo subir la imagen, debe tener un máximo de 5mb."
+			},
 			"loadedImage": "Archivo subido correctamente",
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
@@ -1003,6 +1007,10 @@
 			"loadImage": {
 				"title": "Wait ...",
 				"body": "Your file is being uploaded, this will depend on your speed, please do not exit the application."
+			},
+			"uploadError": {
+				"title": "An error occurred",
+				"body": "The image could not be uploaded, it must be a maximum of 5mb."
 			},
 			"loadedImage": "File uploaded successfully",
 			"cloud": "Your changes have been saved correctly",

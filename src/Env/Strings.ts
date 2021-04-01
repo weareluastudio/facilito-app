@@ -406,6 +406,7 @@ export interface NewForm {
     publishSuccess:  PublishSuccess;
     publishMsg:      string;
     loadImage:       Wait;
+    uploadError:     Wait;
     loadedImage:     string;
     cloud:           string;
     title:           string;

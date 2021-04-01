@@ -45,6 +45,7 @@ const DatePicker = () => {
 			: Array(8).fill(false)
 	)
 	const [duration, setDuration] = useState<number>(props.duration || 0)
+	const [intervals, setIntervals] = useState<number>(1)
 
 	// STRINGS
 	const lang = useStrings()
@@ -94,8 +95,11 @@ const DatePicker = () => {
 	}
 
 	// ENVIAR TIEMPOS
-	const sendTime = (index: keyof BlockComponent) => (date: (Date | null)[]) =>
+	const sendTime = (index: keyof BlockComponent) => (date: (Date | null)[]) => {
+		if (date[0] && date[1])
+			setIntervals(Math.min(Math.abs(date[1].getHours() - date[0].getHours()), 8))
 		props.onChange && props.onChange(index, date)
+	}
 
 	// ENVIAR DURACIÓN
 	const sendComponentField = (field: keyof BlockComponent) => (
@@ -171,7 +175,7 @@ const DatePicker = () => {
 							<h3>{lang.components.date.time}</h3>
 							<LocalizationProvider dateAdapter={DateFnsAdapter} locale={esLocale}>
 								<TimeInput
-									minutesStep={30}
+									minutesStep={0}
 									fullWidth
 									onDates={sendTime('time')}
 									def={defDates}
@@ -192,7 +196,7 @@ const DatePicker = () => {
 										onChange={handleDuration}
 										defaultValue={props.duration || ''}
 										value={duration === 0 ? '' : duration}>
-										{Array(8)
+										{Array(intervals)
 											.fill({})
 											.map((_s, index: number) => (
 												<MenuItem key={`duration_${index}`} value={60 * (index + 1)}>

@@ -128,7 +128,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			formCompany?.tokens || [],
 			geoRef,
 			formCompany?.id,
-			formData[1]?.id
+			formData[1]?.id,
+			url,
+			companyURL
 		)
 
 	return (

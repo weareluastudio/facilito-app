@@ -78,6 +78,7 @@ const Answers = (props: RouteComponentProps) => {
 				config.background = company.background
 			}
 			setBackgroundProfile({ ...config })
+			// renameCompany()
 		}
 	}, [company])
 
@@ -98,6 +99,7 @@ const Answers = (props: RouteComponentProps) => {
 					step={step}
 					formId={id}
 					companyID={company?.id}
+					email={answers?.data[index].personal_email_0?.answer + ''}
 				/>
 			),
 			onHide: () => window.hideAlert(),

@@ -195,7 +195,7 @@
 			height: 180px;
 			@include flexPosition(column, space-between, center);
 			border-radius: 10px;
-			border: 3px solid #511F73;
+			border: 3px solid #511f73;
 			cursor: pointer;
 			background: #fff;
 			margin: 0px 15px;
@@ -217,14 +217,14 @@
 				height: 40px;
 				@include flexPosition(row, center, center);
 				color: white;
-				background: #2372D9;
+				background: #2372d9;
 				border-bottom-left-radius: 10px;
 				border-bottom-right-radius: 10px;
 				margin-top: 10px;
 
 				&:hover {
 					animation-delay: 1s;
-					background: #058FED;
+					background: #058fed;
 				}
 			}
 
@@ -237,7 +237,7 @@
 			@keyframes slidein {
 				from {
 					opacity: 0.8;
-					border: 2px solid  rgb(236, 236, 236) ;
+					border: 2px solid rgb(236, 236, 236);
 				}
 
 				to {

@@ -263,3 +263,4 @@ export const updateBusinessCategories = async (
 		return businessDoc.set(businessData)
 	}
 }
+

@@ -30,6 +30,7 @@
 }
 
 .container {
+	background-color: #fff;
 	width: 100%;
 	@include flexPosition(column, center, center);
 
@@ -88,7 +89,9 @@
 		min-height: 320px;
 	}
 	@include tablet {
-		padding: 0px 50px;
+		@include flexPosition(column, flex-start, center);
+		padding: 10px;
+		min-height: 320px;
 	}
 
 	.header_info {
@@ -107,6 +110,15 @@
 			margin: 15px 0px;
 		}
 
+		@include tablet {
+			height: auto;
+			@include flexPosition(row, center, center);
+			flex-wrap: wrap;
+			width: 80%;
+			font-size: 0.9em;
+			margin: auto 0px;
+		}
+
 		& > svg,
 		& > img {
 			width: 106px;
@@ -116,6 +128,13 @@
 			object-fit: cover;
 
 			@include mobile {
+				width: 80px;
+				height: 80px;
+				margin-right: 15px;
+				margin-bottom: 8px;
+			}
+
+			@include tablet {
 				width: 80px;
 				height: 80px;
 				margin-right: 15px;
@@ -139,6 +158,14 @@
 
 			p {
 				font-size: 1.5em;
+
+				@include mobile {
+					position: relative;
+					width: 300px;
+					white-space: nowrap;
+					text-overflow: ellipsis;
+					overflow: hidden;
+				}
 			}
 		}
 	}
@@ -299,6 +326,7 @@
 	}
 
 	.make_forms_view {
+		background-color: #fff;
 		width: 100%;
 		@include flexPosition(column, flex-start, flex-start);
 		flex-wrap: wrap;
@@ -358,6 +386,10 @@
 						cursor: pointer;
 					}
 				}
+			}
+
+			@include mobile {
+				@include flexPosition(column, center, center);
 			}
 		}
 
@@ -435,8 +467,10 @@
 	overflow-x: auto;
 
 	.slider {
-		width: max-content;
+		width: 100%;
 		@include flexPosition(row, center, center);
+		flex-wrap: wrap;
+		margin-bottom: 20px;
 
 		.formCard {
 			position: relative;

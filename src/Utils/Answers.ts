@@ -30,6 +30,7 @@ export const saveFormAnswer = async (
 
 	// GUARDAR
 	await formDoc.set({ ...answersData }, { merge: true })
+	return answersData.data.length
 }
 
 // LEER EL FORMULARIO EN TIEMPO REAL
@@ -83,6 +84,13 @@ export const deleteAnswer = async (index: number, formID?: string, companyID?: s
 		companyAnswers.dates = companyAnswers.dates.filter((_res: any, i: number) => index !== i)
 		companyAnswers.states = companyAnswers.states.filter((_res: any, i: number) => index !== i)
 		return answerDoc.set(companyAnswers)
-		
 	}
+}
+
+export const renameCompany = async () => {
+	const collection = await getCollection('business')
+	const doc = collection.doc('jsstoreguatemala').collection('answers').doc('IPHONE')
+	const doc2 = collection.doc('jsstoreguatemala').collection('answers').doc('iPhone')
+	const data = (await doc.get()).data()
+	if (data) doc2.set(data)
 }

@@ -134,7 +134,7 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 
 	// OBTENER TODOS LOS PRODUCTOS
 	// @ts-ignore
-	useCompanyProducts(setCompanyProducts, [{ name: 'product' }], company?.id)
+	useCompanyProducts(setCompanyProducts, undefined, company?.id, true)
 
 	return (
 		<form className={Styles.container}>
@@ -301,7 +301,7 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 							onChange={handleCouponFields}
 							inputProps={{ maxLength: 3 }}
 							variant='outlined'
-							value={coupon.percent || 0}
+							value={coupon.percent || ''}
 							placeholder='50'
 							label={lang.components.coupon.form.percent}
 							InputProps={{

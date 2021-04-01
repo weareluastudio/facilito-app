@@ -3,8 +3,12 @@ const savePicture = async (file: File, companyID: string, id: number | string, f
 	const frb = await import('Keys/Firebase')
 	await import('firebase/storage')
 
+	// VALIDAR DIMENSIONES
+	if (file.size / 1_000_000 > 5) throw new Error('Error de tamaño')
+
 	// COMPRESS
 	const compress = await (await import('browser-image-compression')).default
+
 	const compressedFile = await compress(file, {
 		maxSizeMB: 5,
 	}).catch(() => {

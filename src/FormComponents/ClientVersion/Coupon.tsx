@@ -29,7 +29,7 @@ const Coupon: React.FC = () => {
 	// STRINGS
 	const lang = useStrings()
 
-	if (props.switch_1)
+	if (props.switch_1 && props.coupons?.length)
 		return (
 			<FormControl variant='outlined'>
 				{props.label && (

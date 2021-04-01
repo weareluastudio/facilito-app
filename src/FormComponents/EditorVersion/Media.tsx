@@ -54,16 +54,16 @@ const FormMedia: React.FC<FormMediaProps> = (eProps: FormMediaProps) => {
 
 			// SUBIR A CLOUD
 			if (company?.id)
-				savePicture(files[0], company?.id, props.id, `forms/${props.formId}`).then(
-					(src: string) => {
+				savePicture(files[0], company?.id, props.id, `forms/${props.formId}`)
+					.then((src: string) => {
 						if (src) {
 							window.hideAlert()
 							setOpenSnack(true)
 							props.onFile && props.onFile(src)
 							setCurrentImage(src)
 						}
-					}
-				)
+					})
+					.catch(() => window.Alert({ ...lang.newForm.uploadError, type: 'error' }))
 		}
 		inp.value = ''
 	}
