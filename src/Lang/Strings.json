@@ -412,11 +412,15 @@
 			"newBrand": {
 				"altBtn": "Registrar nueva empresa",
 				"title": "Registra tu empresa",
+				"info": "Si eres nuevo en Facilito crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información: ",
 				"onSend": {
 					"title": "Solicitud enviada",
 					"body": "Ya se envió tu solicitud de empresa, de momento no podrás acceder hasta que se conceda tu acceso en Facilito APP."
 				},
-				"info": "Si eres nuevo en Facilito crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información: ",
+				"sameUrlError": {
+					"title": "Ocurrió un error",
+					"body": "Este nombre de usuario ya esta siendo utilizado por otra empresa, intenta de nuevo."
+				},
 				"inputs": [
 					{
 						"label": "Nombre de tu empresa",
@@ -1079,8 +1083,12 @@
 				"title": "Register your company",
 				"info": "If you are new to Facilito create your company, it is totally free and you will have unlimited forms. We only need the following information:",
 				"onSend": {
-					"title": "Solicitud enviada",
+					"title": "Request sent",
 					"body": "Your request has already been sent, at the moment you will not be able to access until your access is granted by Facilito APP."
+				},
+				"sameUrlError": {
+					"title": "An error occurred.",
+					"body": "This username is already being used by another company, please try again."
 				},
 				"inputs": [
 					{

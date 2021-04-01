@@ -97,40 +97,42 @@ const Edit = () => {
 
 	// CAMBIAR LOS VALORES DE LA EMPRESA
 	const changeDataCompany = (data: any, name: string) => {
+		const {value} = data.target
+
 		switch (name) {
 			case 'name':
 				setDataBusiness((state) => {
-					state.name = data.target.value
+					state.name = value
 					return state
 				})
 				break
 			case 'url':
 				setDataBusiness((state) => {
-					state.url = data.target.value
+					state.url = value
 					return state
 				})
 				break
 			case 'description':
 				setDataBusiness((state) => {
-					state.description = data.target.value
+					state.description = value
 					return state
 				})
 				break
 			case 'filter':
 				setDataBusiness((state) => {
-					state.category = data.target.value
+					state.category = value
 					return state
 				})
 				break
 			case 'badge':
 				setDataBusiness((state) => {
-					state.badge = data.target.value
+					state.badge = value
 					return state
 				})
 				break
 			case 'lang':
 				setDataBusiness((state) => {
-					state.lang = data.target.value
+					state.lang = value
 					return state
 				})
 		}
