@@ -2,7 +2,11 @@
 import { En } from 'Env/Strings'
 
 // UTILS
-import { sendAdmissionRequestCompany, sendAdmissionRequest } from 'Utils/Business'
+import {
+	sendAdmissionRequestCompany,
+	sendAdmissionRequest,
+	validateCompanyURL,
+} from 'Utils/Business'
 
 export const saveFormData = (
 	isNewCompany: boolean,
@@ -20,10 +24,23 @@ export const saveFormData = (
 
 		// NUEVA EMPRESA
 		if (isNewCompany && user) {
-			businessData.id = businessData.url
-			sendAdmissionRequestCompany(user.name, businessData).then(() =>
-				window.Alert({ ...lang.business.newBrand.onSend, type: 'window' })
-			)
+			// VALIDAR URL
+			validateCompanyURL(businessData.url).then((validURL: Boolean) => {
+				if (validURL) {
+					businessData.id = businessData.url
+					sendAdmissionRequestCompany(user.name, businessData).then(() =>
+						window.Alert({ ...lang.business.newBrand.onSend, type: 'window' })
+					)
+				}
+
+				// ERROR URL YA UTILIZADA
+				else
+					window.Alert({
+						title: lang.business.newBrand.sameUrlError?.title || '',
+						body: lang.business.newBrand.sameUrlError?.body || '',
+						type: 'error',
+					})
+			})
 		}
 	} else {
 		// ALERTA DE INICIO

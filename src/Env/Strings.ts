@@ -72,14 +72,15 @@ export interface Business {
 }
 
 export interface Brand {
-    altBtn:      string;
-    title:       string;
-    info:        string;
-    onSend:      Wait;
-    inputs:      Category[];
-    phoneInput?: string;
-    category:    Category;
-    emailMsg?:   string[];
+    altBtn:        string;
+    title:         string;
+    info:          string;
+    onSend:        Wait;
+    sameUrlError?: Wait;
+    inputs:        Category[];
+    phoneInput?:   string;
+    category:      Category;
+    emailMsg?:     string[];
 }
 
 export interface Category {
@@ -405,6 +406,7 @@ export interface NewForm {
     publishSuccess:  PublishSuccess;
     publishMsg:      string;
     loadImage:       Wait;
+    uploadError:     Wait;
     loadedImage:     string;
     cloud:           string;
     title:           string;

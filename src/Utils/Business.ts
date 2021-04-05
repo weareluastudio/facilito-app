@@ -195,6 +195,14 @@ export const sendAdmissionRequest = async (userName: string, business: Business)
 	})
 }
 
+// VALIDAD URL DE EMPRESA
+export const validateCompanyURL = async (url: string) => {
+	const collection = await getCollection('business')
+	const doc = collection.doc(url)
+	const existsDoc: Boolean = (await doc.get()).exists
+	return !existsDoc
+}
+
 // ENVIAR SOLICITUD DE ADMISIÓN (EMPRESA)
 export const sendAdmissionRequestCompany = async (userName: string, business: Business) => {
 	const companyAdmission = await getCallable('companyAdmission')

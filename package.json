@@ -50,7 +50,8 @@
 		"yup": "^0.31.0"
 	},
 	"scripts": {
-		"start": "onchange './src/Lang/Strings.json' -- quicktype ./src/Lang/Strings.json -o ./src/Env/Strings.ts --just-types & yarn dev",
+		"strings": "onchange './src/Lang/Strings.json' -- quicktype ./src/Lang/Strings.json -o ./src/Env/Strings.ts --just-types",
+		"start": "yarn strings & yarn dev",
 		"build": "react-scripts build",
 		"test": "react-scripts test",
 		"eject": "react-scripts eject",

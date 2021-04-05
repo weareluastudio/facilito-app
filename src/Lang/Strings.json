@@ -335,6 +335,10 @@
 				"title": "Espera...",
 				"body": "Se esta subiendo tu archivo, esto dependerá de tu velocidad, no te salgas de la aplicación por favor."
 			},
+			"uploadError": {
+				"title": "Ocurrió un error",
+				"body": "No se pudo subir la imagen, debe tener un máximo de 5mb."
+			},
 			"loadedImage": "Archivo subido correctamente",
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
@@ -412,11 +416,15 @@
 			"newBrand": {
 				"altBtn": "Registrar nueva empresa",
 				"title": "Registra tu empresa",
+				"info": "Si eres nuevo en Facilito crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información: ",
 				"onSend": {
 					"title": "Solicitud enviada",
 					"body": "Ya se envió tu solicitud de empresa, de momento no podrás acceder hasta que se conceda tu acceso en Facilito APP."
 				},
-				"info": "Si eres nuevo en Facilito crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información: ",
+				"sameUrlError": {
+					"title": "Ocurrió un error",
+					"body": "Este nombre de usuario ya esta siendo utilizado por otra empresa, intenta de nuevo."
+				},
 				"inputs": [
 					{
 						"label": "Nombre de tu empresa",
@@ -1000,6 +1008,10 @@
 				"title": "Wait ...",
 				"body": "Your file is being uploaded, this will depend on your speed, please do not exit the application."
 			},
+			"uploadError": {
+				"title": "An error occurred",
+				"body": "The image could not be uploaded, it must be a maximum of 5mb."
+			},
 			"loadedImage": "File uploaded successfully",
 			"cloud": "Your changes have been saved correctly",
 			"title": "Title of the form",
@@ -1079,8 +1091,12 @@
 				"title": "Register your company",
 				"info": "If you are new to Facilito create your company, it is totally free and you will have unlimited forms. We only need the following information:",
 				"onSend": {
-					"title": "Solicitud enviada",
+					"title": "Request sent",
 					"body": "Your request has already been sent, at the moment you will not be able to access until your access is granted by Facilito APP."
+				},
+				"sameUrlError": {
+					"title": "An error occurred.",
+					"body": "This username is already being used by another company, please try again."
 				},
 				"inputs": [
 					{

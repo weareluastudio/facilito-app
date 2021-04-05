@@ -68,6 +68,8 @@ const Coupon = () => {
 
 						// AGREGAR O ACTUALIZAR
 						if (coupon) {
+							if (coupon.id === '') coupon.id = 'MYCOUPON'
+							if (coupon.type === 'discount' && coupon.percent === undefined) coupon.percent = 0
 							if (defCouponIndex === undefined) tmpCoupons.unshift(coupon)
 							else tmpCoupons[defCouponIndex] = coupon
 						}

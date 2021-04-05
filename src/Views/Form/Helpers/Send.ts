@@ -195,8 +195,11 @@ export const sendForm = async (
 					'Antes de enviar:',
 					`${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
 				)
-				// @ts-ignore
-				if (windowReferenceTracking) windowReferenceTracking.location = `${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
+				if (windowReferenceTracking)
+					// @ts-ignore
+					windowReferenceTracking.location = `${
+						window.location.origin
+					}/l/${companyURL}/${formURL}/?index=${index - 1}`
 
 				// ALERTA DE ENVIADOS
 				const successAlert = () => {
@@ -258,50 +261,50 @@ export const sendForm = async (
 					}
 				}
 
-			// GUARDAR CUPONES
-			if (Object.keys(filterData).some((key: string) => key.startsWith('coupon')))
-				await changeCouponsCount(
-					[
-						filterData.coupon?.answer.toString().split(' - ')[0],
-						...Object.keys(filterData)
-							.filter((key: string) => key.startsWith('coupon'))
-							.map((key: string) => filterData[key]?.answer.toString()),
-					].filter(Boolean),
-					companyID,
-					formId
-				)
+				// GUARDAR CUPONES
+				if (Object.keys(filterData).some((key: string) => key.startsWith('coupon')))
+					await changeCouponsCount(
+						[
+							filterData.coupon?.answer.toString().split(' - ')[0],
+							...Object.keys(filterData)
+								.filter((key: string) => key.startsWith('coupon'))
+								.map((key: string) => filterData[key]?.answer.toString()),
+						].filter(Boolean),
+						companyID,
+						formId
+					)
 
-			// ENVIAR A WHATSAPP
-			if (formCompany && formData?.answersConnection?.methods.includes('whatsapp'))
-				await sendAnswersToWhatsapp(
-					filterData,
-					formCompany.name,
-					formData.title,
-					formData.components,
-					lang,
-					formData.answersConnection.whatsapp
-				).then((text: string) => {
-					// @ts-ignore
-					if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
-					successAlert()
-				})
+				// ENVIAR A WHATSAPP
+				if (formCompany && formData?.answersConnection?.methods.includes('whatsapp'))
+					await sendAnswersToWhatsapp(
+						filterData,
+						formCompany.name,
+						formData.title,
+						formData.components,
+						lang,
+						formData.answersConnection.whatsapp
+					).then((text: string) => {
+						// @ts-ignore
+						if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
+						successAlert()
+					})
 
-			// ENVIAR A EMAIL
-			if (formCompany && formData?.answersConnection?.methods.includes('email')) {
-				const emails = [
-					formData.answersConnection?.email.toString(),
-					filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
-				].filter(Boolean) as string[]
+				// ENVIAR A EMAIL
+				if (formCompany && formData?.answersConnection?.methods.includes('email')) {
+					const emails = [
+						formData.answersConnection?.email.toString(),
+						filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
+					].filter(Boolean) as string[]
 
-				await sendAnswersToEmail(
-					filterData,
-					formCompany.name,
-					formData.title,
-					formData.components,
-					lang,
-					emails
-				).then(successAlert)
-			}
+					await sendAnswersToEmail(
+						filterData,
+						formCompany.name,
+						formData.title,
+						formData.components,
+						lang,
+						emails
+					).then(successAlert)
+				}
 
 				// SALIR
 				else successAlert()
