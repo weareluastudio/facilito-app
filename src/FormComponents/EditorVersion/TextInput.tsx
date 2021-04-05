@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -9,21 +9,25 @@ import Input from '@material-ui/core/Input'
 
 // STRINGS
 import { useStrings } from 'Hooks/Context'
+import FormContext from 'Views/NewForm/Helpers/Context'
 
 // PROPIEDADES DE TEXTO
-interface TextComponent extends FormInputProps {
+interface TextComponentProps {
 	isLong?: boolean
 }
 
-const TextInput: React.FC<TextComponent> = (props: TextComponent) => {
+const TextInput: React.FC<TextComponentProps> = (eProps: TextComponentProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// FORM PROPS
+	const props = useContext(FormContext)
 
 	return (
 		<>
 			<Input
 				placeholder={
-					props.isLong ? lang.components.placeholder.long : lang.components.placeholder.short
+					eProps.isLong ? lang.components.placeholder.long : lang.components.placeholder.short
 				}
 				required
 				defaultValue={props.label}

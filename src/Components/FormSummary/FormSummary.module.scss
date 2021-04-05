@@ -14,12 +14,42 @@
 		margin-bottom: 10px;
 	}
 
-	p {
+	.taxes {
 		display: flex;
-		align-items: center;
+		width: max-content;
+		align-items: flex-start;
+		flex-direction: row;
+		align-self: flex-start;
 
-		svg {
-			margin-right: 10px;
+		p {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;
+
+			&:nth-child(1) {
+				margin-right: 20px;
+			}
+
+			&:nth-child(2)::before {
+				content: '';
+				position: absolute;
+				top: -3px;
+				left: 2px;
+				width: 2px;
+				height: 28px;
+				transform-origin: top left;
+				transform: rotateZ(-45deg);
+				z-index: 2;
+				background-color: #333;
+				border-right: 2px solid #eee;
+			}
+
+			svg {
+				position: relative;
+				margin-top: -5px;
+				margin-right: 5px;
+			}
 		}
 	}
 
@@ -38,9 +68,9 @@
 			}
 		}
 
-		li:nth-child(2),
-		li:nth-child(3) {
+		li:not(:nth-child(1)) {
 			span:first-child {
+				display: block;
 				text-decoration: underline;
 				cursor: pointer;
 			}
@@ -74,12 +104,21 @@
 		}
 	}
 
-	.payMethods {
-		margin: 20px auto;
-		min-width: 200px !important;
-		position: relative;
-		left: 50%;
-		transform: translateX(-50%);
+	.checkSettings {
+		display: flex;
+		width: 100%;
+		margin: 20px 0 25px 0;
+		justify-content: center;
+
+		.payMethods {
+			min-width: 0%;
+			width: 50%;
+		}
+		.shippingMethods {
+			min-width: 0%;
+			width: 50%;
+			margin-right: 20px;
+		}
 	}
 }
 
@@ -137,4 +176,33 @@
 		97.5% 100%,
 		100% 0
 	);
+}
+
+@media screen and (max-width: 450px) {
+	.jagged {
+		padding: 30px;
+
+		.taxes {
+			flex-direction: column;
+			p {
+				&:nth-child(1) {
+					margin-right: 0;
+					margin-bottom: 15px;
+				}
+			}
+		}
+
+		.checkSettings {
+			flex-direction: column;
+			column-gap: 0;
+
+			.payMethods {
+				width: 100%;
+			}
+			.shippingMethods {
+				width: 100%;
+				margin-bottom: 20px;
+			}
+		}
+	}
 }

@@ -1,5 +1,5 @@
 // REACT
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -14,27 +14,38 @@ import FormHelperText from '@material-ui/core/FormHelperText/FormHelperText'
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
 
 // COMPONENTES
-import ProductCard from 'Components/ProductCard/ProductCard'
 import ProductBackdrop from 'Components/ProductCard/Components/ProductBackdrop'
+import ProductCard from 'Components/ProductCard/ProductCard'
 
-interface ProductComponent extends WriteFormComponent {
-	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-	formValues?: any
-	badge: string
+// CONTEXTO
+import FormContext from 'Views/Form/Helpers/Context'
+import Collapse from '@material-ui/core/Collapse'
+
+interface ProductComponent {
 	productsList: Product[]
+	allowProductDropdown: boolean
 }
 
-const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
+const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => {
 	// PRODUCTOS
 	const [productList, setProductList] = useState<Product[]>([])
+
+	// COLLAPSE
+	const [collapsed, setCollapsed] = useState<boolean>(false)
 
 	// BACKDROP
 	const [currentProduct, setCurrentProduct] = useState<CurrentProduct | null>(null)
 	const openBackdropProduct = (product: CurrentProduct) => () => setCurrentProduct(product)
 	const closeBackdropProduct = () => setCurrentProduct(null)
 
+	// FORM PROPS
+	const props = useContext(FormContext)
+
 	// STRINGS
 	const lang = useStrings()
+
+	// CAMBIAR COLLAPSED
+	const toggleCollapsed = () => setCollapsed(!collapsed)
 
 	// ENVIAR A FORMULARIO
 	const sendProduct = (product: ProductSelected, index: number) => {
@@ -80,7 +91,7 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 
 	// OBTENER PRODUCTOS
 	const productsProps = props.products
-	const products = props.productsList
+	const products = eProps.productsList
 	useEffect(() => {
 		// PRODUCTOS
 		const productsFilter: Product[] = productsProps
@@ -103,31 +114,34 @@ const ProductSlider: React.FC<ProductComponent> = (props: ProductComponent) => {
 
 	return (
 		<>
-			<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
-				{props.label || lang.newForm.defValues.title}
-			</h3>
-			<div className={Styles.sliderContainer}>
-				<div className={Styles.slider}>
-					{productList?.map((productSpace: Product | null, key: number) => (
-						<ProductCard
-							badge={props.badge}
-							productSpace={productSpace}
-							index={key}
-							key={`product_card_${props.name}_${props.id}_${key}`}
-							openBackdropProduct={openBackdropProduct}
-						/>
-					))}
-				</div>
+			<div onClick={eProps.allowProductDropdown ? toggleCollapsed : undefined}>
+				<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
+					{props.label || lang.newForm.defValues.title}
+				</h3>
 			</div>
+			<Collapse in={eProps.allowProductDropdown ? collapsed : true}>
+				<div className={Styles.sliderContainer}>
+					<div className={Styles.slider}>
+						{productList?.map((productSpace: Product | null, key: number) => (
+							<ProductCard
+								productSpace={productSpace}
+								index={key}
+								key={`product_card_${props.name}_${props.id}_${key}`}
+								openBackdropProduct={openBackdropProduct}
+							/>
+						))}
+					</div>
+				</div>
+			</Collapse>
+
 			<FormHelperText error={props.error} className={Styles.helperOrError}>
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
 			<ProductBackdrop
-				badge={props.badge}
 				currentProduct={currentProduct}
 				closeBackdropProduct={closeBackdropProduct}
-				name={props.name}
 				onAddProduct={sendProduct}
+				name={props.name}
 				id={props.id}
 			/>
 		</>

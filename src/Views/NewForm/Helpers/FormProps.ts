@@ -58,7 +58,13 @@ export const updateCheckoutOptions = (
 	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
 	companyID?: string
 ) => {
+	// ASIGNAR PROPS
 	formData.current.checkout = checkoutOptions
-	setFormProps((prevProps) => prevProps)
-	if (companyID) saveFormSchema(companyID, { checkout: checkoutOptions, id: formData.current.id })
+	formData.current.checkout.noEmptyCart = true
+
+	// GUARDAR Y ACTUALIZAR
+	if (companyID)
+		saveFormSchema(companyID, { checkout: checkoutOptions, id: formData.current.id }).then(() =>
+			setFormProps((prevProps) => prevProps)
+		)
 }

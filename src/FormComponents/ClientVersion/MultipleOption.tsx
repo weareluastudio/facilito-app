@@ -1,14 +1,11 @@
 // REACT
-import React, { ChangeEvent, FocusEvent } from 'react'
+import React, { useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
 
 // ICONOS
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
-
-// HOOKS
-import { useStrings } from 'Hooks/Context'
 
 // MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
@@ -22,16 +19,20 @@ import Select from '@material-ui/core/Select'
 // FORMIK
 import { Field, FieldArray, FieldArrayRenderProps, FieldProps } from 'formik'
 
+// CONTEXTO
+import FormContext from 'Views/Form/Helpers/Context'
+
 // PROPIEDADES
-interface OptionsComponent extends WriteFormComponent {
-	onChange?: (ev: ChangeEvent<any>) => unknown
-	onBlur?: (ev: FocusEvent) => unknown
-	value?: string[]
+interface OptionsComponent {
+	InputElement?: React.FC<any>
+	isRadio?: boolean
 }
 
-const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent) => {
+const FormMultipleOptions: React.FC<OptionsComponent> = (eProps: OptionsComponent) => {
+	// FORM PROPS
+	const props = useContext(FormContext)
+
 	// STRINGS
-	const lang = useStrings()
 	const id = `${props.name}_${props.id}`
 
 	// CAMBIO EN CHECKBOX
@@ -54,9 +55,9 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 
 	return (
 		<>
-			<FormControl variant={!props.InputElement ? 'outlined' : undefined}>
-				<h3 className={Styles.optionsLabel}>{props.label || lang.newForm.defValues.multiple}</h3>
-				{props.isRadio ? (
+			<FormControl variant={!eProps.InputElement ? 'outlined' : undefined}>
+				{props.label && <h3 className={Styles.optionsLabel}>{props.label}</h3>}
+				{eProps.isRadio ? (
 					<Field name={id} value={props.value}>
 						{({ form }: FieldProps) => (
 							<>
@@ -67,12 +68,12 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 									onChange={form.handleChange}>
 									{props.values?.map(
 										(label: string, key: number) =>
-											props.InputElement && (
+											eProps.InputElement && (
 												<FormControlLabel
 													key={`${props.name}_item_${props.id}_${key}`}
 													id={`${props.name}_item_${props.id}_${key}`}
 													value={label}
-													control={<props.InputElement color='primary' />}
+													control={<eProps.InputElement color='primary' />}
 													label={label}
 												/>
 											)
@@ -84,7 +85,7 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 							</>
 						)}
 					</Field>
-				) : props.InputElement ? (
+				) : eProps.InputElement ? (
 					<FieldArray
 						name={id}
 						render={(arrayHelpers: FieldArrayRenderProps) => (
@@ -92,13 +93,13 @@ const FormMultipleOptions: React.FC<OptionsComponent> = (props: OptionsComponent
 								<FormGroup className={Styles.formGroup} id={id}>
 									{props.values?.map(
 										(label: string, key: number) =>
-											props.InputElement && (
+											eProps.InputElement && (
 												<FormControlLabel
 													key={`${props.name}_item_${props.id}_${key}`}
 													name={id}
 													id={id}
 													control={
-														<props.InputElement
+														<eProps.InputElement
 															color='primary'
 															checked={props.value ? props.value.indexOf(label) !== -1 : false}
 															onChange={onCheckChange(arrayHelpers, label)}

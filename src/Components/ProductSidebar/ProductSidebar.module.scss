@@ -74,6 +74,8 @@
 			}
 
 			& > button {
+				align-items: center;
+				padding: 0;
 				justify-self: flex-end;
 				width: 30px;
 				height: 30px;
@@ -137,6 +139,10 @@
 	}
 }
 
-.shopPayMethods {
-	min-width: 100% !important;
+.shippingOrPayMethod {
+	width: 100%;
+}
+
+.shippingOrPayMethod:first-of-type {
+	margin-bottom: 20px;
 }

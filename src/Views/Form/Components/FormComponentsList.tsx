@@ -8,10 +8,14 @@ import MultipleInput from 'FormComponents/ClientVersion/MultipleInput'
 // FORMIK
 import { FormikProps } from 'formik/dist/types'
 
+// CONTEXTO
+import FormContext from 'Views/Form/Helpers/Context'
+
 // PROPS
 interface FormComponentsLisProps extends FormikProps<any> {
 	formData?: Form
 	productsList: Product[]
+	allowProductDropdown: boolean
 }
 
 const FormComponentsList = (props: FormComponentsLisProps) => {
@@ -20,23 +24,26 @@ const FormComponentsList = (props: FormComponentsLisProps) => {
 			<>
 				{props.formData?.components.map((cProps: BlockComponent) => {
 					const id = `${cProps.name}_${cProps.id}`
-
 					if (cProps.name !== 'multiple')
 						return (
-							<FormComponent
-								{...cProps}
-								// @ts-ignore
-								helper={props.errors[id] && props.touched[id] ? props.errors[id] : cProps.helper}
-								error={props.errors[id] && props.touched[id] ? true : false}
-								setFieldValue={props.setFieldValue}
-								onChange={props.handleChange}
-								onBlur={props.handleBlur}
-								value={props.values[id]}
-								formValues={props.values}
+							<FormContext.Provider
 								key={id}
-								badge={props.formData?.badge}
-								productsList={props.productsList}
-							/>
+								value={{
+									...cProps,
+									// @ts-ignore
+									helper: props.errors[id] && props.touched[id] ? props.errors[id] : cProps.helper,
+									error: props.errors[id] && props.touched[id] ? true : false,
+									setFieldValue: props.setFieldValue,
+									onChange: props.handleChange,
+									onBlur: props.handleBlur,
+									value: props.values[id],
+									formValues: props.values,
+								}}>
+								<FormComponent
+									productsList={props.productsList}
+									allowProductDropdown={props.allowProductDropdown}
+								/>
+							</FormContext.Provider>
 						)
 					else if (props.formData)
 						return (

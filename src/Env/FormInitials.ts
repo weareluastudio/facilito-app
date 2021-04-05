@@ -1,10 +1,8 @@
 // FORMULARIO POR DEFECTO
 export const initialFormData: Form = {
 	company: {
-		name: '',
-		picture: null,
-		user: '',
 		url: '',
+		user: '',
 	},
 	includePersonalData: {
 		phone: false,

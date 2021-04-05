@@ -46,16 +46,18 @@
 				"back": "Atrás"
 			},
 			"coupon": {
-				"percent": "% en tu compra",
+				"showCoupons": "Mostrar cupones",
+				"percent": "en tu compra",
 				"discLabel": "Código aquí",
 				"alert": {
 					"title": "Agregar cupón",
 					"body": "Aquí puedes editar tu cupón y también compartir como imagen"
 				},
 				"typeLabel": "Tipo de cupón",
-				"typeOptions": ["Descuento", "Multiples", "Productos"],
+				"typeOptions": ["Descuento", "Promoción"],
 				"preview": "de descuento",
 				"form": {
+					"multiples": ["Valor mayor", "Valor menor"],
 					"id": "Código del cupón",
 					"percent": "Descuento",
 					"count": "Cantidad"
@@ -65,16 +67,26 @@
 				"checkout": "Abrir configuración de checkout",
 				"checkoutAlert": {
 					"title": "Checkout",
-					"body": "Configura el comportamiento del carrito y el checkout en tus formularios."
+					"body": "Configura el comportamiento del carrito, el checkout y productos en este formulario."
 				},
-				"checkoutOptions": [
-					"Mostrar selección de categoría",
-					"Mostrar que los impuestos y delivery no están incluidos",
-					"Requerir un producto como mínimo"
+				"checkoutInputs": [
+					"Tarifas de envío",
+					"Porcentaje de impuesto",
+					"Porcentaje de tarjeta",
+					"Monto mínimo de compra"
 				],
+				"shippingBtn": "Agregar método",
+				"shippingLabel": "Nombre",
+				"shippingPriceLabel": "Precio",
+				"shippingAlert": "Configura los métodos de envío y precios correspondientes disponibles para tus clientes.",
+				"checkoutOptions": ["Productos desplegables", "Impuesto no incluido", "Envío no incluido"],
 				"emptyError": {
 					"title": "Ocurrió un error",
 					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
+				},
+				"requiredError": {
+					"title": "Ocurrió un error",
+					"body": "Las opciones o extras \"{{ extras }}\" son obligatorios, intenta nuevamente cuando se completen."
 				},
 				"add": ["Categoría", "Buscar producto"],
 				"alert": {
@@ -131,6 +143,7 @@
 				"short": "Describe tu pregunta aquí, (Respuesta con máximo de 60 caracteres)",
 				"long": "Describe tu pregunta aquí, (Respuesta con caracteres ilimitados)",
 				"products": "Describe el titulo de estos productos",
+				"coupon": "Describe el titulo de tus cupones",
 				"options": "Describe el titulo o pregunta para las opciones",
 				"checkbox": "Describe el titulo o pregunta para las casillas",
 				"link": "Describe el titulo del enlace",
@@ -146,6 +159,15 @@
 			"helper": "Agrega un texto de ayuda"
 		},
 		"form": {
+			"date": "Enviado el ",
+			"public": {
+				"title": "Error al cargar",
+				"body": "Este formulario no es público y aún esta en construcción, intenta de nuevo mas tarde o notifica al creador."
+			},
+			"private": {
+				"title": "Previsualizar",
+				"body": "Este es un formulario que solo los miembros autorizados de tu empresa pueden ver. Publica el formulario para que todos lo puedan ver."
+			},
 			"summary": {
 				"title": "Resumen de orden",
 				"items": "Items en carrito",
@@ -157,13 +179,13 @@
 					"title": "Agregar cupón",
 					"body": "Escribe aquí el código de tu cupón y recibe una promoción directamente al precio total, solo es posible agregar un cupón por pedido."
 				},
-				"couponSuccess": {
-					"title": "Cupón cargado",
-					"body": "Tu cupón si es valido para esta compra, disfrutalo."
-				},
 				"couponError": {
 					"title": "Cupón invalido",
 					"body": "Tu cupón ya no es valido para esta compra o ya caduco"
+				},
+				"couponErrorReused": {
+					"title": "Cupón invalido",
+					"body": "Este cupón solo se puede seleccionar desde el formulario, busca la sección y seleccionalo para que se aplique tu oferta."
 				},
 				"totalOf": "Total {{ badge }}",
 				"orderTotal": "Total de tu orden",
@@ -172,7 +194,7 @@
 			},
 			"notEmpty": {
 				"title": "Ocurrió un error",
-				"body": "Debes agregar al menos un producto a tu carrito para poder enviar tu pedido, intenta de nuevo"
+				"body": "Debes agregar un mínimo de {{ badge }} {{ price }} a tu carrito para poder enviar tu pedido, intenta de nuevo."
 			},
 			"geo": "Ubicación",
 			"hiddenForm": "Este formulario no es publico.",
@@ -180,6 +202,7 @@
 			"cart": {
 				"title": "Carrito de compras",
 				"name": "De ",
+				"shipping": "Envío",
 				"guest": "Invitado",
 				"desc": "Resumen de compra:",
 				"wait": {
@@ -189,6 +212,10 @@
 				"error": {
 					"title": "Ocurrió un error",
 					"body": "Tu pago no se proceso correctamente, intenta nuevamente. Asegurate de tener los fondos necesarios y tu tarjeta habilitada"
+				},
+				"captcha": {
+					"title": "Ocurrió un error",
+					"body": "Faltó verificar el captcha"
 				},
 				"payTitle": "Método de pago:",
 				"alert": {
@@ -666,16 +693,18 @@
 				"back": "Back"
 			},
 			"coupon": {
-				"percent": "% in your purchase",
+				"percent": "in your purchase",
 				"discLabel": "Code here",
+				"showCoupons": "Show coupons",
 				"alert": {
 					"title": "Add coupon",
 					"body": "Here you can edit your coupon and also share as an image"
 				},
 				"typeLabel": "Coupon type",
-				"typeOptions": ["Discount", "Multiple", "Products"],
+				"typeOptions": ["Discount", "Promotion"],
 				"preview": "discount",
 				"form": {
+					"multiples": ["Higher value", "Lower value"],
 					"id": "Coupon code",
 					"percent": "Discount",
 					"count": "Quantity"
@@ -690,15 +719,27 @@
 					"title": "Checkout",
 					"body": "Set options for your shopping cart and checkout in yours forms."
 				},
+
+				"checkoutInputs": [
+					"Shipping prices",
+					"Tax percentage",
+					"Card percentage",
+					"Minimum purchase amount"
+				],
+				"shippingBtn": "Add method",
+				"shippingLabel": "Name",
+				"shippingPriceLabel": "Price",
+				"shippingAlert": "Configure the shipping methods available to your customers.",
 				"emptyError": {
 					"title": "An error occurred",
 					"body": "Select at least one product to add to the cart or close this window."
 				},
-				"checkoutOptions": [
-					"Show category selection",
-					"Show that taxes and delivery are not included",
-					"Require at least one product"
-				],
+
+				"requiredError": {
+					"title": "An error occurred",
+					"body": "Options or extras \"{{extras}}\" are required, try again when complete."
+				},
+				"checkoutOptions": ["Products dropdown", "Taxes not included", "Shipping not included"],
 				"add": ["Select category", "Search products"],
 				"alert": {
 					"title": "Search products",
@@ -765,6 +806,7 @@
 				"products": "Describe the title of these products",
 				"options": "Describe the title or question for the options",
 				"checkbox": "Describe the title or question for the boxes",
+				"coupon": "Describe the title of your coupons.",
 				"link": "Describe the title of the link",
 				"title": "Describe the title of this section.",
 				"image": "Add a description to the image",
@@ -778,6 +820,15 @@
 			"helper": "Add a help text"
 		},
 		"form": {
+			"date": "Sended on ",
+			"public": {
+				"title": "Error loading",
+				"body": "This form is not public and is still under construction, please try again later or notify the creator."
+			},
+			"private": {
+				"title": "Form preview",
+				"body": "This is a form that only authorized members of your company can see. Post the form for everyone to see."
+			},
 			"summary": {
 				"title": "Order summary",
 				"items": "Items on cart",
@@ -786,13 +837,15 @@
 					"title": "Add coupon",
 					"body": "Write your coupon code here and receive a promotion directly to the total price, it is only possible to add one coupon per order."
 				},
-				"couponSuccess": {
-					"title": "Coupon loaded",
-					"body": "Your coupon is valid for this purchase, enjoy it."
-				},
+
 				"couponError": {
 					"title": "Invalid coupon",
 					"body": "Your coupon is no longer valid for this purchase or has expired"
+				},
+
+				"couponErrorReused": {
+					"title": "Invalid coupon",
+					"body": "This coupon can only be selected from the form, find the section and select it for your offer to be applied."
 				},
 				"desc": "Description",
 				"products": "Value",
@@ -805,7 +858,7 @@
 
 			"notEmpty": {
 				"title": "An error occurred",
-				"body": "You must add at least one product to your cart to be able to send your order correctly, try again"
+				"body": "You must add a minimum of {{ badge }} {{ price }} to your cart in order to send your order, try again."
 			},
 			"geo": "Location",
 			"validation": {
@@ -815,10 +868,15 @@
 			},
 			"cart": {
 				"title": "Shopping Cart",
+				"shipping": "Shipping",
 				"name": "From ",
 				"guest": "Guest",
 				"desc": "Your summary:",
 				"payTitle": "Pay method:",
+				"captcha": {
+					"title": "An error occurred",
+					"body": "It was necessary to verify the captcha"
+				},
 				"error": {
 					"title": "An error occurred",
 					"body": "Your payment was not processed correctly, please try again. Make sure you have the necessary funds and your card enabled"

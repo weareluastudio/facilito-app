@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, useState } from 'react'
+import React, { useState, useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -17,22 +17,28 @@ import savePicture from 'Utils/Storage'
 import IconButton from '@material-ui/core/IconButton'
 import Snackbar from '@material-ui/core/Snackbar'
 
+// CONTEXTO
+import FormContext from 'Views/NewForm/Helpers/Context'
+
 // PROPIEDADES
-interface FormMediaProps extends FormInputProps {
+interface FormMediaProps {
 	isVideo?: boolean
 }
 
-const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
+const FormMedia: React.FC<FormMediaProps> = (eProps: FormMediaProps) => {
 	//  STRINGS, USER Y COMPANY
 	const company = useCompany()
 	const lang = useStrings()
+
+	// PROPS
+	const props = useContext(FormContext)
 
 	// ESTADO
 	const [currentImage, setCurrentImage] = useState<string | null>(props.src || null)
 	const [openSnack, setOpenSnack] = useState<boolean>(false)
 
 	// LEER ARCHIVO
-	const readFile = (ev: ChangeEvent) => {
+	const readFile = (ev: React.ChangeEvent) => {
 		// ARCHIVOS
 		const inp = ev.target as HTMLInputElement
 		const files = inp.files
@@ -83,14 +89,14 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				htmlFor={`${props.name}_${props.id}`}
 				style={{ border: currentImage !== null ? 'none' : '4px dashed #999' }}>
 				{currentImage !== null ? (
-					!props.isVideo ? (
+					!eProps.isVideo ? (
 						<img src={currentImage} alt='Uploaded' />
 					) : (
 						<video src={currentImage} controls />
 					)
 				) : (
 					<>
-						{props.isVideo ? <SlideshowRounded /> : <ImageOutlined />}
+						{eProps.isVideo ? <SlideshowRounded /> : <ImageOutlined />}
 						<p>{lang.components.media.label}</p>
 					</>
 				)}
@@ -101,14 +107,14 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				id={`${props.name}_${props.id}`}
 				type='file'
 				multiple={false}
-				accept={props.isVideo ? 'video/mp4,video/x-m4v,video/*' : 'image/*'}
+				accept={eProps.isVideo ? 'video/mp4,video/x-m4v,video/*' : 'image/*'}
 			/>
 			<input
 				aria-label='Helper'
 				className={`${Styles.label} ${Styles.helper}`}
 				defaultValue={props.alt}
 				placeholder={
-					props.isVideo ? lang.components.placeholder.video : lang.components.placeholder.image
+					eProps.isVideo ? lang.components.placeholder.video : lang.components.placeholder.image
 				}
 				onChange={props.onWrite && props.onWrite('alt')}
 				id={`${props.name}_helper_${props.id}`}
@@ -119,7 +125,7 @@ const FormMedia: React.FC<FormMediaProps> = (props: FormMediaProps) => {
 				defaultValue={props.href}
 				style={{ color: 'var(--blue)' }}
 				placeholder={
-					props.isVideo
+					eProps.isVideo
 						? lang.components.placeholder.videoHref
 						: lang.components.placeholder.imageHref
 				}

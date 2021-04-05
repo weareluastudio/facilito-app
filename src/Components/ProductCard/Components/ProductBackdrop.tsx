@@ -15,7 +15,7 @@ import Close from '@material-ui/icons/Close'
 import Check from '@material-ui/icons/Check'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useBadge, useStrings } from 'Hooks/Context'
 
 // VIEWER
 import SwipeViewer from 'Components/SwipeViewer/SwipeViewer'
@@ -28,7 +28,6 @@ interface ProductBackdropProps {
 	onAddProduct: (product: ProductSelected, index: number) => unknown
 	currentProduct: CurrentProduct | null
 	closeBackdropProduct: EmptyFunction
-	badge: string
 	name: string
 	id: number
 }
@@ -36,9 +35,13 @@ interface ProductBackdropProps {
 const ProductBackdrop = (props: ProductBackdropProps) => {
 	// STRINGS
 	const lang = useStrings()
+
+	// BADGE
+	const badge = useBadge()
+
 	// CONTADOR DE PRODUCTOS
 	const [productsCounter, setProductsCounter] = useState<number>(0)
-	const [extrasCounter, setExtrasCounter] = useState<ExtraItem[][]>([])
+	const [extrasCounter, setExtrasCounter] = useState<(ExtraItem[] | undefined)[]>([])
 
 	// AGREGAR A CONTADOR
 	const handleProductCounter = (add: number) => () => {
@@ -56,6 +59,12 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	// ENVIAR PRODUCTO
 	const sendProduct = async () => {
 		if (props.currentProduct?.product) {
+			// // VALIDAR EXTRAS
+			let invalidExtras: string[] = []
+			props.currentProduct.product.extras?.forEach((extra: Extra, index: number) => {
+				if (extra.required && !extrasCounter[index]) invalidExtras.push(extra.title)
+			})
+
 			// CREAR PRODUCTO A ENVIAR
 			const extras = extrasCounter.filter(Boolean).flat() as ExtraItem[]
 			const price: number =
@@ -76,32 +85,48 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 
 			// ENVIAR
 			if (cartProduct.count > 0) {
-				// AGREGAR
-				props.onAddProduct(cartProduct, props.currentProduct.index)
+				if (!invalidExtras.length) {
+					// AGREGAR
+					props.onAddProduct(cartProduct, props.currentProduct.index)
 
-				// REINICIAR
-				setProductsCounter(0)
-				setExtrasCounter([])
+					// REINICIAR
+					setProductsCounter(0)
+					setExtrasCounter([])
 
-				// CERRAR
-				props.closeBackdropProduct()
+					// CERRAR
+					props.closeBackdropProduct()
+				} else
+					window.Alert({
+						title: lang.components.products.requiredError.title,
+						body: lang.components.products.requiredError.body.replace(
+							'{{ extras }}',
+							invalidExtras.join(', ')
+						),
+						type: 'error',
+					})
 			} else window.Alert({ ...lang.components.products.emptyError, type: 'error' })
 		}
 	}
 
 	// AGREGAR EXTRA SELECCIÓN UNICA
-	const addExtra = (index: number) => (extra: ExtraItem[]) => {
-		setExtrasCounter((extras: ExtraItem[][]) => {
+	const addExtra = (index: number) => (extra: ExtraItem[] | undefined) => {
+		setExtrasCounter((extras: (ExtraItem[] | undefined)[]) => {
 			extras[index] = extra
 			return extras
 		})
+	}
+
+	// REINICIAR
+	const onClose = () => {
+		setProductsCounter(0)
+		props.closeBackdropProduct()
 	}
 
 	return (
 		<Backdrop className={Styles.productBackdrop} open={Boolean(props.currentProduct)}>
 			{props.currentProduct?.product && (
 				<>
-					<IconButton onClick={props.closeBackdropProduct} className={Styles.backdropClose}>
+					<IconButton onClick={onClose} className={Styles.backdropClose}>
 						<Close />
 					</IconButton>
 
@@ -122,7 +147,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 								</p>
 							)}
 							<p>
-								<strong>{lang.components.products.info.price}</strong> {props.badge}
+								<strong>{lang.components.products.info.price}</strong> {badge}
 								{props.currentProduct.product.isPromo
 									? props.currentProduct.product.promoPrice
 									: props.currentProduct.product.price}
@@ -161,11 +186,10 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 									} else return null
 								})}
 							<Button
-								type='button'
 								variant='contained'
 								color='primary'
-								className={Styles.addToCart}
-								onClick={sendProduct}>
+								onClick={sendProduct}
+								className={Styles.addToCart}>
 								<Check style={{ marginRight: '10px' }} />
 								{lang.components.products.cartConfirmed}
 							</Button>

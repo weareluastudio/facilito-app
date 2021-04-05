@@ -4,34 +4,91 @@ import CardForm from 'Components/CardForm/CardForm'
 // HOOKS
 import { En } from 'Env/Strings'
 import { processPayment } from 'Utils/CardPointe'
+import { makePaymentWithFormData } from 'Utils/Pagalo'
 
 // MOSTRAR ALERTA DE PAGO
-const paymentAlert = (lang: En, totalPrice: string) =>
+const paymentAlert = (reset: () => unknown, lang: En, totalPrice: string, companyID?: string) =>
 	new Promise((resolve, reject) => {
 		// DATOS
 		let tmpCardData: CardPointeData | null = null
+		let captchaToken: string | null = null
 
 		// GUARDAR DATOS
-		const saveCardData = (data: CardPointeData) => (tmpCardData = data)
+		const saveCardData = (data: CardPointeData, reqCaptchaToken: string | null) => {
+			tmpCardData = data
+			captchaToken = reqCaptchaToken
+		}
 
 		window.Alert({
 			...lang.form.cart.alert,
 			type: 'confirm',
 			onConfirm: () => {
-				if (tmpCardData)
-					setTimeout(() => {
+				setTimeout(() => {
+					if (tmpCardData && captchaToken) {
 						window.Alert({ ...lang.form.cart.wait, type: 'window', fixed: true })
-						if (tmpCardData)
-							processPayment(tmpCardData)
+						if (tmpCardData && companyID)
+							processPayment(tmpCardData, companyID)
 								.then(resolve)
 								.catch(() => {
 									window.Alert({ ...lang.form.cart.error, type: 'error' })
+									reset()
 									reject()
 								})
-					}, 300)
+					} else {
+						window.Alert({ ...lang.form.cart.captcha, type: 'error' })
+						reset()
+					}
+				}, 300)
 			},
 			maxWidth: window.innerWidth <= 700 ? 400 : 650,
 			customElements: <CardForm onChange={saveCardData} amount={totalPrice} />,
+		})
+	})
+
+// MOSTRAR ALERTA DE PAGO GENERAL
+export const pagaloPaymentAlert = (lang: En, data: any, badge: string, reset: () => unknown) =>
+	new Promise((resolve, reject) => {
+		// DATOS
+		let tmpCardData: CardPointeData | null = null
+		let captchaToken: string | null = null
+
+		// GUARDAR DATOS
+		const saveCardData = (data: CardPointeData, reqCaptchaToken: string | null) => {
+			tmpCardData = data
+			captchaToken = reqCaptchaToken
+		}
+
+		window.Alert({
+			...lang.form.cart.alert,
+			type: 'confirm',
+			onConfirm: () => {
+				setTimeout(() => {
+					if (tmpCardData && captchaToken) {
+						window.Alert({ ...lang.form.cart.wait, type: 'window', fixed: true })
+						if (tmpCardData)
+							makePaymentWithFormData(data, badge, tmpCardData)
+								.then((resp) => {
+									if (resp?.decision === 'REJECT' || resp?.data?.decision === 'REJECT') {
+										window.Alert({ ...lang.form.cart.error, type: 'error' })
+										reset()
+										reject()
+									} else resolve(resp)
+								})
+								.catch(() => {
+									window.Alert({ ...lang.form.cart.error, type: 'error' })
+									reset()
+									reject()
+								})
+					} else {
+						window.Alert({ ...lang.form.cart.captcha, type: 'error' })
+						reset()
+					}
+				}, 300)
+			},
+			maxWidth: window.innerWidth <= 700 ? 400 : 650,
+			customElements: (
+				<CardForm onChange={saveCardData} amount={data.total?.replace(badge, '').substr(1)} />
+			),
 		})
 	})
 

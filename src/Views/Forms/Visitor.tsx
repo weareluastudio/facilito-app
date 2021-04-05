@@ -114,6 +114,7 @@ const Visitor = (props: RouteComponentProps) => {
 									return (
 										<div
 											className={Styles.formCard}
+											style={{ backgroundImage: `url(${form.banner})` }}
 											key={`formCard_${i}`}
 											onClick={openForm(form.url)}>
 											<h2>{form.title}</h2>

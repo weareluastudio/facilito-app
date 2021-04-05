@@ -14,7 +14,7 @@ const Counter = (props: CounterProps) => {
 
 	// AGREGAR A CONTADOR
 	const handleProductCounter = (add: number) => () => {
-		const added = Math.min(Math.max(0, productsCounter + add), props.max)
+		const added: number = Math.min(Math.max(0, productsCounter + add), props.max) || 0
 		setProductsCounter(added)
 		props.onChangeVal && props.onChangeVal(added)
 	}

@@ -36,7 +36,7 @@ const ExtraSelect = ({ extra, onSelect }: ExtraSelectProps) => {
 	}
 
 	return (
-		<FormControl fullWidth>
+		<FormControl fullWidth required={extra.required}>
 			<InputLabel id='extra_self_label'>
 				{lang.components.products.select} {extra.title}
 			</InputLabel>

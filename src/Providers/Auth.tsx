@@ -43,7 +43,8 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 	const admission = /a\/.+/.test(path)
 	const form = /f\/.+\/.+/.test(path)
 	const tracking = /l\/.+\/.+\/$/.test(path)
-	const validate = userData.user === null && path !== '/' && !form && !company && !admission && !tracking
+	const validate =
+		userData.user === null && path !== '/' && !form && !company && !admission && !tracking
 
 	if (validate) history.replace('/cuenta')
 
@@ -69,7 +70,13 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 								if (cUser) {
 									if (user.role) {
 										// REDIRECT A FORMULARIOS
-										if (!form && !company && !admission && !tracking && history.location.pathname !== '/')
+										if (
+											!form &&
+											!company &&
+											!admission &&
+											!tracking &&
+											history.location.pathname !== '/'
+										)
 											history.push(ROUTES.forms)
 									} else history.push(ROUTES.company)
 								}

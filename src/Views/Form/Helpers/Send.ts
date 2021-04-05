@@ -16,18 +16,33 @@ import { parseDate } from 'Utils/Tools'
 import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
 import { setGeoRefs } from './Tools'
-import paymentAlert from '../Components/CardPayment'
+import paymentAlert, { pagaloPaymentAlert } from '../Components/CardPayment'
 
 // ALERTA DE ERROR
-export const showProductsAlert = (totalPrice: number, lang: En, checkout?: FormCheckout) => {
-	if (checkout?.noEmptyCart && (totalPrice === 0 || !totalPrice))
-		window.Alert({ ...lang.form.notEmpty, type: 'error' })
+export const verifyMinimum = (
+	totalPrice: number,
+	lang: En,
+	badge: string,
+	checkout?: FormCheckout
+) => {
+	if (checkout?.noEmptyCart && totalPrice < (checkout.minimumPurchase || 0)) {
+		window.Alert({
+			title: lang.form.notEmpty.title,
+			body: lang.form.notEmpty.body
+				.replace('{{ badge }}', badge)
+				.replace('{{ price }}', (checkout.minimumPurchase || 0).toString()),
+			type: 'error',
+		})
+		return false
+	} else return true
 }
 
 export const sendForm = async (
+	reset: () => unknown,
 	data: any,
 	lang: En,
 	formData: Form | undefined,
+	formCompany: Business | undefined,
 	defColors: string[],
 	companyTokens: string[],
 	geoReferences: React.MutableRefObject<FormAnswerItemContainer | {}>,
@@ -36,9 +51,15 @@ export const sendForm = async (
 	formURL?: string,
 	companyURL?: string
 ) => {
-	// PROCESAR PAGO PARA MAMMAMARIA
-	if (data['payMethod'] === lang.form.cart.pay[1] && companyID === 'mammamaria')
-		await paymentAlert(lang, data.total.replace(formData?.badge, '').substr(1))
+	// PROCESAR PAGO
+	if (data['payMethod'] === lang.form.cart.pay[1]) {
+		// PAGALO
+		await pagaloPaymentAlert(lang, data, formData?.badge || '', reset)
+
+		// PASARELA EXTERNA
+		if (companyID === 'mammamaria' || companyID === 'frankspizzawestmilford')
+			await paymentAlert(reset, lang, data.total.replace(formData?.badge, '').substr(1), companyID)
+	}
 
 	// ALERTA DE INICIO
 	window.Alert({
@@ -92,6 +113,8 @@ export const sendForm = async (
 					? lang.form.summary.orderTotal
 					: id === 'payMethod'
 					? lang.form.cart.payTitle.replace(':', '')
+					: id === 'shippingMethod'
+					? lang.form.cart.shipping
 					: id === 'coupon'
 					? lang.components.tooltips.coupon
 					: compQuest
@@ -235,45 +258,50 @@ export const sendForm = async (
 					}
 				}
 
-				// GUARDAR CUPONES
-				if (filterData.coupon)
-					await changeCouponsCount(
-						filterData.coupon.answer.toString().split(' - ')[0],
-						companyID,
-						formId
-					)
+			// GUARDAR CUPONES
+			if (Object.keys(filterData).some((key: string) => key.startsWith('coupon')))
+				await changeCouponsCount(
+					[
+						filterData.coupon?.answer.toString().split(' - ')[0],
+						...Object.keys(filterData)
+							.filter((key: string) => key.startsWith('coupon'))
+							.map((key: string) => filterData[key]?.answer.toString()),
+					].filter(Boolean),
+					companyID,
+					formId
+				)
 
-				// ENVIAR A WHATSAPP
-				if (formData?.answersConnection?.methods.includes('whatsapp'))
-					await sendAnswersToWhatsapp(
-						filterData,
-						formData.company.name,
-						formData.title,
-						formData.components,
-						lang,
-						formData.answersConnection.whatsapp
-					).then((text: string) => {
-						// @ts-ignore
-						if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
-						successAlert()
-					})
+			// ENVIAR A WHATSAPP
+			if (formCompany && formData?.answersConnection?.methods.includes('whatsapp'))
+				await sendAnswersToWhatsapp(
+					filterData,
+					formCompany.name,
+					formData.title,
+					formData.components,
+					lang,
+					formData.answersConnection.whatsapp
+				).then((text: string) => {
+					// @ts-ignore
+					if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
+					successAlert()
+				})
 
-				// ENVIAR A EMAIL
-				if (formData?.answersConnection?.methods.includes('email')) {
-					const emails = [
-						formData.answersConnection?.email.toString(),
-						filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
-					].filter(Boolean) as string[]
+			// ENVIAR A EMAIL
+			if (formCompany && formData?.answersConnection?.methods.includes('email')) {
+				const emails = [
+					formData.answersConnection?.email.toString(),
+					filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : undefined,
+				].filter(Boolean) as string[]
 
-					await sendAnswersToEmail(
-						filterData,
-						formData.company.name,
-						formData.title,
-						formData.components,
-						lang,
-						emails
-					).then(successAlert)
-				}
+				await sendAnswersToEmail(
+					filterData,
+					formCompany.name,
+					formData.title,
+					formData.components,
+					lang,
+					emails
+				).then(successAlert)
+			}
 
 				// SALIR
 				else successAlert()

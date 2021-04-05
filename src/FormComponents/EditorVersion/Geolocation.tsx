@@ -1,5 +1,5 @@
 // REACT
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -16,6 +16,9 @@ import Input from '@material-ui/core/Input'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
+// CONTEXTO
+import FormContext from 'Views/NewForm/Helpers/Context'
+
 // ESTADO
 interface CustomPlaceString {
 	country: string
@@ -23,9 +26,12 @@ interface CustomPlaceString {
 	address: string
 }
 
-const Geolocation: React.FC<FormInputProps> = (props: FormInputProps) => {
+const Geolocation: React.FC = () => {
 	// STRINGS
 	const lang = useStrings()
+
+	// FORM PROPS
+	const props = useContext(FormContext)
 
 	// ESTADO
 	const [customPlace, setCustomPlace] = useState<CustomPlaceString>({
@@ -40,9 +46,10 @@ const Geolocation: React.FC<FormInputProps> = (props: FormInputProps) => {
 
 	// GUARDAR LUGAR
 	const saveCustomPlace = (ev: React.ChangeEvent<HTMLInputElement>) => {
+		const { name, value } = ev.target
 		setCustomPlace((prevPlace: CustomPlaceString) => ({
 			...prevPlace,
-			[ev.target.name]: ev.target.value,
+			[name]: value,
 		}))
 	}
 

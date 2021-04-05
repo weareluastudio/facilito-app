@@ -9,33 +9,31 @@ import ShoppingCart from '@material-ui/icons/ShoppingCart'
 
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
-import { useTheme } from '@material-ui/core/styles'
 import Button from '@material-ui/core/Button'
 import Badge from '@material-ui/core/Badge'
 
 // COMPONENTES
 import ProductSidebar from 'Components/ProductSidebar/ProductSidebar'
 import FormSummary from 'Components/FormSummary/FormSummary'
+import FormComponentsList from './FormComponentsList'
+import FormSearch from './FormSearch'
 
 // FORMIK
 import { Form, Formik, FormikProps } from 'formik'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import useTheme from '@material-ui/core/styles/useTheme'
+import { useBadge, useStrings } from 'Hooks/Context'
 
-// SCHEMA
+// HELPERS
 import { getInitialValues, getValidation } from '../Helpers/ValidationSchema'
-
-// COMPONENTES
-import FormComponentsList from './FormComponentsList'
 import { getProductsCounter, getTotalPrice } from '../Helpers/Tools'
-import { showProductsAlert } from '../Helpers/Send'
-import FormSearch from './FormSearch'
+import { verifyMinimum } from '../Helpers/Send'
 
 // PROPIEDADES
 interface FormikFormProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
-	sendFormEvent: (data: unknown) => void
+	sendFormEvent: (data: unknown, reset: () => unknown) => void
 	formData: Form | undefined
 	openDrawer: boolean
 	products: Product[]
@@ -45,25 +43,36 @@ const FormikForm = (props: FormikFormProps) => {
 	// STRINGS
 	const lang = useStrings()
 
+	// BADGE
+	const badge = useBadge()
+
 	// TEMA
 	const theme = useTheme()
 
-	// REFERENCIAS
+	// REFERENCIA DE BOTÓN DE ENVIAR
 	const submitButton: RefObject<HTMLButtonElement> = useRef(null)
 
-	// SUBMIT 2
+	// REFERENCIA DEL FORMULARIO
+	const formRef: React.MutableRefObject<FormikProps<any> | null> = useRef(null)
+
+	// BOTÓN DE SUBMIT 2
 	const clickOnSubmit = () => submitButton.current && submitButton.current.click()
 
+	// RESET DE BOTÓN
+	const resetForm = () => formRef.current?.setSubmitting(false)
+
 	// ALERTA DE PRODUCTOS
-	const handleProductsErrors = (totalPrice: number) => () =>
-		showProductsAlert(totalPrice, lang, props.formData?.checkout)
+	const handleProductsErrors = () => (data: any) => {
+		if (verifyMinimum(getTotalPrice(data), lang, badge, props.formData?.checkout))
+			props.sendFormEvent(data, resetForm)
+		else resetForm()
+	}
 
 	if (props.formData) {
-		// INITIAL VALUES
+		// VALORES INICIALES
 		const initial = getInitialValues(
 			props.formData?.components,
 			props.formData?.includePersonalData,
-			lang,
 			props.formData.checkout
 		)
 
@@ -71,15 +80,22 @@ const FormikForm = (props: FormikFormProps) => {
 		const validation = getValidation(
 			props.formData?.components,
 			props.formData?.includePersonalData,
-			lang,
-			props.formData.checkout
+			props.formData?.checkout,
+			lang
 		)
+
+		// CONTIENE PRODUCTOS
+		const haveProducts: boolean = props.formData.components.some((component: BlockComponent) =>
+			component.name.startsWith('product')
+		)
+
 		return (
 			<>
 				<Formik
+					innerRef={(ref) => (formRef.current = ref)}
 					initialValues={initial}
 					validationSchema={validation}
-					onSubmit={props.sendFormEvent}>
+					onSubmit={handleProductsErrors()}>
 					{(formikProps: FormikProps<any>) => {
 						// CALCULAR PRECIO TOTAL
 						const totalPrice: number = getTotalPrice(formikProps.values)
@@ -122,31 +138,38 @@ const FormikForm = (props: FormikFormProps) => {
 									/>
 
 									{/* BUSCADOR */}
-									<FormSearch
-										className={Styles.search}
-										products={props.products}
-										formValues={formikProps.values}
-										value={formikProps.values['products_0']}
-										components={props.formData?.components || []}
-										setFieldValue={formikProps.setFieldValue}
-									/>
+									{haveProducts && (
+										<FormSearch
+											className={Styles.search}
+											products={props.products}
+											formValues={formikProps.values}
+											value={formikProps.values['products_0']}
+											components={props.formData?.components || []}
+											setFieldValue={formikProps.setFieldValue}
+										/>
+									)}
 
 									{/* COMPONENTES */}
 									<FormComponentsList
 										{...formikProps}
 										formData={props.formData}
 										productsList={props.products}
+										allowProductDropdown={props.formData?.checkout?.allowSelectCategory || false}
 									/>
 
 									{/* RESUMEN DE ORDEN */}
-									<FormSummary
-										setFieldValue={formikProps.setFieldValue}
-										handleDrawer={props.handleDrawer}
-										totalPrice={totalPrice}
-										cartItems={productsCounter[0]}
-										formData={props.formData}
-										payMethodValue={formikProps.values['payMethod']}
-									/>
+									{totalPrice > 0 && (
+										<FormSummary
+											setFieldValue={formikProps.setFieldValue}
+											handleDrawer={props.handleDrawer}
+											totalPrice={totalPrice}
+											formValues={formikProps.values}
+											cartItems={productsCounter[0]}
+											formData={props.formData}
+											payMethodValue={formikProps.values['payMethod']}
+											shippingMethodValue={formikProps.values['shippingMethod']}
+										/>
+									)}
 								</div>
 
 								{/* BOTÓN DE ENVIAR */}
@@ -156,7 +179,6 @@ const FormikForm = (props: FormikFormProps) => {
 									color='primary'
 									ref={submitButton}
 									disabled={formikProps.isSubmitting}
-									onClick={handleProductsErrors(totalPrice)}
 									className={Styles.submit}>
 									{lang.form.submit}
 								</Button>

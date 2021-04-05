@@ -6,19 +6,23 @@ import Styles from './CouponEditor.module.scss'
 
 // MATERIAL
 import InputAdornment from '@material-ui/core/InputAdornment'
+import Autocomplete from '@material-ui/lab/Autocomplete'
+import FormControl from '@material-ui/core/FormControl'
+import InputLabel from '@material-ui/core/InputLabel'
 import TextField from '@material-ui/core/TextField'
+import MenuItem from '@material-ui/core/MenuItem'
+import Select from '@material-ui/core/Select'
 import Switch from '@material-ui/core/Switch'
+import Chip from '@material-ui/core/Chip'
 
 // ICONOS
 import FormatListNumbered from '@material-ui/icons/FormatListNumbered'
+import FormatListBulleted from '@material-ui/icons/FormatListBulleted'
 import LocalOffer from '@material-ui/icons/LocalOffer'
 
 // HOOKS
 import { useCompany, useStrings } from 'Hooks/Context'
-import FormControl from '@material-ui/core/FormControl'
-import InputLabel from '@material-ui/core/InputLabel'
-import Select from '@material-ui/core/Select'
-import MenuItem from '@material-ui/core/MenuItem'
+import { useCompanyProducts } from 'Hooks/Products'
 
 // PROPIEDADES
 interface CouponEditorProps {
@@ -28,17 +32,17 @@ interface CouponEditorProps {
 }
 
 // TIPOS
-const couponTypes: Coupon['type'][] = ['discount', 'multiple', 'product']
+const couponTypes: Coupon['type'][] = ['discount', 'promo']
 
 const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
-	// TIPO DE CUPÓN
+	// PRODUCTOS DE EMPRESA
+	const [companyProducts, setCompanyProducts] = useState<Product[]>([])
 
 	// CUPÓN
 	const [coupon, setCoupon] = useState<Coupon>(
 		defCoupon || {
 			type: 'discount',
 			id: '',
-			percent: 0,
 			count: 0,
 			enable: true,
 		}
@@ -79,6 +83,59 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 		setCoupon((prevCoupon: Coupon) => ({ ...prevCoupon, type: value }))
 	}
 
+	// CAMBIAR VALORES DE MULTIPLES
+	const handleMultipleCoupon = (index: number) => (ev: React.ChangeEvent<HTMLInputElement>) => {
+		const { value } = ev.target
+		setCoupon((prevCoupon: Coupon) => {
+			// COPIAR
+			const newCoupon = { ...prevCoupon }
+			const multiples = newCoupon.factors || []
+
+			// ASIGNAR
+			const newValue = Math.min(100, parseInt(value || '0', 10))
+			if (index === 1) {
+				if (newValue < multiples[0]) multiples[index] = newValue
+			} else multiples[index] = newValue
+
+			newCoupon.factors = multiples
+
+			// ACTUALIZAR
+			return newCoupon
+		})
+	}
+
+	// GUARDAR PRODUCTO
+	const saveProduct = (_ev: any, product: string | Product | null) => {
+		// AGREGAR
+		setCoupon((prevCoupon: Coupon) => {
+			// AGREGAR
+			const newCoupon = { ...prevCoupon }
+			if (product && typeof product !== 'string') {
+				const products = newCoupon.products || []
+				products.push({ sku: product.sku, title: product.title })
+				newCoupon.products = products
+			}
+			return newCoupon
+		})
+	}
+
+	// BORRAR PRODUCTOS
+	const deleteProducts = (index: number) => () => {
+		// BORRAR
+		setCoupon((prevCoupon: Coupon) => {
+			// COPIA
+			const newCoupon = { ...prevCoupon }
+			newCoupon.products = newCoupon.products?.filter(
+				(_product: Partial<Product>, prIndex: number) => prIndex !== index
+			)
+			return newCoupon
+		})
+	}
+
+	// OBTENER TODOS LOS PRODUCTOS
+	// @ts-ignore
+	useCompanyProducts(setCompanyProducts, [{ name: 'product' }], company?.id)
+
 	return (
 		<form className={Styles.container}>
 			<div
@@ -100,10 +157,27 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 						onChange={handleCouponFields}
 					/>
 					<p>
-						{coupon?.percent}
+						{coupon.type === 'discount'
+							? coupon?.percent
+							: coupon.type === 'promo'
+							? `${coupon.factors ? coupon.factors[0] || 1 : 1}x${
+									coupon.factors ? coupon.factors[1] || 1 : 1
+							  } `
+							: coupon?.percent}
+						{coupon.type === 'discount' && '% '}
 						{lang.components.coupon.percent}
 					</p>
 					<span style={{ background: color }}>{company?.name} ©</span>
+				</div>
+				<div className={Styles.chips}>
+					{coupon.products &&
+						coupon.products.map((product: Partial<Product>, prIndex: number) => (
+							<Chip
+								key={`product_chip_${prIndex}`}
+								label={product.title?.split(' ')[0]}
+								onDelete={deleteProducts(prIndex)}
+							/>
+						))}
 				</div>
 				<div className={Styles.settings}>
 					<Switch
@@ -152,6 +226,71 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 						}}
 					/>
 				</div>
+
+				{companyProducts.length > 0 && (
+					<div className={Styles.productOptions}>
+						<Autocomplete
+							freeSolo
+							id='product-search'
+							options={companyProducts || []}
+							getOptionLabel={(option) => (option ? option.title : '')}
+							onChange={saveProduct}
+							noOptionsText='Sin productos'
+							renderInput={(params) => (
+								<TextField
+									{...params}
+									label={lang.components.products.alert.title}
+									margin='normal'
+									variant='outlined'
+									fullWidth
+									InputProps={{ ...params.InputProps, type: 'text' }}
+								/>
+							)}
+						/>
+					</div>
+				)}
+				{coupon.type === 'promo' && (
+					<div className={Styles.multipleOptions}>
+						<TextField
+							id='coupon-items'
+							name='items'
+							fullWidth
+							type='tel'
+							inputProps={{ maxLength: 3 }}
+							variant='outlined'
+							placeholder='2'
+							onChange={handleMultipleCoupon(0)}
+							value={coupon.factors ? coupon.factors[0] || 0 : 0}
+							label={lang.components.coupon.form.multiples[0]}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<FormatListBulleted color='primary' />
+									</InputAdornment>
+								),
+							}}
+						/>
+						<TextField
+							id='coupon-factor'
+							name='factor'
+							fullWidth
+							type='tel'
+							inputProps={{ maxLength: 3 }}
+							variant='outlined'
+							onChange={handleMultipleCoupon(1)}
+							value={coupon.factors ? coupon.factors[1] || 0 : 0}
+							placeholder='1'
+							label={lang.components.coupon.form.multiples[1]}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<LocalOffer color='primary' />
+									</InputAdornment>
+								),
+							}}
+						/>
+					</div>
+				)}
 				{coupon.type === 'discount' && (
 					<div className={Styles.discountOptions}>
 						<TextField
@@ -162,7 +301,7 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 							onChange={handleCouponFields}
 							inputProps={{ maxLength: 3 }}
 							variant='outlined'
-							value={coupon.percent}
+							value={coupon.percent || 0}
 							placeholder='50'
 							label={lang.components.coupon.form.percent}
 							InputProps={{
@@ -175,7 +314,6 @@ const CouponEditor = ({ color, onChange, defCoupon }: CouponEditorProps) => {
 						/>
 					</div>
 				)}
-				{coupon.type === 'multiple' && <div className={Styles.multipleOptions}></div>}
 			</div>
 		</form>
 	)

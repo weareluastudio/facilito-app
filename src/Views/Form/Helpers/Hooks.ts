@@ -49,3 +49,31 @@ export const useGeoComponents = async (
 		requestGeo()
 	}, [formComponents, geoReferences, lang])
 }
+
+// ALERTA
+export const usePublicAlert = (
+	formLoaded: boolean,
+	isPublicForm: boolean,
+	company: Business | null,
+	companyURL: string,
+	lang: En,
+	isAnonymous: boolean
+) => {
+	useEffect(() => {
+		// ALERTA DE QUE NO ES PUBLICO
+		if (formLoaded && !isPublicForm) {
+			if (company) {
+				if (company?.url === companyURL) window.Alert({ ...lang.form.private, type: 'confirm' })
+				else window.Alert({ ...lang.form.public, fixed: true, type: 'window' })
+			} else if (isAnonymous) window.Alert({ ...lang.form.public, fixed: true, type: 'window' })
+		}
+	}, [
+		formLoaded,
+		isPublicForm,
+		lang.form.public,
+		companyURL,
+		company,
+		lang.form.private,
+		isAnonymous,
+	])
+}

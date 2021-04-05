@@ -162,8 +162,7 @@ const Index = () => {
 			onConfirm: () => {
 				if (company && user) {
 					const tmpForm = { ...form }
-					const { picture, name, url } = company
-					tmpForm.company = { picture: picture || null, name, url: url, user: user.email }
+					tmpForm.company = { user: user.email, url: company.url }
 					tmpForm.title = titleForm
 					tmpForm.id = tmpForm.url = stringToUrl(titleForm)
 					saveFormSchema(company.id, tmpForm).then(() => {

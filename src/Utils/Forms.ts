@@ -158,9 +158,17 @@ export const sendAnswersToWhatsapp = async (
 ) => {
 	// CREAR TEXTO
 	let orderAnswersData: FormAnswerItem[] = orderAnswers(components, data)
+	const now = new Date()
+
+	// FECHA
+	const ansDate: string = `📅 ${lang.form.date} ${now.toLocaleDateString(
+		'en-GB'
+	)}, ${now.toLocaleTimeString('en-US')}`
 
 	const stringAns: string =
-		`*${companyName}*\n📝 ${lang.form.submitTitle}${formTitle}\n--------------------\n` +
+		`*${companyName}*\n\n📝 ${lang.form.submitTitle}${formTitle}\n${ansDate}\n${'-'.repeat(
+			ansDate.length + 3
+		)}\n` +
 		orderAnswersData
 			.map((reqAnswer: FormAnswerItem) => `*${reqAnswer.quest}*:\n${reqAnswer.answer}\n`)
 			.join('\n')
@@ -194,10 +202,16 @@ export const sendAnswersToEmail = async (
 ) => {
 	// CREAR TEXTO
 	let orderAnswersData: FormAnswerItem[] = orderAnswers(components, data)
+	const now = new Date()
+
+	// FECHA
+	const ansDate: string = `📅 ${lang.form.date} ${now.toLocaleDateString(
+		'en-GB'
+	)}, ${now.toLocaleTimeString('en-US')}`
 
 	// STRINGS
 	const stringAns: string =
-		`<h1>${companyName}</h1><h2>📝 ${lang.form.submitTitle}${formTitle}</h2><hr/>` +
+		`<h1>${companyName}</h1><h2>📝 ${lang.form.submitTitle}${formTitle}</h2><h3>${ansDate}</h3><hr/>` +
 		orderAnswersData
 			.map((reqAnswer: FormAnswerItem) => {
 				const answer = reqAnswer.answer
@@ -281,7 +295,7 @@ export const changeReservations = async (dateKeys: string[], companyID: string, 
 }
 
 // CAMBIAR CANTIDAD DE CUPONES
-export const changeCouponsCount = async (couponCode: string, companyID: string, id: string) => {
+export const changeCouponsCount = async (couponCodes: string[], companyID: string, id: string) => {
 	// LEER
 	const formDoc = await getFormDoc(companyID, id)
 	const currentForm = (await formDoc.get()).data() as Form
@@ -290,22 +304,24 @@ export const changeCouponsCount = async (couponCode: string, companyID: string, 
 		// CAMBIAR CUPONES
 		currentForm.components.forEach((component: BlockComponent, compIndex: number) => {
 			component.coupons?.forEach((coupon: Coupon, coupIndex: number) => {
-				if (coupon.id.trim().toUpperCase() === couponCode.trim().toUpperCase()) {
-					if (
-						currentForm.components[compIndex].coupons &&
-						// @ts-ignore
-						currentForm.components[compIndex].coupons[coupIndex]
-					)
-						// @ts-ignore
-						currentForm.components[compIndex].coupons[coupIndex].count =
+				couponCodes.forEach((code: string) => {
+					if (coupon.id.trim().toUpperCase() === code.toUpperCase()) {
+						if (
+							currentForm.components[compIndex].coupons &&
 							// @ts-ignore
-							(currentForm.components[compIndex].coupons[coupIndex].count || 1) - 1
-				}
+							currentForm.components[compIndex].coupons[coupIndex]
+						)
+							// @ts-ignore
+							currentForm.components[compIndex].coupons[coupIndex].count =
+								// @ts-ignore
+								(currentForm.components[compIndex].coupons[coupIndex].count || 1) - 1
+					}
+				})
 			})
 		})
 
 		// ASIGNAR
-		await formDoc.set(currentForm)
+		return formDoc.set(currentForm)
 	}
 }
 

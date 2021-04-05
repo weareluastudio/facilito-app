@@ -6,6 +6,22 @@ export const getCountryCode = async () => {
 	return json?.country_code || 'US'
 }
 
+export const getIP = async () => {
+	const ip = await fetch('https://ipapi.co/json/')
+	const json = await ip.json()
+
+	// CÓDIGO
+	return json?.ip
+}
+
+export const getPostalAndCity = async () => {
+	const ip = await fetch('https://ipapi.co/json/')
+	const json = await ip.json()
+
+	// CÓDIGO
+	return [json.postal, json.city]
+}
+
 export const getPosition: () => Promise<Position> = () => {
 	return new Promise((resolve, reject) => {
 		if ('geolocation' in navigator) {

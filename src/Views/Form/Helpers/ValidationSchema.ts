@@ -23,7 +23,6 @@ export const getPersonalStrings: (personalData: FormPersonalData) => [boolean[],
 export const getInitialValues = (
 	components: BlockComponent[],
 	personalData: FormPersonalData,
-	lang: En,
 	checkout?: FormCheckout
 ) => {
 	// MAPA DE IDS
@@ -48,9 +47,6 @@ export const getInitialValues = (
 	// VALIDAR TOTAL
 	if (checkout?.noEmptyCart) ids.push(['total', null])
 
-	// AGREGAR MÉTODO DE PAGO
-	ids.push(['payMethod', lang.form.cart.pay[0]])
-
 	// PAIR
 	const entries = new Map([...personalOptions, ...ids])
 	const initialVals: any = Object.fromEntries(entries)
@@ -64,8 +60,8 @@ export const getInitialValues = (
 export const getValidation = (
 	components: BlockComponent[],
 	personalData: FormPersonalData,
-	lang: En,
-	checkout?: FormCheckout
+	checkout: FormCheckout | undefined,
+	lang: En
 ) => {
 	// MAPA DE IDS
 	const personalOptionsList = getPersonalStrings(personalData)
@@ -93,7 +89,8 @@ export const getValidation = (
 				component.name === 'short' ||
 				component.name === 'long' ||
 				component.name === 'radios' ||
-				component.name === 'select'
+				component.name === 'select' ||
+				component.name === 'coupons'
 			)
 				yupCondition = Yup.string()
 			else if (component.name === 'checkboxes' || component.name === 'products') {
@@ -114,9 +111,6 @@ export const getValidation = (
 
 	// VALIDAR TOTAL
 	if (checkout?.noEmptyCart) ids.push(['total', Yup.string().required()])
-
-	// AGREGAR MÉTODO DE PAGO
-	ids.push(['payMethod', Yup.string().required()])
 
 	// VALIDACIÓN
 	const entries = new Map([...personalOptions, ...ids])

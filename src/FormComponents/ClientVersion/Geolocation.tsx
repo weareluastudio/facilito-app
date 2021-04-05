@@ -1,5 +1,5 @@
 // REACT
-import React from 'react'
+import React, { useContext } from 'react'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
@@ -7,11 +7,13 @@ import Styles from './FormComponentClient.module.scss'
 // COMPONENTES
 import Map from 'Components/Map/Map'
 
-interface GeolocationProps extends WriteFormComponent {
-	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-}
+// CONTEXTO
+import FormContext from 'Views/Form/Helpers/Context'
 
-const Geolocation = ({ switch_2, label, text, helper }: GeolocationProps) => {
+const Geolocation: React.FC = () => {
+	// FORM PROPS
+	const { switch_2, text, helper, label } = useContext(FormContext)
+
 	if (!switch_2) return <Map className={Styles.map} place={`${text},${helper} ${label}`} />
 	else return null
 }

@@ -17,6 +17,7 @@ import ProductSidebarList from './ProductSidebarCard'
 
 // COMPONENTES
 import PayMethods from './Components/PayMethods/PayMethods'
+import ShippingMethods from './Components/ShippingMethods/ShippingMethods'
 
 // PROPS
 interface ProductSidebarProps {
@@ -63,7 +64,19 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 				/>
 
 				{/* MÉTODOS DE PAGO */}
-				<PayMethods setFieldValue={props.setFieldValue} value={props.values['payMethod']} />
+				{props.formData?.checkout?.shippingPrices?.length && (
+					<ShippingMethods
+						className={Styles.shippingOrPayMethod}
+						shippingPrices={props.formData?.checkout?.shippingPrices}
+						setFieldValue={props.setFieldValue}
+						value={props.values['shippingMethod']}
+					/>
+				)}
+				<PayMethods
+					setFieldValue={props.setFieldValue}
+					value={props.values['payMethod']}
+					className={Styles.shippingOrPayMethod}
+				/>
 
 				{/* TOTAL */}
 				<div className={Styles.totalPrice}>

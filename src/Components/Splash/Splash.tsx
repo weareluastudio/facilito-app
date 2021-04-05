@@ -7,9 +7,14 @@ import Styles from './Splash.module.scss'
 // ASSETS
 import Logo from 'Assets/brand/logo.png'
 
-const Splash = () => {
+// PROPS
+interface SplashProps {
+	hide: boolean
+}
+
+const Splash = (props: SplashProps) => {
 	return (
-		<div className={Styles.container}>
+		<div style={props.hide ? { opacity: 0 } : undefined} className={Styles.container}>
 			<div className={Styles.content}>
 				<div className={Styles.header}>
 					<img src={Logo} alt='Logo' />

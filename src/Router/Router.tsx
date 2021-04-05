@@ -28,7 +28,6 @@ import ROUTES from 'Env/Routes'
 import Answers from 'Views/Forms/Answers'
 import Visitor from 'Views/Forms/Visitor'
 import Edit from 'Views/Forms/Edit'
-import Template from 'Views/Form/Templates/Template'
 import Setting from 'Views/LiveTracking/Setting'
 
 const Router = () => {
@@ -48,7 +47,6 @@ const Router = () => {
 			<Route exact path={ROUTES.newProduct} component={NewProduct} />
 			<Route exact path={ROUTES.editProduct} component={EditProduct} />
 			<Route exact path={ROUTES.admission} component={Admission} />
-			<Route exact path={ROUTES.template} component={Template} />
 			<Route exact path={ROUTES.liveTracking} component={LiveTracking} />
 			<Route exact path={ROUTES.settingLiveTracking} component={Setting} />
 			<Route exact path={ROUTES.publicLiveTracking} component={PublicLiveTracking} />

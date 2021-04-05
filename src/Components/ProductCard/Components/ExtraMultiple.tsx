@@ -2,7 +2,7 @@
 import React, { useState } from 'react'
 
 // HOOKS
-import { useBadge, useStrings } from 'Hooks/Context'
+import { useBadge, useLangCode, useStrings } from 'Hooks/Context'
 
 // MATERIAL
 import FormControlLabel from '@material-ui/core/FormControlLabel'
@@ -13,7 +13,7 @@ import FormLabel from '@material-ui/core/FormLabel'
 
 interface ExtraMultipleProps {
 	extra: Extra
-	onSelect?: (extra: ExtraItem[]) => unknown
+	onSelect?: (extra: ExtraItem[] | undefined) => unknown
 }
 
 const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
@@ -22,6 +22,7 @@ const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
 
 	// STRINGS
 	const lang = useStrings()
+	const langCode = useLangCode()
 
 	// BADGE
 	const badge = useBadge()
@@ -32,27 +33,40 @@ const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
 	// ACTUALIZAR CHECKS
 	const handleChecks = (index: number) => (_ev: React.ChangeEvent<{}>, checked: boolean) => {
 		setChecks((checks: boolean[]) => {
+			// COPIAR Y ASIGNAR
 			const currentChecks = [...checks]
 			currentChecks[index] = checked
+
+			// LIMITAR A CANTIDAD
 			if (extra.cant && extra.cant - selectedChecks === 0) currentChecks[index] = false
 
-			onSelect &&
-				onSelect(
-					extra.options
-						.map((extra: ExtraOpcional) => ({ title: extra.name, price: extra.price }))
-						.filter((_c, eIndex: number) => currentChecks[eIndex])
-				)
+			// ITEMS
+			const items: ExtraItem[] = extra.options
+				.map((extra: ExtraOpcional) => ({ title: extra.name, price: extra.price }))
+				.filter((_c, eIndex: number) => currentChecks[eIndex])
+
+			// ENVIAR
+			if (onSelect) {
+				if (currentChecks.every((check: boolean) => !check)) onSelect(undefined)
+				else onSelect(items)
+			}
 
 			return currentChecks
 		})
 	}
 
 	return (
-		<FormControl component='fieldset'>
+		<FormControl component='fieldset' required={extra.required}>
 			<FormGroup>
-				<FormLabel>
-					{lang.components.products.info.select} {extra.cant && extra.cant - selectedChecks}
-				</FormLabel>
+				{
+					<FormLabel style={{ marginTop: '3px' }}>
+						{extra.cant
+							? `${lang.components.products.info.select} ${extra.cant - selectedChecks}`
+							: langCode === 'es'
+							? `Agrega ${extra.title}`
+							: `Add ${extra.title}`}
+					</FormLabel>
+				}
 				{extra.options.map((exOption: ExtraOpcional, exMO: number) => (
 					<FormControlLabel
 						onChange={handleChecks(exMO)}

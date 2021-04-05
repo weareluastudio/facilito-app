@@ -7,7 +7,6 @@ interface RoutesProps {
 	edit: string
 	calendar: string
 	form: string
-	template: string
 	products: string
 	newProduct: string
 	admission: string
@@ -25,7 +24,6 @@ const ROUTES: RoutesProps = {
 	visitor: '/e/:companyURL',
 	edit: '/e/editar',
 	form: '/f/:companyURL/:formURL',
-	template: '/template',
 	products: '/productos',
 	newProduct: '/p/crear',
 	editProduct: '/p/:product/editar',
@@ -33,7 +31,7 @@ const ROUTES: RoutesProps = {
 	admission: '/a/:id',
 	liveTracking: '/livetracking',
 	settingLiveTracking: '/l/:formID/setting',
-	publicLiveTracking: '/l/:companyURL/:formURL'
+	publicLiveTracking: '/l/:companyURL/:formURL',
 }
 
 export default ROUTES

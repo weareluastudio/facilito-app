@@ -1,10 +1,7 @@
 interface Form {
 	company: {
-		picture: string | null
-		name: string
 		url: string
 		user: string
-		url: string
 	}
 	banner: string
 	includePersonalData: FormPersonalData
@@ -26,10 +23,20 @@ interface Form {
 }
 
 interface FormCheckout {
-	[index: string]: boolean
-	showTaxes: boolean
+	[index: string]: boolean | number
+	taxesNotIncluded: boolean
+	shippingNotIncluded: boolean
+	minimumPurchase: number
+	taxesPercentage: number
+	cardPercentage: number
+	shippingPrices?: ShippingPrice[]
 	noEmptyCart: boolean
 	allowSelectCategory: boolean
+}
+
+interface ShippingPrice {
+	name: string
+	price: number
 }
 
 interface FormUrl {
@@ -86,10 +93,6 @@ interface FormInputProps extends FormContainerProps {
 }
 
 interface WriteFormComponent extends BlockComponent {
-	InputElement?: React.FC<any>
-	isRadio?: boolean
-	isVideo?: boolean
-	isLong?: boolean
 	error?: boolean
 	value?: any
 }
@@ -99,8 +102,6 @@ interface FormAnswer {
 	dates: Date[]
 	states: number[]
 }
-
-// type FormAnswerState = 'confirmed' | 'new' | 'canceled'
 
 interface FormAnswerItem {
 	[index: string]: FormInputValue

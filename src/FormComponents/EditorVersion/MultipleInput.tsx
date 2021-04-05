@@ -1,5 +1,5 @@
 // REACT
-import React, { ChangeEvent, useState } from 'react'
+import React, { ChangeEvent, useContext, useState } from 'react'
 
 // ESTILOS
 import Styles from './FormComponent.module.scss'
@@ -18,9 +18,15 @@ import Checkbox from '@material-ui/core/Checkbox'
 // ENV
 import { initialFormData } from 'Env/FormInitials'
 
-const MultipleInput: React.FC<FormInputProps> = (props: FormInputProps) => {
+// CONTEXTO
+import FormContext from 'Views/NewForm/Helpers/Context'
+
+const MultipleInput: React.FC = () => {
 	// STRINGS
 	const lang = useStrings()
+
+	// PROPS
+	const props = useContext(FormContext)
 
 	// ESTADO
 	const [personalOptions, setPersonalOptions] = useState<FormPersonalData>(
@@ -50,7 +56,10 @@ const MultipleInput: React.FC<FormInputProps> = (props: FormInputProps) => {
 
 	return (
 		<>
-			<FormControl component='fieldset' className={Styles.multipleInputs}>
+			<FormControl
+				component='fieldset'
+				style={props.active ? { marginBottom: '10px' } : undefined}
+				className={Styles.multipleInputs}>
 				<FormLabel component='legend'>{lang.newForm.personalOptions.title}</FormLabel>
 				<FormGroup>
 					<FormControlLabel

@@ -1,5 +1,5 @@
 // REACT
-import React, { FocusEvent, useRef } from 'react'
+import React, { useContext, useRef } from 'react'
 
 // HOOKS
 import { useStrings, useLangCode } from 'Hooks/Context'
@@ -7,7 +7,7 @@ import { useStrings, useLangCode } from 'Hooks/Context'
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
 
-// MATERIAL UI PICKERS 
+// MATERIAL UI PICKERS
 import {
 	MobileDatePicker,
 	LocalizationProvider,
@@ -28,17 +28,15 @@ import Select from '@material-ui/core/Select'
 
 // TOOLS
 import { hourToString, parseDate } from 'Utils/Tools'
+import FormContext from 'Views/Form/Helpers/Context'
 
-interface DateComponent extends WriteFormComponent {
-	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
-	onBlur?: (ev: FocusEvent) => unknown
-	type?: 'number' | 'email' | 'text'
-}
-
-const MUIDatePicker = (props: DateComponent) => {
+const MUIDatePicker: React.FC = () => {
 	// STRINGS
 	const lang = useStrings()
 	const langCode = useLangCode()
+
+	// PROPS
+	const props = useContext(FormContext)
 
 	// REFERENCIAS
 	const dateRef: React.MutableRefObject<(Date | null)[]> = useRef([null, null])
@@ -186,11 +184,7 @@ const MUIDatePicker = (props: DateComponent) => {
 				locale={langCode === 'es' ? esLocale : enLocale}>
 				{!props.switch_1 ? (
 					<MobileDatePicker
-						label={
-							(props.label ||
-								(props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
-							(props.required ? '*' : '')
-						}
+						label={(props.label || lang.newForm.defValues.short) + (props.required ? '*' : '')}
 						showToolbar={false}
 						value={props.value ? props.value[0] : [null]}
 						format={`dd/MM/yyyy ',' hh:mm a`}
@@ -213,9 +207,7 @@ const MUIDatePicker = (props: DateComponent) => {
 				) : (
 					<>
 						<label style={{ fontWeight: 'bold', color: ' #333', fontSize: '1rem' }}>
-							{(props.label ||
-								(props.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
-								(props.required ? '*' : '')}
+							{(props.label || lang.newForm.defValues.short) + (props.required ? '*' : '')}
 						</label>
 						<DateRangePicker
 							// @ts-ignore

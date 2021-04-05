@@ -4,11 +4,13 @@ import React, { useRef, useState } from 'react'
 // PAQUETES DE LENGUAJES
 import Langs from 'Lang/Strings.json'
 
-// ASSETS
-//import Logo from 'Assets/brand/logo.png'
-
 // HOOKS
-import { useFormSchemaLoader, useBackground, useGeoComponents } from './Helpers/Hooks'
+import {
+	useFormSchemaLoader,
+	useBackground,
+	useGeoComponents,
+	usePublicAlert,
+} from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
 import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
 
@@ -18,6 +20,7 @@ import Styles from './Form.module.scss'
 // COMPONENTES
 import FormHeader from 'Components/FormHeader/FormHeader'
 import FormikForm from './Components/FormikForm'
+import Splash from 'Components/Splash/Splash'
 
 // UTILS
 import { generateTheme, splitBackgroundColors } from 'Utils/Tools'
@@ -26,11 +29,12 @@ import { sendForm } from './Helpers/Send'
 // MATERIAL
 import { ThemeProvider } from '@material-ui/core/styles'
 
-// ICONOS
+// CONTEXTO
 import MainContext from 'Context/MainContext'
+
+// HOOKS
 import { useBusinessLoader } from 'Hooks/Business'
 import { useCompanyProducts } from 'Hooks/Products'
-import Splash from 'Components/Splash/Splash'
 
 // PROPIEDADES
 interface FormProps {
@@ -69,6 +73,18 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// LENGUAJE
 	const lang = formData[1] ? (formData[1].lang === 'es' ? Langs.es : Langs.en) : Langs.es
 
+	// COLORES POR DEFECTO
+	const defColors = splitBackgroundColors(formData[1] ? formData[1].background : '')
+
+	// ES UN FORMULARIO PUBLICO
+	const isPublicForm: boolean = formData[1]?.public || false
+
+	// FORMULARIO CARGADO
+	const formLoaded: boolean = formData[0] !== undefined && formData[1] !== undefined
+
+	// ESTA LISTO PARA MOSTRAR
+	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
+
 	// ABRIR O CERRAR DRAWER
 	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
 
@@ -76,7 +92,6 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	useFormSchemaLoader(companyURL, url, setFormData, user, isAnonymous)
 
 	// COLORES
-	const defColors = splitBackgroundColors(formData[1] ? formData[1].background : '')
 	useMetaTheme(defColors[0])
 
 	// COLOR DE FONDO
@@ -88,19 +103,27 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// TITULO
 	useMetaTitle(
 		formData
-			? `📝${formData[1]?.title || ''} - ${formData[1]?.company.name} | Facilito`
+			? `📝${formData[1]?.title || ''} - ${formCompany?.name} | Facilito`
 			: lang.general.title
 	)
 
 	// USAR PRODUCTOS
 	useCompanyProducts(setProducts, formData[1]?.components, formCompany?.id)
 
+	// USAR COMPONENTES DE LOCALIZACIÓN
+	useGeoComponents(formData[1]?.components || [], geoRef, lang)
+
+	// ALERTA DE QUE NO ES PUBLICO
+	usePublicAlert(formLoaded, isPublicForm, company, companyURL, lang, isAnonymous)
+
 	// ENVIAR
-	const sendFormEvent = (data: unknown) =>
+	const sendFormEvent = (data: unknown, reset: () => unknown) =>
 		sendForm(
+			reset,
 			data,
 			lang,
 			formData[1],
+			formCompany,
 			defColors,
 			formCompany?.tokens || [],
 			geoRef,
@@ -110,18 +133,10 @@ const FormView = ({ url, companyURL }: FormProps) => {
 			companyURL
 		)
 
-	// USAR COMPONENTES DE LOCALIZACIÓN
-	useGeoComponents(formData[1]?.components || [], geoRef, lang)
-
-	// CARGAR FORMULARIO
-	const isPublicForm: boolean = formData[1]?.public || false
-	const formLoaded: boolean = formData !== undefined
-	const readyToLoad: boolean = formLoaded && isPublicForm && (company !== null || isAnonymous)
-
 	return (
 		<>
-			<Splash />
-			{formData[1] && readyToLoad && (
+			<Splash hide={readyToLoad} />
+			{formData[1] && (readyToLoad || company?.url === companyURL) && (
 				<MainContext.Provider
 					value={{
 						darkMode: false,
@@ -140,7 +155,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 									formTitle={formData[1].title}
 									formDescription={formData[1].description}
 									banner={formData[1].banner}
-									company={formData[1].company}
+									company={formCompany}
 									previewMode
 									clientMode
 								/>

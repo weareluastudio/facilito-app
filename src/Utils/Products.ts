@@ -69,6 +69,29 @@ export const deleteProduct = async (id: string, companyID?: string) => {
 	}
 }
 
+// BORRAR FORMULARIO DE STORAGE
+export const deleteProductFromStorage = async (sku: string, companyID?: string) => {
+	if (companyID) {
+		// FIREBASE
+		const frb = await import('Keys/Firebase')
+		await import('firebase/storage')
+
+		// STORAGE
+		const str = frb.default.storage()
+		const refName: string = `/${companyID}/products`
+		const ref = str.ref(refName)
+
+		// LISTA
+		const list = await ref.listAll()
+		const deleteReq = list.items.map(async (list: firebase.default.storage.Reference) => {
+			if (list.name.startsWith(sku)) list.delete()
+		})
+
+		// BORRAR
+		await Promise.all(deleteReq)
+	}
+}
+
 // ACTUALIZAR UN PRODUCTO
 export const updateProduct = async (
 	data: Partial<Product>,

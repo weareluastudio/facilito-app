@@ -39,14 +39,18 @@ export const useRestoreProducts = (products: Product[], company: string) => {
 export const useCompanyProducts = (
 	setProducts: (products: Product[]) => unknown,
 	components?: FormComponent[],
-	companyID?: string
+	companyID?: string,
+	allowRequest?: boolean
 ) => {
 	useEffect(() => {
 		if (companyID) {
-			if (components?.some((component: FormComponent) => component.name.startsWith('product')))
+			if (
+				components?.some((component: FormComponent) => component.name.startsWith('product')) ||
+				allowRequest
+			)
 				getProducts(companyID).then((products?: Product[]) => {
 					if (products) setProducts(products)
 				})
 		}
-	}, [setProducts, companyID, components])
+	}, [setProducts, companyID, components, allowRequest])
 }

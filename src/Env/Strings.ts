@@ -118,6 +118,7 @@ export interface Components {
 export interface Coupon {
     percent:     string;
     discLabel:   string;
+    showCoupons: string;
     alert:       Wait;
     typeLabel:   string;
     typeOptions: string[];
@@ -126,9 +127,10 @@ export interface Coupon {
 }
 
 export interface CouponForm {
-    id:      string;
-    percent: string;
-    count:   string;
+    multiples: string[];
+    id:        string;
+    percent:   string;
+    count:     string;
 }
 
 export interface DateClass {
@@ -167,6 +169,7 @@ export interface Placeholder {
     products:  string;
     options:   string;
     checkbox:  string;
+    coupon:    string;
     link:      string;
     title:     string;
     image:     string;
@@ -176,17 +179,23 @@ export interface Placeholder {
 }
 
 export interface ComponentsProducts {
-    checkout:        string;
-    checkoutAlert:   Wait;
-    emptyError:      Wait;
-    checkoutOptions: string[];
-    add:             string[];
-    alert:           Wait;
-    info:            Info;
-    wait:            Wait;
-    select:          string;
-    cart:            string;
-    cartConfirmed:   string;
+    checkout:           string;
+    checkoutAlert:      Wait;
+    checkoutInputs:     string[];
+    shippingBtn:        string;
+    shippingLabel:      string;
+    shippingPriceLabel: string;
+    shippingAlert:      string;
+    emptyError:         Wait;
+    requiredError:      Wait;
+    checkoutOptions:    string[];
+    add:                string[];
+    alert:              Wait;
+    info:               Info;
+    wait:               Wait;
+    select:             string;
+    cart:               string;
+    cartConfirmed:      string;
 }
 
 export interface Info {
@@ -281,6 +290,9 @@ export interface Customize {
 }
 
 export interface EnForm {
+    date:          string;
+    public:        Wait;
+    private:       Wait;
     summary:       FormSummary;
     notEmpty:      Wait;
     geo:           string;
@@ -297,10 +309,12 @@ export interface EnForm {
 
 export interface Cart {
     title:    string;
+    shipping: string;
     name:     string;
     guest:    string;
     desc:     string;
     payTitle: string;
+    captcha:  Wait;
     error:    Wait;
     wait:     Wait;
     alert:    Wait;
@@ -309,19 +323,19 @@ export interface Cart {
 }
 
 export interface FormSummary {
-    title:         string;
-    items:         string;
-    coupon:        string;
-    couponAlert:   Wait;
-    couponSuccess: Wait;
-    couponError:   Wait;
-    desc:          string;
-    products:      string;
-    searched:      string;
-    totalOf:       string;
-    orderTotal:    string;
-    payMethod:     string;
-    taxes:         string;
+    title:             string;
+    items:             string;
+    coupon:            string;
+    couponAlert:       Wait;
+    couponError:       Wait;
+    couponErrorReused: Wait;
+    desc:              string;
+    products:          string;
+    searched:          string;
+    totalOf:           string;
+    orderTotal:        string;
+    payMethod:         string;
+    taxes:             string;
 }
 
 export interface Validation {

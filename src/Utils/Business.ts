@@ -147,21 +147,23 @@ export const addBusinessProducts = async (url: string, companyID: string) => {
 }
 
 // REMOVER LA URL A LA LISTA DE PRODUCTOS
-export const removeProductBusiness = async (id: string, companyID: string) => {
-	// COLECCIÓN DE EMPRESA
-	const businessDoc = await getBusinessDoc(companyID)
+export const removeProductBusiness = async (id: string, companyID?: string) => {
+	if (companyID) {
+		// COLECCIÓN DE EMPRESA
+		const businessDoc = await getBusinessDoc(companyID)
 
-	// LISTA
-	const businessData = (await businessDoc.get()).data() as Business | undefined
-	const products = businessData?.products || []
+		// LISTA
+		const businessData = (await businessDoc.get()).data() as Business | undefined
+		const products = businessData?.products || []
 
-	// REMOVER
-	const productsFiltered = products.filter((productID: string) => productID !== id)
+		// REMOVER
+		const productsFiltered = products.filter((productID: string) => productID !== id)
 
-	if (businessData) {
-		businessData.products = productsFiltered
-		// ACTUALIZAR
-		return businessDoc.set(businessData)
+		if (businessData) {
+			businessData.products = productsFiltered
+			// ACTUALIZAR
+			return businessDoc.set(businessData)
+		}
 	}
 }
 

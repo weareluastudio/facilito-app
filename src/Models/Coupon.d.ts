@@ -1,9 +1,9 @@
 interface Coupon {
-	type: 'multiple' | 'discount' | 'product'
+	type: 'promo' | 'discount'
 	id: string
-	multiples?: number[]
-	product?: string
-	percent: number
+	factors?: number[]
+	products?: Partial<Product>[]
+	percent?: number
 	count: number
 	enable: boolean
 }

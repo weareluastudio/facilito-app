@@ -1,10 +1,19 @@
 // REACT
-import React from 'react'
+import React, { useContext } from 'react'
+
+// CONTEXTO
+import FormContext from 'Views/Form/Helpers/Context'
 
 // ESTILOS
 import Styles from './FormComponentClient.module.scss'
 
-const FormMedia: React.FC<WriteFormComponent> = (props: WriteFormComponent) => {
+interface FormMediaProps {
+	isVideo?: boolean
+}
+const FormMedia: React.FC<FormMediaProps> = (eProps: FormMediaProps) => {
+	// FORM PROPS
+	const props = useContext(FormContext)
+
 	return (
 		<a
 			className={Styles.image}
@@ -12,7 +21,11 @@ const FormMedia: React.FC<WriteFormComponent> = (props: WriteFormComponent) => {
 			title={props.href || '#'}
 			target={props.href ? '_blank' : '_self'}
 			rel='noopener noreferrer'>
-			{props.isVideo ? <video src={props.src} controls /> : <img src={props.src} alt={props.alt} />}
+			{eProps.isVideo ? (
+				<video src={props.src} controls />
+			) : (
+				<img src={props.src} alt={props.alt} />
+			)}
 			<i>{props.alt}</i>
 		</a>
 	)

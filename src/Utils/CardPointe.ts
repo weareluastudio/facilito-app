@@ -1,20 +1,19 @@
 // PAGAR
-export const processPayment = async (data: CardPointeData) => {
+export const processPayment = async (data: CardPointeData, companyID: string) => {
 	// FETCH
-	const request = await fetch('https://fts.cardconnect.com/cardconnect/rest/auth', {
-		method: 'POST',
-		body: JSON.stringify({
-			...data,
-			merchid: '266389421881',
-			ecomind: 'E',
-			currency: 'USD',
-		}),
-		mode: 'cors',
-		headers: {
-			'Access-Control-Allow-Origin': '*',
-			Authorization: 'Basic bWFtbWFtYXI6YkFjckBIQ3I5I1dLZ1k4QHFUR0Q=',
-			'Content-Type': 'application/json',
-		},
-	})
-	return request.json()
+	const request = await fetch(
+		`https://us-central1-facilito-app.cloudfunctions.net/cardPointePayment/?companyID=${companyID}`,
+		{
+			method: 'POST',
+			body: JSON.stringify(data),
+			headers: {
+				'Content-Type': 'application/json',
+			},
+		}
+	)
+	const json = await request.json()
+
+	// ERROR
+	if (json.respstat !== 'A') throw new Error('pago declinado')
+	else return json
 }
