@@ -123,8 +123,9 @@ const Setting: React.FC<RouteComponentProps> = (props: RouteComponentProps) => {
 					name={lang.create_product.save}
 					icon={<Save />}
 					onClick={saveDataTracking}
-					color='#FFFFFF'
-					background='#F0F0F01a'
+					color='#346898'
+					background='#FFFFFF'
+					border='3px solid #346898'
 				/>
 			</section>
 			<section className={Styles.body}>

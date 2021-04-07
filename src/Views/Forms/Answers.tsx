@@ -41,7 +41,7 @@ import { hourToString, orderAnswers, parseDate, printHTML } from 'Utils/Tools'
 import { deleteAnswer } from 'Utils/Answers'
 
 // TAMAñO DE LA PANTALLA
-const windowWidth = window.innerWidth * 0.82
+const windowWidth = window.innerWidth * 0.8
 const windowHeight = window.innerHeight * 0.3
 
 // COMPONENTE
@@ -180,8 +180,9 @@ const Answers = (props: RouteComponentProps) => {
 					<ButtonFA
 						name={lang.create_product.back}
 						icon={<KeyboardBackspace />}
-						color='#FFFFFF'
-						background='#F0F0F01a'
+						color='#346898'
+						background='#FFFFFF'
+						border='3px solid #346898'
 						onClick={backRuta}></ButtonFA>
 				</div>
 
@@ -198,8 +199,9 @@ const Answers = (props: RouteComponentProps) => {
 						<ButtonFA
 							name={lang.answers.download_data}
 							icon={<GetApp />}
-							color='#FFFFFF'
-							background='#F0F0F01a'
+							color='#346898'
+							background='#FFFFFF'
+							border='3px solid #346898'
 							onClick={backRuta}></ButtonFA>
 					</div>
 				</ExportSheet>
@@ -249,7 +251,6 @@ const Answers = (props: RouteComponentProps) => {
 												style={{
 													height: '20px',
 													width: '20px',
-													marginRight: '5px',
 													color: '#3C3C3C',
 													cursor: 'pointer',
 												}}
@@ -284,36 +285,12 @@ const Answers = (props: RouteComponentProps) => {
 													style={{
 														height: '20px',
 														width: '20px',
-														marginRight: '5px',
+
 														color: '#3C3C3C',
 														cursor: 'pointer',
 													}}
 													onClick={showAnswers(answers.data[index])}
 												/>
-												<Delete style={{ height: '20px', width: '20px', color: '#3C3C3C' }} />
-												<Print
-													onClick={printAnswer(answers.data[index])}
-													style={{
-														marginBottom: '0',
-														height: '20px',
-														width: '20px',
-														color: '#3C3C3C',
-													}}
-												/>
-												<div
-													onClick={handleOpenMenu(
-														index,
-														typeof answers.states[index] === 'string' ? 0 : answers.states[index]
-													)}>
-													<Settings
-														style={{
-															marginBottom: '-5px',
-															height: '20px',
-															width: '20px',
-															color: '#3C3C3C',
-														}}
-													/>
-												</div>
 											</div>
 										</div>
 									</li>

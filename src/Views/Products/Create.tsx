@@ -469,8 +469,9 @@ const Create = () => {
 						name={lang.create_product.back}
 						icon={<KeyboardBackspace />}
 						onClick={sendCreate}
-						color='#FFFFFF'
-						background='#F0F0F01a'
+						color='#346898'
+						background='#FFFFFF'
+						border='3px solid #346898'
 					/>
 				</div>
 				<div />
@@ -478,8 +479,9 @@ const Create = () => {
 					name={lang.create_product.save_product}
 					icon={<Save />}
 					onClick={saveDataProduct}
-					color='#FFFFFF'
-					background='#F0F0F01a'
+					color='#346898'
+					background='#FFFFFF'
+					border='3px solid #346898'
 				/>
 			</section>
 

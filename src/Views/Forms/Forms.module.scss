@@ -18,7 +18,7 @@
 }
 
 @mixin desktop {
-	@media only screen and (max-width: 992px) {
+	@media only screen and (max-width: 1024px) {
 		@content;
 	}
 }
@@ -177,14 +177,27 @@
 
 		label {
 			@include flexPosition(row, space-between, center);
-			background: rgba(10, 62, 129, 0.5);
+			color: #346898;
+			background: #ffffff;
+			border: 3px solid #346898;
 			margin: 8px 15px 8px 0px;
 			padding: 15px;
 			border-radius: 10px;
+			cursor: pointer;
+
+			&:hover {
+				color: #fff;
+				background: #346898;
+			}
 		}
 
 		.button_edit {
 			width: 220px;
+
+			&:hover {
+				color: #fff;
+				background: #346898;
+			}
 		}
 
 		@include mobile {
@@ -237,6 +250,7 @@
 
 	.ul_header {
 		width: 100%;
+		@include flexPosition(row, center, center);
 
 		.list_top_header {
 			@include flexPosition(row, space-between, center);
@@ -245,9 +259,10 @@
 			border-radius: 10px;
 			border: 0px;
 			padding: 0px 20px;
+			width: 99%;
 
 			p {
-				width: 16%;
+				width: 15%;
 			}
 		}
 	}
@@ -258,6 +273,7 @@
 		.data_answer {
 			@include flexPosition(row, space-between, center);
 			padding: 0px 20px;
+			width: 90%;
 
 			* {
 				width: 16%;
@@ -265,9 +281,18 @@
 		}
 
 		.cont_actions {
+			@include flexPosition(row, space-between, center);
 			width: auto;
-			min-width: 100px;
-			@include flexPosition(row, flex-start, center);
+			min-width: 90px;
+			padding-right: 50px;
+
+			@include tablet {
+				padding-right: 10px;
+			}
+
+			@include mobile {
+				padding: 0px;
+			}
 		}
 	}
 
@@ -483,11 +508,19 @@
 			background-size: cover;
 			border: 3px solid #346898;
 			padding: 20px;
-			margin-right: 20px;
+			margin: 10px 20px;
 			cursor: pointer;
 			transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
 			overflow: hidden;
 			color: #fff;
+
+			@include tablet {
+				margin: 10px 0px;
+			}
+
+			@include mobile {
+				margin: 10px 0px;
+			}
 
 			&::before {
 				content: '';
