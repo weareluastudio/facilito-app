@@ -4,16 +4,18 @@ const savePicture = async (file: File, companyID: string, id: number | string, f
 	await import('firebase/storage')
 
 	// VALIDAR DIMENSIONES
-	if (file.size / 1_000_000 > 5) throw new Error('Error de tamaño')
+	if (file.size / 1_000_000 > 10) throw new Error('Error de tamaño')
 
 	// COMPRESS
 	const compress = await (await import('browser-image-compression')).default
 
-	const compressedFile = await compress(file, {
-		maxSizeMB: 5,
-	}).catch(() => {
-		throw new Error('Error al comprimir imagen')
-	})
+	const compressedFile = file.type.includes('video')
+		? file
+		: await compress(file, {
+				maxSizeMB: 10,
+		  }).catch(() => {
+				throw new Error('Error al comprimir imagen')
+		  })
 
 	// STORAGE
 	const str = frb.default.storage()
