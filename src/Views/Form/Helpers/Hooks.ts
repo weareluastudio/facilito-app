@@ -25,9 +25,9 @@ export const useBackground = (formData: Form | undefined) => {
 	useEffect(() => {
 		document.body.style.background = formData?.background.startsWith('transparent linear-gradient')
 			? formData.background
-			: `url(${formData?.background}) center center/cover no-repeat fixed`
+			: `url(${formData?.background}) center center/contain repeat fixed`
 		document.body.style.backgroundAttachment = 'fixed'
-		document.body.style.backgroundSize = 'cover'
+		document.body.style.backgroundSize = 'contain'
 	}, [formData])
 }
 
