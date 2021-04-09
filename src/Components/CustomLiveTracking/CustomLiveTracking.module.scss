@@ -19,12 +19,25 @@
 	.cont_button {
 		@include flexPosition(row, center, center);
 		width: 100%;
+
+		.cont_buttons_step {
+			@include flexPosition(row, center, center);
+			width: 100%;
+
+			.arrow{
+				width: 25px;
+				height: 2px;
+				background-color: #caca;
+				margin: 0px 10px;
+			}
+		}
 	}
-	
+
 	.button_send {
 		background: gray;
 		cursor: not-allowed;
 		pointer-events: none;
+		width: 100px;
+		min-width: 100px;
 	}
 }
-

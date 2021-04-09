@@ -221,7 +221,7 @@ const Index = () => {
 					const catTMP = categories.map((cat: string, i: number) => {
 						if (`${cat}_${i}` === id) {
 							updateBusinessCategories(cat, nameTmp, company?.id)
-							changeCategoryProducts(cat, nameTmp)
+							changeCategoryProducts(cat, nameTmp, company?.id)
 							updateCategory(cat, nameTmp)
 							return nameTmp
 						} else {
@@ -261,20 +261,30 @@ const Index = () => {
 
 	// ELIMINAR CATEGORIA
 	const deleteCategory = (i: number, key: string) => () => {
-		const categoriesTMP: string[] = categories.filter(function (name: string, index: number) {
-			return `${name}_${index}` !== key
-		})
-		setCategories([...categoriesTMP])
-
 		window.Alert({
 			title: 'Eliminar categoria',
 			body: '¿Seguro que quieres eliminar esta categoria?',
 			type: 'confirm',
 			onConfirm: () => {
 				if (company && company.categories) {
+					changeCategoryProducts(company.categories[i], '*Sin categoria', company?.id)
 					deleteBusinessCategory(company.id, company.categories[i])
 					setTimeout(() => {
 						setCompany(company)
+						const categoriesTMP: string[] = categories.filter(function (
+							name: string,
+							index: number
+						) {
+							return `${name}_${index}` !== key
+						})
+						setCategories([...categoriesTMP])
+						const productosAct: Product[] = refProducts.current.map((product: Product) => {
+							if (company.categories && company.categories[i] && product.category === company.categories[i]){
+								product.category = '*Sin categoria'
+							}	
+							return product
+						})
+						setProducts([...productosAct])
 					}, 500)
 				}
 			},

@@ -68,12 +68,12 @@ const Answers = (props: RouteComponentProps) => {
 		const config: BackgroundProfile = {}
 		if (company) {
 			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
-			if (company.background === 'none' && company.backgroundImage) {
+			if ((company.background || company.background === 'none') && (company.backgroundImage && company.backgroundImage !== 'none')) {
 				config.backgroundImage = `url(${company.backgroundImage})`
 				config.backgroundSize = 'cover'
 			} else if (
 				company.background &&
-				(company.background !== 'none' || company.backgroundImage === 'none')
+				(company.background !== 'none' || (company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
 			}
@@ -289,7 +289,6 @@ const Answers = (props: RouteComponentProps) => {
 														color: '#3C3C3C',
 														cursor: 'pointer',
 													}}
-													onClick={showAnswers(answers.data[index])}
 												/>
 											</div>
 										</div>

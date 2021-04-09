@@ -32,6 +32,7 @@ import Styles from './Create.module.scss'
 
 // HOOKS
 import { useSetCompanyCtx } from 'Hooks/Context'
+import { getProduct } from 'Utils/Products'
 
 // COMPONENTE
 const Create = () => {
@@ -84,12 +85,17 @@ const Create = () => {
 		const config: BackgroundProfile = {}
 		if (company) {
 			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
-			if (company.background === 'none' && company.backgroundImage) {
+			if (
+				(company.background || company.background === 'none') &&
+				company.backgroundImage &&
+				company.backgroundImage !== 'none'
+			) {
 				config.backgroundImage = `url(${company.backgroundImage})`
 				config.backgroundSize = 'cover'
 			} else if (
 				company.background &&
-				(company.background !== 'none' || company.backgroundImage === 'none')
+				(company.background !== 'none' ||
+					(company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
 			}
@@ -290,7 +296,7 @@ const Create = () => {
 	}
 
 	// GUARDAR EL PRODUCTO
-	const saveDataProduct = () => {
+	const saveDataProduct = async () => {
 		setProducto((state) => {
 			state.extras = extras
 			state.picture = images
@@ -319,32 +325,41 @@ const Create = () => {
 				type: 'error',
 			})
 		} else {
-			window.Alert({
-				title: 'Espera...',
-				body: 'Espera mientras se guarda el producto.',
-				type: 'window',
-				fixed: true,
-			})
-			saveProduct(producto, company?.id).then((id?: string) => {
-				if (id)
-					addBusinessProducts(id, company?.id || '').then(() => {
-						window.Alert({
-							title: 'Producto guardado correctamente',
-							body: 'Tu producto se guardo exitosamente',
-							type: 'confirm',
-							onConfirm: () => {
-								if (id) {
-									if (companyTmp) {
-										companyTmp.products?.push(id)
-										loading.current = true
-										setCompany(companyTmp)
+			const resProduct = await getProduct(producto.sku, company?.id)
+			if (resProduct === undefined) {
+				window.Alert({
+					title: 'Espera...',
+					body: 'Espera mientras se guarda el producto.',
+					type: 'window',
+					fixed: true,
+				})
+				saveProduct(producto, company?.id).then((id?: string) => {
+					if (id)
+						addBusinessProducts(id, company?.id || '').then(() => {
+							window.Alert({
+								title: 'Producto guardado correctamente',
+								body: 'Tu producto se guardo exitosamente',
+								type: 'confirm',
+								onConfirm: () => {
+									if (id) {
+										if (companyTmp) {
+											companyTmp.products?.push(id)
+											loading.current = true
+											setCompany(companyTmp)
+										}
 									}
-								}
-								window.hideAlert()
-							},
+									window.hideAlert()
+								},
+							})
 						})
-					})
-			})
+				})
+			} else {
+				window.Alert({
+					title: 'Error',
+					body: 'Ya existe un producto con el mismo SKU',
+					type: 'error'
+				})
+			}
 		}
 	}
 

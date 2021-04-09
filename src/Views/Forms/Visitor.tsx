@@ -105,7 +105,7 @@ const Visitor = (props: RouteComponentProps) => {
 				<div className={Styles.cont_company}>
 					<img src={company?.picture} alt={company?.name} />
 					<h1>{company?.name}</h1>
-					<p>{company?.category}</p>
+					<p className={Styles.company_description}>{company?.category}</p>
 					<p style={{ fontSize: '1.2em' }}>{company?.description || ''}</p>
 					<section className={Styles.cont_forms}>
 						<div className={Styles.slider}>

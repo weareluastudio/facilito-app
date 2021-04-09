@@ -47,10 +47,27 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 		})
 	}
 
+	const computePreStep = () =>{
+		setSend(true)
+		
+		updateAnswerState(props.index, activeStep, props.formId, props.companyID).then(() => {
+			// sendMail(
+			// 	`<body><h1>Su estado cambio a ${
+			// 		props.tracking ? props.tracking[activeStep].name : ''
+			// 	}</h1></body>`,
+			// 	'Order Tracking',
+			// 	props.email
+			// ).then(() => {
+				setActiveStep(activeStep - 1)
+				setSend(false)
+			// })
+		})
+	}
+
 	return (
 		<div className={Styles.container}>
-			<h1>LiveTracking</h1>
-			<p>Actualiza en tiempo real tu live tracking</p>
+			<h1>OrderTracking</h1>
+			<p>Actualiza en tiempo real tu order tracking</p>
 			<div className={Styles.cont_tracking}>
 				<Stepper activeStep={activeStep} alternativeLabel>
 					{props.tracking
@@ -63,14 +80,25 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 				</Stepper>
 				<div className={Styles.cont_button}>
 					{props.tracking && activeStep < props.tracking.length ? (
-						<ButtonFA
-							name={send ? 'cargando...' : 'next'}
-							onClick={computeAddStep}
-							background='dodgerblue'
-							color='#fff'
-							disabled={send}
-							className={send ? Styles.button_send : undefined}
-						/>
+						<div className={Styles.cont_buttons_step}>
+							<ButtonFA
+								name={send ? 'cargando...' : 'previous'}
+								onClick={computePreStep}
+								background='dodgerblue'
+								color='#fff'
+								disabled={send}
+								className={Styles.button_send}
+							/>
+							<div className={Styles.arrow}/>
+							<ButtonFA
+								name={send ? 'cargando...' : 'next'}
+								onClick={computeAddStep}
+								background='dodgerblue'
+								color='#fff'
+								disabled={send}
+								className={Styles.button_send}
+							/>
+						</div>
 					) : (
 						''
 					)}
