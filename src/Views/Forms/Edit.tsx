@@ -68,16 +68,17 @@ const Edit = () => {
 
 	useEffect(() => {
 		const config: BackgroundProfile = {}
+
 		if (company) {
 			setDataBusiness(company)
 
 			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
-			if (company.background === 'none' && company.backgroundImage) {
+			if ((company.background || company.background === 'none') && (company.backgroundImage && company.backgroundImage !== 'none')) {
 				config.backgroundImage = `url(${company.backgroundImage})`
 				config.backgroundSize = 'cover'
 			} else if (
 				company.background &&
-				(company.background !== 'none' || company.backgroundImage === 'none')
+				(company.background !== 'none' || (company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
 			}
@@ -265,8 +266,9 @@ const Edit = () => {
 					<ButtonFA
 						name={lang.form_edit.view_visitor}
 						icon={<Visibility />}
-						color='#FFFFFF'
-						background='#f0f0f041'
+						color='#346898'
+						background='#FFFFFF'
+						border='3px solid #346898'
 						onClick={sendVisitor}
 						className={Styles.button_edit}
 					/>
@@ -285,8 +287,9 @@ const Edit = () => {
 					<ButtonFA
 						name={lang.form_edit.select_tema}
 						icon={<Palette />}
-						color='#FFFFFF'
-						background='#0a3e8180'
+						color='#346898'
+						background='#FFFFFF'
+						border='3px solid #346898'
 						onClick={changeColor}
 						className={Styles.button_edit}
 					/>
