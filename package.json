@@ -51,14 +51,14 @@
 	},
 	"scripts": {
 		"strings": "onchange './src/Lang/Strings.json' -- quicktype ./src/Lang/Strings.json -o ./src/Env/Strings.ts --just-types",
-		"start": "yarn strings & yarn dev",
+		"stuart": "yarn strings & yarn dev",
 		"build": "react-scripts build",
 		"test": "react-scripts test",
 		"eject": "react-scripts eject",
 		"addLinter": "yarn add --dev quicktype onchange prettier node-sass @typescript-eslint/eslint-plugin @typescript-eslint/parser eslint-config-airbnb-typescript eslint-plugin-jest eslint-config-prettier eslint-plugin-prettier",
 		"dev": "react-scripts start",
-		"predeploy": "yarn build",
-		"deploy": "firebase deploy",
+		"predeplug": "yarn build",
+		"deplug": "firebase deploy",
 		"lint": "eslint '*/**/*.{js,ts}' --quiet --fix"
 	},
 	"eslintConfig": {
