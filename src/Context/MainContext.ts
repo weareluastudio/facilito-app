@@ -21,7 +21,7 @@ const DefContext: ContextProps = {
 	lang: Strings.es,
 	langCode: 'es',
 	setBadge: () => {},
-	badge: 'Q',
+	badge: 'GTQ',
 	darkMode: false,
 	setLangCode: () => {},
 }

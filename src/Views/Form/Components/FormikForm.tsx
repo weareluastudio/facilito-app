@@ -62,10 +62,17 @@ const FormikForm = (props: FormikFormProps) => {
 	const resetForm = () => formRef.current?.setSubmitting(false)
 
 	// ALERTA DE PRODUCTOS
-	const handleProductsErrors = () => (data: any) => {
+	const handleProductsErrors = (data: any) => {
 		if (verifyMinimum(getTotalPrice(data), lang, badge, props.formData?.checkout))
 			props.sendFormEvent(data, resetForm)
 		else resetForm()
+	}
+
+	// ALERTA DE OBLIGATORIOS
+	const handleRequired = (isValid: boolean, isDirty: any) => () => {
+		if (isDirty) {
+			if (!isValid) window.Alert({ ...lang.form.submitRequired, type: 'error' })
+		} else window.Alert({ ...lang.form.submitRequired, type: 'error' })
 	}
 
 	if (props.formData) {
@@ -95,7 +102,7 @@ const FormikForm = (props: FormikFormProps) => {
 					innerRef={(ref) => (formRef.current = ref)}
 					initialValues={initial}
 					validationSchema={validation}
-					onSubmit={handleProductsErrors()}>
+					onSubmit={handleProductsErrors}>
 					{(formikProps: FormikProps<any>) => {
 						// CALCULAR PRECIO TOTAL
 						const totalPrice: number = getTotalPrice(formikProps.values)
@@ -177,6 +184,7 @@ const FormikForm = (props: FormikFormProps) => {
 									type='submit'
 									variant='contained'
 									color='primary'
+									onClick={handleRequired(formikProps.isValid, formikProps.dirty)}
 									ref={submitButton}
 									disabled={formikProps.isSubmitting}
 									className={Styles.submit}>

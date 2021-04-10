@@ -116,14 +116,23 @@ export const updateProduct = async (
 }
 
 // EDITAR CATEGORIAS
-export const changeCategoryProducts = async (oldCategory: string, newCategory: string) => {
-	const col = await getCollection('products')
-	const docs = await col.get()
-	docs.forEach((doc) => {
-		if (doc.data().category === oldCategory) {
-			doc.ref.update({ category: newCategory })
-		}
-	})
+export const changeCategoryProducts = async (
+	oldCategory: string,
+	newCategory: string,
+	companyID?: string
+) => {
+	if (companyID) {
+		const col = await getCollection('products')
+		const doc = col.doc(companyID)
+		const products = (await doc.get()).data() as { [index: string]: Product; id: Product }
 
-	console.log(docs)
+		// REMPLAZAR
+		Object.keys(products).forEach((productKey: string) => {
+			const currentProduct: Product = products[productKey] as Product
+			if (currentProduct.category === oldCategory) products[productKey].category = newCategory
+		})
+
+		// ASIGNAR
+		doc.set(products)
+	}
 }

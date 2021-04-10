@@ -72,7 +72,9 @@ const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
 						onChange={handleChecks(exMO)}
 						key={`exMo_${exMO}`}
 						control={<Checkbox checked={checks[exMO]} name={exOption.name} />}
-						label={`${exOption.name} +${badge}${exOption.price}`}
+						label={`${exOption.name} ${
+							exOption.price > 0 ? `+${badge}${exOption.price}` : ''
+						}`}
 					/>
 				))}
 			</FormGroup>

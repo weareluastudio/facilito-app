@@ -180,6 +180,7 @@ export interface Placeholder {
 }
 
 export interface ComponentsProducts {
+    free:               string;
     checkout:           string;
     checkoutAlert:      Wait;
     checkoutInputs:     string[];
@@ -291,21 +292,22 @@ export interface Customize {
 }
 
 export interface EnForm {
-    date:          string;
-    public:        Wait;
-    private:       Wait;
-    summary:       FormSummary;
-    notEmpty:      Wait;
-    geo:           string;
-    validation:    Validation;
-    cart:          Cart;
-    hiddenForm:    string;
-    submit:        string;
-    notification:  string;
-    submitSubject: string;
-    submitTitle:   string;
-    sendAlert:     Wait;
-    success:       Wait;
+    date:           string;
+    public:         Wait;
+    private:        Wait;
+    summary:        FormSummary;
+    notEmpty:       Wait;
+    geo:            string;
+    validation:     Validation;
+    cart:           Cart;
+    hiddenForm:     string;
+    submit:         string;
+    notification:   string;
+    submitSubject:  string;
+    submitRequired: Wait;
+    submitTitle:    string;
+    sendAlert:      Wait;
+    success:        Wait;
 }
 
 export interface Cart {

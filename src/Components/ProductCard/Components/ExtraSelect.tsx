@@ -48,7 +48,7 @@ const ExtraSelect = ({ extra, onSelect }: ExtraSelectProps) => {
 				value={selectedExtra}>
 				{extra.options.map((exOption: ExtraOpcional, exOptIndex: number) => (
 					<MenuItem key={`ex_option_${exOptIndex}`} value={exOptIndex}>
-						{exOption.name} {`+${badge}${exOption.price}`}
+						{exOption.name} {exOption.price > 0 ? `+${badge}${exOption.price}` : ''}
 					</MenuItem>
 				))}
 			</Select>

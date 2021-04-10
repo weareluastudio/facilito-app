@@ -31,7 +31,7 @@ const MainProvider: React.FC = (props: ComponentProps<'div'>) => {
 	const [langCode, setLangCode] = useState<'es' | 'en'>('es')
 
 	// MONEDA
-	const [badge, setBadge] = useState<string>('Q')
+	const [badge, setBadge] = useState<string>('GTQ')
 
 	// EMPRESA
 	const company = useCompany()
@@ -74,7 +74,7 @@ const MainProvider: React.FC = (props: ComponentProps<'div'>) => {
 	// ASIGNAR LENGUAJE
 	useEffect(() => {
 		setLangCode(company?.lang || 'es')
-		setBadge(company?.badge || 'Q')
+		setBadge(company?.badge || 'GTQ')
 	}, [company])
 
 	return (

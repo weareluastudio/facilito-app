@@ -91,7 +91,6 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 				if (whatsappNumber && whatsappNumber?.toString().length >= 3) {
 					setErrs([false, false])
 					methods.push(key)
-					props.onClose()
 				} else setErrs([true, false])
 			}
 
@@ -100,10 +99,9 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 				if (email && verifyEmail(email)) {
 					setErrs([false, false])
 					methods.push(key)
-					props.onClose()
 				} else setErrs([false, true])
 			}
-		} else props.onClose()
+		}
 
 		// ACTUALIZAR
 		const updatedMethods: ConnectionMethods = {
@@ -128,9 +126,7 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	// CERRAR
 	const handlePublishOptionsClose = () => {
 		// ACTUALIZAR URL
-		if (url !== formURL) {
-			props.onChangeURL(formURL)
-		}
+		if (url !== formURL) props.onChangeURL(formURL)
 
 		// CERRAR
 		props.onClose()

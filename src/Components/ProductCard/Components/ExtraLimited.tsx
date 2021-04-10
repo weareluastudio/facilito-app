@@ -85,14 +85,16 @@ const ExtraLimited = (props: ExtraLimitedProps) => {
 			{/* 
 			// @ts-ignore */}
 			<span style={{ '--primaryColor': theme.palette.primary.main }}>
-				{lang.components.products.info.select} {computeLeft(sizes, props.extra.cant || 0)} +{badge}
-				{totalPrice} {props.extra.required && '*'}
+				{lang.components.products.info.select} {computeLeft(sizes, props.extra.cant || 0)}{' '}
+				{totalPrice > 0 ? `+${badge} ${totalPrice} ${props.extra.required && '*'}` : ''}
 			</span>
 			{props.extra.options.map((exOption: ExtraOpcional, optIndex: number) => (
 				<div key={`extra_cant_${optIndex}`}>
 					<p>
-						{exOption.name} ({badge}
-						{exOption.price})
+						{exOption.name}{' '}
+						{exOption.price > 0
+							? `${badge} ${exOption.price}`
+							: `(${lang.components.products.free})`}
 					</p>
 					<Counter
 						max={totalSum === maxSize ? sizes[optIndex] : maxSize || 0}

@@ -123,7 +123,6 @@ export const sendForm = async (
 		}
 	})
 
-	if (productIds.length > 0) console.log('Entro:', productIds)
 	if (productIds.length > 0) {
 		windowReferenceTracking = window.open('', '_blank')
 		windowReferenceTracking?.focus()

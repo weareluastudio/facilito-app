@@ -6,12 +6,11 @@ import Styles from './ShippingMethods.module.scss'
 
 // ICONOS
 import LocalShipping from '@material-ui/icons/LocalShipping'
-import AttachMoney from '@material-ui/icons/AttachMoney'
 import Delete from '@material-ui/icons/Delete'
 import Add from '@material-ui/icons/Add'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useStrings, useBadge } from 'Hooks/Context'
 
 // COMPONENTES
 import InputAdornment from '@material-ui/core/InputAdornment'
@@ -29,6 +28,9 @@ interface ShippingMethodsProps {
 }
 
 const ShippingMethods = ({ onChange, defaultList }: ShippingMethodsProps) => {
+	// BADGE
+	const badge = useBadge()
+
 	// SHIPPINGS
 	const [shippingsList, setShippingsList] = useState<ShippingPriceItem>(
 		defaultList?.length
@@ -115,7 +117,7 @@ const ShippingMethods = ({ onChange, defaultList }: ShippingMethodsProps) => {
 							InputProps={{
 								startAdornment: (
 									<InputAdornment position='start'>
-										<AttachMoney color='primary' />
+										<span>{badge === 'GTQ' ? 'Q' : badge.charAt(0)}</span>
 									</InputAdornment>
 								),
 							}}

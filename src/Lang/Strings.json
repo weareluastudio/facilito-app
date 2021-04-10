@@ -69,6 +69,7 @@
 					"title": "Checkout",
 					"body": "Configura el comportamiento del carrito, el checkout y productos en este formulario."
 				},
+				"free": "Gratis",
 				"checkoutInputs": [
 					"Tarifas de envío",
 					"Porcentaje de impuesto",
@@ -137,7 +138,7 @@
 				"btn": "Agregar opción"
 			},
 			"media": {
-				"label": "Selecciona un archivo, o arrastralo hasta aquí"
+				"label": "Selecciona un archivo, máximo 10mb por archivo."
 			},
 			"placeholder": {
 				"short": "Describe tu pregunta aquí, (Respuesta con máximo de 60 caracteres)",
@@ -232,6 +233,10 @@
 			},
 			"submit": "Enviar",
 			"submitSubject": "Nueva respuesta",
+			"submitRequired": {
+				"title": "Ocurrió un error",
+				"body": "Se deben llenar todos los campos obligatorios, verifica de nuevo tus respuestas."
+			},
 			"submitTitle": "Formulario: ",
 			"sendAlert": {
 				"title": "Enviando respuestas...",
@@ -722,6 +727,7 @@
 			"hideGeo": "Hide map",
 			"labels": ["Short answer", "Paragraph", "Options", "Checkbox", "Dropdown", "Dates"],
 			"products": {
+				"free": "Free",
 				"checkout": "Open checkout settings",
 				"checkoutAlert": {
 					"title": "Checkout",
@@ -806,7 +812,7 @@
 				"btn": "Add option"
 			},
 			"media": {
-				"label": "Select a file, or drag it here"
+				"label": "Select a file, maximum 10mb per file."
 			},
 			"placeholder": {
 				"short": "Describe your question here, (Answer with maximum 60 characters)",
@@ -905,6 +911,10 @@
 			"submit": "Send",
 			"notification": "Hi there is a new answer from {{ name }} for the form \"{{ form }}\", do you want to see it now?",
 			"submitSubject": "New answer",
+			"submitRequired": {
+				"title": "An error occurred",
+				"body": "All required fields must be filled, check your answers again."
+				},
 			"submitTitle": "Form: ",
 			"sendAlert": {
 				"title": "Sending responses ...",

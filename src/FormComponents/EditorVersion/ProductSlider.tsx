@@ -23,11 +23,10 @@ import Input from '@material-ui/core/Input'
 import Menu from '@material-ui/core/Menu'
 
 // STRINGS
-import { useCompany, useStrings } from 'Hooks/Context'
+import { useCompany, useStrings, useBadge } from 'Hooks/Context'
 
 // ICONOS
 import SettingsOutlined from '@material-ui/icons/SettingsOutlined'
-import AttachMoney from '@material-ui/icons/AttachMoney'
 import CreditCard from '@material-ui/icons/CreditCard'
 import Motorcycle from '@material-ui/icons/Motorcycle'
 import MoneyOff from '@material-ui/icons/MoneyOff'
@@ -48,6 +47,7 @@ const ProductSlider: React.FC = () => {
 	// STRINGS
 	const lang = useStrings()
 	const company = useCompany()
+	const badge = useBadge()
 
 	// CONTEXTO
 	const props = useContext(FormContext)
@@ -242,7 +242,7 @@ const ProductSlider: React.FC = () => {
 								InputProps={{
 									startAdornment: (
 										<InputAdornment position='start'>
-											<AttachMoney color='primary' />
+											<span>{badge === 'GTQ' ? 'Q' : badge.charAt(0)}</span>
 										</InputAdornment>
 									),
 								}}
@@ -252,7 +252,7 @@ const ProductSlider: React.FC = () => {
 				</div>
 			),
 		})
-	}, [lang, onChangeCheckoutOptions, checkoutOptions])
+	}, [lang, onChangeCheckoutOptions, checkoutOptions, badge])
 
 	// ALERTA DE PRODUCTOS
 	const productsAlert = async () => {

@@ -5,8 +5,12 @@ import React, { useEffect, useState } from 'react'
 import Styles from '../Form.module.scss'
 
 // COMPONENTES
+import InputAdornment from '@material-ui/core/InputAdornment'
 import TextField from '@material-ui/core/TextField'
 import Autocomplete from '@material-ui/lab/Autocomplete'
+
+// ICONOS
+import Search from '@material-ui/icons/Search'
 
 // HOOKS
 import { useStrings } from 'Hooks/Context'
@@ -32,15 +36,22 @@ const FormSearch = ({
 }: FormSearchProps) => {
 	// PRODUCTOS
 	const [productsList, setProductsList] = useState<Product[]>([])
+	const [currentKey, setCurrentKey] = useState<number>(0)
 
 	// CURRENT PRODUCT
 	const [currentProduct, setCurrentProduct] = useState<CurrentProduct | null>(null)
 
 	// BACKDROP
 	const openBackdropProduct = (_ev: any, product: Product | null | string) => {
-		if (product && typeof product !== 'string') setCurrentProduct({ product, index: 0 })
+		if (product && typeof product !== 'string') {
+			setCurrentProduct({ product, index: 0 })
+		}
 	}
-	const closeBackdropProduct = () => setCurrentProduct(null)
+
+	const closeBackdropProduct = () => {
+		setCurrentProduct(null)
+		setCurrentKey(currentKey + 1)
+	}
 
 	// ENVIAR A FORMULARIO
 	const sendProduct = (product: ProductSelected) => {
@@ -99,6 +110,7 @@ const FormSearch = ({
 			<Autocomplete
 				className={`${Styles.searchInput} ${className}`}
 				freeSolo
+				key={`autocomplete_${currentKey}`}
 				id='product-search'
 				options={productsList || []}
 				onChange={openBackdropProduct}
@@ -111,7 +123,12 @@ const FormSearch = ({
 						margin='normal'
 						variant='outlined'
 						fullWidth
-						InputProps={{ ...params.InputProps, type: 'text' }}
+						InputProps={{ ...params.InputProps, type: 'text',startAdornment:(
+							<InputAdornment position='start'>
+								<Search color='primary'/>
+							</InputAdornment>
+						) }}
+						
 					/>
 				)}
 			/>
