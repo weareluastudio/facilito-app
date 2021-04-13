@@ -56,6 +56,7 @@ const Index = () => {
 		forms: [],
 		answers: [],
 	})
+	const [stateFilter, setStateFilter] = useState<string | null>(null)
 	const [templates, setTemplates] = useState<any>([])
 	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
 		background:
@@ -84,12 +85,17 @@ const Index = () => {
 		const config: BackgroundProfile = {}
 		if (company) {
 			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
-			if ((company.background || company.background === 'none') && (company.backgroundImage && company.backgroundImage !== 'none')) {
+			if (
+				(company.background || company.background === 'none') &&
+				company.backgroundImage &&
+				company.backgroundImage !== 'none'
+			) {
 				config.backgroundImage = `url(${company.backgroundImage})`
 				config.backgroundSize = 'cover'
 			} else if (
 				company.background &&
-				(company.background !== 'none' || (company.backgroundImage && company.backgroundImage === 'none'))
+				(company.background !== 'none' ||
+					(company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
 			}
@@ -102,14 +108,79 @@ const Index = () => {
 		{ name: lang.forms.recent_old, value: 1 },
 	]
 
+	// LocalStorage
+	useEffect(() => {
+		const local = window.localStorage.getItem('filterForm')
+		let temp: Form[] = []
+
+		setTimeout(() => {
+			if (local !== null) {
+				switch (local) {
+					case '0':
+						temp = refForms.current.sort((a: any, b: any) => {
+							if (a.title > b.title) {
+								return 1
+							}
+							if (a.title < b.title) {
+								return -1
+							}
+							return 0
+						})
+						setListForms({ forms: [...temp], answers: listForms.answers.reverse() })
+						setStateFilter('0')
+						break
+					case '1':
+						temp = refForms.current.sort((a: any, b: any) => {
+							if (a.title < b.title) {
+								return 1
+							}
+							if (a.title > b.title) {
+								return -1
+							}
+							return 0
+						})
+						setListForms({ forms: [...temp], answers: listForms.answers.reverse() })
+						setStateFilter('1')
+						break
+				}
+			} else {
+				setStateFilter('0')
+			}
+		}, 1000)
+		console.log('ejecucion')
+	},[] )
+
 	// FILTRO DE FORMULARIOS
 	const changeFilterForms = (e: any) => {
+		let temp: Form[] = []
 		switch (e.target.value) {
 			case '0':
-				console.log('De mas antiguos a mas recientes', refForms)
+				temp = refForms.current.sort((a: any, b: any) => {
+					if (a.title > b.title) {
+						return 1
+					}
+					if (a.title < b.title) {
+						return -1
+					}
+					return 0
+				})
+				setListForms({ forms: [...temp], answers: listForms.answers })
+				window.localStorage.setItem('filterForm', '0')
+				console.log(listForms)
 				break
 			case '1':
-				console.log('De mas recientes a mas antiguos', refForms)
+				temp = refForms.current.sort((a: any, b: any) => {
+					if (a.title < b.title) {
+						return 1
+					}
+					if (a.title > b.title) {
+						return -1
+					}
+					return 0
+				})
+				setListForms({ forms: [...temp], answers: listForms.answers })
+				window.localStorage.setItem('filterForm', '1')
+				console.log(listForms)
 				break
 			default:
 				break
@@ -209,12 +280,17 @@ const Index = () => {
 					<h1>{lang.forms.forms}</h1>
 					<p>{`${listForms.forms.length} ${lang.forms['forms-desc']} ${company?.name}`}</p>
 				</div>
-				<SelectFA
-					options={optionsSelect}
-					onChange={changeFilterForms}
-					width='355px'
-					background='#F0F0F0'
-				/>
+				{stateFilter === null ? (
+					''
+				) : (
+					<SelectFA
+						options={optionsSelect}
+						onChange={changeFilterForms}
+						defaultValue={stateFilter}
+						width='355px'
+						background='#F0F0F0'
+					/>
+				)}
 			</div>
 			<section className={Styles.make_forms}>
 				<div className={Styles.make_forms_titles}>
