@@ -69,6 +69,9 @@ const Visitor = (props: RouteComponentProps) => {
 				(company.background !== 'none' || company.backgroundImage === 'none')
 			) {
 				config.background = company.background
+			} else {
+				config.background =
+					'transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box'
 			}
 			setBackgroundProfile({ ...config })
 
@@ -79,7 +82,7 @@ const Visitor = (props: RouteComponentProps) => {
 			Promise.all(listPromises).then((res: (Form | undefined)[]) => {
 				const newList = res.filter((form: Form | undefined) => form !== undefined) as Form[]
 				setStateForms(newList)
-				console.log(newList, '\n',company.forms)
+				console.log(newList, '\n', company.forms)
 			})
 		}
 	}, [company])

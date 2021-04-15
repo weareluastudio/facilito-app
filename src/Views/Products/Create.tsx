@@ -98,6 +98,9 @@ const Create = () => {
 					(company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
+			} else {
+				config.background =
+					'transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box'
 			}
 			setBackgroundProfile({ ...config })
 		}
@@ -325,6 +328,7 @@ const Create = () => {
 				type: 'error',
 			})
 		} else {
+			console.log('Respuesta de productos:', producto)
 			const resProduct = await getProduct(producto.sku, company?.id)
 			if (resProduct === undefined) {
 				window.Alert({
@@ -343,7 +347,9 @@ const Create = () => {
 								onConfirm: () => {
 									if (id) {
 										if (companyTmp) {
-											companyTmp.products?.push(id)
+											const products = companyTmp.products || []
+											products.push(id)
+											companyTmp.products = products
 											loading.current = true
 											setCompany(companyTmp)
 										}
@@ -357,7 +363,7 @@ const Create = () => {
 				window.Alert({
 					title: 'Error',
 					body: 'Ya existe un producto con el mismo SKU',
-					type: 'error'
+					type: 'error',
 				})
 			}
 		}
@@ -703,6 +709,7 @@ const Create = () => {
 							onChange={(e: any) => computeProduct(e, 'unit')}
 							width='20%'
 							defautlValue='1'
+							margin='0px 0px 15px 0px'
 							options={[
 								{ name: '1 unidad', value: 1 },
 								{ name: '1/2 unidad', value: 0.5 },

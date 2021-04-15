@@ -98,9 +98,12 @@ const Index = () => {
 					(company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
+			}else{
+				config.background = 'transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box'
 			}
 			setBackgroundProfile({ ...config })
 		}
+		console.log('Company:',company)
 	}, [company])
 
 	const optionsSelect = [
@@ -148,7 +151,7 @@ const Index = () => {
 			}
 		}, 1000)
 		console.log('ejecucion')
-	},[] )
+	}, [])
 
 	// FILTRO DE FORMULARIOS
 	const changeFilterForms = (e: any) => {
