@@ -58,7 +58,7 @@ export const computeCoupon = (
 						.reduce((price: number, nextPrice: number) => price + nextPrice, 0)
 
 					// AGREGAR
-					couponDiscount.push(totalDiscount)
+					couponDiscount.push(totalPrice - totalDiscount)
 				} else if (coupon.percent)
 					couponDiscount.push(totalPrice - totalPrice * (coupon.percent / 100))
 			} else {

@@ -102,6 +102,8 @@ const FormSummary = (props: FormSummaryProps) => {
 	// ASIGNAR CUPONES QUE VIENEN DE SELECTS
 	useFormCoupons(setCurrentCoupon, formValues, formData)
 
+	console.log(couponDiscount)
+
 	return (
 		<div className={Styles.jagged}>
 			<h2>{lang.form.summary.title}</h2>
