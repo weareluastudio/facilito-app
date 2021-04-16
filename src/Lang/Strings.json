@@ -225,7 +225,7 @@
 					"body": "Llena el siguiente formulario para procesar tu pago, tus datos son confidenciales y no serán compartidos con nadie."
 				},
 				"fields": ["Titular de tarjeta", "Numero de tarjeta", "Mes", "Año", "CVV2"],
-				"pay": ["Pago en efectivo", "Pago con tarjeta"]
+				"pay": ["Pago en efectivo", "Pago con tarjeta", "Transferencia"]
 			},
 			"validation": {
 				"required": "Este campo es obligatorio",
@@ -906,7 +906,7 @@
 					"body": "Fill out the following form to process your payment, your data is confidential and will not be shared with anyone."
 				},
 				"fields": ["Name on card", "Card number", "Month", "Year", "CVV2"],
-				"pay": ["Cash", "Card"]
+				"pay": ["Cash", "Card", "Transfer"]
 			},
 
 			"hiddenForm": "This form is not public.",
