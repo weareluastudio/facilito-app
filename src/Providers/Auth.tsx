@@ -81,6 +81,7 @@ const AuthProvider: React.FC = (props: ComponentProps<'div'>) => {
 									} else history.push(ROUTES.company)
 								}
 							})
+						else history.push(ROUTES.company)
 					})
 				} else {
 					// INICIAR ANÓNIMO
