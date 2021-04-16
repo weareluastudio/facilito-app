@@ -25,6 +25,7 @@ interface Form {
 interface FormCheckout {
 	[index: string]: boolean | number
 	taxesNotIncluded: boolean
+	showSearch: boolean
 	shippingNotIncluded: boolean
 	minimumPurchase: number
 	taxesPercentage: number

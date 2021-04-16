@@ -59,8 +59,7 @@ export const computeCoupon = (
 
 					// AGREGAR
 					couponDiscount.push(totalDiscount > 0 ? totalPrice - totalDiscount : totalDiscount)
-				} else if (coupon.percent)
-					couponDiscount.push(totalPrice - totalPrice * (coupon.percent / 100))
+				} else if (coupon.percent) couponDiscount.push(totalPrice * (coupon.percent / 100))
 			} else {
 				if (coupon.products && coupon.products.length > 0) {
 					// CALCULAR DESCUENTO POR PRODUCTO TOTAL
@@ -103,7 +102,7 @@ export const computeCoupon = (
 						// CALCULAR PRECIOS
 						let counter: number = 0
 						productsPrice.forEach((_price: [number, string], index: number) => {
-							if (counter <= difference) {
+							if (counter < difference) {
 								totalFactor[index] = [0, '']
 								counter++
 							} else counter = 0

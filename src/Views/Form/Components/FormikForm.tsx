@@ -145,7 +145,7 @@ const FormikForm = (props: FormikFormProps) => {
 									/>
 
 									{/* BUSCADOR */}
-									{haveProducts && (
+									{haveProducts && props.formData?.checkout?.showSearch && (
 										<FormSearch
 											className={Styles.search}
 											products={props.products}

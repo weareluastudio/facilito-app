@@ -180,6 +180,7 @@ export interface Placeholder {
 }
 
 export interface ComponentsProducts {
+    addProduct:         string;
     free:               string;
     checkout:           string;
     checkoutAlert:      Wait;

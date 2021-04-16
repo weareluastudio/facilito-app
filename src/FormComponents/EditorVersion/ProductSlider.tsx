@@ -110,6 +110,7 @@ const ProductSlider: React.FC = () => {
 		// DEFAULT PROPS
 		const checkoutSettings: FormCheckout = checkoutOptions || {
 			allowSelectCategory: false,
+			showSearch: false,
 			shippingNotIncluded: false,
 			minimumPurchase: 0,
 			taxesPercentage: 0,
@@ -202,6 +203,15 @@ const ProductSlider: React.FC = () => {
 							/>
 						</FormGroup>
 						<FormGroup className={Styles.checkoutChecks}>
+						<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('showSearch')}
+										defaultChecked={checkoutSettings.showSearch}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[0]}
+							/>
 							<FormControlLabel
 								control={
 									<Checkbox
@@ -209,7 +219,7 @@ const ProductSlider: React.FC = () => {
 										defaultChecked={checkoutSettings.allowSelectCategory}
 									/>
 								}
-								label={lang.components.products.checkoutOptions[0]}
+								label={lang.components.products.checkoutOptions[1]}
 							/>
 							<FormControlLabel
 								control={
@@ -218,7 +228,7 @@ const ProductSlider: React.FC = () => {
 										defaultChecked={checkoutSettings.taxesNotIncluded}
 									/>
 								}
-								label={lang.components.products.checkoutOptions[1]}
+								label={lang.components.products.checkoutOptions[2]}
 							/>
 							<FormControlLabel
 								control={
@@ -227,7 +237,7 @@ const ProductSlider: React.FC = () => {
 										defaultChecked={checkoutSettings.shippingNotIncluded}
 									/>
 								}
-								label={lang.components.products.checkoutOptions[2]}
+								label={lang.components.products.checkoutOptions[3]}
 							/>
 							<TextField
 								style={{ marginTop: '15px' }}
@@ -271,6 +281,7 @@ const ProductSlider: React.FC = () => {
 		window.Alert({
 			type: 'confirm',
 			...lang.components.products.alert,
+			onHide: () => window.hideAlert(),
 			onConfirm: () => {
 				setProductList(listCopy)
 				// ENVIAR
@@ -345,20 +356,23 @@ const ProductSlider: React.FC = () => {
 						// PRODUCTOS
 						else
 							return (
-								<div
-									className={Styles.product}
-									onClick={currentProduct ? undefined : handleSearchProducts}
-									key={`product_${props.id}_${key}`}>
-									{currentProduct && (
-										<IconButton onClick={removeProduct(key)} className={Styles.productClose}>
-											<Close />
-										</IconButton>
-									)}
-									{productId ? (
-										<img src={currentProduct?.picture[0]} alt={currentProduct?.picture[0]} />
-									) : (
-										<Add />
-									)}
+								<div>
+									<span>{currentProduct?currentProduct.title: lang.components.products.addProduct}</span>
+									<div
+										className={Styles.product}
+										onClick={currentProduct ? undefined : handleSearchProducts}
+										key={`product_${props.id}_${key}`}>
+										{currentProduct && (
+											<IconButton onClick={removeProduct(key)} className={Styles.productClose}>
+												<Close />
+											</IconButton>
+										)}
+										{productId ? (
+											<img src={currentProduct?.picture[0]} alt={currentProduct?.picture[0]} />
+										) : (
+											<Add />
+										)}
+									</div>
 								</div>
 							)
 					})}

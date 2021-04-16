@@ -72,6 +72,7 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 			product.product.sku,
 			product.product.stockOption,
 			product.product.count,
+			product.product.category,
 		])
 		extras.push(product.extras)
 

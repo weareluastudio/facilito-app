@@ -43,6 +43,7 @@ const ProductSidebarList = (props: ProductSidebarProps) => {
 									<div className={Styles.shopProductRow} key={`product_cart_${key}_${index}`}>
 										<img src={product[2]} alt='Product' />
 										<div>
+											{product[7] && <span>{product[7]}</span>}
 											<span>{product[0]}</span>
 											<strong>
 												{props.formData?.badge} {parseFloat(product[1]).toFixed(2)}
