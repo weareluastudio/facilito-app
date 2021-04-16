@@ -152,7 +152,7 @@ const Edit = () => {
 							await savePicture(
 								files[i],
 								company.id,
-								`${producto.sku}_${i + images.length}`,
+								`${producto.sku}_${ Math.floor(Math.random()*4000)}`,
 								'products'
 							).then((url: string) => {
 								const urls: string[] = images || []

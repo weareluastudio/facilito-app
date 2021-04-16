@@ -98,12 +98,13 @@ const Index = () => {
 					(company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
-			}else{
-				config.background = 'transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box'
+			} else {
+				config.background =
+					'transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box'
 			}
 			setBackgroundProfile({ ...config })
 		}
-		console.log('Company:',company)
+		console.log('Company:', company)
 	}, [company])
 
 	const optionsSelect = [
@@ -129,7 +130,7 @@ const Index = () => {
 							}
 							return 0
 						})
-						setListForms({ forms: [...temp], answers: listForms.answers.reverse() })
+						setListForms((state) => ({ forms: [...temp], answers: state.answers.reverse() }))
 						setStateFilter('0')
 						break
 					case '1':
@@ -142,7 +143,7 @@ const Index = () => {
 							}
 							return 0
 						})
-						setListForms({ forms: [...temp], answers: listForms.answers.reverse() })
+						setListForms((state) => ({ forms: [...temp], answers: state.answers.reverse() }))
 						setStateFilter('1')
 						break
 				}
