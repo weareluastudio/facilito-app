@@ -30,8 +30,12 @@ export const getProduct = async (id: string, companyID?: string) => {
 		const product = (await doc.get()).data() as { [id: string]: Product }
 
 		// BUSCAR
-		const data = product[id]
-		return data
+		if (product) {
+			const data = product[id]
+			return data
+		} else {
+			return undefined
+		}
 	}
 }
 

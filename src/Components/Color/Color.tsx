@@ -20,7 +20,7 @@ const Color = (props: ColorProps) => {
 
 	useEffect(() => {
 		if (props.colorInitial === 'none') {
-			setBackground(['#346898', '#511f73', '78deg'])
+			setBackground(['#346898', '#511f73', '078'])
 		} else {
 			const res = props.colorInitial.split('#')
 			const deg = res[0].split('(')
@@ -37,31 +37,36 @@ const Color = (props: ColorProps) => {
 	// CAMBIAR COLORES
 	const computeColor = (id: number, value: any) => {
 		const back: string[] = background
-		console.log( props.colorInitial)
+
 		switch (id) {
 			case 1:
+				console.log('cambio de color 0:', value.target.value)
 				back[0] = value.target.value
 				setBackground(back)
 				setColor(
-					`transparent linear-gradient(${background[2]}, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
+					`transparent linear-gradient(${background[2]}deg, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
 				)
 				break
 			case 2:
+				console.log('cambio de color 1:', value.target.value)
 				back[1] = value.target.value
 				setBackground(back)
 				setColor(
-					`transparent linear-gradient(${background[2]}, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
+					`transparent linear-gradient(${background[2]}deg, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
 				)
 				break
 		}
+
+		console.log('color initial', props.colorInitial)
 		// ASIGNAR
 		props.onBackground(
-			`transparent linear-gradient(${background[2]}, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
+			`transparent linear-gradient(${background[2]}deg, ${background[0]} 0%, ${background[1]} 100%) 0% 0% no-repeat padding-box`
 		)
 	}
 
 	// CAMBIAR INCLINACIÓN
 	const changeColorDegrees = (_event: any, newValue: number | number[]) => {
+		console.log('cambio de degrades:', newValue, _event)
 		const back = background
 		back[2] = String(newValue).padStart(3, '0')
 		setBackground(back)

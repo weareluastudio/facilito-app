@@ -1,5 +1,5 @@
 // REACT
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, ChangeEvent } from 'react'
 
 // COMPONENTES
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
@@ -70,6 +70,7 @@ const Index = () => {
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 	const [editMenu, setEditMenu] = useState<[boolean, number]>([false, 0])
 	const [categories, setCategories] = useState<string[]>([])
+	const [stateFilter, setStateFilter] = useState<string | null>(null)
 
 	const [backgroundProfile, setBackgroundProfile] = useState<BackgroundProfile>({
 		background:
@@ -110,6 +111,9 @@ const Index = () => {
 				(company.background !== 'none' || company.backgroundImage === 'none')
 			) {
 				config.background = company.background
+			} else {
+				config.background =
+					'transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box'
 			}
 			setBackgroundProfile({ ...config })
 
@@ -127,6 +131,77 @@ const Index = () => {
 			if (company.categories) setCategories([...company.categories])
 		}
 	}, [company])
+
+	// LocalStorage
+	useEffect(() => {
+		const local = window.localStorage.getItem('filter')
+		let tmp: Product[] = []
+
+		setTimeout(() => {
+			if (local !== null) {
+				switch (local) {
+					case '0':
+						setProducts(refProducts.current)
+						setStateFilter('0')
+						break
+					case '1':
+						tmp = refProducts.current.sort((a: any, b: any) => {
+							if (a.title > b.title) {
+								return 1
+							}
+							if (a.title < b.title) {
+								return -1
+							}
+							return 0
+						})
+						setProducts([...tmp])
+						setStateFilter('1')
+						break
+					case '2':
+						tmp = refProducts.current.sort((a: any, b: any) => {
+							if (a.title < b.title) {
+								return 1
+							}
+							if (a.title > b.title) {
+								return -1
+							}
+							return 0
+						})
+						setProducts([...tmp])
+						setStateFilter('2')
+						break
+					case '3':
+						tmp = refProducts.current.sort((a: any, b: any) => {
+							if (a.category > b.category) {
+								return 1
+							}
+							if (a.category < b.category) {
+								return -1
+							}
+							return 0
+						})
+						setProducts([...tmp])
+						setStateFilter('3')
+						break
+					case '4':
+						tmp = refProducts.current.sort((a: any, b: any) => {
+							if (a.category < b.category) {
+								return 1
+							}
+							if (a.category > b.category) {
+								return -1
+							}
+							return 0
+						})
+						setProducts([...tmp])
+						setStateFilter('4')
+						break
+				}
+			} else {
+				setStateFilter('0')
+			}
+		}, 1000)
+	}, [])
 
 	// ABRIR SIDE
 	const openDrawerEv = () => setOpenDrawer(true)
@@ -155,6 +230,7 @@ const Index = () => {
 		switch (value) {
 			case 0:
 				setProducts(refProducts.current)
+				window.localStorage.setItem('filter', '0')
 				break
 			case 1:
 				tmp = refProducts.current.sort((a: any, b: any) => {
@@ -167,6 +243,7 @@ const Index = () => {
 					return 0
 				})
 				setProducts([...tmp])
+				window.localStorage.setItem('filter', '1')
 				break
 			case 2:
 				tmp = refProducts.current.sort((a: any, b: any) => {
@@ -179,6 +256,7 @@ const Index = () => {
 					return 0
 				})
 				setProducts([...tmp])
+				window.localStorage.setItem('filter', '2')
 				break
 			case 3:
 				tmp = refProducts.current.sort((a: any, b: any) => {
@@ -191,6 +269,7 @@ const Index = () => {
 					return 0
 				})
 				setProducts([...tmp])
+				window.localStorage.setItem('filter', '3')
 				break
 			case 4:
 				tmp = refProducts.current.sort((a: any, b: any) => {
@@ -203,6 +282,7 @@ const Index = () => {
 					return 0
 				})
 				setProducts([...tmp])
+				window.localStorage.setItem('filter', '4')
 				break
 		}
 	}
@@ -279,9 +359,13 @@ const Index = () => {
 						})
 						setCategories([...categoriesTMP])
 						const productosAct: Product[] = refProducts.current.map((product: Product) => {
-							if (company.categories && company.categories[i] && product.category === company.categories[i]){
+							if (
+								company.categories &&
+								company.categories[i] &&
+								product.category === company.categories[i]
+							) {
 								product.category = '*Sin categoria'
-							}	
+							}
 							return product
 						})
 						setProducts([...productosAct])
@@ -314,7 +398,46 @@ const Index = () => {
 		closeEditMenu()
 	}
 
-	// OBTENER POSITION
+	// BUSCADOR DE PRODUCTOS
+	// BUSCAR POR USUARIOS
+	const changeSearchProduct = (ev: ChangeEvent<HTMLInputElement>) => {
+		// NORMALIZAR ENTRADAS
+		const nfd = (str: string) =>
+			str
+				.toLowerCase()
+				.trim()
+				.normalize('NFD')
+				.replace(/[\u0300-\u036f]/g, '')
+
+		// OBTENER DATOS
+		const input: HTMLInputElement = ev.target as HTMLInputElement
+		let filterProduct: Product[] = []
+		const val: string = input.value
+
+		// FILTRAR POSTS
+		filterProduct = refProducts.current.filter((productSearch: Product) => {
+			if (
+				nfd(productSearch.title).indexOf(nfd(val)) >= 0
+				// ||
+				// nfd(post.description).indexOf(nfd(val)) >= 0 ||
+				// nfd(post.author).indexOf(nfd(val)) >= 0 ||
+				// post.tags.some((tag: string) => nfd(tag).includes(nfd(val))) ||
+				// nfd(post.title).indexOf(nfd(val)) >= 0 ||
+				// nfd(post.url).indexOf(nfd(val)) >= 0
+			)
+				return true
+			else return false
+		})
+
+		// ACTUALIZAR ESTADOS
+		setProducts([])
+		setTimeout(() => {
+			setProducts(filterProduct)
+		}, 200)
+		// setDataUsuarios(filterUser)
+	}
+
+	console.log('Products:', products)
 
 	return (
 		<>
@@ -344,13 +467,23 @@ const Index = () => {
 						<p>{`${products.length} ${lang.products.product_1} ${company?.name}`}</p>
 					</div>
 					<div className={Styles.cont_buttons}>
-						<SelectForm
-							name=''
-							onChange={(e: any) => changeFilter(e)}
-							defautlValue='0'
-							options={optionsSelect}
-							width='150px'
+						<input
+							className={Styles.input_search}
+							onChange={changeSearchProduct}
+							type='text'
+							placeholder='Buscar productos'
 						/>
+						{stateFilter === null ? (
+							''
+						) : (
+							<SelectForm
+								name=''
+								onChange={(e: any) => changeFilter(e)}
+								defautlValue={stateFilter}
+								options={optionsSelect}
+								width='150px'
+							/>
+						)}
 						<ButtonFA
 							background='#fff'
 							color='#1AA5BB'

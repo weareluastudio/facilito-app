@@ -59,14 +59,22 @@ const Edit = () => {
 		const config: BackgroundProfile = {}
 		if (company) {
 			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
-			if ((company.background || company.background === 'none') && (company.backgroundImage && company.backgroundImage !== 'none')) {
+			if (
+				(company.background || company.background === 'none') &&
+				company.backgroundImage &&
+				company.backgroundImage !== 'none'
+			) {
 				config.backgroundImage = `url(${company.backgroundImage})`
 				config.backgroundSize = 'cover'
 			} else if (
 				company.background &&
-				(company.background !== 'none' || (company.backgroundImage && company.backgroundImage === 'none'))
+				(company.background !== 'none' ||
+					(company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
+			} else {
+				config.background =
+					'transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box'
 			}
 			setBackgroundProfile({ ...config })
 		}
@@ -141,13 +149,16 @@ const Edit = () => {
 
 					for (let i: number = 0; i < numberFiles; i++) {
 						if (company && company.id)
-							await savePicture(files[i], company.id, `${producto.sku}_${i}`, 'products').then(
-								(url: string) => {
-									const urls: string[] = images
-									urls.push(url)
-									setImages([...urls])
-								}
-							)
+							await savePicture(
+								files[i],
+								company.id,
+								`${producto.sku}_${ Math.floor(Math.random()*4000)}`,
+								'products'
+							).then((url: string) => {
+								const urls: string[] = images || []
+								urls.push(url)
+								setImages([...urls])
+							})
 					}
 					setProducto((state) => {
 						if (state) state.picture = images

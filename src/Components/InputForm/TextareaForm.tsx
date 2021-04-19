@@ -11,12 +11,13 @@ interface TextareaFormProps {
 	onChange: any
 	width?: string
 	defautlValue?: string
+	margin?: string
 }
 
 const TextareaForm: React.FC<TextareaFormProps> = (props: TextareaFormProps) => {
 	return (
 		<div className={Styles.container} style={{ width: props.width || '100%' }}>
-			<p>{props.name}</p>
+			<p style={{margin: props.margin || '0px 0px 15px 0px'}}>{props.name}</p>
 			<textarea placeholder={props.placeholder} onChange={props.onChange} defaultValue={props.defautlValue} />
 		</div>
 	)

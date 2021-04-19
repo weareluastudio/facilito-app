@@ -68,14 +68,22 @@ const Answers = (props: RouteComponentProps) => {
 		const config: BackgroundProfile = {}
 		if (company) {
 			// transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box
-			if ((company.background || company.background === 'none') && (company.backgroundImage && company.backgroundImage !== 'none')) {
+			if (
+				(company.background || company.background === 'none') &&
+				company.backgroundImage &&
+				company.backgroundImage !== 'none'
+			) {
 				config.backgroundImage = `url(${company.backgroundImage})`
 				config.backgroundSize = 'cover'
 			} else if (
 				company.background &&
-				(company.background !== 'none' || (company.backgroundImage && company.backgroundImage === 'none'))
+				(company.background !== 'none' ||
+					(company.backgroundImage && company.backgroundImage === 'none'))
 			) {
 				config.background = company.background
+			} else {
+				config.background =
+					'transparent linear-gradient(082deg, #004f99 0%, #ce00d1 100%) 0% 0% no-repeat padding-box'
 			}
 			setBackgroundProfile({ ...config })
 			// renameCompany()
