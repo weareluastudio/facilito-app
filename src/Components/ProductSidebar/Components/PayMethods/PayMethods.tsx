@@ -28,8 +28,8 @@ const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 	// ENVIAR VALOR POR DEFECTO
 	const defPay: string = lang.form.cart.pay[0]
 	useEffect(() => {
-		setFieldValue('payMethod', defPay)
-	}, [setFieldValue, defPay])
+		if (!value || value?.length === 0) setFieldValue('payMethod', defPay)
+	}, [setFieldValue, defPay, value])
 
 	return (
 		<FormControl component='fieldset' className={className}>
