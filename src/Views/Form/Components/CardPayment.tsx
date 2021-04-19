@@ -23,8 +23,8 @@ const paymentAlert = (reset: () => unknown, lang: En, totalPrice: string, compan
 			...lang.form.cart.alert,
 			type: 'confirm',
 			onConfirm: () => {
-				setTimeout(() => {
-					if (tmpCardData && captchaToken) {
+				if (tmpCardData && captchaToken)
+					setTimeout(() => {
 						window.Alert({ ...lang.form.cart.wait, type: 'window', fixed: true })
 						if (tmpCardData && companyID)
 							processPayment(tmpCardData, companyID)
@@ -34,11 +34,11 @@ const paymentAlert = (reset: () => unknown, lang: En, totalPrice: string, compan
 									reset()
 									reject()
 								})
-					} else {
-						window.Alert({ ...lang.form.cart.captcha, type: 'error' })
-						reset()
-					}
-				}, 300)
+						else {
+							window.Alert({ ...lang.form.cart.captcha, type: 'error' })
+							reset()
+						}
+					}, 300)
 			},
 			maxWidth: window.innerWidth <= 700 ? 400 : 650,
 			customElements: <CardForm onChange={saveCardData} amount={totalPrice} />,
@@ -46,7 +46,13 @@ const paymentAlert = (reset: () => unknown, lang: En, totalPrice: string, compan
 	})
 
 // MOSTRAR ALERTA DE PAGO GENERAL
-export const pagaloPaymentAlert = (lang: En, data: any, badge: string, reset: () => unknown) =>
+export const pagaloPaymentAlert = (
+	lang: En,
+	data: any,
+	badge: string,
+	reset: () => unknown,
+	endpoint: string
+) =>
 	new Promise((resolve, reject) => {
 		// DATOS
 		let tmpCardData: CardPointeData | null = null
@@ -66,7 +72,7 @@ export const pagaloPaymentAlert = (lang: En, data: any, badge: string, reset: ()
 					if (tmpCardData && captchaToken) {
 						window.Alert({ ...lang.form.cart.wait, type: 'window', fixed: true })
 						if (tmpCardData)
-							makePaymentWithFormData(data, badge, tmpCardData)
+							makePaymentWithFormData(data, badge, tmpCardData, endpoint)
 								.then((resp) => {
 									if (resp?.data?.decision === 'REJECT' || resp?.decision === 'REJECT') {
 										window.Alert({ ...lang.form.cart.error, type: 'error' })

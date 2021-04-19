@@ -16,6 +16,8 @@ import { parseDate } from 'Utils/Tools'
 import { reduceAnswers, reduceDates } from './Answers'
 import { updateProduct } from 'Utils/Products'
 import { setGeoRefs } from './Tools'
+
+// COMPONENTES
 import paymentAlert, { pagaloPaymentAlert } from '../Components/CardPayment'
 
 // ALERTA DE ERROR
@@ -51,15 +53,17 @@ export const sendForm = async (
 	formURL?: string,
 	companyURL?: string
 ) => {
-	// PROCESAR PAGO
+	// PROCESAR PAGO PARA MAMMAMARIA Y FRANKS
 	if (data['payMethod'] === lang.form.cart.pay[1]) {
-		// PAGALO
-		await pagaloPaymentAlert(lang, data, formData?.badge || '', reset)
-
-		// PASARELA EXTERNA
 		if (companyID === 'mammamaria' || companyID === 'frankspizzawestmilford')
 			await paymentAlert(reset, lang, data.total.replace(formData?.badge, '').substr(1), companyID)
+		else if (companyID === 'elrinconcitony')
+			await pagaloPaymentAlert(lang, data, formData?.badge || '', reset, 'authorizePayment')
+		// PAGALO
+		else await pagaloPaymentAlert(lang, data, formData?.badge || '', reset, 'processPayment')
 	}
+
+	// PROCESAR PAGO RINCONCITO
 
 	// ALERTA DE INICIO
 	window.Alert({
@@ -190,10 +194,6 @@ export const sendForm = async (
 	if (formId && companyID) {
 		await saveFormAnswer(companyID, formId, reduceDates(filterData, lang)).then(
 			async (index: number) => {
-				console.log(
-					'Antes de enviar:',
-					`${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
-				)
 				if (windowReferenceTracking)
 					// @ts-ignore
 					windowReferenceTracking.location = `${

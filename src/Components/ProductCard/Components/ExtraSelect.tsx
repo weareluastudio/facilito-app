@@ -12,7 +12,7 @@ import MenuItem from '@material-ui/core/MenuItem'
 
 interface ExtraSelectProps {
 	extra: Extra
-	onSelect?: (extra: ExtraItem[]) => unknown
+	onSelect?: (extra: ExtraOpcional[]) => unknown
 }
 
 const ExtraSelect = ({ extra, onSelect }: ExtraSelectProps) => {
@@ -32,7 +32,7 @@ const ExtraSelect = ({ extra, onSelect }: ExtraSelectProps) => {
 	) => {
 		const index: number = ev.target.value as number
 		setSelectedExtra(index)
-		onSelect && onSelect([{ title: extra.options[index].name, price: extra.options[index].price }])
+		onSelect && onSelect([{ name: extra.options[index].name, price: extra.options[index].price }])
 	}
 
 	return (

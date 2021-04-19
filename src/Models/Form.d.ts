@@ -41,6 +41,23 @@ interface ShippingPrice {
 	price: number
 }
 
+interface FormCheckout {
+	[index: string]: boolean | number
+	taxesNotIncluded: boolean
+	shippingNotIncluded: boolean
+	minimumPurchase: number
+	taxesPercentage: number
+	cardPercentage: number
+	shippingPrices?: ShippingPrice[]
+	noEmptyCart: boolean
+	allowSelectCategory: boolean
+}
+
+interface ShippingPrice {
+	name: string
+	price: number
+}
+
 interface FormUrl {
 	url: string
 	shortUrl?: string
@@ -87,7 +104,6 @@ interface FormContainerProps extends BlockComponent {
 	active?: boolean
 	formId?: string
 }
-
 interface FormInputProps extends FormContainerProps {
 	onAddValue?: (props: keyof BlockComponent) => (values: string[]) => unknown
 	onWrite?: (props: keyof BlockComponent) => (ev: React.ChangeEvent) => unknown

@@ -52,8 +52,8 @@ export const reduceAnswers = (data: any, dataCopy: any, badge: string, lang: En)
 								`extras_${key}`
 							].answer[productIndex]
 								.map(
-									(ex: ExtraItem) =>
-										`\n    + ${ex.title}${ex.price > 0 ? ' - ' : ''}${ex.price > 0 ? badge : ''} ${
+									(ex: ExtraOpcional) =>
+										`\n    + ${ex.name}${ex.price > 0 ? ' - ' : ''}${ex.price > 0 ? badge : ''} ${
 											ex.price > 0 ? ex.price.toFixed(2) : ''
 										}`
 								)

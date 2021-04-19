@@ -10,6 +10,14 @@ const getEventDoc = async (companyID: string, id: string) => {
 	return formDoc
 }
 
+// LEER FORMULARIO
+export const deleteEventForm = async (companyID: string, id: string) => {
+	// LEER
+	const businessCol = await getCollection('business')
+	const formDoc = businessCol.doc(companyID).collection('events').doc(id)
+	return await formDoc.delete()
+}
+
 // GUARDAR FORMULARIO
 interface EventFormContainer {
 	events: CustomAppointment[]

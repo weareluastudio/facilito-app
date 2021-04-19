@@ -4,7 +4,8 @@ import { getCountryCode, getIP, getPostalAndCity } from './Location'
 export const makePaymentWithFormData = async (
 	data: any,
 	badge: string,
-	cardData: CardPointeData
+	cardData: CardPointeData,
+	endpoint: string
 ) => {
 	// PRODUCTOS
 	let productsDetails: PaymentData['detalle'] = []
@@ -103,16 +104,13 @@ export const makePaymentWithFormData = async (
 	}
 
 	// LLAMAR Y RETORNAR
-	const request = await fetch(
-		'https://us-central1-facilito-app.cloudfunctions.net/processPayment',
-		{
-			method: 'POST',
-			body: JSON.stringify(paymentData),
-			headers: {
-				'Content-Type': 'application/json',
-			},
-		}
-	)
+	const request = await fetch(`https://us-central1-facilito-app.cloudfunctions.net/${endpoint}`, {
+		method: 'POST',
+		body: JSON.stringify(paymentData),
+		headers: {
+			'Content-Type': 'application/json',
+		},
+	})
 
 	const json = await request.json()
 	return json

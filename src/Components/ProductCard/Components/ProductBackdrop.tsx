@@ -41,7 +41,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 
 	// CONTADOR DE PRODUCTOS
 	const [productsCounter, setProductsCounter] = useState<number>(0)
-	const [extrasCounter, setExtrasCounter] = useState<(ExtraItem[] | undefined)[]>([])
+	const [extrasCounter, setExtrasCounter] = useState<(ExtraOpcional[] | undefined)[]>([])
 
 	// AGREGAR A CONTADOR
 	const handleProductCounter = (add: number) => () => {
@@ -66,7 +66,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 			})
 
 			// CREAR PRODUCTO A ENVIAR
-			const extras = extrasCounter.filter(Boolean).flat() as ExtraItem[]
+			const extras = extrasCounter.filter(Boolean).flat() as ExtraOpcional[]
 			const price: number =
 				(props.currentProduct?.product.isPromo
 					? props.currentProduct?.product.promoPrice
@@ -109,8 +109,8 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	}
 
 	// AGREGAR EXTRA SELECCIÓN UNICA
-	const addExtra = (index: number) => (extra: ExtraItem[] | undefined) => {
-		setExtrasCounter((extras: (ExtraItem[] | undefined)[]) => {
+	const addExtra = (index: number) => (extra: ExtraOpcional[] | undefined) => {
+		setExtrasCounter((extras: (ExtraOpcional[] | undefined)[]) => {
 			extras[index] = extra
 			return extras
 		})

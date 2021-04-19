@@ -164,7 +164,7 @@ const Edit = () => {
 
 	// ENVIAR A "VER COMO VISITANTE"
 	const sendVisitor = () => {
-		history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+		if (company?.url) history.push(ROUTES.visitor.replace(':companyURL', company.url))
 	}
 
 	// SERVICIO DE IMPRESIÓN

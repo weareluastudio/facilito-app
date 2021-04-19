@@ -143,13 +143,13 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, banner }))
 	}
 
-	// CAMBIAR OPCIONES DE INPUTS CON DATOS PERSONALES
-	const setPersonalInputs = (personalOptions: FormPersonalData) =>
-		updatePersonalInputs(formData, personalOptions, components)
-
 	// CAMBIAR OPCIONES DE CHECKOUT
 	const setCheckoutOptions = (checkoutOptions: FormCheckout) =>
 		updateCheckoutOptions(formData, checkoutOptions, setFormProps, company?.id)
+
+	// CAMBIAR OPCIONES DE INPUTS CON DATOS PERSONALES
+	const setPersonalInputs = (personalOptions: FormPersonalData) =>
+		updatePersonalInputs(formData, personalOptions, components)
 
 	// ACTUALIZAR ID DE FORMULARIO
 	const setUrl = (newUrl: string) =>
@@ -238,9 +238,9 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 									{/* LISTA DE COMPONENTES */}
 									<ComponentsViewer
 										personalOptions={formData.current.includePersonalData}
+										checkoutOptions={formData.current.checkout}
 										onChangePersonalOptions={setPersonalInputs}
 										onChangeCheckoutOptions={setCheckoutOptions}
-										checkoutOptions={formData.current.checkout}
 										onRequired={changeRequiredComponent}
 										onChange={saveCompProps}
 										onDelete={deleteComp}

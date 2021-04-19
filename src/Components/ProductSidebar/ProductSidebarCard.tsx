@@ -52,8 +52,8 @@ const ProductSidebarList = (props: ProductSidebarProps) => {
 												{props.values[`extras_${resp}`]
 													? props.values[`extras_${resp}`][
 															index
-													  ].map((extra: Extra, extraIndex: number) => (
-															<span key={`extra_${resp}_${extraIndex}`}>+ {extra?.title}</span>
+													  ].map((extra: ExtraOpcional, extraIndex: number) => (
+															<span key={`extra_${resp}_${extraIndex}`}>+ {extra?.name}</span>
 													  ))
 													: null}
 											</div>
