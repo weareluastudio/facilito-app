@@ -19,7 +19,8 @@ import Coupon from 'FormComponents/ClientVersion//Coupon'
 export const getComponent = (
 	name: string,
 	productsList: Product[],
-	allowProductDropdown: boolean
+	allowProductDropdown: boolean,
+	showcaseMode: boolean
 ) => {
 	switch (name) {
 		case 'short':
@@ -48,7 +49,11 @@ export const getComponent = (
 			return <Coupon />
 		case 'products':
 			return (
-				<ProductSlider productsList={productsList} allowProductDropdown={allowProductDropdown} />
+				<ProductSlider
+					showcaseMode={showcaseMode}
+					productsList={productsList}
+					allowProductDropdown={allowProductDropdown}
+				/>
 			)
 		default:
 			return <TextInput />

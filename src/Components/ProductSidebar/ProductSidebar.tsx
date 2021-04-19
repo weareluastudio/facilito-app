@@ -64,7 +64,7 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 				/>
 
 				{/* MÉTODOS DE PAGO */}
-				{props.formData?.checkout?.shippingPrices?.length && (
+				{props.formData?.checkout?.shippingPrices?.length !== 0 && (
 					<ShippingMethods
 						className={Styles.shippingOrPayMethod}
 						shippingPrices={props.formData?.checkout?.shippingPrices}

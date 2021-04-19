@@ -16,6 +16,7 @@ interface FormComponentsLisProps extends FormikProps<any> {
 	formData?: Form
 	productsList: Product[]
 	allowProductDropdown: boolean
+	showcaseMode: boolean
 }
 
 const FormComponentsList = (props: FormComponentsLisProps) => {
@@ -42,6 +43,7 @@ const FormComponentsList = (props: FormComponentsLisProps) => {
 								<FormComponent
 									productsList={props.productsList}
 									allowProductDropdown={props.allowProductDropdown}
+									showcaseMode={props.showcaseMode}
 								/>
 							</FormContext.Provider>
 						)

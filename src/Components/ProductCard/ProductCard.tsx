@@ -19,6 +19,7 @@ import { useBadge, useStrings } from 'Hooks/Context'
 interface ProductCardProps {
 	productSpace: Product | null
 	index: number
+	showcaseMode: boolean
 	openBackdropProduct: (product: CurrentProduct) => EmptyFunction
 }
 
@@ -33,13 +34,22 @@ const ProductCard = (props: ProductCardProps) => {
 			{props.productSpace && (
 				<div
 					className={Styles.product}
-					style={{ borderColor: theme.palette.primary.main }}
-					onClick={props.openBackdropProduct({
-						index: props.index,
-						product: props.productSpace,
-					})}>
+					style={{
+						borderColor: theme.palette.primary.main,
+						cursor: props.showcaseMode ? 'no-drop' : 'pointer',
+					}}
+					onClick={
+						props.showcaseMode
+							? undefined
+							: props.openBackdropProduct({
+									index: props.index,
+									product: props.productSpace,
+							  })
+					}>
 					<img src={props.productSpace.picture[0]} alt={props.productSpace.title} />
-					<div className={Styles.productContent}>
+					<div
+						className={Styles.productContent}
+						style={props.showcaseMode ? undefined : { height: '165px' }}>
 						<div className={Styles.productTitle}>
 							{props.productSpace.featured && <Star />} <strong>{props.productSpace.title}</strong>
 						</div>
@@ -56,10 +66,16 @@ const ProductCard = (props: ProductCardProps) => {
 								{badge} {props.productSpace.price}
 							</span>
 						)}
-						<Button type='button' variant='contained' color='primary' className={Styles.addToCart}>
-							<ShoppingCart />
-							{lang.components.products.cart}
-						</Button>
+						{!props.showcaseMode && (
+							<Button
+								type='button'
+								variant='contained'
+								color='primary'
+								className={Styles.addToCart}>
+								<ShoppingCart />
+								{lang.components.products.cart}
+							</Button>
+						)}
 					</div>
 				</div>
 			)}

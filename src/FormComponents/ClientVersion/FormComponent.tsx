@@ -13,6 +13,7 @@ import { getComponent } from 'Views/Form/Components/ComponentSwitcher'
 interface FormComponentProps {
 	productsList: Product[]
 	allowProductDropdown: boolean
+	showcaseMode: boolean
 }
 const FormComponent: React.FC<FormComponentProps> = (props: FormComponentProps) => {
 	// CONTEXTO
@@ -23,7 +24,7 @@ const FormComponent: React.FC<FormComponentProps> = (props: FormComponentProps) 
 		return (
 			<div className={Styles.container}>
 				<div className={Styles.content}>
-					{getComponent(name, props.productsList, props.allowProductDropdown)}
+					{getComponent(name, props.productsList, props.allowProductDropdown, props.showcaseMode)}
 				</div>
 			</div>
 		)

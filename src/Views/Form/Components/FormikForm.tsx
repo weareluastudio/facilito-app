@@ -145,22 +145,25 @@ const FormikForm = (props: FormikFormProps) => {
 									/>
 
 									{/* BUSCADOR */}
-									{haveProducts && props.formData?.checkout?.showSearch && (
-										<FormSearch
-											className={Styles.search}
-											products={props.products}
-											formValues={formikProps.values}
-											value={formikProps.values['products_0']}
-											components={props.formData?.components || []}
-											setFieldValue={formikProps.setFieldValue}
-										/>
-									)}
+									{haveProducts &&
+										props.formData?.checkout?.showSearch &&
+										!props.formData?.checkout?.showcaseMode && (
+											<FormSearch
+												className={Styles.search}
+												products={props.products}
+												formValues={formikProps.values}
+												value={formikProps.values['products_0']}
+												components={props.formData?.components || []}
+												setFieldValue={formikProps.setFieldValue}
+											/>
+										)}
 
 									{/* COMPONENTES */}
 									<FormComponentsList
 										{...formikProps}
 										formData={props.formData}
 										productsList={props.products}
+										showcaseMode={props.formData?.checkout?.showcaseMode || false}
 										allowProductDropdown={props.formData?.checkout?.allowSelectCategory || false}
 									/>
 

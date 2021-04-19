@@ -29,7 +29,7 @@ const ShippingMethods = ({ className, setFieldValue, value, shippingPrices }: Pa
 
 	// ENVIAR VALOR POR DEFECTO
 	useEffect(() => {
-		if (shippingPrices)
+		if (shippingPrices && (!value || value?.length === 0))
 			setFieldValue(
 				'shippingMethod',
 				`${shippingPrices[0].name} - ${badge} ${shippingPrices[0].price}`

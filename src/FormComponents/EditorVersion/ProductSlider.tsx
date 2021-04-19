@@ -110,6 +110,7 @@ const ProductSlider: React.FC = () => {
 		// DEFAULT PROPS
 		const checkoutSettings: FormCheckout = checkoutOptions || {
 			allowSelectCategory: false,
+			showcaseMode: false,
 			showSearch: false,
 			shippingNotIncluded: false,
 			minimumPurchase: 0,
@@ -201,44 +202,6 @@ const ProductSlider: React.FC = () => {
 									),
 								}}
 							/>
-						</FormGroup>
-						<FormGroup className={Styles.checkoutChecks}>
-						<FormControlLabel
-								control={
-									<Checkbox
-										onChange={handleCheckoutSettings('showSearch')}
-										defaultChecked={checkoutSettings.showSearch}
-									/>
-								}
-								label={lang.components.products.checkoutOptions[0]}
-							/>
-							<FormControlLabel
-								control={
-									<Checkbox
-										onChange={handleCheckoutSettings('allowSelectCategory')}
-										defaultChecked={checkoutSettings.allowSelectCategory}
-									/>
-								}
-								label={lang.components.products.checkoutOptions[1]}
-							/>
-							<FormControlLabel
-								control={
-									<Checkbox
-										onChange={handleCheckoutSettings('taxesNotIncluded')}
-										defaultChecked={checkoutSettings.taxesNotIncluded}
-									/>
-								}
-								label={lang.components.products.checkoutOptions[2]}
-							/>
-							<FormControlLabel
-								control={
-									<Checkbox
-										onChange={handleCheckoutSettings('shippingNotIncluded')}
-										defaultChecked={checkoutSettings.shippingNotIncluded}
-									/>
-								}
-								label={lang.components.products.checkoutOptions[3]}
-							/>
 							<TextField
 								style={{ marginTop: '15px' }}
 								label={lang.components.products.checkoutInputs[3]}
@@ -256,6 +219,53 @@ const ProductSlider: React.FC = () => {
 										</InputAdornment>
 									),
 								}}
+							/>
+						</FormGroup>
+						<FormGroup className={Styles.checkoutChecks}>
+							<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('showcaseMode')}
+										defaultChecked={checkoutSettings.showcaseMode}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[0]}
+							/>
+							<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('showSearch')}
+										defaultChecked={checkoutSettings.showSearch}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[1]}
+							/>
+							<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('allowSelectCategory')}
+										defaultChecked={checkoutSettings.allowSelectCategory}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[2]}
+							/>
+							<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('taxesNotIncluded')}
+										defaultChecked={checkoutSettings.taxesNotIncluded}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[3]}
+							/>
+							<FormControlLabel
+								control={
+									<Checkbox
+										onChange={handleCheckoutSettings('shippingNotIncluded')}
+										defaultChecked={checkoutSettings.shippingNotIncluded}
+									/>
+								}
+								label={lang.components.products.checkoutOptions[4]}
 							/>
 						</FormGroup>
 					</FormControl>
@@ -357,7 +367,9 @@ const ProductSlider: React.FC = () => {
 						else
 							return (
 								<div>
-									<span>{currentProduct?currentProduct.title: lang.components.products.addProduct}</span>
+									<span>
+										{currentProduct ? currentProduct.title : lang.components.products.addProduct}
+									</span>
 									<div
 										className={Styles.product}
 										onClick={currentProduct ? undefined : handleSearchProducts}

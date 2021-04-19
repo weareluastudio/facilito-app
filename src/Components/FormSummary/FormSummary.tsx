@@ -174,7 +174,7 @@ const FormSummary = (props: FormSummaryProps) => {
 
 			{/* MÉTODOS DE ENVÍO Y PAGO */}
 			<div className={Styles.checkSettings}>
-				{formData?.checkout?.shippingPrices?.length && (
+				{formData?.checkout?.shippingPrices?.length !== 0 && (
 					<ShippingMethods
 						className={Styles.shippingMethods}
 						value={props.shippingMethodValue}
