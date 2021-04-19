@@ -34,7 +34,7 @@ const ShippingMethods = ({ className, setFieldValue, value, shippingPrices }: Pa
 				'shippingMethod',
 				`${shippingPrices[0].name} - ${badge} ${shippingPrices[0].price}`
 			)
-	}, [setFieldValue, shippingPrices, badge])
+	}, [setFieldValue, shippingPrices, badge, value])
 
 	return (
 		<FormControl component='fieldset' className={className}>
