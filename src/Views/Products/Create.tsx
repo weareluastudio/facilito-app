@@ -73,13 +73,17 @@ const Create = () => {
 	const setCompany = useSetCompanyCtx()
 	const badge = useBadge()
 
-	const [valueCategory, setValueCategory] = useState<string>(lang.create_product.no_category)
+	const [valueCategory, setValueCategory] = useState<string>(categories[0])
 
 	useEffect(() => {
 		if (company && company.categories) {
-			setCategories(company.categories)
+			setCategories((state) => {
+				const catTmp: string[] = company.categories!.concat(['*Sin categoria']).reverse()
+				state = catTmp
+				return state
+			})
 		}
-	}, [company, categories])
+	}, [company])
 
 	useEffect(() => {
 		const config: BackgroundProfile = {}
@@ -523,12 +527,14 @@ const Create = () => {
 							onChange={(e: any) => computeProduct(e, 'descript')}
 						/>
 						<div className={Styles.cont_input_info}>
+							{console.log('categories', categories)}
 							<SelectForm
 								name={lang.create_product.categori}
 								onChange={(e: any) => computeProduct(e, 'category')}
 								options={categories.map((category: string) => {
 									return { name: category, value: category }
 								})}
+								defautlValue={categories[0]}
 								width='70%'
 								value={valueCategory}
 							/>

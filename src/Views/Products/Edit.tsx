@@ -83,9 +83,13 @@ const Edit = () => {
 	// SETEAR CATEGORIAS
 	useEffect(() => {
 		if (company && company.categories) {
-			setCategories(company.categories)
+			setCategories((state) => {
+				const catTmp: string[] = company.categories!.concat(['*Sin categoria']).reverse()
+				state = catTmp
+				return state
+			})
 		}
-	}, [company, categories])
+	}, [company])
 
 	useEffect(() => {
 		if (id !== '/') {
@@ -106,12 +110,12 @@ const Edit = () => {
 		history.push(ROUTES.products)
 	}
 
-	let dataFilter: any = []
-	if (company && company.categories) {
-		dataFilter = company.categories.map((category: string) => {
-			return { name: category, value: category }
-		})
-	}
+	// let dataFilter: any = []
+	// if (company && company.categories) {
+	// 	dataFilter = company.categories.map((category: string) => {
+	// 		return { name: category, value: category }
+	// 	})
+	// }
 
 	// EVALUAR Y SETEAR LOS DATOS A GUARDAR
 	const computeProduct = async (value: any, name: string) => {
@@ -152,7 +156,7 @@ const Edit = () => {
 							await savePicture(
 								files[i],
 								company.id,
-								`${producto.sku}_${ Math.floor(Math.random()*4000)}`,
+								`${producto.sku}_${Math.floor(Math.random() * 4000)}`,
 								'products'
 							).then((url: string) => {
 								const urls: string[] = images || []
@@ -486,7 +490,9 @@ const Edit = () => {
 								<SelectForm
 									name={lang.create_product.categori}
 									onChange={(e: any) => computeProduct(e, 'category')}
-									options={dataFilter}
+									options={categories.map((category: string) => {
+										return { name: category, value: category }
+									})}
 									width='70%'
 									value={valueCategory}
 								/>
