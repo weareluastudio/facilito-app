@@ -24,6 +24,7 @@ import Collapse from '@material-ui/core/Collapse'
 interface ProductComponent {
 	productsList: Product[]
 	allowProductDropdown: boolean
+	showcaseMode: boolean
 }
 
 const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => {
@@ -129,6 +130,7 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 								index={key}
 								key={`product_card_${props.name}_${props.id}_${key}`}
 								openBackdropProduct={openBackdropProduct}
+								showcaseMode={eProps.showcaseMode}
 							/>
 						))}
 					</div>

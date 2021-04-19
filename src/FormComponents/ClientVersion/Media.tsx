@@ -17,7 +17,7 @@ const FormMedia: React.FC<FormMediaProps> = (eProps: FormMediaProps) => {
 	return (
 		<a
 			className={Styles.image}
-			href={props.href || '#'}
+			href={props.href || '#playMedia'}
 			title={props.href || '#'}
 			target={props.href ? '_blank' : '_self'}
 			rel='noopener noreferrer'>
