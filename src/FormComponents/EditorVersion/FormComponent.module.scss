@@ -54,7 +54,7 @@
 			& > div {
 				display: flex;
 				flex-direction: column;
-			margin-right: 15px;
+				margin-right: 15px;
 
 				span:first-child {
 					display: block;
@@ -493,6 +493,10 @@
 
 	& > button:nth-child(1) {
 		height: 50px;
+
+		span {
+			text-transform: none;
+		}
 	}
 
 	& > div {

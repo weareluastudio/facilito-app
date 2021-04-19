@@ -13,7 +13,7 @@ import FormLabel from '@material-ui/core/FormLabel'
 
 interface ExtraMultipleProps {
 	extra: Extra
-	onSelect?: (extra: ExtraItem[] | undefined) => unknown
+	onSelect?: (extra: ExtraOpcional[] | undefined) => unknown
 }
 
 const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
@@ -41,8 +41,8 @@ const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
 			if (extra.cant && extra.cant - selectedChecks === 0) currentChecks[index] = false
 
 			// ITEMS
-			const items: ExtraItem[] = extra.options
-				.map((extra: ExtraOpcional) => ({ title: extra.name, price: extra.price }))
+			const items: ExtraOpcional[] = extra.options
+				.map((extra: ExtraOpcional) => ({ name: extra.name, price: extra.price }))
 				.filter((_c, eIndex: number) => currentChecks[eIndex])
 
 			// ENVIAR
@@ -72,9 +72,7 @@ const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
 						onChange={handleChecks(exMO)}
 						key={`exMo_${exMO}`}
 						control={<Checkbox checked={checks[exMO]} name={exOption.name} />}
-						label={`${exOption.name} ${
-							exOption.price > 0 ? `+${badge}${exOption.price}` : ''
-						}`}
+						label={`${exOption.name} ${exOption.price > 0 ? `+${badge}${exOption.price}` : ''}`}
 					/>
 				))}
 			</FormGroup>

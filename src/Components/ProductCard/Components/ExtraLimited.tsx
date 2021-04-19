@@ -7,7 +7,7 @@ import Counter from './Counter'
 
 interface ExtraLimitedProps {
 	extra: Extra
-	onSelect?: (extra: ExtraItem[] | undefined) => unknown
+	onSelect?: (extra: ExtraOpcional[] | undefined) => unknown
 }
 
 // CALCULAR RESTANTES
@@ -34,10 +34,10 @@ const ExtraLimited = (props: ExtraLimitedProps) => {
 	// ENVIAR
 	const sendExtra = (newSize: number[] | undefined) => {
 		// CREAR ITEMS
-		const items: ExtraItem[] | undefined = newSize
+		const items: ExtraOpcional[] | undefined = newSize
 			? props.extra.options
 					.map((extraOpt: ExtraOpcional, exIndex: number) => ({
-						title: `${newSize[exIndex]} ${extraOpt.name}`,
+						name: `${newSize[exIndex]} ${extraOpt.name}`,
 						price: extraOpt.price,
 					}))
 					.filter((_e, exIndex: number) => newSize[exIndex] && newSize[exIndex] > 0)

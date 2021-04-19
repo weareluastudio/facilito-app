@@ -173,6 +173,7 @@
 			"summary": {
 				"title": "Resumen de orden",
 				"items": "Items en carrito",
+				"searched": "Productos buscados",
 				"desc": "Descripción",
 				"products": "Valor",
 				"searched": "Productos buscados",
@@ -202,6 +203,10 @@
 			"hiddenForm": "Este formulario no es publico.",
 			"notification": "Hola, hay una nueva respuesta de {{ name }} para el formulario \"{{ form }}\", ¿Deseas verlo ahora?",
 			"cart": {
+				"captcha": {
+					"title": "Ocurrió un error",
+					"body": "Faltó verificar el captcha"
+				},
 				"title": "Carrito de compras",
 				"name": "De ",
 				"shipping": "Envío",
@@ -908,7 +913,6 @@
 				"fields": ["Name on card", "Card number", "Month", "Year", "CVV2"],
 				"pay": ["Cash", "Card", "Transfer"]
 			},
-
 			"hiddenForm": "This form is not public.",
 			"submit": "Send",
 			"notification": "Hi there is a new answer from {{ name }} for the form \"{{ form }}\", do you want to see it now?",
