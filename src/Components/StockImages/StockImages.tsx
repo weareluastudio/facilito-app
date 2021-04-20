@@ -13,7 +13,7 @@ import { updateBusiness } from 'Utils/Business'
 
 export interface StockImagesProps {
 	callback?: any
-	onBackgroundImage: any 
+	onBackgroundImage: any
 }
 
 const imagesSplash = [
@@ -32,7 +32,7 @@ const imagesSplash = [
 	'https://firebasestorage.googleapis.com/v0/b/facilito-app.appspot.com/o/wallpapers%2Flow-angle-view-of-skyscrapers.jpg?alt=media&token=73e33399-7e8f-4fa7-b200-282a98b5304f',
 	'https://firebasestorage.googleapis.com/v0/b/facilito-app.appspot.com/o/wallpapers%2Fmodern-building-office-and-blue-sky-background.jpg?alt=media&token=db88841c-f98e-45e3-a2db-45c5c7f2a949',
 	'https://firebasestorage.googleapis.com/v0/b/facilito-app.appspot.com/o/wallpapers%2Fsample-of-velvet-and-velours-textile-various-colors-background.jpg?alt=media&token=3f3c319f-a4ea-4a7c-a036-6afa5bf745d1',
-	'https://firebasestorage.googleapis.com/v0/b/facilito-app.appspot.com/o/wallpapers%2Fskyscrapers-and-buildings-in-manhattan-manhattan-and-new-york-city-architecture.jpg?alt=media&token=9ef4fa83-60e2-486e-a26a-0bc253726718'
+	'https://firebasestorage.googleapis.com/v0/b/facilito-app.appspot.com/o/wallpapers%2Fskyscrapers-and-buildings-in-manhattan-manhattan-and-new-york-city-architecture.jpg?alt=media&token=9ef4fa83-60e2-486e-a26a-0bc253726718',
 ]
 
 const StockImages: React.FC<StockImagesProps> = (props: StockImagesProps) => {
@@ -99,13 +99,25 @@ const StockImages: React.FC<StockImagesProps> = (props: StockImagesProps) => {
 		})
 	}
 
+	// ELIMINAR IMAGEN
+	const deleteImg = ()=>{
+		window.Alert({
+			title: "Eliminar imagen",
+			body: "La imagen se eliminara de forma permanente, seguro que quieres eliminarla?",
+			type: 'confirm',
+			onConfirm: ()=>{
+				console.log('Imagen eliminada')
+			}
+		})
+	}
+
 	return (
 		<section className={Styles.container}>
 			<div className={Styles.cont_stock}>
 				{images.map((url: string, index: number) => {
 					return (
 						<div className={Styles.cont_img}>
-							<Delete className={Styles.icon_delete} />
+							{index >= imagesSplash.length ? <Delete className={Styles.icon_delete} onClick={deleteImg} /> : ''}
 							<img
 								src={url}
 								alt={'picture_' + index}
