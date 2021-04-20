@@ -146,3 +146,21 @@
 .shippingOrPayMethod:first-of-type {
 	margin-bottom: 20px;
 }
+
+.taxOrPercentage {
+	margin-bottom: 10px;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-align-items: center;
+	align-items: center;
+
+	svg:first-child {
+		position: relative;
+		top: -3px;
+		margin-right: 10px;
+	}
+
+	span:last-child {
+		margin-left: 5px;
+	}
+}

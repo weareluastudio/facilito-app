@@ -10,9 +10,11 @@ import Button from '@material-ui/core/Button'
 
 // ICONS
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
+import CreditCard from '@material-ui/icons/CreditCard'
+import MoneyOff from '@material-ui/icons/MoneyOff'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useStrings, useBadge } from 'Hooks/Context'
 import ProductSidebarList from './ProductSidebarCard'
 
 // COMPONENTES
@@ -35,6 +37,7 @@ interface ProductSidebarProps {
 const ProductSidebar = (props: ProductSidebarProps) => {
 	// STRINGS
 	const lang = useStrings()
+	const badge = useBadge()
 
 	return (
 		<SwipeableDrawer
@@ -62,6 +65,37 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 					formData={props.formData}
 					values={props.values}
 				/>
+
+				{/* PRECIO DE IMPUESTOS */}
+				{props.formData?.checkout?.taxesPercentage &&
+					props.formData?.checkout?.taxesPercentage > 0 && (
+						<div className={Styles.taxOrPercentage}>
+							<MoneyOff />
+							<span>{lang.components.products.checkoutInputs[1]}</span>{' '}
+							{
+								<span>
+									+ {badge}{' '}
+									{props.values['taxesPrice'] ? props.values['taxesPrice'].toFixed(2) : '0.00'}
+								</span>
+							}
+						</div>
+					)}
+
+				{/* PRECIO DE TARJETA */}
+				{props.values['payMethod'] === lang.form.cart.pay[1] &&
+					props.formData?.checkout?.cardPercentage &&
+					props.formData?.checkout?.cardPercentage > 0 && (
+						<div className={Styles.taxOrPercentage}>
+							<CreditCard />
+							<span>{lang.components.products.checkoutInputs[2]}</span>{' '}
+							{
+								<span>
+									+ {badge}{' '}
+									{props.values['cardPrice'] ? props.values['cardPrice'].toFixed(2) : '0.00'}
+								</span>
+							}
+						</div>
+					)}
 
 				{/* MÉTODOS DE PAGO */}
 				{props.formData?.checkout?.shippingPrices?.length !== 0 && (

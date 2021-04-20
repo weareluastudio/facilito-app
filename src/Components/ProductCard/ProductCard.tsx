@@ -49,7 +49,7 @@ const ProductCard = (props: ProductCardProps) => {
 					<img src={props.productSpace.picture[0]} alt={props.productSpace.title} />
 					<div
 						className={Styles.productContent}
-						style={props.showcaseMode ? undefined : { height: '165px' }}>
+						style={{ height: props.showcaseMode ? '110px' : '165px' }}>
 						<div className={Styles.productTitle}>
 							{props.productSpace.featured && <Star />} <strong>{props.productSpace.title}</strong>
 						</div>

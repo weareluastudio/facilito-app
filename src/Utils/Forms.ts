@@ -34,6 +34,26 @@ export const replaceFormURL = async (companyID: string, id: string, newUrl: stri
 	await formsCol.set({ url: newUrl }, { merge: true })
 }
 
+// REMPLAZAR URL DE EMPRESA
+export const replaceFormCompanyURL = async (
+	companyID: string,
+	companyURL: string,
+) => {
+	// COLECCIÓN
+	const collection = await getCollection('business')
+	const forms = collection.doc(companyID).collection('forms')
+
+	// LEER
+	const formDocs = (await forms.get()).docs
+	formDocs.forEach((doc) => {
+		doc.ref.update({
+			company: {
+				url: companyURL,
+			},
+		})
+	})
+}
+
 // GUARDAR FORMULARIO
 export const saveFormSendMethods = async (
 	companyID: string,
@@ -104,7 +124,6 @@ export const formsListener = async (
 		setForms(formInterface)
 	})
 }
-
 
 // PUBLICAR FORMULARIO
 export const publishForm = async (companyID: string, id: string) => {
