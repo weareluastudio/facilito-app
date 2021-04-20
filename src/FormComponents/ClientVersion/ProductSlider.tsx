@@ -12,6 +12,7 @@ import FormHelperText from '@material-ui/core/FormHelperText/FormHelperText'
 
 // ICONOS
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
+import ArrowDropDown from '@material-ui/icons/ArrowDropDown'
 
 // COMPONENTES
 import ProductBackdrop from 'Components/ProductCard/Components/ProductBackdrop'
@@ -116,11 +117,23 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 
 	return (
 		<>
-			<div onClick={eProps.allowProductDropdown ? toggleCollapsed : undefined}>
+			<div
+				style={{
+					border: '1px solid rgba(0,0,0,.3)',
+					borderColor: !collapsed ? 'rgba(0,0,0,.3)' : 'transparent',
+					padding: '18.5px 32px 18.5px 14px',
+					borderRadius: '4px',
+				}}
+				className={Styles.dropDownLabel}
+				onClick={eProps.allowProductDropdown ? toggleCollapsed : undefined}>
 				<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
 					{props.label || lang.newForm.defValues.title}
 				</h3>
 			</div>
+			<ArrowDropDown
+				className={Styles.dropdownIcon}
+				style={{ transform: `rotateZ(${collapsed ? '180' : '0'}deg)` }}
+			/>
 			<Collapse in={eProps.allowProductDropdown ? collapsed : true}>
 				<div className={Styles.sliderContainer}>
 					<div className={Styles.slider}>

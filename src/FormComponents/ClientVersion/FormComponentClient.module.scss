@@ -32,6 +32,19 @@
 			margin-top: 20px;
 		}
 
+		.dropDownLabel {
+			cursor: pointer;
+			transition: border 0.2s ease-in-out;
+		}
+
+		.dropdownIcon {
+			position: absolute;
+			right: 45px;
+			top: 37px;
+			opacity: 0.5;
+			transition: transform 0.2s ease-in-out;
+		}
+
 		.sliderContainer {
 			position: relative;
 			width: 100%;
