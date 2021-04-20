@@ -30,6 +30,7 @@ import savePicture from 'Utils/Storage'
 import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
 import SelectTopic from 'Components/SelectTopic/SelectTopic'
+import { replaceFormCompanyURL } from 'Utils/Forms'
 
 // COMPONENTE
 const Edit = () => {
@@ -92,7 +93,7 @@ const Edit = () => {
 			}
 			setBackgroundProfile({ ...config })
 		}
-	}, [company, dataBusiness])
+	}, [company])
 
 	// FILTRO DE FORMULARIOS
 	const dataFilter = lang.business.newBrand.category.data!.map((category: string) => {
@@ -110,39 +111,45 @@ const Edit = () => {
 
 		switch (name) {
 			case 'name':
-				setDataBusiness((state) => {
-					state.name = value
-					return state
+				setDataBusiness((prevState) => {
+					const tmpState = { ...prevState }
+					tmpState.name = value
+					return tmpState
 				})
 				break
 			case 'url':
-				setDataBusiness((state) => {
-					state.url = value
-					return state
+				setDataBusiness((prevState) => {
+					const tmpState = { ...prevState }
+					tmpState.url = value
+					return tmpState
 				})
 				break
 			case 'description':
-				setDataBusiness((state) => {
-					state.description = value
-					return state
+				setDataBusiness((prevState) => {
+					const tmpState = { ...prevState }
+					tmpState.description = value
+					return tmpState
 				})
 				break
 			case 'filter':
-				setDataBusiness((state) => {
-					state.category = value
-					return state
+				setDataBusiness((prevState) => {
+					const tmpState = { ...prevState }
+					tmpState.category = value
+					return tmpState
 				})
 				break
 			case 'badge':
-				setDataBusiness((state) => {
-					state.badge = value
-					return state
+				setDataBusiness((prevState) => {
+					const tmpState = { ...prevState }
+					tmpState.badge = value
+					return tmpState
 				})
 				break
 			case 'lang':
-				setDataBusiness((state) => {
-					state.lang = value
-					return state
+				setDataBusiness((prevState) => {
+					const tmpState = { ...prevState }
+					tmpState.lang = value
+					return tmpState
 				})
 				break
 			case 'name_accout':
@@ -179,9 +186,12 @@ const Edit = () => {
 			body: '¿Estás seguro qué deseas guardar los cambios?',
 			type: 'confirm',
 			onConfirm: () => {
-				updateBusiness(dataBusiness).then(() => {
+				updateBusiness(dataBusiness).then(async () => {
+					if (company && dataBusiness.url !== company?.url)
+						await replaceFormCompanyURL(company?.id, dataBusiness.url)
+
 					ctx(dataBusiness)
-					history.push(ROUTES.visitor.replace(':companyURL', company?.url || ''))
+					history.push(ROUTES.visitor.replace(':companyURL', dataBusiness.url || ''))
 				})
 			},
 		})

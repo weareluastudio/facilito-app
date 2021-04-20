@@ -20,6 +20,13 @@
 				background-color: #fff;
 			}
 		}
+
+		& > div:first-of-type {
+			& > div {
+				background: #fff;
+				overflow: hidden !important;
+			}
+		}
 	}
 
 	.swipeControls {

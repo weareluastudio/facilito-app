@@ -49,19 +49,6 @@ const FormSummary = (props: FormSummaryProps) => {
 	// PROPS
 	const { totalPrice, setFieldValue, formValues, formData } = props
 
-	// PRECIO DE CUPÓN Y TOTAL
-	const couponDiscount: number[] = computeCoupon(
-		formValues,
-		[...currentCoupon, inputCoupon],
-		totalPrice
-	)
-
-	// CALCULAR TOTAL DE DESCUENTO
-	const discountTotal: number = couponDiscount.reduce(
-		(discount: number, nextDisc: number) => discount + nextDisc,
-		0
-	)
-
 	// PRECIO DE LOS IMPUESTOS
 	const taxesPrice: number = totalPrice * ((formData?.checkout?.taxesPercentage || 0) / 100)
 
@@ -75,6 +62,19 @@ const FormSummary = (props: FormSummaryProps) => {
 		props.payMethodValue === lang.form.cart.pay[1]
 			? totalPrice * ((formData?.checkout?.cardPercentage || 0) / 100)
 			: 0
+
+	// PRECIO DE CUPÓN Y TOTAL
+	const couponDiscount: number[] = computeCoupon(
+		formValues,
+		[...currentCoupon, inputCoupon],
+		totalPrice + cardPrice + taxesPrice
+	)
+
+	// CALCULAR TOTAL DE DESCUENTO
+	const discountTotal: number = couponDiscount.reduce(
+		(discount: number, nextDisc: number) => discount + nextDisc,
+		0
+	)
 
 	// STRING DE TOTAL
 	const totalText: string = `${badge} ${(
@@ -192,12 +192,12 @@ const FormSummary = (props: FormSummaryProps) => {
 			<div className={Styles.taxes}>
 				{formData?.checkout?.taxesNotIncluded && (
 					<p>
-						<MoneyOff /> {lang.components.products.checkoutOptions[1]}
+						<MoneyOff /> {lang.components.products.checkoutOptions[3]}
 					</p>
 				)}
 				{formData?.checkout?.shippingNotIncluded && (
 					<p>
-						<LocalShippingOutlinedIcon /> {lang.components.products.checkoutOptions[2]}
+						<LocalShippingOutlinedIcon /> {lang.components.products.checkoutOptions[4]}
 					</p>
 				)}
 			</div>

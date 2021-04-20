@@ -9,7 +9,10 @@ import { useTheme } from '@material-ui/core/styles'
 import Button from '@material-ui/core/Button'
 
 // ICONS
+// import ConfirmationNumber from '@material-ui/icons/ConfirmationNumber'
+// import ExposureZero from '@material-ui/icons/ExposureZero'
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
+// import LocalOffer from '@material-ui/icons/LocalOffer'
 import Star from '@material-ui/icons/Star'
 
 // HOOKS
@@ -49,7 +52,7 @@ const ProductCard = (props: ProductCardProps) => {
 					<img src={props.productSpace.picture[0]} alt={props.productSpace.title} />
 					<div
 						className={Styles.productContent}
-						style={props.showcaseMode ? undefined : { height: '165px' }}>
+						style={{ height: props.showcaseMode ? '110px' : '165px' }}>
 						<div className={Styles.productTitle}>
 							{props.productSpace.featured && <Star />} <strong>{props.productSpace.title}</strong>
 						</div>
