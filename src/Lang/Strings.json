@@ -64,7 +64,7 @@
 				}
 			},
 			"products": {
-				"addProduct" : "Agregar producto",
+				"addProduct": "Agregar producto",
 				"checkout": "Abrir configuración de checkout",
 				"checkoutAlert": {
 					"title": "Checkout",
@@ -81,7 +81,13 @@
 				"shippingLabel": "Nombre",
 				"shippingPriceLabel": "Precio",
 				"shippingAlert": "Configura los métodos de envío y precios correspondientes disponibles para tus clientes.",
-				"checkoutOptions": ["Modo vitrina", "Mostrar buscador", "Mostrar desplegable", "Impuesto no incluido", "Envío no incluido"],
+				"checkoutOptions": [
+					"Modo vitrina",
+					"Mostrar buscador",
+					"Mostrar desplegable",
+					"Impuesto no incluido",
+					"Envío no incluido"
+				],
 				"emptyError": {
 					"title": "Ocurrió un error",
 					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
@@ -585,7 +591,10 @@
 			"edit": "Editar perfil"
 		},
 		"settings": {
-			"print": "Servicio de impresión"
+			"print": "Servicio de impresión",
+			"no_account": "Número de cuenta",
+			"type_account": "Tipo de cuenta",
+			"bank": "Banco"
 		},
 		"form_edit": {
 			"change_perfil": "Cambiar foto de perfil",
@@ -733,7 +742,7 @@
 			"hideGeo": "Hide map",
 			"labels": ["Short answer", "Paragraph", "Options", "Checkbox", "Dropdown", "Dates"],
 			"products": {
-				"addProduct" : "Add product",
+				"addProduct": "Add product",
 				"free": "Free",
 				"checkout": "Open checkout settings",
 				"checkoutAlert": {
@@ -760,7 +769,13 @@
 					"title": "An error occurred",
 					"body": "Options or extras \"{{extras}}\" are required, try again when complete."
 				},
-				"checkoutOptions": ["Showcase mode", "Show search box", "Products dropdown", "Taxes not included", "Shipping not included"],
+				"checkoutOptions": [
+					"Showcase mode",
+					"Show search box",
+					"Products dropdown",
+					"Taxes not included",
+					"Shipping not included"
+				],
 				"add": ["Select category", "Search products"],
 				"alert": {
 					"title": "Search products",
@@ -920,7 +935,7 @@
 			"submitRequired": {
 				"title": "An error occurred",
 				"body": "All required fields must be filled, check your answers again."
-				},
+			},
 			"submitTitle": "Form: ",
 			"sendAlert": {
 				"title": "Sending responses ...",
@@ -1289,7 +1304,10 @@
 			"edith": "Edit"
 		},
 		"settings": {
-			"print": "Print service"
+			"print": "Print service",
+			"no_account": "Account number",
+			"type_account": "Account type",
+			"bank": "Bank"
 		},
 		"create_product": {
 			"create": "Create new product",

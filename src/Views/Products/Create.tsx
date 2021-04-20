@@ -160,13 +160,16 @@ const Create = () => {
 
 					for (let i: number = 0; i < numberFiles; i++) {
 						if (company && company.id)
-							await savePicture(files[i], company.id, `${producto.sku}_${Math.floor(Math.random() * 4000)}`, 'products').then(
-								(url: string) => {
-									const urls: string[] = images
-									urls.push(url)
-									setImages([...urls])
-								}
-							)
+							await savePicture(
+								files[i],
+								company.id,
+								`${producto.sku}_${Math.floor(Math.random() * 4000)}`,
+								'products'
+							).then((url: string) => {
+								const urls: string[] = images
+								urls.push(url)
+								setImages([...urls])
+							})
 					}
 					setProducto((state) => {
 						state.picture = images

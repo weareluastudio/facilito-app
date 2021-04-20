@@ -301,23 +301,66 @@
 		@include flexPosition(row, space-between, flex-start);
 		flex-wrap: wrap;
 
+		// Tablet
+		@include tablet {
+			@include flexPosition(column, space-between, flex-start);
+
+			& > * {
+				width: 100% !important;
+			}
+		}
+
 		& > * {
 			margin-top: 14px;
 		}
 
-		.printBtn {
-			display: flex;
-			align-content: center;
-			height: 45px;
-			position: relative;
-			top: 27px;
+		.cont_impresion {
+			@include flexPosition(row, space-between, center);
+			flex-wrap: wrap;
+			width: 100%;
+			border-top: 2px solid #f2f2f2;
+			height: auto;
+			padding: 16px 0px;
 
-			svg {
-				margin-right: 5px;
+			.printBtn {
+				display: flex;
+				align-content: center;
+				height: 45px;
+				position: relative;
+
+				svg {
+					margin-right: 5px;
+				}
 			}
 		}
 	}
 
+	.cont_bancaria {
+		@include flexPosition(column, flex-start, flex-start);
+		flex-wrap: wrap;
+		width: 100%;
+		border-top: 2px solid #f2f2f2;
+		padding: 16px 0px;
+
+		.info_bancaria {
+			@include flexPosition(row, space-between, center);
+			flex-wrap: wrap;
+			width: 100%;
+
+			// Tablet
+			@include tablet {
+				@include flexPosition(column, space-between, flex-start);
+
+				& > * {
+					width: 100% !important;
+				}
+			}
+
+			& > * {
+				margin-top: 14px;
+			}
+		}
+	}
 	.cont_button {
 		width: 100%;
 		@include flexPosition(row, flex-end, center);

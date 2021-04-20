@@ -16,9 +16,15 @@ interface Business {
 	tokens?: string[] // listado de tokens push
 	badge: string
 	lang: 'es' | 'en'
-	background?: string 
+	background?: string
 	backgroundImage?: string // Imagen de fondo
 	gallery: string[]
+
+	// INFORMACION BANCARIA
+	nameAccount?: string
+	noAccount?: string
+	typeAccount?: string
+	bank?: string
 }
 
 interface Admission {

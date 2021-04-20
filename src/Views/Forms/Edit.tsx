@@ -144,6 +144,31 @@ const Edit = () => {
 					state.lang = value
 					return state
 				})
+				break
+			case 'name_accout':
+				setDataBusiness((state) => {
+					state.nameAccount = value
+					return state
+				})
+				break
+			case 'no_account':
+				setDataBusiness((state) => {
+					state.noAccount = value
+					return state
+				})
+				break
+			case 'type_account':
+				setDataBusiness((state) => {
+					state.typeAccount = value
+					return state
+				})
+				break
+			case 'bank':
+				setDataBusiness((state) => {
+					state.bank = value
+					return state
+				})
+				break
 		}
 	}
 
@@ -340,20 +365,55 @@ const Edit = () => {
 							name={lang.form_edit.cat_business}
 							onChange={(e: any) => changeDataCompany(e, 'filter')}
 							options={dataFilter}
-							width='25%'
+							width='33%'
 							defautlValue={company?.category || ''}
+							margin='0px 0px 10px 0px'
 						/>
 					) : (
 						''
 					)}
-					<Button
-						onClick={openPrintService}
-						color='primary'
-						variant='contained'
-						className={Styles.printBtn}>
-						<Print />
-						{lang.settings.print}
-					</Button>
+					<div className={Styles.cont_impresion}>
+						<h1>{lang.settings.print}</h1>
+						<Button
+							onClick={openPrintService}
+							color='primary'
+							variant='contained'
+							className={Styles.printBtn}>
+							<Print />
+							{lang.settings.print}
+						</Button>
+					</div>
+				</section>
+				<section className={Styles.cont_bancaria}>
+					<h1>Información bancaria</h1>
+					<div className={Styles.info_bancaria}>
+						<InputForm
+							name={lang.components.products.shippingLabel}
+							placeholder='nombre'
+							onChange={(e: any) => changeDataCompany(e, 'name_account')}
+							width='45%'
+						/>
+						<InputForm
+							name={lang.settings.no_account}
+							placeholder='5027894121'
+							onChange={(e: any) => changeDataCompany(e, 'no_account')}
+							width='45%'
+						/>
+						<SelectForm
+							name={lang.settings.type_account}
+							onChange={(e: any) => changeDataCompany(e, 'type_account')}
+							options={dataFilter}
+							width='45%'
+							margin='0px 0px 10px 0px'
+						/>
+						<SelectForm
+							name={lang.settings.bank}
+							onChange={(e: any) => changeDataCompany(e, 'bank')}
+							options={dataFilter}
+							width='45%'
+							margin='0px 0px 10px 0px'
+						/>
+					</div>
 				</section>
 				<div className={Styles.cont_button}>
 					<ButtonFA
