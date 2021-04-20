@@ -9,10 +9,10 @@ import { useTheme } from '@material-ui/core/styles'
 import Button from '@material-ui/core/Button'
 
 // ICONS
-import ConfirmationNumber from '@material-ui/icons/ConfirmationNumber'
-import ExposureZero from '@material-ui/icons/ExposureZero'
+// import ConfirmationNumber from '@material-ui/icons/ConfirmationNumber'
+// import ExposureZero from '@material-ui/icons/ExposureZero'
 import ShoppingCart from '@material-ui/icons/ShoppingCart'
-import LocalOffer from '@material-ui/icons/LocalOffer'
+// import LocalOffer from '@material-ui/icons/LocalOffer'
 import Star from '@material-ui/icons/Star'
 
 // HOOKS
