@@ -118,12 +118,16 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 	return (
 		<>
 			<div
-				style={{
-					border: '1px solid rgba(0,0,0,.3)',
-					borderColor: !collapsed ? 'rgba(0,0,0,.3)' : 'transparent',
-					padding: '18.5px 32px 18.5px 14px',
-					borderRadius: '4px',
-				}}
+				style={
+					props.allowProductDropdown
+						? {
+								border: '1px solid rgba(0,0,0,.3)',
+								borderColor: !collapsed ? 'rgba(0,0,0,.3)' : 'transparent',
+								padding: '18.5px 32px 18.5px 14px',
+								borderRadius: '4px',
+						  }
+						: undefined
+				}
 				className={Styles.dropDownLabel}
 				onClick={eProps.allowProductDropdown ? toggleCollapsed : undefined}>
 				<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
