@@ -119,7 +119,7 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 		<>
 			<div
 				style={
-					props.allowProductDropdown
+					eProps.allowProductDropdown
 						? {
 								border: '1px solid rgba(0,0,0,.3)',
 								borderColor: !collapsed ? 'rgba(0,0,0,.3)' : 'transparent',
