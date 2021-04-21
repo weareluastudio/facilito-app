@@ -2,6 +2,7 @@ import { createContext, Context } from 'react'
 
 // KEYS
 interface FormContextProps extends WriteFormComponent {
+	[x: string]: any
 	setFieldValue?: (field: string, value: any, shouldValidate?: boolean) => void
 	onChange?: (ev: React.ChangeEvent<any>) => unknown
 	onDate?: (ev: Date | null) => unknown
