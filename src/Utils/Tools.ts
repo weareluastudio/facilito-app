@@ -384,8 +384,18 @@ export const orderAnswers = (components: FormComponent[], formData: FormAnswerIt
 	// @ts-ignore
 	orderedAnswers.splice(multiIndex, 0, personalObj)
 	orderedAnswers.push(data.products_0)
+
+	// DATOS BANCARIOS
 	orderedAnswers.push(data.payMethod)
+	orderedAnswers.push(data.bank_account_name_0)
+	orderedAnswers.push(data.bank_account_number_0)
+	orderedAnswers.push(data.bank_account_type_0)
+	orderedAnswers.push(data.bank_account_bank_0)
+
+	// MÉTODOS DE ENVIÓ
 	orderedAnswers.push(data.shippingMethod)
+
+	// CUPONES Y TOTAL
 	orderedAnswers.push(data.coupon)
 	orderedAnswers.push(data.total)
 

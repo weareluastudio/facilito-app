@@ -63,8 +63,6 @@ export const sendForm = async (
 		else await pagaloPaymentAlert(lang, data, formData?.badge || '', reset, 'processPayment')
 	}
 
-	// PROCESAR PAGO RINCONCITO
-
 	// ALERTA DE INICIO
 	window.Alert({
 		...lang.form.sendAlert,
@@ -126,6 +124,37 @@ export const sendForm = async (
 					: '',
 		}
 	})
+
+	// AGREGAR DATOS BANCARIOS
+	if (data['payMethod'] === lang.form.cart.pay[2]) {
+		// NOMBRE DE CUENTA
+		if (formCompany?.nameAccount)
+			dataCopy['bank_account_name_0'] = {
+				answer: formCompany?.nameAccount + formData?.lang === 'es' ? ' de cuenta' : ' off account',
+				quest: '👤 ' + lang.components.products.shippingLabel,
+			}
+
+		// NÚMERO DE CUENTA
+		if (formCompany?.no_account)
+			dataCopy['bank_account_number_0'] = {
+				answer: formCompany?.no_account,
+				quest: '💸 ' + lang.settings.no_account,
+			}
+
+		// TIPO DE CUENTA
+		if (formCompany?.typeAccount)
+			dataCopy['bank_account_type_0'] = {
+				answer: formCompany?.typeAccount,
+				quest: '✍️ ' + lang.settings.type_account,
+			}
+
+		// BANCO
+		if (formCompany?.bank)
+			dataCopy['bank_account_bank_0'] = {
+				answer: formCompany?.bank,
+				quest: '🏦 ' + lang.settings.bank,
+			}
+	}
 
 	if (productIds.length > 0) {
 		windowReferenceTracking = window.open('', '_blank')

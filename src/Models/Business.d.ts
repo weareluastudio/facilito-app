@@ -20,7 +20,7 @@ interface Business {
 	backgroundImage?: string // Imagen de fondo
 	gallery: string[]
 
-	// INFORMACION BANCARIA
+	// INFORMACIÓN BANCARIA
 	nameAccount?: string
 	noAccount?: string
 	typeAccount?: string
