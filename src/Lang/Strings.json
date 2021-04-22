@@ -592,7 +592,10 @@
 			"edit": "Editar perfil"
 		},
 		"settings": {
-			"print": "Servicio de impresión"
+			"print": "Servicio de impresión",
+			"no_account": "Número de cuenta",
+			"type_account": "Tipo de cuenta",
+			"bank": "Banco"
 		},
 		"form_edit": {
 			"change_perfil": "Cambiar foto de perfil",
@@ -1303,7 +1306,10 @@
 			"edith": "Edit"
 		},
 		"settings": {
-			"print": "Print service"
+			"print": "Print service",
+			"no_account": "Account number",
+			"type_account": "Account type",
+			"bank": "Bank"
 		},
 		"create_product": {
 			"create": "Create new product",

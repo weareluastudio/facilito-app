@@ -183,8 +183,9 @@ const Answers = (props: RouteComponentProps) => {
 					<img src={company?.picture || ''} alt={company?.name || ''} />
 					<div className={Styles.header_info_text}>
 						<h1>{form?.title || ''}</h1>
-						<p>{form?.description || ''}</p>
+						<p className={Styles.company_description}>{form?.description || ''}</p>
 					</div>
+
 					<ButtonFA
 						name={lang.create_product.back}
 						icon={<KeyboardBackspace />}

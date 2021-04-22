@@ -497,6 +497,9 @@ export interface SendMethods {
 
 export interface Settings {
     print: string;
+    no_account: string
+    type_account: string
+    bank: string
 }
 
 export interface Signing {

@@ -29,7 +29,7 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 	const [activeStep, setActiveStep] = useState<number>(props.step + 1)
 	const [send, setSend] = useState<boolean>(false)
 
-	console.log(props.email)
+	console.log('Email', props.email)
 
 	const computeAddStep = () => {
 		setSend(true)
@@ -47,20 +47,19 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 		})
 	}
 
-	const computePreStep = () =>{
+	const computePreStep = () => {
 		setSend(true)
-		
 		updateAnswerState(props.index, activeStep, props.formId, props.companyID).then(() => {
-			// sendMail(
-			// 	`<body><h1>Su estado cambio a ${
-			// 		props.tracking ? props.tracking[activeStep].name : ''
-			// 	}</h1></body>`,
-			// 	'Order Tracking',
-			// 	props.email
-			// ).then(() => {
+			sendMail(
+				`<body><h1>Su estado cambio a ${
+					props.tracking ? props.tracking[activeStep].name : ''
+				}</h1></body>`,
+				'Order Tracking',
+				props.email
+			).then(() => {
 				setActiveStep(activeStep - 1)
 				setSend(false)
-			// })
+			})
 		})
 	}
 
@@ -89,12 +88,12 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 								disabled={send}
 								className={Styles.button_send}
 							/>
-							<div className={Styles.arrow}/>
+							<div className={Styles.arrow} />
 							<ButtonFA
 								name={send ? 'cargando...' : 'next'}
-								onClick={computeAddStep}
 								background='dodgerblue'
 								color='#fff'
+								onClick={computeAddStep}
 								disabled={send}
 								className={Styles.button_send}
 							/>
