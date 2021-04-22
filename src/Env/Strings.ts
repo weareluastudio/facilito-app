@@ -186,6 +186,7 @@ export interface ComponentsProducts {
     checkoutAlert:      Wait;
     checkoutInputs:     string[];
     shippingBtn:        string;
+    tagsTooltips:       string[];
     shippingLabel:      string;
     shippingPriceLabel: string;
     shippingAlert:      string;

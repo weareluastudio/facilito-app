@@ -16,12 +16,7 @@ import FormMedia from 'FormComponents/ClientVersion//Media'
 import Coupon from 'FormComponents/ClientVersion//Coupon'
 
 // OBTENER COMPONENTE
-export const getComponent = (
-	name: string,
-	productsList: Product[],
-	allowProductDropdown: boolean,
-	showcaseMode: boolean
-) => {
+export const getComponent = (name: string) => {
 	switch (name) {
 		case 'short':
 			return <TextInput />
@@ -48,13 +43,7 @@ export const getComponent = (
 		case 'coupons':
 			return <Coupon />
 		case 'products':
-			return (
-				<ProductSlider
-					showcaseMode={showcaseMode}
-					productsList={productsList}
-					allowProductDropdown={allowProductDropdown}
-				/>
-			)
+			return <ProductSlider />
 		default:
 			return <TextInput />
 	}

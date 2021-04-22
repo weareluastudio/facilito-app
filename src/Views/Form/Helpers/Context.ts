@@ -7,6 +7,10 @@ interface FormContextProps extends WriteFormComponent {
 	onDate?: (ev: Date | null) => unknown
 	onBlur?: (ev: React.FocusEvent) => unknown
 	formValues?: any
+	productsList: Product[]
+	allowProductDropdown: boolean
+	showcaseMode: boolean
+	couponProducts: string[]
 }
 
 const defContext: FormContextProps = {
@@ -17,6 +21,10 @@ const defContext: FormContextProps = {
 	required: false,
 	helper: '',
 	label: '',
+	productsList: [],
+	allowProductDropdown: false,
+	showcaseMode: false,
+	couponProducts: [],
 	text: '',
 }
 

@@ -28,6 +28,7 @@ interface ProductBackdropProps {
 	onAddProduct: (product: ProductSelected, index: number) => unknown
 	currentProduct: CurrentProduct | null
 	closeBackdropProduct: EmptyFunction
+	showCaseMode: boolean
 	name: string
 	id: number
 }
@@ -185,14 +186,16 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 										)
 									} else return null
 								})}
-							<Button
-								variant='contained'
-								color='primary'
-								onClick={sendProduct}
-								className={Styles.addToCart}>
-								<Check style={{ marginRight: '10px' }} />
-								{lang.components.products.cartConfirmed}
-							</Button>
+							{!props.showCaseMode && (
+								<Button
+									variant='contained'
+									color='primary'
+									onClick={sendProduct}
+									className={Styles.addToCart}>
+									<Check style={{ marginRight: '10px' }} />
+									{lang.components.products.cartConfirmed}
+								</Button>
+							)}
 						</div>
 					</div>
 				</>

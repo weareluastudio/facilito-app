@@ -10,12 +10,7 @@ import FormContext from 'Views/Form/Helpers/Context'
 // COMPONENTES
 import { getComponent } from 'Views/Form/Components/ComponentSwitcher'
 
-interface FormComponentProps {
-	productsList: Product[]
-	allowProductDropdown: boolean
-	showcaseMode: boolean
-}
-const FormComponent: React.FC<FormComponentProps> = (props: FormComponentProps) => {
+const FormComponent: React.FC = () => {
 	// CONTEXTO
 	const { name, switch_1 } = useContext(FormContext)
 
@@ -23,9 +18,7 @@ const FormComponent: React.FC<FormComponentProps> = (props: FormComponentProps) 
 	else
 		return (
 			<div className={Styles.container}>
-				<div className={Styles.content}>
-					{getComponent(name, props.productsList, props.allowProductDropdown, props.showcaseMode)}
-				</div>
+				<div className={Styles.content}>{getComponent(name)}</div>
 			</div>
 		)
 }

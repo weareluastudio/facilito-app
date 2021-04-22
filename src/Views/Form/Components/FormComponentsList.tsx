@@ -15,8 +15,7 @@ import FormContext from 'Views/Form/Helpers/Context'
 interface FormComponentsLisProps extends FormikProps<any> {
 	formData?: Form
 	productsList: Product[]
-	allowProductDropdown: boolean
-	showcaseMode: boolean
+	couponProducts: string[]
 }
 
 const FormComponentsList = (props: FormComponentsLisProps) => {
@@ -39,12 +38,12 @@ const FormComponentsList = (props: FormComponentsLisProps) => {
 									onBlur: props.handleBlur,
 									value: props.values[id],
 									formValues: props.values,
+									productsList: props.productsList,
+									allowProductDropdown: props.formData?.checkout?.allowSelectCategory || false,
+									showcaseMode: props.formData?.checkout?.showcaseMode || false,
+									couponProducts: props.couponProducts,
 								}}>
-								<FormComponent
-									productsList={props.productsList}
-									allowProductDropdown={props.allowProductDropdown}
-									showcaseMode={props.showcaseMode}
-								/>
+								<FormComponent />
 							</FormContext.Provider>
 						)
 					else if (props.formData)

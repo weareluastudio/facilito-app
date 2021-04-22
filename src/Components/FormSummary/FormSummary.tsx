@@ -143,6 +143,14 @@ const FormSummary = (props: FormSummaryProps) => {
 						</li>
 					)}
 
+				{/* PRECIO DE DELIVERY */}
+				{formData?.checkout?.shippingPrices?.length !== 0 && props.shippingMethodValue && (
+					<li>
+						<span>{props.shippingMethodValue?.split(' - ')[0]}</span>
+						<span>+ {props.shippingMethodValue?.split(' - ')[1]}</span>
+					</li>
+				)}
+
 				{/* LISTA DE CUPONES */}
 				{currentCoupon.map((coupon: Coupon | null, index: number) =>
 					coupon ? (
@@ -157,7 +165,7 @@ const FormSummary = (props: FormSummaryProps) => {
 					) : null
 				)}
 
-				{/* INPUT DE CUPON */}
+				{/* INPUT DE CUPÓN */}
 				<li>
 					<span onClick={showCouponAlertEv}>
 						{inputCoupon ? inputCoupon.id : lang.form.summary.coupon}

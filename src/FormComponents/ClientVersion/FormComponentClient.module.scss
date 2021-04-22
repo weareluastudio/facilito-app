@@ -35,6 +35,15 @@
 		.dropDownLabel {
 			cursor: pointer;
 			transition: border 0.2s ease-in-out;
+			display: flex;
+			align-items: center;
+
+			& > svg {
+				margin-bottom: -10px;
+				opacity: 0.8;
+				margin-top: -10px;
+				margin-right: 5px;
+			}
 		}
 
 		.dropdownIcon {

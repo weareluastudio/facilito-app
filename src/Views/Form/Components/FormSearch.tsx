@@ -24,6 +24,7 @@ interface FormSearchProps {
 	formValues?: any
 	value: any
 	className?: string
+	showCaseMode: boolean
 }
 
 const FormSearch = ({
@@ -33,6 +34,7 @@ const FormSearch = ({
 	value,
 	formValues,
 	className,
+	showCaseMode,
 }: FormSearchProps) => {
 	// PRODUCTOS
 	const [productsList, setProductsList] = useState<Product[]>([])
@@ -123,12 +125,15 @@ const FormSearch = ({
 						margin='normal'
 						variant='outlined'
 						fullWidth
-						InputProps={{ ...params.InputProps, type: 'text',startAdornment:(
-							<InputAdornment position='start'>
-								<Search color='primary'/>
-							</InputAdornment>
-						) }}
-						
+						InputProps={{
+							...params.InputProps,
+							type: 'text',
+							startAdornment: (
+								<InputAdornment position='start'>
+									<Search color='primary' />
+								</InputAdornment>
+							),
+						}}
 					/>
 				)}
 			/>
@@ -137,6 +142,7 @@ const FormSearch = ({
 				closeBackdropProduct={closeBackdropProduct}
 				name='products'
 				onAddProduct={sendProduct}
+				showCaseMode={showCaseMode}
 				id={0}
 			/>
 		</>

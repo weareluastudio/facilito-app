@@ -77,3 +77,33 @@ export const usePublicAlert = (
 		isAnonymous,
 	])
 }
+
+// BUSCAR PRODUCTOS CON CUPÓN
+export const useCouponProducts = (
+	components: BlockComponent[] | null,
+	setCouponProducts: React.Dispatch<React.SetStateAction<string[]>>
+) => {
+	useEffect(() => {
+		// PRODUCTOS CON CUPONES
+		const productCoupons = components
+			?components.map((component: BlockComponent) => {
+				if (component.name.startsWith('coupons'))
+					return component.coupons
+						? component.coupons
+								.map((coupon: Coupon) =>
+									coupon.products
+										? coupon.products.map((product: Partial<Product>) => product.sku || false)
+										: ['']
+								)
+								.flat()
+						: false
+				else return false
+			})
+			.flat()
+			.filter(Boolean) : [] as string[]
+
+		// ELIMINAR DUPLICADOS
+		const filteredProductCoupons = [...new Set(productCoupons)] as string[]
+		setCouponProducts(filteredProductCoupons)
+	}, [components, setCouponProducts])
+}

@@ -8,11 +8,13 @@ import Styles from './FormComponentClient.module.scss'
 import { useStrings } from 'Hooks/Context'
 
 // MATERIAL
+import { useTheme } from '@material-ui/core/styles'
 import FormHelperText from '@material-ui/core/FormHelperText/FormHelperText'
 
 // ICONOS
 import InfoOutlined from '@material-ui/icons/InfoOutlined'
 import ArrowDropDown from '@material-ui/icons/ArrowDropDown'
+import ShoppingCart from '@material-ui/icons/ShoppingCart'
 
 // COMPONENTES
 import ProductBackdrop from 'Components/ProductCard/Components/ProductBackdrop'
@@ -22,13 +24,7 @@ import ProductCard from 'Components/ProductCard/ProductCard'
 import FormContext from 'Views/Form/Helpers/Context'
 import Collapse from '@material-ui/core/Collapse'
 
-interface ProductComponent {
-	productsList: Product[]
-	allowProductDropdown: boolean
-	showcaseMode: boolean
-}
-
-const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => {
+const ProductSlider: React.FC = () => {
 	// PRODUCTOS
 	const [productList, setProductList] = useState<Product[]>([])
 
@@ -45,6 +41,9 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 
 	// STRINGS
 	const lang = useStrings()
+
+	// TEMA
+	const theme = useTheme()
 
 	// CAMBIAR COLLAPSED
 	const toggleCollapsed = () => setCollapsed(!collapsed)
@@ -94,7 +93,7 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 
 	// OBTENER PRODUCTOS
 	const productsProps = props.products
-	const products = eProps.productsList
+	const products = props.productsList
 	useEffect(() => {
 		// PRODUCTOS
 		const productsFilter: Product[] = productsProps
@@ -119,17 +118,18 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 		<>
 			<div
 				style={
-					eProps.allowProductDropdown
+					props.allowProductDropdown
 						? {
-								border: '1px solid rgba(0,0,0,.3)',
-								borderColor: !collapsed ? 'rgba(0,0,0,.3)' : 'transparent',
+								border: '2px solid rgba(0,0,0,.3)',
+								borderColor: !collapsed ? theme.palette.primary.main : 'transparent',
 								padding: '18.5px 32px 18.5px 14px',
-								borderRadius: '4px',
+								borderRadius: '15px',
 						  }
 						: undefined
 				}
 				className={Styles.dropDownLabel}
-				onClick={eProps.allowProductDropdown ? toggleCollapsed : undefined}>
+				onClick={props.allowProductDropdown ? toggleCollapsed : undefined}>
+				{props.allowProductDropdown && <ShoppingCart />}
 				<h3 className={Styles.title} style={{ fontSize: '1rem' }}>
 					{props.label || lang.newForm.defValues.title}
 				</h3>
@@ -138,16 +138,15 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 				className={Styles.dropdownIcon}
 				style={{ transform: `rotateZ(${collapsed ? '180' : '0'}deg)` }}
 			/>
-			<Collapse in={eProps.allowProductDropdown ? collapsed : true}>
+			<Collapse in={props.allowProductDropdown ? collapsed : true}>
 				<div className={Styles.sliderContainer}>
 					<div className={Styles.slider}>
 						{productList?.map((productSpace: Product | null, key: number) => (
 							<ProductCard
-								productSpace={productSpace}
-								index={key}
 								key={`product_card_${props.name}_${props.id}_${key}`}
 								openBackdropProduct={openBackdropProduct}
-								showcaseMode={eProps.showcaseMode}
+								productSpace={productSpace}
+								index={key}
 							/>
 						))}
 					</div>
@@ -158,8 +157,9 @@ const ProductSlider: React.FC<ProductComponent> = (eProps: ProductComponent) => 
 				{props.error && <InfoOutlined />} {props.helper}
 			</FormHelperText>
 			<ProductBackdrop
-				currentProduct={currentProduct}
 				closeBackdropProduct={closeBackdropProduct}
+				showCaseMode={props.showcaseMode}
+				currentProduct={currentProduct}
 				onAddProduct={sendProduct}
 				name={props.name}
 				id={props.id}

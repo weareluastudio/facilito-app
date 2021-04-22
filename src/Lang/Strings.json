@@ -64,7 +64,7 @@
 				}
 			},
 			"products": {
-				"addProduct" : "Agregar producto",
+				"addProduct": "Agregar producto",
 				"checkout": "Abrir configuración de checkout",
 				"checkoutAlert": {
 					"title": "Checkout",
@@ -77,11 +77,18 @@
 					"Porcentaje de tarjeta",
 					"Monto mínimo de compra"
 				],
+				"tagsTooltips": ["Sin inventario", "En oferta", "Oferta con cupón"],
 				"shippingBtn": "Agregar método",
 				"shippingLabel": "Nombre",
 				"shippingPriceLabel": "Precio",
 				"shippingAlert": "Configura los métodos de envío y precios correspondientes disponibles para tus clientes.",
-				"checkoutOptions": ["Modo vitrina", "Mostrar buscador", "Mostrar desplegable", "Impuesto no incluido", "Envío no incluido"],
+				"checkoutOptions": [
+					"Modo vitrina",
+					"Mostrar buscador",
+					"Mostrar desplegable",
+					"Impuesto no incluido",
+					"Envío no incluido"
+				],
 				"emptyError": {
 					"title": "Ocurrió un error",
 					"body": "Selecciona al menos un producto para poder agregar al carrito, o cierra esta ventana."
@@ -348,7 +355,7 @@
 			},
 			"uploadError": {
 				"title": "Ocurrió un error",
-				"body": "No se pudo subir la imagen, debe tener un máximo de 5mb."
+				"body": "No se pudo subir la imagen, debe tener un máximo de 10mb."
 			},
 			"loadedImage": "Archivo subido correctamente",
 			"cloud": "Se han guardado tus cambios correctamente",
@@ -733,7 +740,7 @@
 			"hideGeo": "Hide map",
 			"labels": ["Short answer", "Paragraph", "Options", "Checkbox", "Dropdown", "Dates"],
 			"products": {
-				"addProduct" : "Add product",
+				"addProduct": "Add product",
 				"free": "Free",
 				"checkout": "Open checkout settings",
 				"checkoutAlert": {
@@ -748,6 +755,7 @@
 					"Minimum purchase amount"
 				],
 				"shippingBtn": "Add method",
+				"tagsTooltips": ["No inventory", "On sale", "Offer with coupon"],
 				"shippingLabel": "Name",
 				"shippingPriceLabel": "Price",
 				"shippingAlert": "Configure the shipping methods available to your customers.",
@@ -760,7 +768,13 @@
 					"title": "An error occurred",
 					"body": "Options or extras \"{{extras}}\" are required, try again when complete."
 				},
-				"checkoutOptions": ["Showcase mode", "Show search box", "Products dropdown", "Taxes not included", "Shipping not included"],
+				"checkoutOptions": [
+					"Showcase mode",
+					"Show search box",
+					"Products dropdown",
+					"Taxes not included",
+					"Shipping not included"
+				],
 				"add": ["Select category", "Search products"],
 				"alert": {
 					"title": "Search products",
@@ -920,7 +934,7 @@
 			"submitRequired": {
 				"title": "An error occurred",
 				"body": "All required fields must be filled, check your answers again."
-				},
+			},
 			"submitTitle": "Form: ",
 			"sendAlert": {
 				"title": "Sending responses ...",
@@ -1026,7 +1040,7 @@
 			},
 			"uploadError": {
 				"title": "An error occurred",
-				"body": "The image could not be uploaded, it must be a maximum of 5mb."
+				"body": "The image could not be uploaded, it must be a maximum of 10mb."
 			},
 			"loadedImage": "File uploaded successfully",
 			"cloud": "Your changes have been saved correctly",

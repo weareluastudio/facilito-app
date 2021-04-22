@@ -10,6 +10,7 @@ import {
 	useBackground,
 	useGeoComponents,
 	usePublicAlert,
+	useCouponProducts,
 } from './Helpers/Hooks'
 import { useAnonymous, useCompany, useUser } from 'Hooks/Context'
 import { useMetaTheme, useMetaTitle } from 'Hooks/Fx'
@@ -64,6 +65,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// PRODUCTOS
 	const [products, setProducts] = useState<Product[]>([])
 
+	// PRODUCTOS CON CUPÓN
+	const [couponProducts, setCouponProducts] = useState<string[]>([])
+
 	// DRAWER DE CARRITO
 	const [openDrawer, setOpenDrawer] = useState<boolean>(false)
 
@@ -110,6 +114,9 @@ const FormView = ({ url, companyURL }: FormProps) => {
 	// USAR PRODUCTOS
 	useCompanyProducts(setProducts, formData[1]?.components, formCompany?.id)
 
+	// USAR PRODUCTOS CON CUPONES
+	useCouponProducts(formData[1]?.components || null, setCouponProducts)
+
 	// USAR COMPONENTES DE LOCALIZACIÓN
 	useGeoComponents(formData[1]?.components || [], geoRef, lang)
 
@@ -152,8 +159,8 @@ const FormView = ({ url, companyURL }: FormProps) => {
 							<div className={Styles.viewContent}>
 								{/* HEADER */}
 								<FormHeader
-									formTitle={formData[1].title}
 									formDescription={formData[1].description}
+									formTitle={formData[1].title}
 									banner={formData[1].banner}
 									company={formCompany}
 									previewMode
@@ -162,10 +169,11 @@ const FormView = ({ url, companyURL }: FormProps) => {
 
 								{/* FORMULARIO */}
 								<FormikForm
-									formData={formData[1]}
+									couponProducts={couponProducts}
 									sendFormEvent={sendFormEvent}
-									openDrawer={openDrawer}
 									handleDrawer={handleDrawer}
+									openDrawer={openDrawer}
+									formData={formData[1]}
 									products={products}
 								/>
 							</div>

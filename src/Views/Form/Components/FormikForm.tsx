@@ -35,6 +35,7 @@ interface FormikFormProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
 	sendFormEvent: (data: unknown, reset: () => unknown) => void
 	formData: Form | undefined
+	couponProducts: string[]
 	openDrawer: boolean
 	products: Product[]
 }
@@ -145,26 +146,24 @@ const FormikForm = (props: FormikFormProps) => {
 									/>
 
 									{/* BUSCADOR */}
-									{haveProducts &&
-										props.formData?.checkout?.showSearch &&
-										!props.formData?.checkout?.showcaseMode && (
-											<FormSearch
-												className={Styles.search}
-												products={props.products}
-												formValues={formikProps.values}
-												value={formikProps.values['products_0']}
-												components={props.formData?.components || []}
-												setFieldValue={formikProps.setFieldValue}
-											/>
-										)}
+									{haveProducts && props.formData?.checkout?.showSearch && (
+										<FormSearch
+											className={Styles.search}
+											products={props.products}
+											formValues={formikProps.values}
+											value={formikProps.values['products_0']}
+											components={props.formData?.components || []}
+											setFieldValue={formikProps.setFieldValue}
+											showCaseMode={props.formData.checkout.showcaseMode || false}
+										/>
+									)}
 
 									{/* COMPONENTES */}
 									<FormComponentsList
 										{...formikProps}
 										formData={props.formData}
 										productsList={props.products}
-										showcaseMode={props.formData?.checkout?.showcaseMode || false}
-										allowProductDropdown={props.formData?.checkout?.allowSelectCategory || false}
+										couponProducts={props.couponProducts}
 									/>
 
 									{/* RESUMEN DE ORDEN */}
