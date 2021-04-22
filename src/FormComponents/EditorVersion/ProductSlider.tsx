@@ -280,11 +280,12 @@ const ProductSlider: React.FC = () => {
 
 		// LEER PRODUCTOS
 		const listCopy = [...productsList]
+		let tmpProduct: Product | undefined
 
 		// GUARDAR PRODUCTO
-		const saveProduct = (_ev: any, product: string | Product | null) => {
+		const saveProduct = (_ev: React.ChangeEvent<{}>, product: string | Product | null) => {
 			// AGREGAR
-			if (product && typeof product !== 'string') listCopy.unshift(product.sku)
+			if (product && typeof product !== 'string') tmpProduct = product
 		}
 
 		// MOSTRAR
@@ -293,9 +294,14 @@ const ProductSlider: React.FC = () => {
 			...lang.components.products.alert,
 			onHide: () => window.hideAlert(),
 			onConfirm: () => {
-				setProductList(listCopy)
-				// ENVIAR
-				props.onChange && props.onChange('products', listCopy)
+				// AGREGAR
+				if (tmpProduct) {
+					listCopy.unshift(tmpProduct.sku)
+					setProductList(listCopy)
+
+					// ENVIAR
+					props.onChange && props.onChange('products', listCopy)
+				}
 			},
 			customElements: (
 				<div style={{ position: 'relative', marginTop: '10px' }}>
