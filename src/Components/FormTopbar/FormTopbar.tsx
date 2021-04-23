@@ -12,6 +12,7 @@ import Icon from 'Assets/brand/icon-alt.png'
 
 // ICONOS
 import Visibility from '@material-ui/icons/Visibility'
+import ReceiptIcon from '@material-ui/icons/Receipt';
 import MoreVert from '@material-ui/icons/MoreVert'
 import Settings from '@material-ui/icons/Settings'
 import Palette from '@material-ui/icons/Palette'
@@ -30,7 +31,7 @@ import Button from '@material-ui/core/Button'
 import Styles from './FormTopbar.module.scss'
 
 // HOOKS
-import { useCompany, useStrings, useUser } from 'Hooks/Context'
+import { useCompany, useStrings, useUser, useBadge } from 'Hooks/Context'
 
 // COMPONENTES
 import FormSendMethods from 'Components/FormSendMethods/FormSendMethods'
@@ -40,19 +41,24 @@ import ShareMenu from 'Components/ShareMenu/ShareMenu'
 
 // UTILS
 import { publishForm, unPublishForm } from 'Utils/Forms'
+import { showCheckoutAlert } from './Helpers/Checkout';
+
+// ROUTER
 import ROUTES from 'Env/Routes'
 
 // ICONOS
-const icons = [<Palette />, <Visibility />, <Send />]
+const icons = [<Palette />, <Visibility />, <Send />, <ReceiptIcon/>]
 
 // PROPIEDADES
 interface FormTopbarProps {
 	onAnswersConnection: (answersConnection?: ConnectionMethods) => unknown
-	answersConnection?: ConnectionMethods
-	onPublish: (published: boolean) => unknown
+	onChangeCheckoutOptions?: (options: FormCheckout) => unknown
 	onChangeURL: (url: string) => Promise<void>
+	onPublish: (published: boolean) => unknown
+	answersConnection?: ConnectionMethods
 	onTitle: (title: string) => unknown
 	onSave: (ctrl: boolean) => unknown
+	checkoutOptions?: FormCheckout,
 	onCustomize: EmptyFunction
 	defValue?: string
 	public: boolean
@@ -67,6 +73,9 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const company = useCompany()
 	const lang = useStrings()
 	const user = useUser()
+
+	// BADGE
+	const badge = useBadge()
 
 	// HISTORY
 	const history = useHistory()
@@ -224,6 +233,9 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const handleShareOptionsOpen = (event: MouseEvent<HTMLElement>) =>
 		setShareOptions(event.currentTarget)
 
+	// ABRIR MENU DE CHECKOUT
+	const openCheckoutMenu = () => showCheckoutAlert(props.checkoutOptions, lang, badge, props.onChangeCheckoutOptions)
+
 	// PREVIEW
 	const openPreview = () => {
 		props.onSave(false)
@@ -231,7 +243,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	}
 
 	// BOTONES DE ACCIÓN
-	const actionsList = [props.onCustomize, openPreview, handleShareOptionsOpen]
+	const actionsList = [props.onCustomize, openPreview, handleShareOptionsOpen, openCheckoutMenu]
 	const actionsExtendedList = actionsList.map((cb) => (event?: MouseEvent<HTMLElement>) => {
 		cb(event!)
 		setOpenDrawer(false)

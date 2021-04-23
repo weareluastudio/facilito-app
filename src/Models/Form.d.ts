@@ -95,8 +95,6 @@ interface FormContainerProps extends BlockComponent {
 	onChange?: (component: keyof BlockComponent, value: FormInputValue) => unknown
 	onChangePersonalOptions?: (options: FormPersonalData) => unknown
 	personalOptions?: FormPersonalData
-	checkoutOptions?: FormCheckout
-	onChangeCheckoutOptions?: (options: FormCheckout) => unknown
 	onRequired?: (required: boolean) => unknown
 	onFile?: (url: string) => unknown
 	onDelete?: EmptyFunction

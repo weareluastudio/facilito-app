@@ -53,7 +53,7 @@ export const updatePersonalInputs = (
 export const updateCheckoutOptions = (
 	formData: React.MutableRefObject<Form>,
 	checkoutOptions: FormCheckout,
-	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
+	setCheckoutOptions: React.Dispatch<React.SetStateAction<FormCheckout | undefined>>,
 	companyID?: string
 ) => {
 	// ASIGNAR PROPS
@@ -63,6 +63,6 @@ export const updateCheckoutOptions = (
 	// GUARDAR Y ACTUALIZAR
 	if (companyID)
 		saveFormSchema(companyID, { checkout: checkoutOptions, id: formData.current.id }).then(() =>
-			setFormProps((prevProps) => prevProps)
+			setCheckoutOptions(checkoutOptions)
 		)
 }

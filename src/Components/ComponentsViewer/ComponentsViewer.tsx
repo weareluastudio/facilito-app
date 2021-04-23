@@ -22,14 +22,12 @@ import { useStrings } from 'Hooks/Context'
 interface ComponentsViewerProps {
 	onChange: (index: number, component: keyof BlockComponent, val: FormInputValue) => unknown
 	onChangePersonalOptions: (options: FormPersonalData) => unknown
-	onChangeCheckoutOptions: (options: FormCheckout) => unknown
 	onRequired: (index: number, required: boolean) => unknown
 	onFile: (index: number, src: string) => unknown
 	onDelete: (index: number) => unknown
 	onCopy: (index: number) => unknown
 	personalOptions: FormPersonalData
 	components: FormContainerProps[]
-	checkoutOptions?: FormCheckout
 	formId?: string
 }
 
@@ -95,8 +93,6 @@ const ComponentsViewer: React.FC<ComponentsViewerProps> = (props: ComponentsView
 														onRequired={changeRequired(key)}
 														personalOptions={props.personalOptions}
 														active={componentProps.id === activeComponent}
-														onChangeCheckoutOptions={props.onChangeCheckoutOptions}
-														checkoutOptions={props.checkoutOptions}
 														onChangePersonalOptions={props.onChangePersonalOptions}
 													/>
 												</div>
