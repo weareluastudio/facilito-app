@@ -183,7 +183,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 				<ThemeProvider theme={theme}>
 					{/* TOPBAR */}
 					<FormTopbar
-						url={formData.current.url}
+						url={formProps.url}
 						id={formData.current.id}
 						onChangeURL={setUrl}
 						onTitle={setTitle}

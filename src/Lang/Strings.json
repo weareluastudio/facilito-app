@@ -272,6 +272,7 @@
 			"whts": "Número de WhatsApp",
 			"wError": "Número de teléfono no valido",
 			"wEmail": "Correo electrónico no valido",
+			"wLink": "Esta url ya está en uso.",
 			"email": "Correo electrónico",
 			"btn": "Conectar",
 			"cancel": "Cancelar"
@@ -340,7 +341,7 @@
 			"shareSuccess": {
 				"title": "Compartir formulario",
 				"body": "Aquí esta la url completa de tu formulario.",
-				"bit": "También puedes compartir la url en un bitly."
+				"bit": "También puedes compartir la url en un link corto."
 			},
 			"publishSuccess": {
 				"title": "Formulario publicado",
@@ -960,6 +961,7 @@
 			"whts": "WhatsApp number",
 			"wError": "Invalid phone number",
 			"wEmail": "Invalid email",
+			"wLink": "This is url is already used",
 			"email": "Email",
 			"btn": "Connect",
 			"cancel": "Cancel"
@@ -1028,7 +1030,7 @@
 			"shareSuccess": {
 				"title": "Share form",
 				"body": "Here is the url of your complete form.",
-				"bit": "You can also share the url in a bitly."
+				"bit": "You can also share the url in a short link."
 			},
 			"publishSuccess": {
 				"title": "Form published",

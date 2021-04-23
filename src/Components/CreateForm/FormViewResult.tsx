@@ -24,6 +24,7 @@ import { useCompany } from 'Hooks/Context'
 // PROPS
 interface FormViewResultProps {
 	id: string
+	url: string
 	title: string
 	state: boolean
 	respuestas: number
@@ -113,6 +114,7 @@ const FormViewResults: React.FC<FormViewResultProps> = (props: FormViewResultPro
 						anchorEl={closeMenu}
 						urlCompany={company?.id || ''}
 						formID={props.id}
+						formURL={props.url}
 					/>
 				</div>
 			</div>

@@ -490,6 +490,7 @@ export interface SendMethods {
     whts:   string;
     wError: string;
     wEmail: string;
+    wLink:  string;
     email:  string;
     btn:    string;
     cancel: string;

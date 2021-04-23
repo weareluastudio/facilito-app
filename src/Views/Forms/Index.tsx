@@ -326,6 +326,7 @@ const Index = () => {
 									onDelete={deleteForm(key)}
 									key={key}
 									id={form.id}
+									url={form.url}
 									respuestas={listForms.answers[key]?.data.length || 0}
 									state={form.public}
 									title={form.title}

@@ -4,8 +4,6 @@ import React, {
 	useState,
 	useEffect,
 	MouseEvent,
-	MutableRefObject,
-	useRef,
 } from 'react'
 import { useHistory } from 'react-router-dom'
 
@@ -73,9 +71,6 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// HISTORY
 	const history = useHistory()
 
-	// REFERENCIAS
-	const formUrl: MutableRefObject<string> = useRef(props.url)
-
 	// ESTADOS DE MENU DE CONFIGURACIONES
 	const [publishOptions, setPublishOptions] = useState<null | HTMLElement>(null)
 	const [openTools, setOpenTools] = useState<boolean>(false)
@@ -97,10 +92,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const openShareOptions = Boolean(shareOptions)
 
 	// ENVIAR URL
-	const onChangeURL = (newUrl: string) => {
-		formUrl.current = newUrl
-		return props.onChangeURL(newUrl)
-	}
+	const onChangeURL = (newUrl: string) => props.onChangeURL(newUrl)
 
 	// ABRIR/CERRAR DRAWER
 	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
@@ -156,7 +148,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 								props.onPublish(true)
 							},
 							onConfirm: () =>
-								window.open(`${window.location.origin}/f/${company?.url}/${formUrl.current}`),
+								window.open(`${window.location.origin}/f/${company?.url}/${props.url}`),
 							customElements: (
 								<p>
 									{lang.newForm.publishSuccess.body}
@@ -166,8 +158,8 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 									<a
 										style={{ color: 'var(--lightblue)' }}
 										rel='noopener noreferrer'
-										href={`${window.location.origin}/f/${company?.url}/${formUrl.current}`}
-										target='_blank'>{`${window.location.origin}/f/${company?.url}/${formUrl.current}`}</a>{' '}
+										href={`${window.location.origin}/f/${company?.url}/${props.url}`}
+										target='_blank'>{`${window.location.origin}/f/${company?.url}/${props.url}`}</a>{' '}
 									<br />
 									<br />
 									{lang.newForm.publishSuccess.see}
@@ -215,7 +207,6 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 
 	// ACTUALIZAR ESTADO DE PUBLICACIÓN
 	useEffect(() => {
-		formUrl.current = props.url
 		setPublished(props.public)
 		setConnectionMethods(props.answersConnection)
 	}, [props])
@@ -236,7 +227,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	// PREVIEW
 	const openPreview = () => {
 		props.onSave(false)
-		window.open(`${window.location.origin}/f/${company?.url}/${formUrl.current}`)
+		window.open(`${window.location.origin}/f/${company?.url}/${props.url}`)
 	}
 
 	// BOTONES DE ACCIÓN

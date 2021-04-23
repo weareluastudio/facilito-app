@@ -151,13 +151,15 @@ interface CustomFormState {
 	banner: string
 	background: string
 	description: string
+	url: string
 }
 
-interface BitlyRequest {
-	formID: string
-	formURL: string
-	companyID: string
-	companyURL: string
+interface FcltRequest {
+	target: string
+	info: {
+		companyID: string
+		formID: string
+	}
 }
 
 interface LiveTracking {

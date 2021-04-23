@@ -1,14 +1,30 @@
-import { getCallable } from './Functions'
-
-// LEER FORMULARIO
-const setFormBitly = async (bitlyRequest: BitlyRequest) => {
-	// LEER
-	const setBitly = await getCallable('setBitly')
-	return setBitly(bitlyRequest)
-}
+import { getCollection } from './DB'
 
 // GUARDAR URL
-export const saveUrl = async (alreadyBitly: boolean, bitlyRequest: BitlyRequest) => {
+export const saveUrl = async (alreadyFclt: boolean, fcltCode: string, fcltRequest: FcltRequest) => {
 	// AGREGAR
-	if (!alreadyBitly) return setFormBitly(bitlyRequest)
+	if (!alreadyFclt) {
+		// COLECCION
+		const col = await getCollection('urls')
+		const doc = col.doc(fcltCode)
+
+		// AGREGAR
+		return doc.set(fcltRequest)
+	}
+}
+
+// VALIDAR URLS
+export const validateURL = async (url: string) => {
+	const col = await getCollection('urls')
+	const doc = col.doc(url)
+	const exists = (await doc.get()).exists
+
+	return !exists || false
+}
+
+// BORRAR URL
+export const deleteURL = async (url: string) => {
+	const col = await getCollection('urls')
+	const doc = col.doc(url)
+	return doc.delete()
 }

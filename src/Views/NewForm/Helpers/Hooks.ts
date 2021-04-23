@@ -21,7 +21,7 @@ export const useCloudForm = (
 	useEffect(() => {
 		// ASIGNAR DATOS NORMALES
 		formData.current.id = id
-		formData.current.url = id
+		formData.current.url = `${company?.url}_${id}`
 
 		if (formTitle) formData.current.title = formTitle
 		formData.current.badge = company?.badge || 'Q'
@@ -61,6 +61,7 @@ export const useCloudForm = (
 						description: form.description,
 						background: form.background,
 						banner: form.banner,
+						url: form.url,
 					})
 					setOpenSplash(false)
 				} else {
@@ -70,6 +71,7 @@ export const useCloudForm = (
 							description: formData.current.description,
 							background: formData.current.background,
 							banner: formData.current.banner,
+							url: formData.current.url,
 						})
 						setOpenSplash(false)
 					})

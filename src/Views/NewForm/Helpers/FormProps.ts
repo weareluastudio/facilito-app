@@ -24,16 +24,14 @@ export const updateUrl = async (
 		// REMPLAZAR
 		await replaceFormURL(company.id, id, newUrl)
 		// CREAR QR NUEVO
-		const qrUrl = await getQRCode(
-			`${window.location.origin}/f/${company?.url}/${formData.current.url}`
-		)
+		const qrUrl = await getQRCode(`${window.location.origin}/f/${company?.url}/${newUrl}`)
 		formData.current.qr = qrUrl
 
 		// GUARDAR
 		await saveCurrentForm(false)
 
 		// ACTUALIZAR
-		setFormProps((prevProps: CustomFormState) => prevProps)
+		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, url: newUrl }))
 	}
 }
 

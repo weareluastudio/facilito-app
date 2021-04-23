@@ -21,11 +21,12 @@ import Cloud from '@material-ui/icons/Cloud'
 import Link from '@material-ui/icons/Link'
 
 // HOOKS
-import { useStrings, useCompany } from 'Hooks/Context'
+import { useStrings } from 'Hooks/Context'
 import { verifyEmail } from 'Utils/Auth'
 
 // COMPONENTES
 import PhoneField from 'Components/PhoneInput/PhoneInput'
+import { validateURL, deleteURL } from 'Utils/Urls'
 
 // PROPIEDADES
 interface SettingsMenuProps {
@@ -46,14 +47,15 @@ const optionIcons = [<WhatsApp />, <Email />, <Cloud />]
 const SettingsMenu = (props: SettingsMenuProps) => {
 	// STRINGS
 	const lang = useStrings()
-	const company = useCompany()
 
 	// ESTADO
 	const [whatsappNumber, setWhatsappNumber] = useState<string | undefined>(
 		props.connectionMethods?.whatsapp.toString()
 	)
 	const [email, setEmail] = useState<string | undefined>(props.connectionMethods?.email)
-	const [errs, setErrs] = useState<[boolean, boolean]>([false, false])
+
+	// ERRORES [whatsapp, email, link]
+	const [errs, setErrs] = useState<[boolean, boolean, boolean]>([false, false, false])
 
 	// REFERENCIAS
 	const [formURL, setFormURL] = useState<string>(props.url)
@@ -89,17 +91,17 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 			// WHATSAPP
 			if (key === 'whatsapp') {
 				if (whatsappNumber && whatsappNumber?.toString().length >= 3) {
-					setErrs([false, false])
+					setErrs((prevErrs: [boolean, boolean, boolean]) => [false, false, prevErrs[2]])
 					methods.push(key)
-				} else setErrs([true, false])
+				} else setErrs((prevErrs: [boolean, boolean, boolean]) => [true, false, prevErrs[2]])
 			}
 
 			// EMAIL
 			else if (key === 'email') {
 				if (email && verifyEmail(email)) {
-					setErrs([false, false])
+					setErrs((prevErrs: [boolean, boolean, boolean]) => [false, false, prevErrs[2]])
 					methods.push(key)
-				} else setErrs([false, true])
+				} else setErrs((prevErrs: [boolean, boolean, boolean]) => [false, true, prevErrs[2]])
 			}
 		}
 
@@ -126,14 +128,30 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 	// CERRAR
 	const handlePublishOptionsClose = () => {
 		// ACTUALIZAR URL
-		if (url !== formURL) props.onChangeURL(formURL)
+		if (url !== formURL) {
+			validateURL(formURL).then((validURL: boolean) => {
+				if (validURL) {
+					// CERRAR
+					props.onClose()
+
+					// BORRAR URL ANTERIOR
+					deleteURL(url).then(() => {
+						setErrs((prevErrs: [boolean, boolean, boolean]) => [prevErrs[0], prevErrs[1], false])
+						props.onChangeURL(formURL)
+					})
+				} else setErrs((prevErrs: [boolean, boolean, boolean]) => [prevErrs[0], prevErrs[1], true])
+			})
+		}
 
 		// CERRAR
-		props.onClose()
+		else {
+			setErrs((prevErrs: [boolean, boolean, boolean]) => [prevErrs[0], prevErrs[1], false])
+			props.onClose()
+		}
 	}
 
 	// SHORT
-	const fclt: string = `fclt.cc/${company?.url}_${formURL}`
+	const fclt: string = `fclt.cc/${formURL}`
 
 	return (
 		<Menu
@@ -153,6 +171,8 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					value={formURL}
 					onChange={updateFormURL}
 					className={Styles.connectionInput}
+					error={errs[2]}
+					helperText={errs[2] ? lang.sendMethods.wLink : undefined}
 					InputProps={{
 						startAdornment: (
 							<InputAdornment position='start'>
