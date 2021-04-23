@@ -132,8 +132,8 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 		props.onClose()
 	}
 
-	// BITLY
-	const bitly: string = `bit.ly/${company?.url}_${formURL}`
+	// SHORT
+	const fclt: string = `fclt.cc/${company?.url}_${formURL}`
 
 	return (
 		<Menu
@@ -162,10 +162,10 @@ const SettingsMenu = (props: SettingsMenuProps) => {
 					}}
 				/>
 			</MenuItem>
-			<MenuItem className={Styles.bitly} onKeyDown={(e) => e.stopPropagation()}>
+			<MenuItem className={Styles.fclt} onKeyDown={(e) => e.stopPropagation()}>
 				<Link />
-				<a target='_blank' rel='noopener noreferrer' href={`https://${bitly}`} title={bitly}>
-					{bitly}
+				<a target='_blank' rel='noopener noreferrer' href={`https://${fclt}`} title={fclt}>
+					{fclt}
 				</a>
 			</MenuItem>
 			<MenuItem

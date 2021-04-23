@@ -15,7 +15,7 @@ interface Form {
 	payMethod?: 'cash' | 'card'
 	answersConnection?: ConnectionMethods
 	id: string
-	bitly?: string
+	fclt?: string
 	badge: string
 	checkout?: FormCheckout
 	lang: 'es' | 'en'

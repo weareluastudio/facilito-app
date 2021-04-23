@@ -43,7 +43,7 @@ export const saveFormOnCloud = async (
 
 	// GUARDAR URL
 	if (enableUrl.current && company?.id) {
-		saveUrl(formData.current.bitly !== undefined, {
+		saveUrl(formData.current.fclt !== undefined, {
 			formID: formData.current.id,
 			formURL: formData.current.url,
 			companyID: company.id,
