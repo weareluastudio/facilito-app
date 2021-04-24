@@ -74,7 +74,11 @@ export const pagaloPaymentAlert = (
 						if (tmpCardData)
 							makePaymentWithFormData(data, badge, tmpCardData, endpoint)
 								.then((resp) => {
-									if (resp?.data?.decision === 'REJECT' || resp?.decision === 'REJECT') {
+									if (
+										resp?.data?.decision === 'REJECT' ||
+										resp?.decision === 'REJECT' ||
+										resp.codigo === '404'
+									) {
 										window.Alert({ ...lang.form.cart.error, type: 'error' })
 										reset()
 										reject()
