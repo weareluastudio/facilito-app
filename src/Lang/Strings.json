@@ -255,6 +255,10 @@
 				"title": "Enviando respuestas...",
 				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
 			},
+			"submitEmptyStock": {
+				"subject": "Producto agotado",
+				"content": "<h1>Hola {{ business }}</h1><br/><p>Facilito te informa que el producto <strong>{{ product }}</strong> - {{ sku }} se acaba de agotar, agrega mas al inventario o cambia su disponibilidad.</p>"
+			},
 			"success": {
 				"title": "Respuestas enviadas",
 				"body": "Gracias por responder, se guardaron tus respuestas correctamente, puedes cerrar este formulario si deseas"
@@ -943,6 +947,10 @@
 			"sendAlert": {
 				"title": "Sending responses ...",
 				"body": "Thanks for answering, your answers are being sent, wait a minute this doesn't usually take long, please don't leave the form."
+			},
+			"submitEmptyStock": {
+				"subject": "Product out of stock",
+				"content": "<h1>Hello {{ business }}</h1><br/><p>Facilito informs you that the product <strong>{{ product }}</strong> - {{ sku }} is just sold out, add more to inventory or change availability.</p>"
 			},
 			"success": {
 				"title": "Answers sent",

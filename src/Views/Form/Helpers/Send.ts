@@ -10,11 +10,11 @@ import {
 } from 'Utils/Forms'
 import { saveEvents } from 'Utils/Events'
 import { saveFormAnswer } from 'Utils/Answers'
-import { parseDate } from 'Utils/Tools'
+import { parseDate, sendMail } from 'Utils/Tools'
 
 // RESPUESTAS
 import { reduceAnswers, reduceDates } from './Answers'
-import { updateProduct } from 'Utils/Products'
+import { bulkUpdateProducts } from 'Utils/Products'
 import { setGeoRefs } from './Tools'
 
 // COMPONENTES
@@ -80,8 +80,8 @@ export const sendForm = async (
 		await setGeoRefs(formData.components, geoReferences, lang)
 	let dataCopy = { ...data }
 
-	// PRODUCTOS
-	const productIds: [string, number, string, number][] = []
+	// PRODUCTOS [sku, count, stockOption: 'inf' | 'lim' | 'ctn', discount, title]
+	const productIds: [string, number, string, number, string][] = []
 	const dataIDS: string[] = Object.keys(data)
 
 	// REFERENCIA DE WINDOW
@@ -103,7 +103,7 @@ export const sendForm = async (
 		if (id.startsWith('product')) {
 			if (typeof data[id] === 'object')
 				data[id].forEach((pData: any[]) =>
-					productIds.push([pData[4], pData[3], pData[5], pData[6]])
+					productIds.push([pData[4], pData[3], pData[5], pData[6], pData[0]])
 				)
 		}
 
@@ -240,31 +240,41 @@ export const sendForm = async (
 				// ACTUALIZAR STOCK
 				if (productIds.length > 0) {
 					// ACTUALIZAR
-					const stocksReq = productIds.map(async (product: [string, number, string, number]) => {
-						if (product[2] === 'ctn') {
-							return updateProduct(
-								{
+					const stocksReq: Partial<Product>[] = productIds
+						.map((product: [string, number, string, number, string]) => {
+							if (product[2] === 'ctn') {
+								return {
 									sku: product[0],
 									count: product[3] - product[1],
-								},
-								true,
-								companyID
-							)
-						} else if (product[2] === 'lim') {
-							if (product[3] >= product[1])
-								return updateProduct(
-									{
+								}
+							} else if (product[2] === 'lim') {
+								if (product[3] >= product[1]) {
+									// CALCULAR DIFERENCIA
+									const countDiff: number = product[3] - product[1]
+
+									// AVISO DE STOCK VACIÓ
+									if (countDiff === 0 && formCompany)
+										sendMail(
+											lang.form.submitEmptyStock.content
+												.replaceAll('{{ business }}', formCompany.name)
+												.replaceAll('{{ sku }}', product[0])
+												.replaceAll('{{ product }}', product[4].split(' x ')[1]),
+											lang.form.submitEmptyStock.subject,
+											formCompany.users
+										)
+
+									// ACTUALIZAR PRODUCTO
+									return {
 										sku: product[0],
-										count: product[3] - product[1],
-									},
-									true,
-									companyID
-								)
-						}
-					})
+										count: countDiff,
+									}
+								} else return false
+							} else return false
+						})
+						.filter(Boolean) as Partial<Product>[]
 
 					// CAMBIAR PRODUCTOS
-					await Promise.all(stocksReq)
+					bulkUpdateProducts(stocksReq, companyID)
 				}
 
 				// ENVIAR NOTIFICACIÓN PUSH
