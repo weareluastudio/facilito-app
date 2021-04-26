@@ -77,7 +77,7 @@ export const pagaloPaymentAlert = (
 									if (
 										resp?.data?.decision === 'REJECT' ||
 										resp?.decision === 'REJECT' ||
-										resp.codigo === '404'
+										resp?.codigo === 404
 									) {
 										window.Alert({ ...lang.form.cart.error, type: 'error' })
 										reset()
