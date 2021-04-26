@@ -27,6 +27,8 @@
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
+
+	// Mobile
 	@include mobile{
 		font-size: 0.8em;
 	}
@@ -35,8 +37,15 @@
 		padding: 15px;
 		border-radius: 10px;
 		box-shadow: 4px 4px 20px #0000001a;
+
+		// Mobile
 		@include mobile{
 			padding: 10px;
+		}
+
+		&:hover{
+			color: white !important;
+			background: #346898 !important;
 		}
 	}
 
