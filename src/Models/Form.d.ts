@@ -95,8 +95,6 @@ interface FormContainerProps extends BlockComponent {
 	onChange?: (component: keyof BlockComponent, value: FormInputValue) => unknown
 	onChangePersonalOptions?: (options: FormPersonalData) => unknown
 	personalOptions?: FormPersonalData
-	checkoutOptions?: FormCheckout
-	onChangeCheckoutOptions?: (options: FormCheckout) => unknown
 	onRequired?: (required: boolean) => unknown
 	onFile?: (url: string) => unknown
 	onDelete?: EmptyFunction
@@ -151,13 +149,15 @@ interface CustomFormState {
 	banner: string
 	background: string
 	description: string
+	url: string
 }
 
-interface BitlyRequest {
-	formID: string
-	formURL: string
-	companyID: string
-	companyURL: string
+interface FcltRequest {
+	target: string
+	info: {
+		companyID: string
+		formID: string
+	}
 }
 
 interface LiveTracking {

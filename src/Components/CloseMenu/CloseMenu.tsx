@@ -13,6 +13,7 @@ import { deleteForm, deleteFormFromStorage } from 'Utils/Forms'
 import { removeBusinessForm } from 'Utils/Business'
 import { deleteAnswersForm } from 'Utils/Answers'
 import { deleteEventForm } from 'Utils/Events'
+import { deleteURL } from 'Utils/Urls'
 
 // PROPS
 interface CloseMenuProps {
@@ -22,6 +23,7 @@ interface CloseMenuProps {
 	open: boolean
 	urlCompany: string
 	formID: string
+	formURL: string
 }
 
 const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
@@ -39,6 +41,7 @@ const CloseMenu: React.FC<CloseMenuProps> = (props: CloseMenuProps) => {
 				await deleteFormFromStorage(props.urlCompany, props.formID)
 				await deleteAnswersForm(props.urlCompany, props.formID)
 				await deleteEventForm(props.urlCompany, props.formID)
+				await deleteURL(props.formURL)
 			},
 		})
 	}

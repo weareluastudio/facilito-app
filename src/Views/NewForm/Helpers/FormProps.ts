@@ -24,16 +24,14 @@ export const updateUrl = async (
 		// REMPLAZAR
 		await replaceFormURL(company.id, id, newUrl)
 		// CREAR QR NUEVO
-		const qrUrl = await getQRCode(
-			`${window.location.origin}/f/${company?.url}/${formData.current.url}`
-		)
+		const qrUrl = await getQRCode(`${window.location.origin}/f/${company?.url}/${newUrl}`)
 		formData.current.qr = qrUrl
 
 		// GUARDAR
 		await saveCurrentForm(false)
 
 		// ACTUALIZAR
-		setFormProps((prevProps: CustomFormState) => prevProps)
+		setFormProps((prevProps: CustomFormState) => ({ ...prevProps, url: newUrl }))
 	}
 }
 
@@ -55,7 +53,7 @@ export const updatePersonalInputs = (
 export const updateCheckoutOptions = (
 	formData: React.MutableRefObject<Form>,
 	checkoutOptions: FormCheckout,
-	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
+	setCheckoutOptions: React.Dispatch<React.SetStateAction<FormCheckout | undefined>>,
 	companyID?: string
 ) => {
 	// ASIGNAR PROPS
@@ -65,6 +63,6 @@ export const updateCheckoutOptions = (
 	// GUARDAR Y ACTUALIZAR
 	if (companyID)
 		saveFormSchema(companyID, { checkout: checkoutOptions, id: formData.current.id }).then(() =>
-			setFormProps((prevProps) => prevProps)
+			setCheckoutOptions(checkoutOptions)
 		)
 }

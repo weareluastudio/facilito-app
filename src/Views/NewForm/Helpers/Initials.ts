@@ -3,6 +3,7 @@ import { initialFormData } from 'Env/FormInitials'
 
 export const initialCustomFormState: CustomFormState = {
 	title: initialFormData.title,
+	url: '',
 	banner: '',
 	description: '',
 	background:

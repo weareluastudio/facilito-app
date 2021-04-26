@@ -119,6 +119,25 @@ export const updateProduct = async (
 	} else return companyProducts.set({ [data.sku?.toString() || '']: data }, { merge })
 }
 
+// ACTUALIZACIÓN MASIVA DE PRODUCTOS
+export const bulkUpdateProducts = async (data: Partial<Product>[], companyID?: string) => {
+	if (companyID) {
+		// BUSCAR
+		const col = await getCollection('products')
+		const companyProducts = col.doc(companyID)
+		const productsData = (await companyProducts.get()).data() as { [sku: string]: Product }
+
+		// ACTUALIZAR
+		data.forEach((product: Partial<Product>) => {
+			// ACTUALIZAR
+			if (product.sku) productsData[product.sku] = { ...productsData[product.sku], ...product }
+		})
+
+		// ASIGNAR PRODUCTO
+		return companyProducts.set(productsData)
+	}
+}
+
 // EDITAR CATEGORIAS
 export const changeCategoryProducts = async (
 	oldCategory: string,

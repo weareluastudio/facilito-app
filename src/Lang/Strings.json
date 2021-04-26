@@ -255,6 +255,10 @@
 				"title": "Enviando respuestas...",
 				"body": "Gracias por responder, se están enviando tus respuestas espera un momento esto no suele tardar mucho, no te salgas del formulario por favor."
 			},
+			"submitEmptyStock": {
+				"subject": "Producto agotado",
+				"content": "<h1>Hola {{ business }}</h1><br/><p>Facilito te informa que el producto <strong>{{ product }}</strong> - {{ sku }} se acaba de agotar, agrega mas al inventario o cambia su disponibilidad.</p>"
+			},
 			"success": {
 				"title": "Respuestas enviadas",
 				"body": "Gracias por responder, se guardaron tus respuestas correctamente, puedes cerrar este formulario si deseas"
@@ -272,6 +276,7 @@
 			"whts": "Número de WhatsApp",
 			"wError": "Número de teléfono no valido",
 			"wEmail": "Correo electrónico no valido",
+			"wLink": "Esta url ya está en uso.",
 			"email": "Correo electrónico",
 			"btn": "Conectar",
 			"cancel": "Cancelar"
@@ -340,7 +345,7 @@
 			"shareSuccess": {
 				"title": "Compartir formulario",
 				"body": "Aquí esta la url completa de tu formulario.",
-				"bit": "También puedes compartir la url en un bitly."
+				"bit": "También puedes compartir la url en un link corto."
 			},
 			"publishSuccess": {
 				"title": "Formulario publicado",
@@ -360,7 +365,7 @@
 			"loadedImage": "Archivo subido correctamente",
 			"cloud": "Se han guardado tus cambios correctamente",
 			"title": "Titulo del formulario",
-			"topbarBtns": ["Personalizar", "Visualizar", "Compartir"],
+			"topbarBtns": ["Personalizar", "Visualizar", "Compartir", "Checkout"],
 			"publishConfig": "Ajustes",
 			"publish": "Publicar",
 			"unPublish": "Ocultar",
@@ -943,6 +948,10 @@
 				"title": "Sending responses ...",
 				"body": "Thanks for answering, your answers are being sent, wait a minute this doesn't usually take long, please don't leave the form."
 			},
+			"submitEmptyStock": {
+				"subject": "Product out of stock",
+				"content": "<h1>Hello {{ business }}</h1><br/><p>Facilito informs you that the product <strong>{{ product }}</strong> - {{ sku }} is just sold out, add more to inventory or change availability.</p>"
+			},
 			"success": {
 				"title": "Answers sent",
 				"body": "Thanks for answering, your answers were saved correctly, you can close this form if you want"
@@ -960,6 +969,7 @@
 			"whts": "WhatsApp number",
 			"wError": "Invalid phone number",
 			"wEmail": "Invalid email",
+			"wLink": "This is url is already used",
 			"email": "Email",
 			"btn": "Connect",
 			"cancel": "Cancel"
@@ -1028,7 +1038,7 @@
 			"shareSuccess": {
 				"title": "Share form",
 				"body": "Here is the url of your complete form.",
-				"bit": "You can also share the url in a bitly."
+				"bit": "You can also share the url in a short link."
 			},
 			"publishSuccess": {
 				"title": "Form published",
@@ -1048,7 +1058,7 @@
 			"loadedImage": "File uploaded successfully",
 			"cloud": "Your changes have been saved correctly",
 			"title": "Title of the form",
-			"topbarBtns": ["Customize", "View", "Share"],
+			"topbarBtns": ["Customize", "View", "Share", "Checkout"],
 			"publishConfig": "Settings",
 			"publish": "Publish",
 			"unPublish": "Hide",

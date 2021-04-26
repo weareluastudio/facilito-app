@@ -294,22 +294,23 @@ export interface Customize {
 }
 
 export interface EnForm {
-    date:           string;
-    public:         Wait;
-    private:        Wait;
-    summary:        FormSummary;
-    notEmpty:       Wait;
-    geo:            string;
-    validation:     Validation;
-    cart:           Cart;
-    hiddenForm:     string;
-    submit:         string;
-    notification:   string;
-    submitSubject:  string;
-    submitRequired: Wait;
-    submitTitle:    string;
-    sendAlert:      Wait;
-    success:        Wait;
+    date:             string;
+    public:           Wait;
+    private:          Wait;
+    summary:          FormSummary;
+    notEmpty:         Wait;
+    geo:              string;
+    validation:       Validation;
+    cart:             Cart;
+    hiddenForm:       string;
+    submit:           string;
+    notification:     string;
+    submitSubject:    string;
+    submitRequired:   Wait;
+    submitTitle:      string;
+    sendAlert:        Wait;
+    submitEmptyStock: SubmitEmptyStock;
+    success:          Wait;
 }
 
 export interface Cart {
@@ -325,6 +326,11 @@ export interface Cart {
     alert:    Wait;
     fields:   string[];
     pay:      string[];
+}
+
+export interface SubmitEmptyStock {
+    subject: string;
+    content: string;
 }
 
 export interface FormSummary {
@@ -490,6 +496,7 @@ export interface SendMethods {
     whts:   string;
     wError: string;
     wEmail: string;
+    wLink:  string;
     email:  string;
     btn:    string;
     cancel: string;

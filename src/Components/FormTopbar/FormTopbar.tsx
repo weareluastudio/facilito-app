@@ -4,8 +4,6 @@ import React, {
 	useState,
 	useEffect,
 	MouseEvent,
-	MutableRefObject,
-	useRef,
 } from 'react'
 import { useHistory } from 'react-router-dom'
 
@@ -14,6 +12,7 @@ import Icon from 'Assets/brand/icon-alt.png'
 
 // ICONOS
 import Visibility from '@material-ui/icons/Visibility'
+import ReceiptIcon from '@material-ui/icons/Receipt';
 import MoreVert from '@material-ui/icons/MoreVert'
 import Settings from '@material-ui/icons/Settings'
 import Palette from '@material-ui/icons/Palette'
@@ -32,7 +31,7 @@ import Button from '@material-ui/core/Button'
 import Styles from './FormTopbar.module.scss'
 
 // HOOKS
-import { useCompany, useStrings, useUser } from 'Hooks/Context'
+import { useCompany, useStrings, useUser, useBadge } from 'Hooks/Context'
 
 // COMPONENTES
 import FormSendMethods from 'Components/FormSendMethods/FormSendMethods'
@@ -42,19 +41,24 @@ import ShareMenu from 'Components/ShareMenu/ShareMenu'
 
 // UTILS
 import { publishForm, unPublishForm } from 'Utils/Forms'
+import { showCheckoutAlert } from './Helpers/Checkout';
+
+// ROUTER
 import ROUTES from 'Env/Routes'
 
 // ICONOS
-const icons = [<Palette />, <Visibility />, <Send />]
+const icons = [<Palette />, <Visibility />, <Send />, <ReceiptIcon/>]
 
 // PROPIEDADES
 interface FormTopbarProps {
 	onAnswersConnection: (answersConnection?: ConnectionMethods) => unknown
-	answersConnection?: ConnectionMethods
-	onPublish: (published: boolean) => unknown
+	onChangeCheckoutOptions?: (options: FormCheckout) => unknown
 	onChangeURL: (url: string) => Promise<void>
+	onPublish: (published: boolean) => unknown
+	answersConnection?: ConnectionMethods
 	onTitle: (title: string) => unknown
 	onSave: (ctrl: boolean) => unknown
+	checkoutOptions?: FormCheckout,
 	onCustomize: EmptyFunction
 	defValue?: string
 	public: boolean
@@ -70,11 +74,11 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const lang = useStrings()
 	const user = useUser()
 
+	// BADGE
+	const badge = useBadge()
+
 	// HISTORY
 	const history = useHistory()
-
-	// REFERENCIAS
-	const formUrl: MutableRefObject<string> = useRef(props.url)
 
 	// ESTADOS DE MENU DE CONFIGURACIONES
 	const [publishOptions, setPublishOptions] = useState<null | HTMLElement>(null)
@@ -97,10 +101,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const openShareOptions = Boolean(shareOptions)
 
 	// ENVIAR URL
-	const onChangeURL = (newUrl: string) => {
-		formUrl.current = newUrl
-		return props.onChangeURL(newUrl)
-	}
+	const onChangeURL = (newUrl: string) => props.onChangeURL(newUrl)
 
 	// ABRIR/CERRAR DRAWER
 	const handleDrawer = (open: boolean) => () => setOpenDrawer(open)
@@ -156,7 +157,7 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 								props.onPublish(true)
 							},
 							onConfirm: () =>
-								window.open(`${window.location.origin}/f/${company?.url}/${formUrl.current}`),
+								window.open(`${window.location.origin}/f/${company?.url}/${props.url}`),
 							customElements: (
 								<p>
 									{lang.newForm.publishSuccess.body}
@@ -166,8 +167,8 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 									<a
 										style={{ color: 'var(--lightblue)' }}
 										rel='noopener noreferrer'
-										href={`${window.location.origin}/f/${company?.url}/${formUrl.current}`}
-										target='_blank'>{`${window.location.origin}/f/${company?.url}/${formUrl.current}`}</a>{' '}
+										href={`${window.location.origin}/f/${company?.url}/${props.url}`}
+										target='_blank'>{`${window.location.origin}/f/${company?.url}/${props.url}`}</a>{' '}
 									<br />
 									<br />
 									{lang.newForm.publishSuccess.see}
@@ -215,7 +216,6 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 
 	// ACTUALIZAR ESTADO DE PUBLICACIÓN
 	useEffect(() => {
-		formUrl.current = props.url
 		setPublished(props.public)
 		setConnectionMethods(props.answersConnection)
 	}, [props])
@@ -233,14 +233,17 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 	const handleShareOptionsOpen = (event: MouseEvent<HTMLElement>) =>
 		setShareOptions(event.currentTarget)
 
+	// ABRIR MENU DE CHECKOUT
+	const openCheckoutMenu = () => showCheckoutAlert(props.checkoutOptions, lang, badge, props.onChangeCheckoutOptions)
+
 	// PREVIEW
 	const openPreview = () => {
 		props.onSave(false)
-		window.open(`${window.location.origin}/f/${company?.url}/${formUrl.current}`)
+		window.open(`${window.location.origin}/f/${company?.url}/${props.url}`)
 	}
 
 	// BOTONES DE ACCIÓN
-	const actionsList = [props.onCustomize, openPreview, handleShareOptionsOpen]
+	const actionsList = [props.onCustomize, openPreview, handleShareOptionsOpen, openCheckoutMenu]
 	const actionsExtendedList = actionsList.map((cb) => (event?: MouseEvent<HTMLElement>) => {
 		cb(event!)
 		setOpenDrawer(false)

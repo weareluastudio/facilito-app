@@ -480,53 +480,6 @@
 	animation: copyFrames 0.5s linear 1;
 }
 
-.checkoutOptions {
-	display: grid !important;
-	grid-template-columns: auto auto;
-	justify-content: space-between;
-	column-gap: 20px;
-	width: 100%;
-}
-
-.checkoutInputs {
-	width: 190px;
-
-	& > button:nth-child(1) {
-		height: 50px;
-
-		span {
-			text-transform: none;
-		}
-	}
-
-	& > div {
-		margin-top: 20px;
-	}
-}
-
-.checkoutChecks {
-	width: max-content;
-
-	& > div:last-child {
-		width: 202px;
-	}
-
-	& > label:nth-child(1) {
-		margin-top: 5px;
-	}
-
-	& > label {
-		margin: 0;
-		margin-left: -12px;
-		width: max-content;
-		justify-content: flex-end;
-
-		& > span:nth-child(2) {
-			width: 173px;
-		}
-	}
-}
-
 // ANIMACIÓN DE BORRAR
 @keyframes deleteFrames {
 	from {

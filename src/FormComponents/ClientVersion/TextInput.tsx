@@ -34,8 +34,26 @@ const TextInput: React.FC<TextComponent> = (eProps: TextComponent) => {
 		const height = (label?.clientHeight || 0) / 16 - 1
 
 		// AJUSTAR LABEL
-		label.style.top = `-${height * 20}px`
+		if (height > 1 && field.current) field.current.style.marginTop = (height * 1.3 - 1) * 8 + 'px'
+		label.style.top = `-${height * 15}px`
 	}, [])
+
+	// CAMBIAR LABEL
+	const computeLabelTop = (margin: number) => {
+		// LABEL
+		const label = field.current?.children[0] as HTMLLabelElement
+		const height = (label?.clientHeight || 0) / 16 - 1
+
+		// AJUSTAR LABEL
+		label.style.top = `-${height * margin}px`
+	}
+
+	const computeLabelFocus = () => computeLabelTop(12)
+
+	const computeLabelBlur = (ev: React.FocusEvent) => {
+		if (!props.value || props.value?.length === 0) computeLabelTop(15)
+		props.onBlur && props.onBlur(ev)
+	}
 
 	return (
 		<TextField
@@ -45,12 +63,13 @@ const TextInput: React.FC<TextComponent> = (eProps: TextComponent) => {
 					(eProps.isLong ? lang.newForm.defValues.long : lang.newForm.defValues.short)) +
 				(props.required ? '*' : '')
 			}
+			onFocus={computeLabelFocus}
+			onBlur={computeLabelBlur}
 			error={props.error}
 			value={props.value}
 			helperText={props.helper || undefined}
 			className={Styles.textField}
 			onChange={props.onChange}
-			onBlur={props.onBlur}
 			type={eProps.type}
 			id={`${eProps.name || props.name}_${eProps.id || props.id}`}
 			name={`${eProps.name || props.name}_${eProps.id || props.id}`}

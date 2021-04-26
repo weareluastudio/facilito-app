@@ -63,6 +63,9 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 	// PROPIEDADES DEL FORMULARIO
 	const [formProps, setFormProps] = useState<CustomFormState>(initialCustomFormState)
 
+	// PROPIEDADES DE CHECKOUT
+	const [formCheckout, setFormCheckout] = useState<FormCheckout | undefined>(undefined)
+
 	// MENU DE PERSONALIZACIÓN
 	const [openCustomized, setOpenCustomized] = useState<boolean>(false)
 
@@ -145,7 +148,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 
 	// CAMBIAR OPCIONES DE CHECKOUT
 	const setCheckoutOptions = (checkoutOptions: FormCheckout) =>
-		updateCheckoutOptions(formData, checkoutOptions, setFormProps, company?.id)
+		updateCheckoutOptions(formData, checkoutOptions, setFormCheckout, company?.id)
 
 	// CAMBIAR OPCIONES DE INPUTS CON DATOS PERSONALES
 	const setPersonalInputs = (personalOptions: FormPersonalData) =>
@@ -173,9 +176,11 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 		componentsList,
 		setComponents,
 		setFormProps,
+		setFormCheckout,
 		setOpenSplash,
 		formTitle
 	)
+
 
 	return (
 		<>
@@ -183,16 +188,18 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 				<ThemeProvider theme={theme}>
 					{/* TOPBAR */}
 					<FormTopbar
-						url={formData.current.url}
-						id={formData.current.id}
-						onChangeURL={setUrl}
 						onTitle={setTitle}
+						url={formProps.url}
+						onChangeURL={setUrl}
 						onPublish={onPublish}
 						onSave={saveCurrentForm}
+						id={formData.current.id}
 						formQR={formData.current.qr}
-						onCustomize={handleCustomizeMenu(true)}
+						checkoutOptions={formCheckout}
 						public={formData.current.public}
 						onAnswersConnection={saveSendMethods}
+						onCustomize={handleCustomizeMenu(true)}
+						onChangeCheckoutOptions={setCheckoutOptions}
 						answersConnection={formData.current.answersConnection}
 						defValue={formProps.title !== initialFormData.title ? formProps.title : undefined}
 					/>
@@ -238,9 +245,7 @@ const NewFormView = ({ id, formTitle }: FormViewProps) => {
 									{/* LISTA DE COMPONENTES */}
 									<ComponentsViewer
 										personalOptions={formData.current.includePersonalData}
-										checkoutOptions={formData.current.checkout}
 										onChangePersonalOptions={setPersonalInputs}
-										onChangeCheckoutOptions={setCheckoutOptions}
 										onRequired={changeRequiredComponent}
 										onChange={saveCompProps}
 										onDelete={deleteComp}

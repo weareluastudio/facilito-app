@@ -58,8 +58,8 @@ const ShareMenu = (props: ShareMenuProps) => {
 							style={{ display: 'block', marginTop: '10px', color: 'var(--lightblue)' }}
 							target='_blank'
 							rel='noopener noreferrer'
-							href={`https://appfacilito.com/f/${company?.url}/${props.url}`}
-							title='FormURL'>{`https://appfacilito.com/f/${company?.url}/${props.url}`}</a>
+							href={`${window.location.origin}/f/${company?.url}/${props.url}`}
+							title='FormURL'>{`${window.location.origin}/f/${company?.url}/${props.url}`}</a>
 						<br />
 					</p>
 					<p>
@@ -69,9 +69,9 @@ const ShareMenu = (props: ShareMenuProps) => {
 							style={{ display: 'block', marginTop: '10px', color: 'var(--lightblue)' }}
 							target='_blank'
 							rel='noopener noreferrer'
-							href={`https://${bitly}`}
-							title='Bitly'>
-							{bitly}
+							href={`https://${fclt}`}
+							title='Short Link'>
+							{fclt}
 						</a>
 					</p>
 				</div>,
@@ -117,8 +117,8 @@ const ShareMenu = (props: ShareMenuProps) => {
 	// DESCARGAR QR
 	const downloadQREmb = () => downloadQR(props.formQR, props.id)
 
-	// BITLY
-	const bitly: string = `bit.ly/${company?.url}_${props.url}`
+	// FCLT
+	const fclt: string = `fclt.cc/${props.url}`
 
 	return (
 		<Menu

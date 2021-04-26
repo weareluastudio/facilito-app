@@ -14,6 +14,7 @@ export const useCloudForm = (
 	componentsList: React.MutableRefObject<BlockComponent[]>,
 	setComponents: React.Dispatch<React.SetStateAction<FormContainerProps[]>>,
 	setFormProps: React.Dispatch<React.SetStateAction<CustomFormState>>,
+	setFormCheckout: React.Dispatch<React.SetStateAction<FormCheckout | undefined>>,
 	setOpenSplash: React.Dispatch<React.SetStateAction<boolean>>,
 	formTitle?: string
 ) => {
@@ -21,7 +22,7 @@ export const useCloudForm = (
 	useEffect(() => {
 		// ASIGNAR DATOS NORMALES
 		formData.current.id = id
-		formData.current.url = id
+		formData.current.url = `${company?.url}_${id}`
 
 		if (formTitle) formData.current.title = formTitle
 		formData.current.badge = company?.badge || 'Q'
@@ -61,7 +62,9 @@ export const useCloudForm = (
 						description: form.description,
 						background: form.background,
 						banner: form.banner,
+						url: form.url,
 					})
+					setFormCheckout(form.checkout)
 					setOpenSplash(false)
 				} else {
 					setQRCode().then(() => {
@@ -70,6 +73,7 @@ export const useCloudForm = (
 							description: formData.current.description,
 							background: formData.current.background,
 							banner: formData.current.banner,
+							url: formData.current.url,
 						})
 						setOpenSplash(false)
 					})
@@ -83,6 +87,7 @@ export const useCloudForm = (
 		componentsList,
 		setComponents,
 		setFormProps,
+		setFormCheckout,
 		formData,
 		setOpenSplash,
 	])
