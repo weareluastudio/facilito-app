@@ -71,7 +71,7 @@ export const makePaymentWithFormData = async (
 
 	const paymentData: PaymentData = {
 		cliente: {
-			currency: badge === 'GTQ ' ? badge.slice(0, -1) : badge.substr(1).slice(0, -1),
+			currency: badge.trim() === 'GTQ' ? badge : badge.trim().substr(1),
 			firstName: data.personal_name_0?.toString().split(' ')[0],
 			lastName: data.personal_name_0?.toString().split(' ')[1] || '',
 			street1: data.personal_address_0 || '',
