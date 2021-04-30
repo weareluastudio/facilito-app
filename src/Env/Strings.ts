@@ -311,6 +311,7 @@ export interface EnForm {
     sendAlert:        Wait;
     submitEmptyStock: SubmitEmptyStock;
     success:          Wait;
+    successTracking:  string;
 }
 
 export interface Cart {

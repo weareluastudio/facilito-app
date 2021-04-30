@@ -262,7 +262,8 @@
 			"success": {
 				"title": "Respuestas enviadas",
 				"body": "Gracias por responder, se guardaron tus respuestas correctamente, puedes cerrar este formulario si deseas"
-			}
+			},
+			"successTracking": "¿Deseas ver tu orden en tiempo real?"
 		},
 		"calendar": {
 			"title": "Calendario",
@@ -955,7 +956,8 @@
 			"success": {
 				"title": "Answers sent",
 				"body": "Thanks for answering, your answers were saved correctly, you can close this form if you want"
-			}
+			},
+			"successTracking": "Do you want to see your order in real time?"
 		},
 		"calendar": {
 			"title": "Calendar",

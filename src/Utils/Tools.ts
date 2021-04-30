@@ -194,6 +194,17 @@ export const downloadQR = (dataURL: string, filename: string) => {
 	a.click()
 }
 
+// OPEN NEW TAB
+export const openNewWindow = (url: string) => {
+	// CREAR ANCHOR
+	let a = document.createElement('a')
+	a.href = url
+
+	// ABRIR
+	a.setAttribute('target', '_blank')
+	a.click()
+}
+
 // OBTENER DIFERENCIA EN ARRAY
 export const getFormsDifference = (first: Form[], second: Form[]) => {
 	// OBTENER IDS

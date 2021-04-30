@@ -10,7 +10,7 @@ import {
 } from 'Utils/Forms'
 import { saveEvents } from 'Utils/Events'
 import { saveFormAnswer } from 'Utils/Answers'
-import { parseDate, sendMail } from 'Utils/Tools'
+import { openNewWindow, parseDate, sendMail } from 'Utils/Tools'
 
 // RESPUESTAS
 import { reduceAnswers, reduceDates } from './Answers'
@@ -84,12 +84,6 @@ export const sendForm = async (
 	const productIds: [string, number, string, number, string][] = []
 	const dataIDS: string[] = Object.keys(data)
 
-	// REFERENCIA DE WINDOW
-	let windowReference: Window | null = null
-	let windowReferenceTracking: Window | null = null
-	if (formData?.answersConnection?.methods.includes('whatsapp'))
-		windowReference = window.open('', '_blank')
-
 	// ARREGLAR PREGUNTAS
 	dataIDS.forEach((id: string) => {
 		// BUSCAR PREGUNTA
@@ -156,11 +150,6 @@ export const sendForm = async (
 			}
 	}
 
-	if (productIds.length > 0) {
-		windowReferenceTracking = window.open('', '_blank')
-		windowReferenceTracking?.focus()
-	}
-
 	// ELIMINAR DATOS PERSONALES
 	if (Object.keys(geoReferences.current).length > 0)
 		dataCopy = { ...dataCopy, ...geoReferences.current }
@@ -223,16 +212,18 @@ export const sendForm = async (
 	if (formId && companyID) {
 		await saveFormAnswer(companyID, formId, reduceDates(filterData, lang)).then(
 			async (index: number) => {
-				if (windowReferenceTracking)
-					// @ts-ignore
-					windowReferenceTracking.location = `${
-						window.location.origin
-					}/l/${companyURL}/${formURL}/?index=${index - 1}`
-
 				// ALERTA DE ENVIADOS
 				const successAlert = () => {
 					window.Alert({
-						...lang.form.success,
+						title: lang.form.success.title,
+						body: `${lang.form.success.body}.${
+							formData?.tracking?.length ? lang.form.successTracking : ''
+						}`,
+						onConfirm: () => {
+							openNewWindow(
+								`${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
+							)
+						},
 						type: 'window',
 					})
 				}
@@ -322,8 +313,7 @@ export const sendForm = async (
 						lang,
 						formData.answersConnection.whatsapp
 					).then((text: string) => {
-						// @ts-ignore
-						if (windowReference) windowReference.location = `https://api.whatsapp.com/send?${text}`
+						openNewWindow(`https://api.whatsapp.com/send?${text}`)
 						successAlert()
 					})
 
