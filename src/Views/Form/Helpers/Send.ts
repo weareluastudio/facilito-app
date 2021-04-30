@@ -220,9 +220,10 @@ export const sendForm = async (
 							formData?.tracking?.length ? lang.form.successTracking : ''
 						}`,
 						onConfirm: () => {
-							openNewWindow(
-								`${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
-							)
+							if (formData?.tracking?.length)
+								openNewWindow(
+									`${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
+								)
 						},
 						type: 'window',
 					})
