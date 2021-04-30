@@ -130,14 +130,14 @@ export const sendForm = async (
 		// NOMBRE DE CUENTA
 		if (formCompany?.nameAccount)
 			dataCopy['bank_account_name_0'] = {
-				answer: formCompany?.nameAccount + formData?.lang === 'es' ? ' de cuenta' : ' off account',
-				quest: '👤 ' + lang.components.products.shippingLabel,
+				answer: formCompany?.nameAccount,
+				quest: '👤 Titular',
 			}
 
 		// NÚMERO DE CUENTA
-		if (formCompany?.no_account)
+		if (formCompany?.noAccount)
 			dataCopy['bank_account_number_0'] = {
-				answer: formCompany?.no_account,
+				answer: formCompany?.noAccount,
 				quest: '💸 ' + lang.settings.no_account,
 			}
 
@@ -167,7 +167,7 @@ export const sendForm = async (
 	const filterData: FormAnswerItemContainer = reduceAnswers(
 		data,
 		dataCopy,
-		formData?.badge || 'Q',
+		formData?.badge.trim() || 'GTQ',
 		lang
 	)
 

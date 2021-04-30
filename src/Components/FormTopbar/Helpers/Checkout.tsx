@@ -138,7 +138,7 @@ export const showCheckoutAlert = (
 							InputProps={{
 								startAdornment: (
 									<InputAdornment position='start'>
-										<span>{badge === 'GTQ' ? 'Q' : badge.charAt(0)}</span>
+										<span>{badge.trim() === 'GTQ' ? 'Q' : badge.trim().charAt(0)}</span>
 									</InputAdornment>
 								),
 							}}

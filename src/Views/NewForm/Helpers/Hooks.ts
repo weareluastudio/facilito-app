@@ -25,7 +25,7 @@ export const useCloudForm = (
 		formData.current.url = `${company?.url}_${id}`
 
 		if (formTitle) formData.current.title = formTitle
-		formData.current.badge = company?.badge || 'Q'
+		formData.current.badge = company?.badge.trim() || 'GTQ'
 		formData.current.lang = company?.lang || 'es'
 		formData.current.company = {
 			user: user?.email || '',
@@ -49,7 +49,7 @@ export const useCloudForm = (
 						user: user?.email || '',
 						url: company?.url || '',
 					}
-					formData.current.badge = company?.badge || 'Q'
+					formData.current.badge = company?.badge.trim() || 'GTQ'
 					formData.current.lang = company?.lang || 'es'
 
 					// CREAR CÓDIGO QR

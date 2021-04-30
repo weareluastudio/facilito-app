@@ -267,6 +267,9 @@ const Create = () => {
 					state.category = valueCategory
 					return state
 				})
+				const companyTmp: Business | null = company ? { ...company } : null
+				companyTmp?.categories?.push(categoryName.value)
+				setCompany(companyTmp)
 			},
 		})
 	}

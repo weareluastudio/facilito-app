@@ -74,7 +74,7 @@ const MainProvider: React.FC = (props: ComponentProps<'div'>) => {
 	// ASIGNAR LENGUAJE
 	useEffect(() => {
 		setLangCode(company?.lang || 'es')
-		setBadge(company?.badge || 'GTQ')
+		setBadge(company?.badge.trim() || 'GTQ')
 	}, [company])
 
 	return (

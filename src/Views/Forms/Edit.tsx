@@ -40,7 +40,7 @@ const Edit = () => {
 		category: 'Tecnología',
 		url: '',
 		phone: '',
-		badge: 'Q',
+		badge: 'GTQ',
 		id: '',
 		lang: 'es',
 		gallery: [],
@@ -96,7 +96,8 @@ const Edit = () => {
 	}, [company])
 
 	// FILTRO DE FORMULARIOS
-	const dataFilter = lang.business.newBrand.category.data!.map((category: string) => {
+	const datCategory: string[] = ['Monetaria', 'Ahorro', 'Empresarial']
+	const dataFilter = datCategory.map((category: string) => {
 		return { name: category, value: category }
 	})
 
@@ -152,7 +153,7 @@ const Edit = () => {
 					return tmpState
 				})
 				break
-			case 'name_accout':
+			case 'name_account':
 				setDataBusiness((state) => {
 					state.nameAccount = value
 					return state
@@ -402,12 +403,14 @@ const Edit = () => {
 							placeholder='nombre'
 							onChange={(e: any) => changeDataCompany(e, 'name_account')}
 							width='45%'
+							defaultValue={dataBusiness.nameAccount || ''}
 						/>
 						<InputForm
 							name={lang.settings.no_account}
 							placeholder='5027894121'
 							onChange={(e: any) => changeDataCompany(e, 'no_account')}
 							width='45%'
+							defaultValue={dataBusiness.noAccount || ''}
 						/>
 						<SelectForm
 							name={lang.settings.type_account}
@@ -415,13 +418,14 @@ const Edit = () => {
 							options={dataFilter}
 							width='45%'
 							margin='0px 0px 10px 0px'
+							defautlValue={dataBusiness.typeAccount || datCategory[0]}
 						/>
-						<SelectForm
+						<InputForm
 							name={lang.settings.bank}
 							onChange={(e: any) => changeDataCompany(e, 'bank')}
-							options={dataFilter}
 							width='45%'
-							margin='0px 0px 10px 0px'
+							placeholder={lang.settings.bank}
+							defaultValue={dataBusiness.bank || ''}
 						/>
 					</div>
 				</section>
