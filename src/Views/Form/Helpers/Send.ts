@@ -225,7 +225,7 @@ export const sendForm = async (
 									`${window.location.origin}/l/${companyURL}/${formURL}/?index=${index - 1}`
 								)
 						},
-						type: 'window',
+						type: formData?.tracking?.length ? 'confirm' : 'window',
 					})
 				}
 
