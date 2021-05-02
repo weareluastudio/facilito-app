@@ -31,6 +31,7 @@ import { useHistory } from 'react-router-dom'
 import ROUTES from 'Env/Routes'
 import SelectTopic from 'Components/SelectTopic/SelectTopic'
 import { replaceFormCompanyURL } from 'Utils/Forms'
+import MultipleBankAccounts from 'Components/MultipleBankAccounts/MultipleBankAccounts'
 
 // COMPONENTE
 const Edit = () => {
@@ -151,30 +152,6 @@ const Edit = () => {
 					const tmpState = { ...prevState }
 					tmpState.lang = value
 					return tmpState
-				})
-				break
-			case 'name_account':
-				setDataBusiness((state) => {
-					state.nameAccount = value
-					return state
-				})
-				break
-			case 'no_account':
-				setDataBusiness((state) => {
-					state.noAccount = value
-					return state
-				})
-				break
-			case 'type_account':
-				setDataBusiness((state) => {
-					state.typeAccount = value
-					return state
-				})
-				break
-			case 'bank':
-				setDataBusiness((state) => {
-					state.bank = value
-					return state
 				})
 				break
 		}
@@ -395,40 +372,13 @@ const Edit = () => {
 						</Button>
 					</div>
 				</section>
-				<section className={Styles.cont_bancaria}>
-					<h1>Información bancaria</h1>
-					<div className={Styles.info_bancaria}>
-						<InputForm
-							name={lang.components.products.shippingLabel}
-							placeholder='nombre'
-							onChange={(e: any) => changeDataCompany(e, 'name_account')}
-							width='45%'
-							defaultValue={dataBusiness.nameAccount || ''}
-						/>
-						<InputForm
-							name={lang.settings.no_account}
-							placeholder='5027894121'
-							onChange={(e: any) => changeDataCompany(e, 'no_account')}
-							width='45%'
-							defaultValue={dataBusiness.noAccount || ''}
-						/>
-						<SelectForm
-							name={lang.settings.type_account}
-							onChange={(e: any) => changeDataCompany(e, 'type_account')}
-							options={dataFilter}
-							width='45%'
-							margin='0px 0px 10px 0px'
-							defautlValue={dataBusiness.typeAccount || datCategory[0]}
-						/>
-						<InputForm
-							name={lang.settings.bank}
-							onChange={(e: any) => changeDataCompany(e, 'bank')}
-							width='45%'
-							placeholder={lang.settings.bank}
-							defaultValue={dataBusiness.bank || ''}
-						/>
-					</div>
-				</section>
+				{dataBusiness.bankAccounts && dataBusiness.bankAccounts.length > 0 && (
+					<MultipleBankAccounts
+						styles={Styles}
+						bankAccounts={dataBusiness.bankAccounts}
+						setBusinessBankAccounts={setDataBusiness}
+					/>
+				)}
 				<div className={Styles.cont_button}>
 					<ButtonFA
 						name={lang.form_edit.saving_business}

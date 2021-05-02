@@ -398,10 +398,9 @@ export const orderAnswers = (components: FormComponent[], formData: FormAnswerIt
 
 	// DATOS BANCARIOS
 	orderedAnswers.push(data.payMethod)
-	orderedAnswers.push(data.bank_account_name_0)
-	orderedAnswers.push(data.bank_account_number_0)
-	orderedAnswers.push(data.bank_account_type_0)
-	orderedAnswers.push(data.bank_account_bank_0)
+	dataKeys.forEach((key: string) => {
+		if (key.startsWith('bank_account_')) orderedAnswers.push(data[key])
+	})
 
 	// MÉTODOS DE ENVIÓ
 	orderedAnswers.push(data.shippingMethod)

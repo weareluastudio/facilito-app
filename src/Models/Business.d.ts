@@ -1,5 +1,5 @@
 interface Business {
-	[index: string]: string | 'Tecnología' | string[] | undefined
+	[index: string]: string | 'Tecnología' | string[] | undefined | CompanyBankAccount[]
 	name: string
 	category: 'Tecnología'
 	url: string
@@ -21,10 +21,15 @@ interface Business {
 	gallery: string[]
 
 	// INFORMACIÓN BANCARIA
-	nameAccount?: string
-	noAccount?: string
-	typeAccount?: string
-	bank?: string
+	bankAccounts?: CompanyBankAccount[]
+}
+
+interface CompanyBankAccount {
+	[id: string]: string
+	typeAccount: string
+	nameAccount: string
+	noAccount: string
+	bank: string
 }
 
 interface Admission {

@@ -6,6 +6,7 @@ import Styles from './InputForm.module.scss'
 
 // INTERFACE PROPS
 interface SelectFormProps {
+	inputName?: string
 	name: string
 	options: ValueSelect[]
 	onChange: any
@@ -25,7 +26,11 @@ const SelectForm: React.FC<SelectFormProps> = (props: SelectFormProps) => {
 	return (
 		<div className={Styles.container} style={{ width: props.width || '100%' }}>
 			<p style={{ margin: props.margin || '' }}>{props.name}</p>
-			<select onChange={props.onChange} defaultValue={props.defautlValue} value={props.value}>
+			<select
+				name={props.inputName}
+				onChange={props.onChange}
+				defaultValue={props.defautlValue}
+				value={props.value}>
 				{props.selectDefault ? <option value='-'>{props.selectDefault}</option> : ''}
 				{props.options.map((option: ValueSelect, index: number) => {
 					return (
