@@ -121,33 +121,35 @@ export const sendForm = async (
 
 	// AGREGAR DATOS BANCARIOS
 	if (data['payMethod'] === lang.form.cart.pay[2]) {
-		// NOMBRE DE CUENTA
-		if (formCompany?.nameAccount)
-			dataCopy['bank_account_name_0'] = {
-				answer: formCompany?.nameAccount,
-				quest: '👤 Titular',
-			}
+		formCompany?.bankAccounts?.forEach((bankAccount: CompanyBankAccount, index: number) => {
+			// NOMBRE DE CUENTA
+			if (bankAccount?.nameAccount)
+				dataCopy[`bank_account_name_${index}`] = {
+					answer: bankAccount?.nameAccount,
+					quest: '👤 Titular',
+				}
 
-		// NÚMERO DE CUENTA
-		if (formCompany?.noAccount)
-			dataCopy['bank_account_number_0'] = {
-				answer: formCompany?.noAccount,
-				quest: '💸 ' + lang.settings.no_account,
-			}
+			// NÚMERO DE CUENTA
+			if (bankAccount?.noAccount)
+				dataCopy[`bank_account_number_${index}`] = {
+					answer: bankAccount?.noAccount,
+					quest: '💸 ' + lang.settings.no_account,
+				}
 
-		// TIPO DE CUENTA
-		if (formCompany?.typeAccount)
-			dataCopy['bank_account_type_0'] = {
-				answer: formCompany?.typeAccount,
-				quest: '✍️ ' + lang.settings.type_account,
-			}
+			// TIPO DE CUENTA
+			if (bankAccount?.typeAccount)
+				dataCopy[`bank_account_type_${index}`] = {
+					answer: bankAccount?.typeAccount,
+					quest: '✍️ ' + lang.settings.type_account,
+				}
 
-		// BANCO
-		if (formCompany?.bank)
-			dataCopy['bank_account_bank_0'] = {
-				answer: formCompany?.bank,
-				quest: '🏦 ' + lang.settings.bank,
-			}
+			// BANCO
+			if (bankAccount?.bank)
+				dataCopy[`bank_account_bank_${index}`] = {
+					answer: bankAccount?.bank,
+					quest: '🏦 ' + lang.settings.bank,
+				}
+		})
 	}
 
 	// ELIMINAR DATOS PERSONALES

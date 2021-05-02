@@ -7,6 +7,7 @@ import Styles from './InputForm.module.scss'
 // INTERFACE PROPS
 interface InputFormProps {
 	name: string
+	inputName?: string
 	placeholder: string
 	onChange: (event: React.ChangeEvent<HTMLInputElement>) => void
 	width?: string
@@ -23,6 +24,7 @@ const InputForm: React.FC<InputFormProps> = (props: InputFormProps) => {
 			{props.value ? (
 				<input
 					key={props.value}
+					name={props.inputName}
 					type={props.type || 'text'}
 					placeholder={props.placeholder}
 					onChange={props.onChange}
@@ -31,6 +33,7 @@ const InputForm: React.FC<InputFormProps> = (props: InputFormProps) => {
 			) : (
 				<input
 					type={props.type || 'text'}
+					name={props.inputName}
 					placeholder={props.placeholder}
 					onChange={props.onChange}
 					defaultValue={props.defaultValue}
