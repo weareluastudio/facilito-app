@@ -327,6 +327,7 @@
 				align-content: center;
 				height: 45px;
 				position: relative;
+				border-radius: 10px;
 
 				svg {
 					margin-right: 5px;
@@ -361,6 +362,25 @@
 			}
 		}
 	}
+
+	.cont_bancaria_header {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		flex-direction: row;
+		justify-content: space-between;
+
+		h1 {
+			margin-right: 10px;
+		}
+
+		.cont_bancaria_btns {
+			button:first-child {
+				margin-right: 10px;
+			}
+		}
+	}
+
 	.cont_button {
 		width: 100%;
 		@include flexPosition(row, flex-end, center);

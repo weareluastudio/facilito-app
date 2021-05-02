@@ -29,7 +29,6 @@ const BankAccount: React.FC<BankAccount> = (props: BankAccount) => {
 
 	return (
 		<section className={props.styles.cont_bancaria}>
-			<h1>Información bancaria</h1>
 			<div className={props.styles.info_bancaria}>
 				<InputForm
 					inputName='nameAccount'

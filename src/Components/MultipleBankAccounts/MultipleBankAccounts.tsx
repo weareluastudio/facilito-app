@@ -7,6 +7,9 @@ import { defBankAccount } from './Helpers/Initials'
 // COMPONENTES
 import BankAccount from './Components/BankAccount'
 
+// MATERIAL
+import Button from '@material-ui/core/Button'
+
 // PROPIEDADES
 interface MultipleBankAccountProps {
 	styles: { [id: string]: string }
@@ -46,9 +49,18 @@ const MultipleBankAccounts: React.FC<MultipleBankAccountProps> = (
 		})
 
 	return (
-		<div>
-			<button onClick={addOrRemoveAccount()}>Agregar cuenta</button>
-			<button onClick={addOrRemoveAccount(true)}>Remover cuenta</button>
+		<div style={{ width: '100%' }}>
+			<section className={`${props.styles.cont_bancaria} ${props.styles.cont_bancaria_header}`}>
+				<h1>Información bancaria</h1>
+				<div className={props.styles.cont_bancaria_btns}>
+					<Button variant='contained' color='primary' onClick={addOrRemoveAccount()}>
+						Agregar cuenta
+					</Button>
+					<Button variant='contained' color='primary' onClick={addOrRemoveAccount(true)}>
+						Remover cuenta
+					</Button>
+				</div>
+			</section>
 			{props.bankAccounts &&
 				props.bankAccounts.map((bankAccount: CompanyBankAccount, index: number) => (
 					<BankAccount
