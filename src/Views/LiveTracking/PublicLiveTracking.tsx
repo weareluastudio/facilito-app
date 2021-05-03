@@ -24,10 +24,7 @@ const PublicLiveTracking: React.FC<RouteComponentProps<URLProperties>> = (
 	props: RouteComponentProps<URLProperties>
 ) => {
 	const [form, setForm] = useState<[Form | null, string]>([null, ''])
-	const [stateAnswer, setStateAnswer] = useState<[number, { nombre: string; total: string }]>([
-		-1,
-		{ nombre: '', total: '' },
-	])
+	const [stateAnswer, setStateAnswer] = useState<[number, any]>([-1, {}])
 	const [business, setBusiness] = useState<Business | undefined>(undefined)
 
 	const { companyURL, formURL } = props.match.params
@@ -44,7 +41,7 @@ const PublicLiveTracking: React.FC<RouteComponentProps<URLProperties>> = (
 	useAnswersIndex(setStateAnswer, index, form[0]?.id, form[1])
 
 	// console.log('res:', form[0])
-	console.log('Datos empresa:', business)
+	console.log('Data:', stateAnswer[1], business)
 
 	return (
 		<section className={Styles.container}>
@@ -56,18 +53,18 @@ const PublicLiveTracking: React.FC<RouteComponentProps<URLProperties>> = (
 						<img
 							src={
 								business?.picture ||
-								'https://i.pinimg.com/564x/ff/f8/fa/fff8fa9d1f73a77b82c3d437d00cfe70.jpg'
+								'https://cdn.business2community.com/wp-content/uploads/2017/08/blank-profile-picture-973460_640.png'
 							}
 							alt='Logo company'
 						/>
 					</div>
 					<p>
-						Conoce el estado de su pedido, desde el momento en que se realiza hasta el momento en
-						que sale de nuestra tienda para su entrega o está listo para ser recogido.
+						Conoce el estado de su pedido, desde el momento en que se realiza hasta el momento que
+						sale de nuestra tienda para su entrega o está listo para ser recogido.
 					</p>
 					<div className={Styles.cont_info_personal}>
-						<h3>Nombre: {stateAnswer[1].nombre}</h3>
-						<h3>Total: {stateAnswer[1].total}</h3>
+						<h3>Nombre: {stateAnswer[1].personal_name_0?.answer}</h3>
+						<h3>Total: {stateAnswer[1].total?.answer}</h3>
 					</div>
 				</div>
 			</div>
@@ -81,6 +78,17 @@ const PublicLiveTracking: React.FC<RouteComponentProps<URLProperties>> = (
 						)
 					})}
 				</Stepper>
+			</div>
+			<div className={Styles.cont_info_pedido}>
+				<h2>Información del pedido</h2>
+				{Object.values(stateAnswer[1]).map((dat: any, index: number) => {
+					return (
+						<div key={index} className={Styles.info_pedido}>
+							<h3>{dat.quest}:</h3>
+							<p>{dat.answer}</p>
+						</div>
+					)
+				})}
 			</div>
 		</section>
 	)
