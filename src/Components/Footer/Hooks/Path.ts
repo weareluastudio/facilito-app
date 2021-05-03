@@ -23,5 +23,5 @@ export const useToggleFooter = (
 		return () => {
 			listener()
 		}
-	}, [setShowFooter, history])
+	}, [setShowFooter, history, initialPath])
 }
