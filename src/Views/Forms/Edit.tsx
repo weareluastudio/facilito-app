@@ -97,7 +97,7 @@ const Edit = () => {
 	}, [company])
 
 	// FILTRO DE FORMULARIOS
-	const datCategory: string[] = ['Monetaria', 'Ahorro', 'Empresarial']
+	const datCategory: string[] = lang.business.newBrand.category.data || []
 	const dataFilter = datCategory.map((category: string) => {
 		return { name: category, value: category }
 	})

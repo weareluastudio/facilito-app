@@ -19,6 +19,7 @@ import { theme } from 'Providers/Theme'
 import AppBarContainer from 'Components/AppBar/AppBarContainer'
 
 // RUTAS
+import Footer from 'Components/Footer/Footer'
 import Router from 'Router/Router'
 
 const App: React.FC = () => {
@@ -32,6 +33,7 @@ const App: React.FC = () => {
 					<MainProvider>
 						<AppBarContainer />
 						<Router />
+						<Footer />
 					</MainProvider>
 				</AuthProvider>
 			</BrowserRouter>
