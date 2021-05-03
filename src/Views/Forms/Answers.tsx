@@ -265,16 +265,15 @@ const Answers = (props: RouteComponentProps) => {
 												}}
 												onClick={showAnswers(answers.data[index])}
 											/>
-											<div onClick={confirmDeleteAnswer(index)}>
-												<Delete
-													style={{
-														height: '20px',
-														width: '20px',
-														color: '#3C3C3C',
-														cursor: 'pointer',
-													}}
-												/>
-											</div>
+											<Delete
+												style={{
+													height: '20px',
+													width: '20px',
+													color: '#3C3C3C',
+													cursor: 'pointer',
+												}}
+												onClick={confirmDeleteAnswer(index)}
+											/>
 											<Print
 												onClick={printAnswer(answers.data[index])}
 												style={{
@@ -285,21 +284,19 @@ const Answers = (props: RouteComponentProps) => {
 													cursor: 'pointer',
 												}}
 											/>
-											<div
+											<Settings
+												style={{
+													height: '20px',
+													width: '20px',
+
+													color: '#3C3C3C',
+													cursor: 'pointer',
+												}}
 												onClick={handleOpenMenu(
 													index,
 													typeof answers.states[index] === 'string' ? 0 : answers.states[index]
-												)}>
-												<Settings
-													style={{
-														height: '20px',
-														width: '20px',
-
-														color: '#3C3C3C',
-														cursor: 'pointer',
-													}}
-												/>
-											</div>
+												)}
+											/>
 										</div>
 									</li>
 								)
