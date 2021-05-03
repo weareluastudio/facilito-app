@@ -208,7 +208,7 @@ export const sendAdmissionRequestCompany = async (userName: string, business: Bu
 	const companyAdmission = await getCallable('companyAdmission')
 	return companyAdmission({
 		userName,
-		business,
+		business: {...business, badge: 'GTQ'},
 	})
 }
 
