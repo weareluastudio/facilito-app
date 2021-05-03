@@ -20,6 +20,7 @@ import Styles from './Create.module.scss'
 import Business from '@material-ui/icons/Business'
 
 // HOOKS
+import { useSetCompanyCtx } from 'Hooks/Context'
 import { Add, Clear, Delete, KeyboardBackspace, Save } from '@material-ui/icons'
 import InputForm from 'Components/InputForm/InputForm'
 import TextareaForm from 'Components/InputForm/TextareaForm'
@@ -51,6 +52,7 @@ const Edit = () => {
 	const history = useHistory()
 	const company = useCompany()
 	const badge = useBadge()
+	const setCompany = useSetCompanyCtx()
 
 	const id = history.location.pathname.replace('/p/', '').replaceAll('/editar', '')
 	const companyID: string | undefined = company?.id
@@ -251,7 +253,6 @@ const Edit = () => {
 		categories.push(categoryName)
 		setCategories(tmp)
 		addBusinessCategory(categoryName, company?.id || '')
-		addBusinessCategory(categoryName, company?.id || '')
 		window.Alert({
 			title: lang.create_product_messajes.cat_succeful,
 			body: `${lang.create_product_messajes.cat_succeful1} "${categoryName}" ${lang.create_product_messajes.cat_succeful2}`,
@@ -262,6 +263,9 @@ const Edit = () => {
 					if (state) state.category = valueCategory
 					return state
 				})
+				const companyTmp: Business | null = company ? { ...company } : null
+				companyTmp?.categories?.push(categoryName)
+				setCompany(companyTmp)
 			},
 		})
 	}
