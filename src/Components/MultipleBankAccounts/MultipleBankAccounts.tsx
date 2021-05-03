@@ -40,7 +40,7 @@ const MultipleBankAccounts: React.FC<MultipleBankAccountProps> = (
 			const bankAccounts = tmpList.bankAccounts || []
 
 			// AGREGAR O REMOVER
-			if (!remove) bankAccounts.push(defBankAccount)
+			if (!remove) bankAccounts.push({...defBankAccount})
 			else if (bankAccounts.length > 1) bankAccounts.pop()
 			tmpList.bankAccounts = bankAccounts
 
