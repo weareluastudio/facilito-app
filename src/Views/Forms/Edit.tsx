@@ -97,7 +97,7 @@ const Edit = () => {
 	}, [company])
 
 	// FILTRO DE FORMULARIOS
-	const datCategory: string[] = ['Monetaria', 'Ahorro', 'Empresarial']
+	const datCategory: string[] = lang.business.newBrand.category.data || []
 	const dataFilter = datCategory.map((category: string) => {
 		return { name: category, value: category }
 	})
@@ -372,13 +372,11 @@ const Edit = () => {
 						</Button>
 					</div>
 				</section>
-				{dataBusiness.bankAccounts && dataBusiness.bankAccounts.length > 0 && (
-					<MultipleBankAccounts
-						styles={Styles}
-						bankAccounts={dataBusiness.bankAccounts}
-						setBusinessBankAccounts={setDataBusiness}
-					/>
-				)}
+				<MultipleBankAccounts
+					styles={Styles}
+					bankAccounts={dataBusiness.bankAccounts}
+					setBusinessBankAccounts={setDataBusiness}
+				/>
 				<div className={Styles.cont_button}>
 					<ButtonFA
 						name={lang.form_edit.saving_business}

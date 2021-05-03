@@ -1,0 +1,45 @@
+.container {
+	position: relative;
+	width: 100vw;
+	height: 40px;
+	padding: 30px;
+	font-size: 0.9em;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: #555;
+
+	strong {
+		color: #fff;
+	}
+
+	.links {
+		a {
+			color: #fff;
+		}
+		a:first-child {
+			margin-right: 10px;
+		}
+	}
+}
+
+@media screen and (max-width: 470px) {
+	.container {
+		height: max-content;
+		flex-direction: column;
+		padding: 20px;
+
+		strong {
+			margin-bottom: 5px;
+		}
+
+		div {
+			display: flex;
+			flex-direction: column;
+		}
+
+		a:first-child {
+			margin-right: 00px;
+		}
+	}
+}

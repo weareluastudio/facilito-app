@@ -5,6 +5,7 @@ export interface Strings {
 
 export interface En {
     general:                 General;
+    footer:                  Footer;
     admission:               Admission;
     components:              Components;
     form:                    EnForm;
@@ -291,6 +292,12 @@ export interface Customize {
     degrees:     string;
     image:       string;
     banner:      string;
+}
+
+export interface Footer {
+    title:   string;
+    privacy: string;
+    terms:   string;
 }
 
 export interface EnForm {
