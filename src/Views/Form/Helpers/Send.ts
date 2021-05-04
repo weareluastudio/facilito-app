@@ -126,7 +126,7 @@ export const sendForm = async (
 			if (bankAccount?.nameAccount)
 				dataCopy[`bank_account_name_${index}`] = {
 					answer: bankAccount?.nameAccount,
-					quest: '👤 Titular',
+					quest: `👤 ${lang.newForm.personalOptions.name}`,
 				}
 
 			// NÚMERO DE CUENTA

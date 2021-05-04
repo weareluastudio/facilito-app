@@ -35,10 +35,7 @@ export const replaceFormURL = async (companyID: string, id: string, newUrl: stri
 }
 
 // REMPLAZAR URL DE EMPRESA
-export const replaceFormCompanyURL = async (
-	companyID: string,
-	companyURL: string,
-) => {
+export const replaceFormCompanyURL = async (companyID: string, companyURL: string) => {
 	// COLECCIÓN
 	const collection = await getCollection('business')
 	const forms = collection.doc(companyID).collection('forms')
@@ -177,7 +174,7 @@ export const sendAnswersToWhatsapp = async (
 	phone?: number
 ) => {
 	// CREAR TEXTO
-	let orderAnswersData: FormAnswerItem[] = orderAnswers(components, data)
+	let orderAnswersData: OrderedAnswer[] = orderAnswers(components, data)
 	const now = new Date()
 
 	// FECHA
@@ -185,12 +182,25 @@ export const sendAnswersToWhatsapp = async (
 		'en-GB'
 	)}, ${now.toLocaleTimeString('en-US')}`
 
+	let firstTransferTitle: boolean = true
 	const stringAns: string =
 		`*${companyName}*\n\n📝 ${lang.form.submitTitle}${formTitle}\n${ansDate}\n${'-'.repeat(
 			ansDate.length + 3
 		)}\n` +
 		orderAnswersData
-			.map((reqAnswer: FormAnswerItem) => `*${reqAnswer.quest}*:\n${reqAnswer.answer}\n`)
+			.map((reqAnswer: OrderedAnswer) => {
+				const isBankAccountName: boolean = reqAnswer.key.startsWith('bank_account_name')
+				const isBankAccountBankName: boolean = reqAnswer.key.startsWith('bank_account_bank')
+				const ansText: string = `${
+					isBankAccountName ? (firstTransferTitle ? `${lang.form.bankTransfer}\n\n` : '') : ''
+				} *${reqAnswer.answer.quest}*:\n${reqAnswer.answer.answer}${
+					reqAnswer.key.startsWith('bank_account_') ? (isBankAccountBankName ? '\n' : '') : '\n'
+				}`
+
+				// IMPEDIR TEXTO DE BANCO
+				if (isBankAccountName) firstTransferTitle = false
+				return ansText
+			})
 			.join('\n')
 
 	// QUERY STRING
@@ -221,7 +231,7 @@ export const sendAnswersToEmail = async (
 	email?: string[]
 ) => {
 	// CREAR TEXTO
-	let orderAnswersData: FormAnswerItem[] = orderAnswers(components, data)
+	let orderAnswersData: OrderedAnswer[] = orderAnswers(components, data)
 	const now = new Date()
 
 	// FECHA
@@ -230,16 +240,29 @@ export const sendAnswersToEmail = async (
 	)}, ${now.toLocaleTimeString('en-US')}`
 
 	// STRINGS
+
+	let firstTransferTitle: boolean = true
 	const stringAns: string =
 		`<h1>${companyName}</h1><h2>📝 ${lang.form.submitTitle}${formTitle}</h2><h3>${ansDate}</h3><hr/>` +
 		orderAnswersData
-			.map((reqAnswer: FormAnswerItem) => {
-				const answer = reqAnswer.answer
+			.map((reqAnswer: OrderedAnswer) => {
+				const isBankAccountName: boolean = reqAnswer.key.startsWith('bank_account_name')
+				const answer = reqAnswer.answer.answer
 				if (typeof answer === 'string') {
-					return `<p><strong>${reqAnswer.quest}</strong>:<br/>${reqAnswer.answer
+					const ansText: string = `<p>${
+						isBankAccountName
+							? firstTransferTitle
+								? `<p>${lang.form.bankTransfer}</p><br/><br/>`
+								: ''
+							: ''
+					}<strong>${reqAnswer.answer.quest}</strong>:<br/>${reqAnswer.answer.answer
 						.toString()
 						.replace(/\n/g, '<br/>')
 						.replace(/\s\s\s\s\+\s/g, '&nbsp;&nbsp;&nbsp;&nbsp;+&nbsp;')}</p>\n`
+
+					// IMPEDIR TEXTO DE BANCO
+					if (isBankAccountName) firstTransferTitle = false
+					return ansText
 				} else return ''
 			})
 			.join('\n')

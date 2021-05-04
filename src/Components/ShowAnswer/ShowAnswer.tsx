@@ -12,15 +12,15 @@ interface ShowAnswerProps {
 }
 
 const ShowAnswer: React.FC<ShowAnswerProps> = (props: ShowAnswerProps) => {
-	const orderedKeys: FormAnswerItem[] = orderAnswers(props.components, props.answer)
+	const orderedKeys: OrderedAnswer[] = orderAnswers(props.components, props.answer)
 
 	return (
 		<div className={Styles.container}>
-			{orderedKeys.map((item: FormAnswerItem, i: number) => {
+			{orderedKeys.map((item: OrderedAnswer, i: number) => {
 				return (
 					<div className={Styles.cont_info} key={i}>
-						<h3>{item.quest}</h3>
-						<p>{item.answer}</p>
+						<h3>{item.answer.quest}</h3>
+						<p>{item.answer.answer}</p>
 					</div>
 				)
 			})}

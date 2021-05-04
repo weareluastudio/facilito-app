@@ -312,6 +312,7 @@ export interface EnForm {
     hiddenForm:       string;
     submit:           string;
     notification:     string;
+    bankTransfer:     string;
     submitSubject:    string;
     submitRequired:   Wait;
     submitTitle:      string;
