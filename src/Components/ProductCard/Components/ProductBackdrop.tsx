@@ -157,18 +157,20 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 								<strong>{lang.components.products.info.sku}</strong>{' '}
 								{props.currentProduct.product.sku}
 							</p>
-							<ButtonGroup
-								className={Styles.productCounter}
-								color='primary'
-								aria-label='primary button group'>
-								<Button variant='contained' onClick={handleProductCounter(-1)}>
-									-
-								</Button>
-								<Button>{productsCounter}</Button>
-								<Button variant='contained' onClick={handleProductCounter(1)}>
-									+
-								</Button>
-							</ButtonGroup>
+							{!props.showCaseMode && (
+								<ButtonGroup
+									className={Styles.productCounter}
+									color='primary'
+									aria-label='primary button group'>
+									<Button variant='contained' onClick={handleProductCounter(-1)}>
+										-
+									</Button>
+									<Button>{productsCounter}</Button>
+									<Button variant='contained' onClick={handleProductCounter(1)}>
+										+
+									</Button>
+								</ButtonGroup>
+							)}
 							{props.currentProduct.product.extras &&
 								props.currentProduct.product.extras.map((extra: Extra, key: number) => {
 									if (props.currentProduct) {
@@ -176,11 +178,23 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 											<div className={Styles.productExtra} key={`extra_${key}`}>
 												<span>{extra.title}</span>
 												{extra.type === 0 ? (
-													<ExtraSelect extra={extra} onSelect={addExtra(key)} />
+													<ExtraSelect
+														showCaseMode={props.showCaseMode}
+														extra={extra}
+														onSelect={addExtra(key)}
+													/>
 												) : extra.type === 1 ? (
-													<ExtraMultiple extra={extra} onSelect={addExtra(key)} />
+													<ExtraMultiple
+														showCaseMode={props.showCaseMode}
+														extra={extra}
+														onSelect={addExtra(key)}
+													/>
 												) : (
-													<ExtraLimited extra={extra} onSelect={addExtra(key)} />
+													<ExtraLimited
+														showCaseMode={props.showCaseMode}
+														extra={extra}
+														onSelect={addExtra(key)}
+													/>
 												)}
 											</div>
 										)

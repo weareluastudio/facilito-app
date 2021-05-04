@@ -12,10 +12,11 @@ import MenuItem from '@material-ui/core/MenuItem'
 
 interface ExtraSelectProps {
 	extra: Extra
+	showCaseMode?: boolean
 	onSelect?: (extra: ExtraOpcional[]) => unknown
 }
 
-const ExtraSelect = ({ extra, onSelect }: ExtraSelectProps) => {
+const ExtraSelect = ({ extra, onSelect, showCaseMode }: ExtraSelectProps) => {
 	// ESTADO
 	const [selectedExtra, setSelectedExtra] = useState<number | string>('')
 
@@ -44,6 +45,7 @@ const ExtraSelect = ({ extra, onSelect }: ExtraSelectProps) => {
 				fullWidth
 				labelId='extra_self_label_select'
 				id='extra_self_select'
+				disabled={showCaseMode}
 				onChange={handleSelect}
 				value={selectedExtra}>
 				{extra.options.map((exOption: ExtraOpcional, exOptIndex: number) => (
