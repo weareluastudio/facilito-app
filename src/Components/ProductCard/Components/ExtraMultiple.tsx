@@ -13,10 +13,11 @@ import FormLabel from '@material-ui/core/FormLabel'
 
 interface ExtraMultipleProps {
 	extra: Extra
+	showCaseMode?: boolean
 	onSelect?: (extra: ExtraOpcional[] | undefined) => unknown
 }
 
-const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
+const ExtraMultiple = ({ extra, onSelect, showCaseMode }: ExtraMultipleProps) => {
 	// ESTADO
 	const [checks, setChecks] = useState<boolean[]>(Array(extra.options.length).fill(false))
 
@@ -56,7 +57,7 @@ const ExtraMultiple = ({ extra, onSelect }: ExtraMultipleProps) => {
 	}
 
 	return (
-		<FormControl component='fieldset' required={extra.required}>
+		<FormControl disabled={showCaseMode} component='fieldset' required={extra.required}>
 			<FormGroup>
 				{
 					<FormLabel style={{ marginTop: '3px' }}>

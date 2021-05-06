@@ -365,7 +365,7 @@ export const orderAnswers = (components: FormComponent[], formData: FormAnswerIt
 	// CREAR TEXTO
 	const data = { ...formData }
 	let multiIndex: number = 0
-	let orderedAnswers: FormAnswerItem[] = []
+	let orderedAnswers: OrderedAnswer[] = []
 	const dataKeys: string[] = Object.keys(data)
 
 	// RECORRER
@@ -378,38 +378,40 @@ export const orderAnswers = (components: FormComponent[], formData: FormAnswerIt
 		dataKeys.forEach((key: string) => {
 			if (componentKey === key) {
 				const answer: FormAnswerItem = data[key]
-				orderedAnswers.push(answer)
+				orderedAnswers.push({ answer, key })
 			}
 		})
 	})
 	// DATOS PERSONALES
 	const personalObj = [
-		data.personal_name_0,
-		data.personal_phone_0,
-		data.personal_email_0,
-		data.personal_address_0,
-		data.personal_instructions_0,
-	].filter(Boolean) as FormAnswerItem[]
+		{ answer: data.personal_name_0, key: 'personal_name_0' },
+		{ answer: data.personal_phone_0, key: 'personal_phone_0' },
+		{ answer: data.personal_email_0, key: 'personal_email_0' },
+		{ answer: data.personal_address_0, key: 'personal_address_0' },
+		{ answer: data.personal_instructions_0, key: 'personal_instructions_0' },
+	].filter((answer) => answer.answer !== undefined) as OrderedAnswer[]
 
 	// AGREGAR DATOS EXTRA
 	// @ts-ignore
 	orderedAnswers.splice(multiIndex, 0, personalObj)
-	orderedAnswers.push(data.products_0)
+	orderedAnswers.push({ answer: data.products_0, key: 'products_0' })
 
 	// DATOS BANCARIOS
-	orderedAnswers.push(data.payMethod)
+	orderedAnswers.push({ answer: data.payMethod, key: 'payMethod' })
 	dataKeys.forEach((key: string) => {
-		if (key.startsWith('bank_account_')) orderedAnswers.push(data[key])
+		if (key.startsWith('bank_account_')) orderedAnswers.push({ answer: data[key], key })
 	})
 
 	// MÉTODOS DE ENVIÓ
-	orderedAnswers.push(data.shippingMethod)
+	orderedAnswers.push({ answer: data.shippingMethod, key: 'shippingMethod' })
 
 	// CUPONES Y TOTAL
-	orderedAnswers.push(data.coupon)
-	orderedAnswers.push(data.total)
+	orderedAnswers.push({ answer: data.coupon, key: 'coupon' })
+	orderedAnswers.push({ answer: data.total, key: 'total' })
 
 	// RETORNAR
-	const dataAnswers = orderedAnswers.filter(Boolean).flat() as FormAnswerItem[]
+	const dataAnswers = orderedAnswers
+		.filter((answer) => answer.answer !== undefined)
+		.flat() as OrderedAnswer[]
 	return dataAnswers
 }

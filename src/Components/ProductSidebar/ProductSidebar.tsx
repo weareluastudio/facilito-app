@@ -67,24 +67,22 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 				/>
 
 				{/* PRECIO DE IMPUESTOS */}
-				{props.formData?.checkout?.taxesPercentage &&
-					props.formData?.checkout?.taxesPercentage > 0 && (
-						<div className={Styles.taxOrPercentage}>
-							<MoneyOff />
-							<span>{lang.components.products.checkoutInputs[1]}</span>{' '}
-							{
-								<span>
-									+ {badge}{' '}
-									{props.values['taxesPrice'] ? props.values['taxesPrice'].toFixed(2) : '0.00'}
-								</span>
-							}
-						</div>
-					)}
+				{props.formData?.checkout?.taxesPercentage !== 0 && (
+					<div className={Styles.taxOrPercentage}>
+						<MoneyOff />
+						<span>{lang.components.products.checkoutInputs[1]}</span>{' '}
+						{
+							<span>
+								+ {badge}{' '}
+								{props.values['taxesPrice'] ? props.values['taxesPrice'].toFixed(2) : '0.00'}
+							</span>
+						}
+					</div>
+				)}
 
 				{/* PRECIO DE TARJETA */}
 				{props.values['payMethod'] === lang.form.cart.pay[1] &&
-					props.formData?.checkout?.cardPercentage &&
-					props.formData?.checkout?.cardPercentage > 0 && (
+					props.formData?.checkout?.cardPercentage !== 0 && (
 						<div className={Styles.taxOrPercentage}>
 							<CreditCard />
 							<span>{lang.components.products.checkoutInputs[2]}</span>{' '}

@@ -125,6 +125,11 @@ interface FormAnswerItem {
 	quest: string
 }
 
+interface OrderedAnswer {
+	answer: FormAnswerItem
+	key: string
+}
+
 interface FormAnswerItemContainer {
 	[index: string]: FormAnswerItem
 }

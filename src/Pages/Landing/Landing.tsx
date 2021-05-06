@@ -1,8 +1,22 @@
 // REACT
 import React, { useEffect, useState } from 'react'
 
+// ESTILOS
+import Styles from './Landing.module.scss'
+
+// ASSETS
+import Es from 'Assets/icons/es.png'
+import En from 'Assets/icons/us.png'
+
 const Landing = () => {
 	const [page, setPage] = useState<null | string>(null)
+	const [esPage, setEsPage] = useState<null | string>(null)
+	const [enPage, setEnPage] = useState<null | string>(null)
+
+	// CAMBIAR PAGINA
+	const setEnCustomPage = () => setPage(enPage)
+	const setEsCustomPage = () => setPage(esPage)
+
 	useEffect(() => {
 		fetch('/landing/css/facilito-app.webflow.css')
 			.then(async () => {
@@ -10,7 +24,14 @@ const Landing = () => {
 				await fetch('/landing/css/webflow.css')
 				return (await fetch('/landing/index.html')).text()
 			})
-			.then(setPage)
+			.then((strPage) => {
+				setPage(strPage)
+				setEsPage(strPage)
+				fetch('/landing/en.html').then(async (req) => {
+					const text = await req.text()
+					setEnPage(text)
+				})
+			})
 
 		const script = document.createElement('script')
 		const script2 = document.createElement('script')
@@ -38,11 +59,21 @@ const Landing = () => {
 	}, [])
 
 	return (
-		<div
-			dangerouslySetInnerHTML={{
-				__html: page || '',
-			}}
-		/>
+		<>
+			<div className={Styles.btns}>
+				<button onClick={setEnCustomPage}>
+					<img src={En} alt='En' />
+				</button>
+				<button onClick={setEsCustomPage}>
+					<img src={Es} alt='Es' />
+				</button>
+			</div>
+			<div
+				dangerouslySetInnerHTML={{
+					__html: page || '',
+				}}
+			/>
+		</>
 	)
 }
 

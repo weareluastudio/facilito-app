@@ -7,6 +7,7 @@ import Counter from './Counter'
 
 interface ExtraLimitedProps {
 	extra: Extra
+	showCaseMode?: boolean
 	onSelect?: (extra: ExtraOpcional[] | undefined) => unknown
 }
 
@@ -97,6 +98,7 @@ const ExtraLimited = (props: ExtraLimitedProps) => {
 							: `(${lang.components.products.free})`}
 					</p>
 					<Counter
+						showCaseMode={props.showCaseMode}
 						max={totalSum === maxSize ? sizes[optIndex] : maxSize || 0}
 						onChangeVal={handleCounters(optIndex)}
 					/>

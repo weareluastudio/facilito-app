@@ -6,6 +6,7 @@ import Styles from '../ProductCard.module.scss'
 
 interface CounterProps {
 	max: number
+	showCaseMode?: boolean
 	onChangeVal?: (value: number) => any
 }
 
@@ -21,6 +22,7 @@ const Counter = (props: CounterProps) => {
 
 	return (
 		<ButtonGroup
+			disabled={props.showCaseMode}
 			className={Styles.productCounter}
 			color='primary'
 			aria-label='primary button group'>

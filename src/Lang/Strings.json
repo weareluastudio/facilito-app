@@ -90,7 +90,7 @@
 				"checkoutOptions": [
 					"Modo vitrina",
 					"Mostrar buscador",
-					"Mostrar desplegable",
+					"Acordeon de productos",
 					"Impuesto no incluido",
 					"Envío no incluido"
 				],
@@ -213,6 +213,7 @@
 			"geo": "Ubicación",
 			"hiddenForm": "Este formulario no es publico.",
 			"notification": "Hola, hay una nueva respuesta de {{ name }} para el formulario \"{{ form }}\", ¿Deseas verlo ahora?",
+			"bankTransfer":"Estás serían las siguientes cuentas dónde puede hacer su transferencia, al realizar por favor enviar captura de la misma:",
 			"cart": {
 				"captcha": {
 					"title": "Ocurrió un error",
@@ -230,10 +231,6 @@
 				"error": {
 					"title": "Ocurrió un error",
 					"body": "Tu pago no se proceso correctamente, intenta nuevamente. Asegurate de tener los fondos necesarios y tu tarjeta habilitada"
-				},
-				"captcha": {
-					"title": "Ocurrió un error",
-					"body": "Faltó verificar el captcha"
 				},
 				"payTitle": "Método de pago:",
 				"alert": {
@@ -948,6 +945,7 @@
 			"hiddenForm": "This form is not public.",
 			"submit": "Send",
 			"notification": "Hi there is a new answer from {{ name }} for the form \"{{ form }}\", do you want to see it now?",
+			"bankTransfer":"These would be the following accounts where you can make your transfer, when making please send a capture of it:",
 			"submitSubject": "New answer",
 			"submitRequired": {
 				"title": "An error occurred",
