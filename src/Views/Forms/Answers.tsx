@@ -166,13 +166,17 @@ const Answers = (props: RouteComponentProps) => {
 							quest: lang.answers.date,
 							answer: ansDate.toLocaleDateString('en-GB') + ', ' + hourToString(ansDate),
 						},
-						...orderAnswers(form?.components || [], ans),
+						...orderAnswers(form?.components || [], ans).map(
+							(answer: OrderedAnswer) => answer.answer
+						),
 					]
 					if (index === 0) return composedAns
 					else return [{ quest: '', answer: '' }, ...composedAns]
 				})
 				.flat()
 				.filter(Boolean) as FormAnswerItem[]) || []
+
+		console.log(ans)
 		return ans
 	}
 
@@ -210,8 +214,7 @@ const Answers = (props: RouteComponentProps) => {
 							icon={<GetApp />}
 							color='#346898'
 							background='#FFFFFF'
-							border='3px solid #346898'
-							onClick={backRuta}></ButtonFA>
+							border='3px solid #346898'></ButtonFA>
 					</div>
 				</ExportSheet>
 			</section>
