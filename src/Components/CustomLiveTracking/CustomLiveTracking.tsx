@@ -26,14 +26,15 @@ export interface CustomLiveTrackingProps {
 
 const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLiveTrackingProps) => {
 	// STEP
-	const [activeStep, setActiveStep] = useState<number>(props.step + 1)
+	const [activeStep, setActiveStep] = useState<number>(props.step)
 	const [send, setSend] = useState<boolean>(false)
 
 	console.log('Email', props.email)
 
 	const computeAddStep = () => {
+		console.log('index', activeStep)
 		setSend(true)
-		updateAnswerState(props.index, activeStep, props.formId, props.companyID).then(() => {
+		updateAnswerState(props.index, activeStep + 1, props.formId, props.companyID).then(() => {
 			sendMail(
 				`<body><h1>Su estado cambio a ${
 					props.tracking ? props.tracking[activeStep].name : ''
@@ -48,19 +49,22 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 	}
 
 	const computePreStep = () => {
-		setSend(true)
-		updateAnswerState(props.index, activeStep, props.formId, props.companyID).then(() => {
-			sendMail(
-				`<body><h1>Su estado cambio a ${
-					props.tracking ? props.tracking[activeStep].name : ''
-				}</h1></body>`,
-				'Order Tracking',
-				props.email
-			).then(() => {
-				setActiveStep(activeStep - 1)
-				setSend(false)
+		if (activeStep > 0) {
+			console.log('entro pre!')
+			setSend(true)
+			updateAnswerState(props.index, activeStep - 1, props.formId, props.companyID).then(() => {
+				sendMail(
+					`<body><h1>Su estado cambio a ${
+						props.tracking ? props.tracking[activeStep].name : ''
+					}</h1></body>`,
+					'Order Tracking',
+					props.email
+				).then(() => {
+					setActiveStep(activeStep - 1)
+					setSend(false)
+				})
 			})
-		})
+		}
 	}
 
 	return (
@@ -81,21 +85,21 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 					{props.tracking && activeStep < props.tracking.length ? (
 						<div className={Styles.cont_buttons_step}>
 							<ButtonFA
+								className={Styles.button_send}
 								name={send ? 'cargando...' : 'previous'}
 								onClick={computePreStep}
+								disabled={send}
 								background='dodgerblue'
 								color='#fff'
-								disabled={send}
-								className={Styles.button_send}
 							/>
 							<div className={Styles.arrow} />
 							<ButtonFA
+								className={Styles.button_send}
 								name={send ? 'cargando...' : 'next'}
-								background='dodgerblue'
-								color='#fff'
 								onClick={computeAddStep}
 								disabled={send}
-								className={Styles.button_send}
+								background='dodgerblue'
+								color='#fff'
 							/>
 						</div>
 					) : (

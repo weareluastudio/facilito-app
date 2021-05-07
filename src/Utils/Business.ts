@@ -191,7 +191,7 @@ export const sendAdmissionRequest = async (userName: string, business: Business)
 	const userAdmission = await getCallable('userAdmission')
 	return userAdmission({
 		userName,
-		business,
+		business: { ...business, badge: 'GTQ' },
 	})
 }
 
@@ -263,4 +263,3 @@ export const updateBusinessCategories = async (
 		return businessDoc.set(businessData)
 	}
 }
-

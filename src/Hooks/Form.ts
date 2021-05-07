@@ -65,7 +65,7 @@ export const useFormListenerByURL = (
 
 // LEER UNA RESPUESTA EN TIEMPO REAL
 export const useAnswersIndex = (
-	state: React.Dispatch<React.SetStateAction<[number, { nombre: string; total: string }]>>,
+	state: React.Dispatch<React.SetStateAction<[number, unknown]>>,
 	index: number,
 	id?: string,
 	companyID?: string
@@ -75,13 +75,7 @@ export const useAnswersIndex = (
 			let listener: EmptyFunction | undefined
 			if (companyID && companyID?.length > 0) {
 				const data = (formAnswer: FormAnswer) => {
-					state([
-						formAnswer.states[index],
-						{
-							nombre: formAnswer.data[index].personal_name_0.answer.toString(),
-							total: formAnswer.data[index].total.answer.toString(),
-						},
-					])
+					state([formAnswer.states[index], formAnswer.data[index]])
 				}
 
 				answersListener(companyID, id, data).then((listen) => {
