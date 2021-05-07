@@ -392,8 +392,7 @@ export const orderAnswers = (components: FormComponent[], formData: FormAnswerIt
 	].filter((answer) => answer.answer !== undefined) as OrderedAnswer[]
 
 	// AGREGAR DATOS EXTRA
-	// @ts-ignore
-	orderedAnswers.splice(multiIndex, 0, personalObj)
+	orderedAnswers.splice(multiIndex, 0, ...personalObj)
 	orderedAnswers.push({ answer: data.products_0, key: 'products_0' })
 
 	// DATOS BANCARIOS
