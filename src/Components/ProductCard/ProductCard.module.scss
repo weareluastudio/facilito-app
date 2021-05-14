@@ -226,8 +226,12 @@
 			p:nth-child(2) {
 				margin: 10px 0;
 				height: auto;
-				max-height: 150px;
-				overflow-y: auto;
+				min-height: max-content !important;
+				overflow-wrap: break-word;
+				border: none;
+				width: 100%;
+				display: inline;
+				resize: none;
 			}
 
 			.addToCart {
