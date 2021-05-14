@@ -140,7 +140,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 						/>
 						<div className={Styles.productInfo}>
 							<h3>{props.currentProduct.product.title}</h3>
-							<p>{props.currentProduct.product.description}</p>
+							<pre>{props.currentProduct.product.description}</pre>
 							{props.currentProduct.product.category && (
 								<p>
 									<strong>{lang.components.products.info.category}</strong>{' '}
