@@ -1,3 +1,4 @@
+// eslint-disable @typescript-eslint/no-unused-expressions
 // TOOLS
 import { En } from 'Env/Strings'
 import { getCollection } from './DB'
@@ -181,6 +182,7 @@ export const sendAnswersToWhatsapp = async (
 	const ansDate: string = `📅 ${lang.form.date} ${now.toLocaleDateString(
 		'en-GB'
 	)}, ${now.toLocaleTimeString('en-US')}`
+
 
 	let firstTransferTitle: boolean = true
 	const stringAns: string =

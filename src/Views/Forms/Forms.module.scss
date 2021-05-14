@@ -143,7 +143,8 @@
 		}
 
 		.header_info_text {
-			height: 100%;
+			height: 7.8em;
+			overflow: hidden;
 			@include flexPosition(column, space-evenly, flex-start);
 			margin-right: 20px;
 
@@ -545,13 +546,13 @@
 		top: -71px;
 		object-fit: cover;
 	}
+}
 
-	.company_description {
-		overflow: hidden;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-	}
+.company_description {
+	max-width: 2200px;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
 }
 
 // SECCION DE FORMULARIOS
