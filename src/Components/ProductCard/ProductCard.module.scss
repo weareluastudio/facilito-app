@@ -152,6 +152,31 @@
 	}
 }
 
+.cont_desactive{
+	position: relative;
+	overflow: hidden;
+	box-sizing: border-box;
+
+	&::after{
+		content: 'No disponible';
+		position: absolute;
+		width: 93%;
+		height: 100%;
+		top: 0;
+		left: 0;
+		right: 0;
+		border-radius: 15px;
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+		font-weight: bold;
+		font-size: 1.5em;
+		color: rgba(255, 255, 255, 0.9);
+		background-color: rgba(51, 51, 51, 0.8);
+	}
+}
+
 .productBackdrop {
 	position: relative;
 	z-index: 3 !important;
@@ -200,7 +225,8 @@
 
 			p:nth-child(2) {
 				margin: 10px 0;
-				max-height: 54px;
+				height: auto;
+				max-height: 150px;
 				overflow-y: auto;
 			}
 

@@ -41,8 +41,10 @@ const ProductCard = (props: ProductCardProps) => {
 	const lang = useStrings()
 	const badge = useBadge()
 
+	console.log('Producto:', props.productSpace)
+
 	return (
-		<div className={Styles.container}>
+		<div className={`${Styles.container} ${props.productSpace?.active?'':Styles.cont_desactive}`}>
 			<div className={Styles.badges}>
 				{props.productSpace?.count === 0 && props.productSpace?.stockOption === 'lim' && (
 					<Tooltip placement='top' title={lang.components.products.tagsTooltips[0]} arrow>
