@@ -42,7 +42,13 @@ const ProductCard = (props: ProductCardProps) => {
 	const badge = useBadge()
 
 	return (
-		<div className={Styles.container}>
+		<div
+			className={`${Styles.container} ${
+				props.productSpace?.active === false ||
+				(props.productSpace?.count === 0 && props.productSpace?.stockOption === 'lim')
+					? Styles.cont_desactive
+					: ''
+			}`}>
 			<div className={Styles.badges}>
 				{props.productSpace?.count === 0 && props.productSpace?.stockOption === 'lim' && (
 					<Tooltip placement='top' title={lang.components.products.tagsTooltips[0]} arrow>
@@ -93,7 +99,7 @@ const ProductCard = (props: ProductCardProps) => {
 								{badge} {props.productSpace.price}
 							</span>
 						)}
-						{!eProps.showcaseMode && (
+						{!eProps.showcaseMode && props.productSpace?.active && (
 							<Button
 								type='button'
 								variant='contained'

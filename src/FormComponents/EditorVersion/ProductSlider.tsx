@@ -5,7 +5,6 @@ import React, { useState, MouseEvent, ChangeEvent, useContext } from 'react'
 import Styles from './FormComponent.module.scss'
 
 // MATERIAL
-import Skeleton from '@material-ui/lab/Skeleton/Skeleton'
 import Autocomplete from '@material-ui/lab/Autocomplete'
 import FormControl from '@material-ui/core/FormControl'
 import IconButton from '@material-ui/core/IconButton'
@@ -15,6 +14,17 @@ import MenuItem from '@material-ui/core/MenuItem'
 import Select from '@material-ui/core/Select'
 import Input from '@material-ui/core/Input'
 import Menu from '@material-ui/core/Menu'
+
+// DND
+import {
+	DragDropContext,
+	DropResult,
+	Droppable,
+	Draggable,
+	DroppableProvided,
+} from 'react-beautiful-dnd'
+// @ts-ignore
+import NaturalDragAnimation from 'natural-drag-animation-rbdnd'
 
 // STRINGS
 import { useCompany, useStrings } from 'Hooks/Context'
@@ -49,6 +59,20 @@ const ProductSlider: React.FC = () => {
 
 	// MENU DE BÚSQUEDA
 	const [openSearchProducts, setOpenSearchProducts] = useState<HTMLInputElement | null>(null)
+
+	// REORDENAR DRAG N DROP
+	const handleDragNDrop = (res: DropResult) => {
+		setProductList((prevProductList: string[]) => {
+			const tmpList = [...prevProductList]
+			const [reorderedItem] = tmpList.splice(res.source.index, 1)
+
+			// AGREGAR A ESTADO Y REFERENCIA
+			tmpList.splice(res.destination?.index || 0, 0, reorderedItem)
+
+			// ACTUALIZAR
+			return tmpList
+		})
+	}
 
 	// ABRIR MENU DE BÚSQUEDA
 	const handleSearchProducts = (ev: MouseEvent<HTMLInputElement>) =>
@@ -168,49 +192,75 @@ const ProductSlider: React.FC = () => {
 				defaultValue={props.helper}
 				id={`${props.name}_helper_${props.id}`}
 			/>
-			<div
-				className={Styles.sliderContainer}
-				style={props.preview ? { marginBottom: '25px' } : undefined}>
-				<div className={Styles.slider}>
-					{productsList.map((productId: string, key: number) => {
-						// PRODUCTO
-						let currentProduct: Product | undefined = companyProducts?.find((product: Product) =>
-							product ? product.sku === productId : false
-						)
+			<DragDropContext onDragEnd={handleDragNDrop}>
+				<div
+					className={Styles.sliderContainer}
+					style={props.preview ? { marginBottom: '25px' } : undefined}>
+					<Droppable droppableId={`products_${props.id}`} direction='horizontal'>
+						{(provided: DroppableProvided) => (
+							<div className={Styles.slider} {...provided.droppableProps} ref={provided.innerRef}>
+								{productsList.map((productId: string, key: number) => {
+									// PRODUCTO
+									let currentProduct:
+										| Product
+										| undefined = companyProducts?.find((product: Product) =>
+										product ? product.sku === productId : false
+									)
+									// PRODUCTOS
 
-						// CARGANDO
-						if (companyProducts === null)
-							return (
-								<div className={Styles.product} key={`product_${props.id}_${key}`}>
-									<Skeleton variant='rect' width={210} height={118} />
-								</div>
-							)
-						// PRODUCTOS
-						else
-							return (
-								<div key={`product_${props.id}_${key}`}>
-									<span>
-										{currentProduct ? currentProduct.title : lang.components.products.addProduct}
-									</span>
-									<div
-										className={Styles.product}
-										onClick={currentProduct ? undefined : handleSearchProducts}>
-										{currentProduct && (
-											<IconButton onClick={removeProduct(key)} className={Styles.productClose}>
-												<Close />
-											</IconButton>
-										)}
-										{productId ? (
-											<img src={currentProduct?.picture[0]} alt={currentProduct?.picture[0]} />
-										) : (
-											<Add />
-										)}
-									</div>
-								</div>
-							)
-					})}
+									return (
+										<Draggable
+											index={key}
+											draggableId={`product_${props.id}_${key}`}
+											key={`product_${props.id}_${key}`}>
+											{(provided, snapshot) => (
+												<NaturalDragAnimation
+													style={provided.draggableProps.style}
+													snapshot={snapshot}>
+													{(style: React.CSSProperties) => (
+														<div
+															ref={provided.innerRef}
+															{...provided.draggableProps}
+															{...provided.dragHandleProps}
+															className={Styles.productItemDrag}
+															style={style}>
+															<span>
+																{currentProduct
+																	? currentProduct.title
+																	: lang.components.products.addProduct}
+															</span>
+															<div
+																className={Styles.product}
+																onClick={currentProduct ? undefined : handleSearchProducts}>
+																{currentProduct && (
+																	<IconButton
+																		onClick={removeProduct(key)}
+																		className={Styles.productClose}>
+																		<Close />
+																	</IconButton>
+																)}
+																{productId ? (
+																	<img
+																		src={currentProduct?.picture[0]}
+																		alt={currentProduct?.picture[0]}
+																	/>
+																) : (
+																	<Add />
+																)}
+															</div>
+														</div>
+													)}
+												</NaturalDragAnimation>
+											)}
+										</Draggable>
+									)
+								})}
+								{provided.placeholder}
+							</div>
+						)}
+					</Droppable>
 				</div>
-			</div>
+			</DragDropContext>
 			<Menu
 				keepMounted
 				anchorEl={openSearchProducts}

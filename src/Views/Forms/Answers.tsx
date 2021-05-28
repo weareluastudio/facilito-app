@@ -287,19 +287,23 @@ const Answers = (props: RouteComponentProps) => {
 													cursor: 'pointer',
 												}}
 											/>
-											<Settings
-												style={{
-													height: '20px',
-													width: '20px',
+											{form && form.tracking ? (
+												<Settings
+													style={{
+														height: '20px',
+														width: '20px',
 
-													color: '#3C3C3C',
-													cursor: 'pointer',
-												}}
-												onClick={handleOpenMenu(
-													index,
-													typeof answers.states[index] === 'string' ? 0 : answers.states[index]
-												)}
-											/>
+														color: '#3C3C3C',
+														cursor: 'pointer',
+													}}
+													onClick={handleOpenMenu(
+														index,
+														typeof answers.states[index] === 'string' ? 0 : answers.states[index]
+													)}
+												/>
+											) : (
+												''
+											)}
 										</div>
 									</li>
 								)
