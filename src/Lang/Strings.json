@@ -398,6 +398,10 @@
 			"create": "Crea una cuenta"
 		},
 		"business": {
+			"addAccount" : "Agregar cuenta",
+			"removeAccount": "Remover cuenta",
+			"makeMain": "Hacer principal",
+			"mainAccount": "Principal",
 			"wait": {
 				"title": "Espera...",
 				"body": "Se esta esta registrando tu empresa, esto no suele tardar demasiado."
@@ -1098,6 +1102,10 @@
 			"create": "Create an account"
 		},
 		"business": {
+			"addAccount": "Add account",
+			"removeAccount": "Remove account",
+			"makeMain": "Set as main",
+			"mainAccount": "Main",
 			"wait": {
 				"title": "Wait ...",
 				"body": "Your company is being registered, this does not usually take too long."

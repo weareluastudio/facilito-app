@@ -63,13 +63,17 @@ export interface AppBar {
 }
 
 export interface Business {
-    wait:     Wait;
-    waitYet:  Wait;
-    errors:   string;
-    steps:    string[];
-    next:     string;
-    yetBrand: Brand;
-    newBrand: Brand;
+    addAccount:    string;
+    removeAccount: string;
+    makeMain:      string;
+    mainAccount:   string;
+    wait:          Wait;
+    waitYet:       Wait;
+    errors:        string;
+    steps:         string[];
+    next:          string;
+    yetBrand:      Brand;
+    newBrand:      Brand;
 }
 
 export interface Brand {

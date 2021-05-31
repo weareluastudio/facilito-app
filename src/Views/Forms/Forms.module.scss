@@ -337,6 +337,53 @@
 		}
 	}
 
+	.cont_pagos {
+		margin-bottom: 20px;
+		display: flex;
+		justify-content: space-between;
+
+		button {
+			border-radius: 10px;
+		}
+
+		.info_pagos {
+			display: flex;
+			align-items: center;
+
+			& > svg {
+				color: #333;
+				height: 30px;
+				width: 30px;
+				margin-right: 10px;
+				margin-top: -8px;
+			}
+
+			& > div {
+				color: #333;
+				margin-right: 10px;
+
+				p:first-child {
+					text-transform: uppercase;
+					font-weight: bold;
+					margin-bottom: 5px;
+				}
+			}
+
+			& > span {
+				background: hsl(209, 49%, 90%);
+				color: hsl(209, 49%, 30%);
+				font-weight: bold;
+				padding: 10px 15px;
+				border-radius: 10px;
+				font-size: 0.8em;
+			}
+		}
+
+		.btns_pagos {
+			display: flex;
+		}
+	}
+
 	.cont_bancaria {
 		@include flexPosition(column, flex-start, flex-start);
 		flex-wrap: wrap;
@@ -376,6 +423,10 @@
 		}
 
 		.cont_bancaria_btns {
+			button {
+				border-radius: 10px;
+			}
+
 			button:first-child {
 				margin-right: 10px;
 			}

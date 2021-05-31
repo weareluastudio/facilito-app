@@ -1,5 +1,11 @@
 interface Business {
-	[index: string]: string | 'Tecnología' | string[] | undefined | CompanyBankAccount[]
+	[index: string]:
+		| string
+		| 'Tecnología'
+		| string[]
+		| undefined
+		| CompanyBankAccount[]
+		| CardPointeData[]
 	name: string
 	category: 'Tecnología'
 	url: string
@@ -22,6 +28,11 @@ interface Business {
 
 	// INFORMACIÓN BANCARIA
 	bankAccounts?: CompanyBankAccount[]
+	paymentAccounts?: CompanyPaymentAccount[]
+}
+
+interface CompanyPaymentAccount extends CardPointeData {
+	main: boolean
 }
 
 interface CompanyBankAccount {

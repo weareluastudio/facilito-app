@@ -32,6 +32,7 @@ import ROUTES from 'Env/Routes'
 import SelectTopic from 'Components/SelectTopic/SelectTopic'
 import { replaceFormCompanyURL } from 'Utils/Forms'
 import MultipleBankAccounts from 'Components/MultipleBankAccounts/MultipleBankAccounts'
+import MultiplePaymentsAccounts from 'Components/MultiplePaymentAccounts/MultiplePaymentsAccounts'
 
 // COMPONENTE
 const Edit = () => {
@@ -372,6 +373,12 @@ const Edit = () => {
 						</Button>
 					</div>
 				</section>
+
+				<MultiplePaymentsAccounts
+					styles={Styles}
+					paymentAccounts={dataBusiness.paymentAccounts}
+					setBusinessPaymentAccounts={setDataBusiness}
+				/>
 				<MultipleBankAccounts
 					styles={Styles}
 					bankAccounts={dataBusiness.bankAccounts}
