@@ -350,12 +350,9 @@
 			display: flex;
 			align-items: center;
 
-			& > svg {
-				color: #333;
-				height: 30px;
-				width: 30px;
+			& > img {
+				height: 40px;
 				margin-right: 10px;
-				margin-top: -8px;
 			}
 
 			& > div {

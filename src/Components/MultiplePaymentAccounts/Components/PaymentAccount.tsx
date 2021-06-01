@@ -4,13 +4,18 @@ import React from 'react'
 // HOOKS
 import { useStrings } from 'Hooks/Context'
 
+// COMPONENTES
+import Payment from 'payment'
+
 // MATERIAL
 import IconButton from '@material-ui/core/IconButton'
 
 // ICONS
-import PaymentIcon from '@material-ui/icons/Payment'
 import StarsIcon from '@material-ui/icons/Stars'
 import Delete from '@material-ui/icons/Delete'
+
+// HELPERS
+import { cardCodes } from '../Helper/PaymentCodes'
 
 // PROPIEDADES
 interface PaymentAccountProps {
@@ -25,10 +30,15 @@ const PaymentAccount: React.FC<PaymentAccountProps> = (props: PaymentAccountProp
 	// STRINGS
 	const lang = useStrings()
 
+	// PAGO
+	const paymentCode = cardCodes[Payment.fns.cardType(props.accountValues.account)]
+
 	return (
 		<section className={props.styles.cont_pagos}>
 			<div className={props.styles.info_pagos}>
-				<PaymentIcon />
+				<img
+					src={`https://www.merchantequip.com/image/?bgcolor=FFFFFF&logos=${paymentCode}&height=64`}
+				/>
 
 				<div>
 					<p>{props.accountValues.name}</p>
