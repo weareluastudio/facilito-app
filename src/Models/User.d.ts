@@ -1,6 +1,6 @@
 interface User {
 	business: string
-	role?: 'admin' | 'user'
+	role?: 'admin' | 'user' | 'editor'
 	uid: string
 	email: string
 	provider: string // 'password' | 'google.com' | 'facebook.com'

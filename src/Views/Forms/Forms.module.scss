@@ -381,6 +381,40 @@
 		}
 	}
 
+	.cont_users {
+		.cont_user {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			justify-content: space-between;
+			margin-bottom: 20px;
+
+			& > div {
+				display: flex;
+				align-items: center;
+				color: #333;
+
+				& > div {
+					p:first-child {
+						font-weight: bold;
+					}
+				}
+
+				& > img {
+					width: 60px;
+					height: 60px;
+					object-fit: cover;
+					border-radius: 100%;
+					margin-right: 10px;
+				}
+			}
+
+			& > div:last-child {
+				max-width: 200px;
+			}
+		}
+	}
+
 	.cont_bancaria {
 		@include flexPosition(column, flex-start, flex-start);
 		flex-wrap: wrap;

@@ -37,6 +37,7 @@ const PaymentAccount: React.FC<PaymentAccountProps> = (props: PaymentAccountProp
 		<section className={props.styles.cont_pagos}>
 			<div className={props.styles.info_pagos}>
 				<img
+					alt={paymentCode}
 					src={`https://www.merchantequip.com/image/?bgcolor=FFFFFF&logos=${paymentCode}&height=64`}
 				/>
 

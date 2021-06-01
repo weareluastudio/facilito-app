@@ -33,6 +33,7 @@ import SelectTopic from 'Components/SelectTopic/SelectTopic'
 import { replaceFormCompanyURL } from 'Utils/Forms'
 import MultipleBankAccounts from 'Components/MultipleBankAccounts/MultipleBankAccounts'
 import MultiplePaymentsAccounts from 'Components/MultiplePaymentAccounts/MultiplePaymentsAccounts'
+import UserRoles from 'Components/UserRoles/UserRoles'
 
 // COMPONENTE
 const Edit = () => {
@@ -384,6 +385,7 @@ const Edit = () => {
 					bankAccounts={dataBusiness.bankAccounts}
 					setBusinessBankAccounts={setDataBusiness}
 				/>
+				<UserRoles styles={Styles} />
 				<div className={Styles.cont_button}>
 					<ButtonFA
 						name={lang.form_edit.saving_business}

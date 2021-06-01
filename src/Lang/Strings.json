@@ -14,7 +14,7 @@
 			"buttons": ["Denegar", "Admitir"],
 			"role": {
 				"label": "Seleccionar cargo",
-				"roles": ["Administrador", "Colaborador"]
+				"roles": ["Administrador", "Editor"]
 			},
 			"wait": {
 				"title": "Espera...",
@@ -711,7 +711,7 @@
 			"buttons": ["Deny", "Admit"],
 			"role": {
 				"label": "Select position",
-				"roles": ["Administrator", "Contributor"]
+				"roles": ["Administrator", "Editor"]
 			},
 			"wait": {
 				"title": "Wait ...",

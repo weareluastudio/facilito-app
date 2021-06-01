@@ -34,3 +34,12 @@ export const addCompanyToUser = async (
 		)
 	} else return null
 }
+
+export const changeUserRole = async (email: string, role: string) => {
+	// BUSCAR
+	const collection = await getCollection('users')
+	const doc = collection.doc(email)
+
+	// ASIGNAR
+	doc.set({ role }, { merge: true })
+}
