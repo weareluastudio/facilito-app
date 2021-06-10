@@ -172,6 +172,7 @@ const FormView = ({ url, companyURL }: FormProps) => {
 									couponProducts={couponProducts}
 									sendFormEvent={sendFormEvent}
 									handleDrawer={handleDrawer}
+									companyPermissions={formCompany?.permissions}
 									openDrawer={openDrawer}
 									formData={formData[1]}
 									products={products}

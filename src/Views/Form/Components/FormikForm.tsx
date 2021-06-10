@@ -34,6 +34,7 @@ import { verifyMinimum } from '../Helpers/Send'
 interface FormikFormProps {
 	handleDrawer: (open: boolean) => (ev: React.MouseEvent) => unknown
 	sendFormEvent: (data: unknown, reset: () => unknown) => void
+	companyPermissions?: BusinessPermissions
 	formData: Form | undefined
 	couponProducts: string[]
 	openDrawer: boolean
@@ -175,6 +176,7 @@ const FormikForm = (props: FormikFormProps) => {
 											formValues={formikProps.values}
 											cartItems={productsCounter[0]}
 											formData={props.formData}
+											companyPermissions={props.companyPermissions}
 											payMethodValue={formikProps.values['payMethod']}
 											shippingMethodValue={formikProps.values['shippingMethod']}
 										/>

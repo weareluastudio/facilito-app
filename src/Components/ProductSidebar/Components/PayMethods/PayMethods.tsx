@@ -13,6 +13,7 @@ import Select from '@material-ui/core/Select'
 // PROPIEDADES
 interface PayMethodsProps {
 	className?: string
+	companyPermissions?: BusinessPermissions
 	setFieldValue: (name: string, value: string | null) => unknown
 	value: any
 }
@@ -20,9 +21,6 @@ interface PayMethodsProps {
 const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 	// STRINGS
 	const lang = useStrings()
-
-	// COMPANY
-	const company = useCompany()
 
 	// LISTA DE PAGOS
 	const [paymentsOptions, setPaymentsOptions] = useState<string[]>([])
@@ -38,7 +36,7 @@ const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 	}, [setFieldValue, defPay, value])
 
 	// PERMISOS
-	const paymentPermission = company?.permissions?.payments || true
+	const paymentPermission = props.companyPermissions?.payments || true
 	useEffect(() => {
 		if (!paymentPermission)
 			setPaymentsOptions(

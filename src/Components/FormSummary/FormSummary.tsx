@@ -27,6 +27,7 @@ interface FormSummaryProps {
 	setFieldValue: (name: string, value: string | null | number) => unknown
 	shippingMethodValue: any
 	payMethodValue: any
+	companyPermissions?: BusinessPermissions
 	totalPrice: number
 	cartItems: number
 	formData?: Form
@@ -193,6 +194,7 @@ const FormSummary = (props: FormSummaryProps) => {
 					value={props.payMethodValue}
 					setFieldValue={setFieldValue}
 					className={Styles.payMethods}
+					companyPermissions={props.companyPermissions}
 				/>
 			</div>
 
