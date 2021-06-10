@@ -45,7 +45,7 @@ const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 				lang.form.cart.pay.filter((_payMethod: string, index: number) => index !== 1)
 			)
 		else setPaymentsOptions(lang.form.cart.pay)
-	}, [paymentPermission])
+	}, [paymentPermission, lang.form.cart.pay])
 
 	return (
 		<FormControl component='fieldset' className={className}>
