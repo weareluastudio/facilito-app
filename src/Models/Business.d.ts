@@ -6,6 +6,8 @@ interface Business {
 		| undefined
 		| CompanyBankAccount[]
 		| CardPointeData[]
+		| BusinessPermissions
+		| Subscription
 	name: string
 	category: 'Tecnología'
 	url: string
@@ -29,9 +31,19 @@ interface Business {
 	// INFORMACIÓN BANCARIA
 	bankAccounts?: CompanyBankAccount[]
 	paymentAccounts?: CompanyPaymentAccount[],
-	permissions?: {
-		payments: boolean
-	}
+	permissions?: BusinessPermissions
+	subscription?: Subscription
+}
+
+interface BusinessPermissions {
+	[index: string]: boolean
+	forms: boolean
+	calendar: boolean
+	products: boolean
+	print: boolean
+	tracking: boolean
+	templates: boolean
+	payments: boolean
 }
 
 interface CompanyPaymentAccount extends CardPointeData {
@@ -60,4 +72,10 @@ interface BackgroundProfile {
 	background?: string
 	backgroundImage?: string
 	backgroundSize?: string
+}
+
+interface Subscription {
+	plan: string
+	price: string
+	duration: number // DATO EN DIAS
 }
