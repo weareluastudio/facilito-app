@@ -18,7 +18,7 @@ interface PayMethodsProps {
 	value: any
 }
 
-const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
+const PayMethods = ({ className, setFieldValue, value, companyPermissions }: PayMethodsProps) => {
 	// STRINGS
 	const lang = useStrings()
 
@@ -36,7 +36,7 @@ const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 	}, [setFieldValue, defPay, value])
 
 	// PERMISOS
-	const paymentPermission = props.companyPermissions?.payments || true
+	const paymentPermission = companyPermissions?.payments || true
 	useEffect(() => {
 		if (!paymentPermission)
 			setPaymentsOptions(
