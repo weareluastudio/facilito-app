@@ -28,7 +28,10 @@ interface Business {
 
 	// INFORMACIÓN BANCARIA
 	bankAccounts?: CompanyBankAccount[]
-	paymentAccounts?: CompanyPaymentAccount[]
+	paymentAccounts?: CompanyPaymentAccount[],
+	permissions?: {
+		payments: boolean
+	}
 }
 
 interface CompanyPaymentAccount extends CardPointeData {

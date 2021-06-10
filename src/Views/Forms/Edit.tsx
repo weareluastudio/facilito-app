@@ -327,8 +327,9 @@ const Edit = () => {
 					marginBottom: '36px',
 				}}>
 				<h1 style={{ marginBottom: '5px' }}>{lang.form_edit.edit_info}</h1>
+
 				<section className={Styles.edit_info}>
-					<InputForm
+				<InputForm
 						name={lang.form_edit.name_business}
 						placeholder={dataBusiness.name || ''}
 						defaultValue={dataBusiness.name || ''}
@@ -362,6 +363,23 @@ const Edit = () => {
 					) : (
 						''
 					)}
+				</section>
+
+				<MultipleBankAccounts
+					styles={Styles}
+					bankAccounts={dataBusiness.bankAccounts}
+					setBusinessBankAccounts={setDataBusiness}
+				/>
+
+				<MultiplePaymentsAccounts
+					styles={Styles}
+					paymentAccounts={dataBusiness.paymentAccounts}
+					setBusinessPaymentAccounts={setDataBusiness}
+				/>
+
+				<UserRoles styles={Styles} />
+
+				<section className={Styles.edit_info}>
 					<div className={Styles.cont_impresion}>
 						<h1>{lang.settings.print}</h1>
 						<Button
@@ -375,17 +393,6 @@ const Edit = () => {
 					</div>
 				</section>
 
-				<MultiplePaymentsAccounts
-					styles={Styles}
-					paymentAccounts={dataBusiness.paymentAccounts}
-					setBusinessPaymentAccounts={setDataBusiness}
-				/>
-				<MultipleBankAccounts
-					styles={Styles}
-					bankAccounts={dataBusiness.bankAccounts}
-					setBusinessBankAccounts={setDataBusiness}
-				/>
-				<UserRoles styles={Styles} />
 				<div className={Styles.cont_button}>
 					<ButtonFA
 						name={lang.form_edit.saving_business}

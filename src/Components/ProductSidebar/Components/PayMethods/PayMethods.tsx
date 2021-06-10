@@ -1,8 +1,8 @@
 // REACT
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 // HOOKS
-import { useStrings } from 'Hooks/Context'
+import { useStrings, useCompany } from 'Hooks/Context'
 
 // MATERIAL
 import FormControl from '@material-ui/core/FormControl'
@@ -21,6 +21,12 @@ const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 	// STRINGS
 	const lang = useStrings()
 
+	// COMPANY
+	const company = useCompany()
+
+	// LISTA DE PAGOS
+	const [paymentsOptions, setPaymentsOptions] = useState<string[]>([])
+
 	// ASIGNAR MÉTODO
 	const handleMethods = (ev: React.ChangeEvent<{ name?: string | undefined; value: unknown }>) =>
 		setFieldValue('payMethod', ev.target.value as string)
@@ -31,6 +37,16 @@ const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 		if (!value || value?.length === 0) setFieldValue('payMethod', defPay)
 	}, [setFieldValue, defPay, value])
 
+	// PERMISOS
+	const paymentPermission = company?.permissions?.payments || true
+	useEffect(() => {
+		if (!paymentPermission)
+			setPaymentsOptions(
+				lang.form.cart.pay.filter((_payMethod: string, index: number) => index !== 1)
+			)
+		else setPaymentsOptions(lang.form.cart.pay)
+	}, [paymentPermission])
+
 	return (
 		<FormControl component='fieldset' className={className}>
 			<InputLabel id='pay-methods-label-inp'>{lang.form.cart.payTitle}</InputLabel>
@@ -38,9 +54,9 @@ const PayMethods = ({ className, setFieldValue, value }: PayMethodsProps) => {
 				onChange={handleMethods}
 				labelId='pay-methods-label'
 				id='pay-methods'
-				defaultValue={lang.form.cart.pay[0] || ''}
-				value={(value as string) || lang.form.cart.pay[0]}>
-				{lang.form.cart.pay.map((pMethod: string, key: number) => (
+				defaultValue={paymentsOptions[0] || ''}
+				value={(value as string) || paymentsOptions[0]}>
+				{paymentsOptions.map((pMethod: string, key: number) => (
 					<MenuItem value={pMethod} key={`product_cart_method_${key}`}>
 						{pMethod}
 					</MenuItem>
