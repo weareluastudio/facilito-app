@@ -21,7 +21,7 @@ const PermissionsProvider: React.FC = (props) => {
 				if (
 					((path.match(/f\/.+$/) || path.match(/f\/.+\/respuestas$/)) && !permissions.forms) ||
 					(path === 'calendario' && !permissions.calendar) ||
-					((path === 'products' || path.startsWith('p/')) && !permissions.products) ||
+					((path === 'productos' || path.startsWith('p/')) && !permissions.products) ||
 					((path === 'livetracking' || path.match(/l\/.+\/setting$/)) && !permissions.tracking)
 				) {
 					history.goBack()
