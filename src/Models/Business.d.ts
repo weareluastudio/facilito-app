@@ -32,7 +32,14 @@ interface Business {
 	permissions?:BusinessPermissions
 }
 
-interface BusinessPermissions{
+interface BusinessPermissions {
+	[index: string]: boolean
+	forms: boolean
+	calendar: boolean
+	products: boolean
+	print: boolean
+	tracking: boolean
+	templates: boolean
 	payments: boolean
 }
 
