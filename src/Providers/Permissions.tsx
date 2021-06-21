@@ -16,7 +16,8 @@ const PermissionsProvider: React.FC = (props) => {
 		if (permissions) {
 			// LISTENER
 			listener = history.listen((location: any) => {
-				const path: string = location.pathname
+				const path: string = location.pathname.substr(1)
+				console.log(path)
 				if (
 					((path.match(/f\/.+$/) || path.match(/f\/.+\/respuestas$/)) && !permissions.forms) ||
 					(path === 'calendario' && !permissions.calendar) ||
