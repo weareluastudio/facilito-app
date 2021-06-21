@@ -329,7 +329,7 @@ const Edit = () => {
 				<h1 style={{ marginBottom: '5px' }}>{lang.form_edit.edit_info}</h1>
 
 				<section className={Styles.edit_info}>
-				<InputForm
+					<InputForm
 						name={lang.form_edit.name_business}
 						placeholder={dataBusiness.name || ''}
 						defaultValue={dataBusiness.name || ''}
@@ -379,19 +379,21 @@ const Edit = () => {
 
 				<UserRoles styles={Styles} />
 
-				<section className={Styles.edit_info}>
-					<div className={Styles.cont_impresion}>
-						<h1>{lang.settings.print}</h1>
-						<Button
-							onClick={openPrintService}
-							color='primary'
-							variant='contained'
-							className={Styles.printBtn}>
-							<Print />
-							{lang.settings.print}
-						</Button>
-					</div>
-				</section>
+				{(!company?.permissions || company.permissions.print) && (
+					<section className={Styles.edit_info}>
+						<div className={Styles.cont_impresion}>
+							<h1>{lang.settings.print}</h1>
+							<Button
+								onClick={openPrintService}
+								color='primary'
+								variant='contained'
+								className={Styles.printBtn}>
+								<Print />
+								{lang.settings.print}
+							</Button>
+						</div>
+					</section>
+				)}
 
 				<div className={Styles.cont_button}>
 					<ButtonFA

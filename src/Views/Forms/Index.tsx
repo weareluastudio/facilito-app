@@ -227,33 +227,40 @@ const Index = () => {
 
 	// AGREGAR UN TEMPLATE
 	const addWithTemplate = (form: Form) => () => {
-		let titleForm: string = ''
+		if (!company?.permissions || company.permissions.templates) {
+			let titleForm: string = ''
 
-		// MOSTRAR
-		window.Alert({
-			title: 'Crear formulario con plantilla',
-			body: 'Dale un nombre a tu formulario',
-			type: 'confirm',
-			onConfirm: () => {
-				if (company && user) {
-					const tmpForm = { ...form }
-					tmpForm.company = { user: user.email, url: company.url }
-					tmpForm.title = titleForm
-					tmpForm.id = tmpForm.url = stringToUrl(titleForm)
-					saveFormSchema(company.id, tmpForm).then(() => {
-						history.push(ROUTES.newForm.replace(':formID', tmpForm.id))
-					})
-				}
-			},
-			customElements: (
-				<TextField
-					label='Nombre del formulario'
-					helperText='No incluyas símbolos ni espacios en blanco'
-					fullWidth={true}
-					onChange={(e: ChangeEvent<HTMLInputElement>) => (titleForm = e.target.value)}
-				/>
-			),
-		})
+			// MOSTRAR
+			window.Alert({
+				title: 'Crear formulario con plantilla',
+				body: 'Dale un nombre a tu formulario',
+				type: 'confirm',
+				onConfirm: () => {
+					if (company && user) {
+						const tmpForm = { ...form }
+						tmpForm.company = { user: user.email, url: company.url }
+						tmpForm.title = titleForm
+						tmpForm.id = tmpForm.url = stringToUrl(titleForm)
+						saveFormSchema(company.id, tmpForm).then(() => {
+							history.push(ROUTES.newForm.replace(':formID', tmpForm.id))
+						})
+					}
+				},
+				customElements: (
+					<TextField
+						label='Nombre del formulario'
+						helperText='No incluyas símbolos ni espacios en blanco'
+						fullWidth={true}
+						onChange={(e: ChangeEvent<HTMLInputElement>) => (titleForm = e.target.value)}
+					/>
+				),
+			})
+		} else
+			window.Alert({
+				title: 'Ocurrió un error',
+				body: 'Actualmente no tienes los permisos necesarios para acceder a esta funcionalidad',
+				type: 'error',
+			})
 	}
 
 	return (
