@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 
 // HOOKS
-import { useStrings, useCompany } from 'Hooks/Context'
+import { useStrings } from 'Hooks/Context'
 
 // MATERIAL
 import FormControl from '@material-ui/core/FormControl'

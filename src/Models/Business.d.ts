@@ -6,6 +6,7 @@ interface Business {
 		| undefined
 		| CompanyBankAccount[]
 		| CardPointeData[]
+		| BusinessPermissions
 	name: string
 	category: 'Tecnología'
 	url: string
@@ -28,8 +29,8 @@ interface Business {
 
 	// INFORMACIÓN BANCARIA
 	bankAccounts?: CompanyBankAccount[]
-	paymentAccounts?: CompanyPaymentAccount[],
-	permissions?:BusinessPermissions
+	paymentAccounts?: CompanyPaymentAccount[]
+	permissions?: BusinessPermissions
 }
 
 interface BusinessPermissions {
