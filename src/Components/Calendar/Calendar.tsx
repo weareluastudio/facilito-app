@@ -25,7 +25,7 @@ import {
 
 // HOOKS
 import { useAppointments } from 'Hooks/Appointments'
-import { useCompany } from 'Hooks/Context'
+import { useCompany, useUser } from 'Hooks/Context'
 import { hourToString } from 'Utils/Tools'
 
 // ICONOS
@@ -80,24 +80,32 @@ const Content = ({ children, appointmentData, ...restProps }: AppointmentTooltip
 	</AppointmentTooltip.Content>
 )
 
-const Header = (companyName?: string, companyEmail?: string, companyID?: string) => ({
-	children,
-	appointmentData,
-	onHide,
-	...restProps
-}: AppointmentTooltip.HeaderProps) => {
+const Header = (
+	userRole: User['role'] | undefined,
+	companyName?: string,
+	companyEmail?: string,
+	companyID?: string
+) => ({ children, appointmentData, onHide, ...restProps }: AppointmentTooltip.HeaderProps) => {
 	// BORRAR EVENTO
 	const deleteAppoint = () => {
-		if (appointmentData?.id && companyID && companyName && companyEmail) {
-			onHide && onHide()
-			deleteAppointment(
-				companyName,
-				companyEmail,
-				companyID,
-				appointmentData?.id.toString(),
-				appointmentData
-			)
-		}
+		if (userRole === 'admin') {
+			if (appointmentData?.id && companyID && companyName && companyEmail) {
+				onHide && onHide()
+				deleteAppointment(
+					companyName,
+					companyEmail,
+					companyID,
+					appointmentData?.id.toString(),
+					appointmentData
+				)
+			}
+		} else
+			window.Alert({
+				title: 'Ocurrió un error',
+				body:
+					'Solo los administradores de este comercio pueden realizar esta acción, solicita permisos de administrador.',
+				type: 'error',
+			})
 	}
 
 	// COMPONENTE
@@ -113,6 +121,9 @@ const Header = (companyName?: string, companyEmail?: string, companyID?: string)
 const Calendar: React.FC = () => {
 	// EMPRESA
 	const company = useCompany()
+
+	// USUARIO
+	const user = useUser()
 
 	// ESTADO
 	const [appointments, setAppointments]: [
@@ -141,6 +152,7 @@ const Calendar: React.FC = () => {
 						showDeleteButton
 						contentComponent={Content}
 						headerComponent={Header(
+							user?.role,
 							company?.name,
 							company?.users ? company?.users[0] : undefined,
 							company?.id
