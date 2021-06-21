@@ -28,7 +28,7 @@ const PermissionsProvider: React.FC = (props) => {
 				})
 			}
 		}
-	}, [permissions])
+	}, [permissions, history, path])
 
 	return <>{props.children}</>
 }
