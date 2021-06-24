@@ -144,6 +144,7 @@ const FormikForm = (props: FormikFormProps) => {
 										totalPrice={formikProps.values['total']}
 										formData={props.formData}
 										values={formikProps.values}
+										companyPermissions={props.companyPermissions}
 									/>
 
 									{/* BUSCADOR */}

@@ -7,6 +7,7 @@ interface Business {
 		| CompanyBankAccount[]
 		| CardPointeData[]
 		| BusinessPermissions
+		| Subscription
 	name: string
 	category: 'Tecnología'
 	url: string
@@ -29,8 +30,9 @@ interface Business {
 
 	// INFORMACIÓN BANCARIA
 	bankAccounts?: CompanyBankAccount[]
-	paymentAccounts?: CompanyPaymentAccount[]
+	paymentAccounts?: CompanyPaymentAccount[],
 	permissions?: BusinessPermissions
+	subscription?: Subscription
 }
 
 interface BusinessPermissions {
@@ -70,4 +72,10 @@ interface BackgroundProfile {
 	background?: string
 	backgroundImage?: string
 	backgroundSize?: string
+}
+
+interface Subscription {
+	plan: string
+	price: string
+	duration: number // DATO EN DIAS
 }

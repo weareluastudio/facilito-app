@@ -36,14 +36,14 @@ const PayMethods = ({ className, setFieldValue, value, companyPermissions }: Pay
 	}, [setFieldValue, defPay, value])
 
 	// PERMISOS
-	const paymentPermission = companyPermissions?.payments || true
+	const paymentPermission = companyPermissions ? companyPermissions.payments : true
 	useEffect(() => {
 		if (!paymentPermission)
 			setPaymentsOptions(
 				lang.form.cart.pay.filter((_payMethod: string, index: number) => index !== 1)
 			)
 		else setPaymentsOptions(lang.form.cart.pay)
-	}, [paymentPermission])
+	}, [paymentPermission, lang.form.cart.pay])
 
 	return (
 		<FormControl component='fieldset' className={className}>

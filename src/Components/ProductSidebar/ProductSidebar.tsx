@@ -32,6 +32,7 @@ interface ProductSidebarProps {
 	totalPrice: string
 	formData?: Form
 	values: any
+	companyPermissions?: BusinessPermissions
 }
 
 const ProductSidebar = (props: ProductSidebarProps) => {
@@ -108,6 +109,7 @@ const ProductSidebar = (props: ProductSidebarProps) => {
 					setFieldValue={props.setFieldValue}
 					value={props.values['payMethod']}
 					className={Styles.shippingOrPayMethod}
+					companyPermissions={props.companyPermissions}
 				/>
 
 				{/* TOTAL */}
