@@ -55,7 +55,9 @@ const FormSummary = (props: FormSummaryProps) => {
 
 	// PRECIO DEL ENVÍO
 	const shippingPrice: number = props.formData?.checkout?.shippingPrices?.length
-		? +props.formValues['shippingMethod']?.split(' - ')[1].replace(badge, '')
+		? +(props.formValues['shippingMethod']
+				? props.formValues['shippingMethod'].split(' - ')[1].replace(badge, '')
+				: '0')
 		: 0
 
 	// PRECIO DE LA TARJETA

@@ -1,5 +1,5 @@
 // REACT
-import React, { useEffect } from 'react'
+import React from 'react'
 
 // HOOKS
 import { useBadge, useStrings } from 'Hooks/Context'
@@ -27,15 +27,6 @@ const ShippingMethods = ({ className, setFieldValue, value, shippingPrices }: Pa
 	const handleMethods = (ev: React.ChangeEvent<{ name?: string | undefined; value: unknown }>) =>
 		setFieldValue('shippingMethod', ev.target.value as string)
 
-	// ENVIAR VALOR POR DEFECTO
-	useEffect(() => {
-		if (shippingPrices && (!value || value?.length === 0))
-			setFieldValue(
-				'shippingMethod',
-				`${shippingPrices[0].name} - ${badge} ${shippingPrices[0].price}`
-			)
-	}, [setFieldValue, shippingPrices, badge, value])
-
 	return (
 		<FormControl component='fieldset' className={className}>
 			<InputLabel id='shipping-methods-label-inp'>
@@ -45,9 +36,6 @@ const ShippingMethods = ({ className, setFieldValue, value, shippingPrices }: Pa
 				onChange={handleMethods}
 				labelId='shipping-methods-label'
 				id='shipping-methods'
-				defaultValue={
-					shippingPrices ? `${shippingPrices[0].name} - ${badge} ${shippingPrices[0].price}` : ''
-				}
 				value={(value as number) || ''}>
 				{shippingPrices?.map((sMethod: ShippingPrice, key: number) => (
 					<MenuItem

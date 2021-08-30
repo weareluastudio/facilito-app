@@ -70,6 +70,7 @@ const ProductSlider: React.FC = () => {
 			tmpList.splice(res.destination?.index || 0, 0, reorderedItem)
 
 			// ACTUALIZAR
+			props.onChange && props.onChange('products', tmpList)
 			return tmpList
 		})
 	}

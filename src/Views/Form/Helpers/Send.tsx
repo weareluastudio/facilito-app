@@ -1,4 +1,9 @@
+import React from 'react'
 import { En } from 'Env/Strings'
+
+// MATERIAL
+import IconButton from '@material-ui/core/IconButton'
+import FileCopy from '@material-ui/icons/FileCopy'
 
 // UTILS
 import {
@@ -25,14 +30,20 @@ export const verifyMinimum = (
 	totalPrice: number,
 	lang: En,
 	badge: string,
-	checkout?: FormCheckout
+	checkout?: FormCheckout,
+	data?: any
 ) => {
-	if (checkout?.noEmptyCart && totalPrice < (checkout.minimumPurchase || 0)) {
+	console.log(data['payMethod'])
+	if (
+		(checkout?.shippingPrices?.length && !data['shippingMethod']?.length) ||
+		!data['payMethod']?.length ||
+		(checkout?.noEmptyCart && totalPrice < (checkout.minimumPurchase || 0))
+	) {
 		window.Alert({
 			title: lang.form.notEmpty.title,
 			body: lang.form.notEmpty.body
 				.replace('{{ badge }}', badge)
-				.replace('{{ price }}', (checkout.minimumPurchase || 0).toString()),
+				.replace('{{ price }}', (checkout?.minimumPurchase || 0).toString()),
 			type: 'error',
 		})
 		return false
@@ -221,6 +232,32 @@ export const sendForm = async (
 						body: `${lang.form.success.body}.${
 							formData?.tracking?.length ? lang.form.successTracking : ''
 						}`,
+						customElements: (
+							<div
+								style={{
+									display: 'flex',
+									alignItems: 'center',
+									justifyContent: 'space-between',
+									padding: ' 5px 0px 5px 10px',
+									background: ' rgba(0,0,0,.1)',
+									marginTop: '15px',
+									borderRadius: '10px',
+								}}>
+								<span
+									style={{
+										display: 'inline-block',
+										width: ' 85%',
+										whiteSpace: 'nowrap',
+										overflow: 'hidden',
+										textOverflow: 'ellipsis',
+									}}>{`${window.location.origin}/l/${companyURL}/${formURL}/?index=${
+									index - 1
+								}`}</span>
+								<IconButton>
+									<FileCopy />
+								</IconButton>
+							</div>
+						),
 						onConfirm: () => {
 							if (formData?.tracking?.length)
 								openNewWindow(

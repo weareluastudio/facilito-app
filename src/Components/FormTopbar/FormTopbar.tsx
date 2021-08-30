@@ -25,6 +25,7 @@ import ClickAwayListener from '@material-ui/core/ClickAwayListener'
 import CircularProgress from '@material-ui/core/CircularProgress'
 import SwipeableDrawer from '@material-ui/core/SwipeableDrawer'
 import IconButton from '@material-ui/core/IconButton'
+import TextField from '@material-ui/core/TextField'
 import Button from '@material-ui/core/Button'
 
 // ESTILOS
@@ -253,14 +254,15 @@ const FormTopbar: React.FC<FormTopbarProps> = (props: FormTopbarProps) => {
 		<div className={Styles.container}>
 			<div className={Styles.title}>
 				<img src={Icon} alt='Logo' onClick={goBack} />
-				<input
-					defaultValue={props.defValue}
+				<TextField defaultValue={props.defValue}
 					onChange={sendTitle}
 					type='text'
 					id='title'
+					rowsMax={2}
 					placeholder={lang.newForm.title}
-					autoComplete='off'
-				/>
+					multiline
+					autoComplete='off'/>
+				
 				<SaveOnCloud onSave={props.onSave} />
 			</div>
 			<ClickAwayListener onClickAway={handleTools(false)}>

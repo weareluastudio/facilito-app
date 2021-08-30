@@ -36,7 +36,7 @@ const CustomLiveTracking: React.FC<CustomLiveTrackingProps> = (props: CustomLive
 		setSend(true)
 		updateAnswerState(props.index, activeStep + 1, props.formId, props.companyID).then(() => {
 			sendMail(
-				`<body><h1>Su estado cambio a ${
+				`<body><h1>El estado de tu producto es ${
 					props.tracking ? props.tracking[activeStep].name : ''
 				}</h1></body>`,
 				'Order Tracking',

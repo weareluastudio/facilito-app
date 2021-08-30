@@ -22,6 +22,9 @@ const paymentAlert = (reset: () => unknown, lang: En, totalPrice: string, compan
 		window.Alert({
 			...lang.form.cart.alert,
 			type: 'confirm',
+			onHide: () => {
+				reset()
+			},
 			onConfirm: () => {
 				if (tmpCardData && captchaToken)
 					setTimeout(() => {
@@ -67,6 +70,9 @@ export const pagaloPaymentAlert = (
 		window.Alert({
 			...lang.form.cart.alert,
 			type: 'confirm',
+			onHide: () => {
+				reset()
+			},
 			onConfirm: () => {
 				setTimeout(() => {
 					if (tmpCardData && captchaToken) {

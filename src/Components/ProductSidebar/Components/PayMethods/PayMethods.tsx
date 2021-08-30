@@ -29,12 +29,6 @@ const PayMethods = ({ className, setFieldValue, value, companyPermissions }: Pay
 	const handleMethods = (ev: React.ChangeEvent<{ name?: string | undefined; value: unknown }>) =>
 		setFieldValue('payMethod', ev.target.value as string)
 
-	// ENVIAR VALOR POR DEFECTO
-	const defPay: string = lang.form.cart.pay[0]
-	useEffect(() => {
-		if (!value || value?.length === 0) setFieldValue('payMethod', defPay)
-	}, [setFieldValue, defPay, value])
-
 	// PERMISOS
 	const paymentPermission = companyPermissions ? companyPermissions.payments : true
 	useEffect(() => {
@@ -52,8 +46,7 @@ const PayMethods = ({ className, setFieldValue, value, companyPermissions }: Pay
 				onChange={handleMethods}
 				labelId='pay-methods-label'
 				id='pay-methods'
-				defaultValue={paymentsOptions[0] || ''}
-				value={(value as string) || paymentsOptions[0]}>
+				value={(value as string) || ''}>
 				{paymentsOptions.map((pMethod: string, key: number) => (
 					<MenuItem value={pMethod} key={`product_cart_method_${key}`}>
 						{pMethod}

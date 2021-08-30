@@ -208,7 +208,7 @@
 			},
 			"notEmpty": {
 				"title": "Ocurrió un error",
-				"body": "Debes agregar un mínimo de {{ badge }} {{ price }} a tu carrito para poder enviar tu pedido, intenta de nuevo."
+				"body": "Debes agregar un mínimo de {{ badge }} {{ price }} a tu carrito para poder enviar tu pedido o seleccionar tu metodo de pago y precio de envio si es requerido, intenta de nuevo."
 			},
 			"geo": "Ubicación",
 			"hiddenForm": "Este formulario no es publico.",
@@ -912,7 +912,7 @@
 
 			"notEmpty": {
 				"title": "An error occurred",
-				"body": "You must add a minimum of {{ badge }} {{ price }} to your cart in order to send your order, try again."
+				"body": "You must add a minimum of {{ badge }} {{ price }} to your cart in order to send your order and fill pay method and shipping price if its required, try again."
 			},
 			"geo": "Location",
 			"validation": {
