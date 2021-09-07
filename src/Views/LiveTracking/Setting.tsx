@@ -132,12 +132,13 @@ const Setting: React.FC<RouteComponentProps> = (props: RouteComponentProps) => {
 				/>
 			</section>
 			<section className={Styles.body}>
-				<h1>Configura tu Order Tracking</h1>
+				<h1 style={{marginBottom: '8px'}}>Configura tu Order Tracking</h1>
 				<p>Aqui podras configurar el Order Tracking para las respuestas de este formulario</p>
 				<div className={Styles.header_options}>
-					<p>Agrega estados ( maximo 5 )</p>
+					<p>Añade los estados de tú order traking ( puedes agregar hasta 5 )</p>
 					<div className={Styles.button_save} onClick={setNewOptional()}>
-						Agregar <Add />
+						<Add />
+						Agregar 
 					</div>
 				</div>
 				<div className={Styles.body_cont_tacking}>

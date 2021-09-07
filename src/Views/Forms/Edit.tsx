@@ -336,14 +336,15 @@ const Edit = () => {
 						onChange={(e: any) => changeDataCompany(e, 'name')}
 						width='47%'
 					/>
-					<InputForm
+					{/* Se pidio eliminar la personalizacion de URL */}
+					{/* <InputForm
 						name={`${lang.form_edit.url_business1} (ejemplo: ${dataBusiness.name
 							.replaceAll(' ', '')
 							.toLowerCase()}) ${lang.form_edit.url_business2}`}
 						placeholder={dataBusiness.name.replaceAll(' ', '').toLowerCase() || ''}
 						onChange={(e: any) => changeDataCompany(e, 'url')}
 						width='50%'
-					/>
+					/> */}
 					<TextareaForm
 						name={lang.form_edit.descript_business}
 						placeholder={dataBusiness.description || ''}
