@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef, ChangeEvent } from 'react'
 import ButtonFA from 'Components/ButtonFacilito/ButtonFacilito'
 
 // LENGUAJE
-import { useBadge, useCompany, useStrings } from 'Hooks/Context'
+import { useBadge, useCompany, useStrings, useUser } from 'Hooks/Context'
 
 // HISTORY
 import { useHistory } from 'react-router-dom'
@@ -82,6 +82,7 @@ const Index = () => {
 	const history = useHistory()
 	const company = useCompany()
 	const badge = useBadge()
+	const user = useUser()
 
 	// REFERENCIA
 	const list = useRef<HTMLElement | null>(null)
@@ -341,38 +342,46 @@ const Index = () => {
 
 	// ELIMINAR CATEGORIA
 	const deleteCategory = (i: number, key: string) => () => {
-		window.Alert({
-			title: 'Eliminar categoria',
-			body: '¿Seguro que quieres eliminar esta categoria?',
-			type: 'confirm',
-			onConfirm: () => {
-				if (company && company.categories) {
-					changeCategoryProducts(company.categories[i], '*Sin categoria', company?.id)
-					deleteBusinessCategory(company.id, company.categories[i])
-					setTimeout(() => {
-						setCompany(company)
-						const categoriesTMP: string[] = categories.filter(function (
-							name: string,
-							index: number
-						) {
-							return `${name}_${index}` !== key
-						})
-						setCategories([...categoriesTMP])
-						const productosAct: Product[] = refProducts.current.map((product: Product) => {
-							if (
-								company.categories &&
-								company.categories[i] &&
-								product.category === company.categories[i]
+		if (user?.role === 'admin') {
+			window.Alert({
+				title: 'Eliminar categoria',
+				body: '¿Seguro que quieres eliminar esta categoria?',
+				type: 'confirm',
+				onConfirm: () => {
+					if (company && company.categories) {
+						changeCategoryProducts(company.categories[i], '*Sin categoria', company?.id)
+						deleteBusinessCategory(company.id, company.categories[i])
+						setTimeout(() => {
+							setCompany(company)
+							const categoriesTMP: string[] = categories.filter(function (
+								name: string,
+								index: number
 							) {
-								product.category = '*Sin categoria'
-							}
-							return product
-						})
-						setProducts([...productosAct])
-					}, 500)
-				}
-			},
-		})
+								return `${name}_${index}` !== key
+							})
+							setCategories([...categoriesTMP])
+							const productosAct: Product[] = refProducts.current.map((product: Product) => {
+								if (
+									company.categories &&
+									company.categories[i] &&
+									product.category === company.categories[i]
+								) {
+									product.category = '*Sin categoria'
+								}
+								return product
+							})
+							setProducts([...productosAct])
+						}, 500)
+					}
+				},
+			})
+		} else
+			window.Alert({
+				title: 'Ocurrió un error',
+				body:
+					'Solo los administradores de este comercio pueden realizar esta acción, solicita permisos de administrador.',
+				type: 'error',
+			})
 	}
 
 	// EDITAR EL PRODUCTO
@@ -382,20 +391,28 @@ const Index = () => {
 
 	// ELIMINAR PRODUCTO
 	const delProduct = () => {
-		const productTmp = [...products]
+		if (user?.role === 'admin') {
+			const productTmp = [...products]
 
-		window.Alert({
-			title: '¿Seguro que quieres eliminar este producto?',
-			body: 'El producto se eliminara de forma permanente',
-			type: 'confirm',
-			onConfirm: async () => {
-				await deleteProduct(products[editMenu[1]].sku, company?.id)
-				await removeProductBusiness(products[editMenu[1]].sku, company?.id)
-				await deleteProductFromStorage(products[editMenu[1]].sku, company?.id)
-				setProducts(productTmp.filter((pro: Product) => pro.sku !== products[editMenu[1]].sku))
-			},
-		})
-		closeEditMenu()
+			window.Alert({
+				title: '¿Seguro que quieres eliminar este producto?',
+				body: 'El producto se eliminara de forma permanente',
+				type: 'confirm',
+				onConfirm: async () => {
+					await deleteProduct(products[editMenu[1]].sku, company?.id)
+					await removeProductBusiness(products[editMenu[1]].sku, company?.id)
+					await deleteProductFromStorage(products[editMenu[1]].sku, company?.id)
+					setProducts(productTmp.filter((pro: Product) => pro.sku !== products[editMenu[1]].sku))
+				},
+			})
+			closeEditMenu()
+		} else
+			window.Alert({
+				title: 'Ocurrió un error',
+				body:
+					'Solo los administradores de este comercio pueden realizar esta acción, solicita permisos de administrador.',
+				type: 'error',
+			})
 	}
 
 	// BUSCADOR DE PRODUCTOS

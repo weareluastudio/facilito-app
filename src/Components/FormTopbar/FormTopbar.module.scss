@@ -119,23 +119,13 @@
 			cursor: pointer;
 		}
 
-		input {
-			appearance: none;
+		textarea {
 			font-weight: bold;
-			border: none;
-			outline: none;
-			font-size: 1.6em;
-			padding: 10px 0px;
+			font-size: 1.5em;
+			padding: 0px;
 			width: 240px;
-			padding-bottom: 8px;
-			border-bottom: 2px solid #333;
-			border-color: transparent;
-			transition: border-color 0.2s ease-in;
+			line-height: 1.1;
 			margin-right: 25px;
-
-			&:focus {
-				border-color: #333;
-			}
 		}
 	}
 }

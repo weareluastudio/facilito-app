@@ -27,7 +27,8 @@ const PermissionsProvider: React.FC = (props) => {
 					history.goBack()
 					window.Alert({
 						title: 'Ocurrió un error',
-						body: 'Actualmente no tienes los permisos necesarios para acceder a esta funcionalidad',
+						body:
+							'Actualmente no tienes los permisos necesarios para acceder a esta funcionalidad.',
 						type: 'error',
 					})
 				}

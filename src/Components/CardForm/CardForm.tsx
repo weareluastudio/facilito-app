@@ -63,9 +63,10 @@ const CardForm = (props: CardFormProps) => {
 	const handleInputChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
 		// ASIGNAR VALOR
 		const { name, value } = ev.target
+		const newValue = name == 'number' ? value.substr(0, 16).trim() : value
 
 		// ACTUALIZAR
-		setState((prevState: CardData) => ({ ...prevState, [name]: value }))
+		setState((prevState: CardData) => ({ ...prevState, [name]: newValue }))
 	}
 
 	// INPUT DE FECHA
@@ -148,8 +149,9 @@ const CardForm = (props: CardFormProps) => {
 					<TextField
 						fullWidth
 						variant='outlined'
-						type='tel'
+						type='number'
 						name='number'
+						value={state.number}
 						label={lang.form.cart.fields[1]}
 						placeholder='4988 4388 4388 4305'
 						onChange={handleInputChange}
