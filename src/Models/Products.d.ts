@@ -36,6 +36,10 @@ interface CurrentProduct {
 interface ProductSelected {
 	product: Product
 	count: number
-	extras: ExtraOpcional[]
+	extras: ExtendExtraOpt[]
 	totalPrice: number
+}
+
+interface ExtendExtraOpt extends ExtraOpcional {
+	title: string
 }

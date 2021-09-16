@@ -33,11 +33,10 @@ export const verifyMinimum = (
 	checkout?: FormCheckout,
 	data?: any
 ) => {
-	console.log(data['payMethod'])
 	if (
 		(checkout?.shippingPrices?.length && !data['shippingMethod']?.length) ||
 		!data['payMethod']?.length ||
-		(checkout?.noEmptyCart && totalPrice < (checkout.minimumPurchase || 0))
+		totalPrice < (checkout?.minimumPurchase || 0)
 	) {
 		window.Alert({
 			title: lang.form.notEmpty.title,

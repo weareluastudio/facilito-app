@@ -43,7 +43,7 @@ const saveUser = (name?: string) => (credential: firebase.default.auth.UserCrede
 				phone: credential.user?.phoneNumber || null,
 				picture: credential.user?.photoURL || null,
 			},
-			true
+			false
 		)
 }
 

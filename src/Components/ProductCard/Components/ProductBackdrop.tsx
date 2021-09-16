@@ -42,7 +42,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 
 	// CONTADOR DE PRODUCTOS
 	const [productsCounter, setProductsCounter] = useState<number>(0)
-	const [extrasCounter, setExtrasCounter] = useState<(ExtraOpcional[] | undefined)[]>([])
+	const [extrasCounter, setExtrasCounter] = useState<(ExtendExtraOpt[] | undefined)[]>([])
 
 	// AGREGAR A CONTADOR
 	const handleProductCounter = (add: number) => () => {
@@ -67,7 +67,7 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 			})
 
 			// CREAR PRODUCTO A ENVIAR
-			const extras = extrasCounter.filter(Boolean).flat() as ExtraOpcional[]
+			const extras = extrasCounter.filter(Boolean).flat() as ExtendExtraOpt[]
 			const price: number =
 				(props.currentProduct?.product.isPromo
 					? props.currentProduct?.product.promoPrice
@@ -110,9 +110,11 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 	}
 
 	// AGREGAR EXTRA SELECCIÓN UNICA
-	const addExtra = (index: number) => (extra: ExtraOpcional[] | undefined) => {
-		setExtrasCounter((extras: (ExtraOpcional[] | undefined)[]) => {
-			extras[index] = extra
+	const addExtra = (index: number, title: string) => (extra: ExtraOpcional[] | undefined) => {
+		setExtrasCounter((extras: (ExtendExtraOpt[] | undefined)[]) => {
+			const extExtra = (extra?.map((ex: ExtraOpcional) => ({ ...ex, title })) ||
+				[]) as ExtendExtraOpt[]
+			extras[index] = extExtra
 			return extras
 		})
 	}
@@ -181,19 +183,19 @@ const ProductBackdrop = (props: ProductBackdropProps) => {
 													<ExtraSelect
 														showCaseMode={props.showCaseMode}
 														extra={extra}
-														onSelect={addExtra(key)}
+														onSelect={addExtra(key, extra.title)}
 													/>
 												) : extra.type === 1 ? (
 													<ExtraMultiple
 														showCaseMode={props.showCaseMode}
 														extra={extra}
-														onSelect={addExtra(key)}
+														onSelect={addExtra(key, extra.title)}
 													/>
 												) : (
 													<ExtraLimited
 														showCaseMode={props.showCaseMode}
 														extra={extra}
-														onSelect={addExtra(key)}
+														onSelect={addExtra(key, extra.title)}
 													/>
 												)}
 											</div>

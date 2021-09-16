@@ -39,31 +39,48 @@ const ProductSidebarList = (props: ProductSidebarProps) => {
 					Object.keys(props.values).map((resp: string, key: number) => {
 						if (resp.startsWith('product')) {
 							if (typeof props.values[resp] === 'object')
-								return props.values[resp].map((product: string[], index: number) => (
-									<div className={Styles.shopProductRow} key={`product_cart_${key}_${index}`}>
-										<img src={product[2]} alt='Product' />
-										<div>
-											{product[7] && <span>{product[7]}</span>}
-											<span>{product[0]}</span>
-											<strong>
-												{props.formData?.badge} {parseFloat(product[1]).toFixed(2)}
-											</strong>
-											<div className={Styles.shopProductExtra}>
-												{props.values[`extras_${resp}`]
-													? props.values[`extras_${resp}`][
-															index
-													  ].map((extra: ExtraOpcional, extraIndex: number) => (
-															<span key={`extra_${resp}_${extraIndex}`}>+ {extra?.name}</span>
-													  ))
-													: null}
+								return props.values[resp].map((product: string[], index: number) => {
+									return (
+										<div className={Styles.shopProductRow} key={`product_cart_${key}_${index}`}>
+											<img src={product[2]} alt='Product' />
+											<div>
+												{product[7] && <span>{product[7]}</span>}
+												<span>{product[0]}</span>
+												<strong>
+													{props.formData?.badge} {parseFloat(product[1]).toFixed(2)}
+												</strong>
+												<div className={Styles.shopProductExtra}>
+													{props.values[`extras_${resp}`]
+														? props.values[`extras_${resp}`][index].map(
+																(extra: ExtendExtraOpt, extraIndex: number) => (
+																	<>
+																		{props.values[`extras_${resp}`] ? (
+																			extraIndex == 0 ? (
+																				<strong>{extra.title}</strong>
+																			) : extra.title !=
+																			  props.values[`extras_${resp}`][index][
+																					Math.max(0, extraIndex - 1)
+																			  ].title ? (
+																				<strong>
+																					<br />
+																					{extra.title}
+																				</strong>
+																			) : null
+																		) : null}
+																		<span key={`extra_${resp}_${extraIndex}`}>+ {extra?.name}</span>
+																	</>
+																)
+														  )
+														: null}
+												</div>
 											</div>
+											<IconButton
+												onClick={removeProducts(props.values, index, resp, props.setFieldValue)}>
+												<Remove />
+											</IconButton>
 										</div>
-										<IconButton
-											onClick={removeProducts(props.values, index, resp, props.setFieldValue)}>
-											<Remove />
-										</IconButton>
-									</div>
-								))
+									)
+								})
 							else return null
 						} else return null
 					})}
