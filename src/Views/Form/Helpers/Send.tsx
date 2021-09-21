@@ -232,7 +232,7 @@ export const sendForm = async (
 						body: `${lang.form.success.body}.${
 							formData?.tracking?.length ? lang.form.successTracking : ''
 						}`,
-						customElements: (
+						customElements: formData?.tracking?.length ? (
 							<div
 								style={{
 									display: 'flex',
@@ -257,7 +257,7 @@ export const sendForm = async (
 									<FileCopy />
 								</IconButton>
 							</div>
-						),
+						) : <></>,
 						onConfirm: () => {
 							if (formData?.tracking?.length)
 								openNewWindow(
