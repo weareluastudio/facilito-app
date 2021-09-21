@@ -55,9 +55,9 @@
 			height: auto;
 			border-radius: 30px;
 			background-color: #fff;
-			padding: 60px 20px 20px 20px;
+			padding: 60px 24px 24px 24px;
 			position: relative;
-			margin: 50px 0px 10px 0px;
+			margin: 60px 0px 10px 0px;
 
 			.cont_img {
 				@include flexPosition(row, center, center);
@@ -78,11 +78,12 @@
 			.cont_info_personal {
 				@include flexPosition(row, space-between, center);
 				width: 100%;
-				margin-top: 20px;
+				margin-top: 24px;
 			}
 
 			p{
 				align-self: flex-start;
+				margin-top: 8px;
 			}
 		}
 	}
