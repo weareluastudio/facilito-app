@@ -30,12 +30,13 @@ export const verifyMinimum = (
 	totalPrice: number,
 	lang: En,
 	badge: string,
+	haveProducts: boolean,
 	checkout?: FormCheckout,
 	data?: any
 ) => {
 	if (
 		(checkout?.shippingPrices?.length && !data['shippingMethod']?.length) ||
-		!data['payMethod']?.length ||
+		(haveProducts && !data['payMethod']?.length) ||
 		totalPrice < (checkout?.minimumPurchase || 0)
 	) {
 		window.Alert({

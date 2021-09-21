@@ -65,7 +65,15 @@ const FormikForm = (props: FormikFormProps) => {
 
 	// ALERTA DE PRODUCTOS
 	const handleProductsErrors = (data: any) => {
-		if (verifyMinimum(getTotalPrice(data), lang, badge, props.formData?.checkout, data))
+		// CONTIENE PRODUCTOS
+		const haveProducts: boolean =
+			props.formData?.components.some((component: BlockComponent) =>
+				component.name.startsWith('product')
+			) || false
+
+		if (
+			verifyMinimum(getTotalPrice(data), lang, badge, haveProducts, props.formData?.checkout, data)
+		)
 			props.sendFormEvent(data, resetForm)
 		else resetForm()
 	}
