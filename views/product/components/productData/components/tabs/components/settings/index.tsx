@@ -37,6 +37,26 @@ const Settings: React.FC<GeneralProps> = ({ show, productRef }) => {
 				<FormControlLabel
 					control={
 						<Switch
+							name='featured'
+							color='primary'
+							onChange={handleSwitch}
+							defaultChecked={productRef.current.featured}
+						/>
+					}
+					label={$`Configurar como producto variable`}
+				/>
+				<div className={Styles.rowInfo}>
+					<InfoTwoTone />
+					<p>{$`Este producto puede variar en precio y cada variación tiene un stock independiente.`}</p>
+				</div>
+			</div>
+
+			<hr />
+
+			<div className={Styles.row}>
+				<FormControlLabel
+					control={
+						<Switch
 							name='isPromo'
 							color='primary'
 							onChange={handleSwitch}
@@ -69,9 +89,7 @@ const Settings: React.FC<GeneralProps> = ({ show, productRef }) => {
 				/>
 				<div className={Styles.rowInfo}>
 					<InfoTwoTone />
-					<p>
-						{$`Los productos destacados se mostrarán automáticamente si añades un campo de destacado.`}
-					</p>
+					<p>{$`Los productos destacados se mostrarán si añades un campo de destacado.`}</p>
 				</div>
 			</div>
 
@@ -91,7 +109,7 @@ const Settings: React.FC<GeneralProps> = ({ show, productRef }) => {
 				/>
 				<div className={Styles.rowInfo}>
 					<InfoTwoTone />
-					<p>{$`Los productos marcados como inactivos no se mostraran en ninguna tienda en donde se haya agregado.`}</p>
+					<p>{$`Los productos marcados como inactivos no se mostraran en ninguna tienda.`}</p>
 				</div>
 			</div>
 		</div>

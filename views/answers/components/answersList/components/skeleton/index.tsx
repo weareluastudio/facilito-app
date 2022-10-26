@@ -11,11 +11,7 @@ import Styles from './style.module.scss'
 
 const AnswersListItemSkeleton: React.FC = () => (
 	<Stack direction='row' spacing={1} alignItems='center' sx={{ mb: 1 }}>
-		<Skeleton
-			height={45}
-			width={45}
-			sx={{ minWidth: '45px', transform: 'none' }}
-		/>
+		<Skeleton height={45} width={45} sx={{ minWidth: '45px', transform: 'none' }} />
 		<Skeleton height={50} width='50%' sx={{ transform: 'none' }} />
 		<Skeleton height={50} width='50%' sx={{ transform: 'none' }} />
 		<Skeleton height={50} width='50%' sx={{ transform: 'none' }} />

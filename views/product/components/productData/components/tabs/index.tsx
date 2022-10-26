@@ -69,7 +69,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({ productRef }) => {
 					<Tab
 						className={Styles.tab}
 						icon={<SettingsTwoToneIcon />}
-						label={width <= 730 ? undefined : $`Opciones`}
+						label={width <= 730 ? undefined : $`Ajustes`}
 					/>
 				</Tabs>
 				<General show={tabIndex === 0} productRef={productRef} />
