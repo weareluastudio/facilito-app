@@ -8,7 +8,7 @@
 	"main": "server.js",
 	"scripts": {
 		"find:unused": "next-unused",
-		"next-dev": "NODE_OPTIONS='--inspect' next dev",
+		"next-dev": "next dev",
 		"strings": "node langServer.js",
 		"doc": "typedoc",
 		"dev": "npm-run-all --parallel next-dev strings",
@@ -52,6 +52,7 @@
 		"react": "^18.2.0",
 		"react-beautiful-dnd": "^13.1.1",
 		"react-big-calendar": "^1.5.0",
+		"react-chartjs-2": "^5.2.0",
 		"react-credit-cards": "github:kevinmarangoni/react-credit-cards-updated",
 		"react-dom": "^18.2.0",
 		"react-google-recaptcha": "^2.1.0",
