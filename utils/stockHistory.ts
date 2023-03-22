@@ -88,3 +88,17 @@ export const stockListener = async (
 		setStockHistory(stockRowsArray)
 	})
 }
+
+export const getStockHistory = async (companyID?: string, formID?: string) => {
+	const { getDoc } = await import('firebase/firestore')
+
+	if (companyID && formID) {
+		try {
+			const docRef = await getStockHistoryDoc(companyID, formID)
+
+			return getDoc(docRef)
+		} catch (e) {
+			console.log('')
+		}
+	}
+}

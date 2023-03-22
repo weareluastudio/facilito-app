@@ -11,6 +11,12 @@ interface StockHistoryData {
 	}
 }
 
+interface StockHistoryCollection {
+	id: string
+	date: Date
+	data: StockHistoryData
+}
+
 interface FormStockHistory {
 	data: StockHistoryData[]
 	dates: Date[]
