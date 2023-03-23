@@ -9,10 +9,15 @@ import { Box } from '@mui/material'
 import BusinessContext from 'context/business'
 // import { getProduct, getProducts } from 'utils/products'
 import { getStockHistory } from 'utils/stockHistory'
-// import { PDFDownloadLink, Document, Page } from '@react-pdf/renderer'
-// import CreatePDF from 'components/pdf'
+// import { getProducts } from 'utils/products'
+import PDFDownlaod from 'components/pdf/download'
+import CreatePDF from 'components/pdf/create'
 
-const Venta = () => {
+interface Props {
+	loading: boolean
+}
+
+const Venta: React.FC<Props> = ({ loading }) => {
 	const [show, setshow] = useState(false)
 	const [data, setData] = useState<StockHistoryCollection[]>([])
 
@@ -98,11 +103,8 @@ const Venta = () => {
 						<PieChart />
 					</Box>
 				)}
-				{/* <div>
-					<PDFDownloadLink document={<CreatePDF />} fileName='somename.pdf'>
-						{({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
-					</PDFDownloadLink>
-				</div> */}
+				<PDFDownlaod />
+				{/* <CreatePDF /> */}
 			</View>
 		</div>
 	)
