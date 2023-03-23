@@ -1,28 +1,32 @@
-import useStrings from 'hooks/lang'
+// import useStrings from 'hooks/lang'
 import React from 'react'
 import Styles from './style.module.scss'
 
-const TableBody = (style: React.CSSProperties) => {
+interface TableBodyProps {
+	data: StockHistoryCollection
+	style: React.CSSProperties
+}
+
+const TableBody = ({ style, data }: TableBodyProps) => {
+	console.log(data)
 	// STRINGS
-	const { $ } = useStrings()
+	// const { $ } = useStrings()
 
 	return (
 		<>
-			<div className={Styles.tableHeader} style={style}>
-				<strong>
-					{/* <LocalGroceryStoreTwoToneIcon /> */}
-					{$`Producto`}
-				</strong>
-				<strong>
-					{/* <LocalOfferTwoToneIcon /> */}
-					{$`
-Resumen de Precio`}
-				</strong>
-				<strong>
-					{/* <EventTwoToneIcon /> */}
-					{$`Fecha`}
-				</strong>
-				<strong>{$`Almacenar`}</strong>
+			<div className={Styles.row} style={style} key={data.date.toLocaleString()}>
+				<span>
+					<i>{data?.data?.product?.name || ''}</i>
+				</span>
+				<span>
+					<i>{data?.data?.product?.sku || ''}</i>
+				</span>
+				<span>
+					<i>{data?.date?.toLocaleString()}</i>
+				</span>
+				<span>
+					<i>{data?.date?.toLocaleString()}</i>
+				</span>
 			</div>
 		</>
 	)

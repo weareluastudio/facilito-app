@@ -1,7 +1,7 @@
 import Header from 'components/header'
 import View from 'components/view'
 import React, { useContext, useEffect, useState } from 'react'
-import Index from './components/table'
+import Table from './components/table'
 import Product from './components/table/Product'
 import BarChart from 'components/charts/barChart'
 import PieChart from 'components/charts/pieChart'
@@ -9,9 +9,18 @@ import { Box } from '@mui/material'
 import BusinessContext from 'context/business'
 // import { getProduct, getProducts } from 'utils/products'
 import { getStockHistory } from 'utils/stockHistory'
+// import { PDFDownloadLink, Document, Page } from '@react-pdf/renderer'
+// import CreatePDF from 'components/pdf'
 
 const Venta = () => {
+	const [show, setshow] = useState(false)
 	const [data, setData] = useState<StockHistoryCollection[]>([])
+
+	const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+		e.preventDefault()
+		setshow((prev) => !prev)
+		console.log(!show)
+	}
 
 	// BUSINESS
 	const businessCtx = useContext(BusinessContext)
@@ -47,29 +56,53 @@ const Venta = () => {
 		<div>
 			<View>
 				<Header />
-				<Index
-					filter={''}
-					setFilter={() => {
-						console.log('')
-					}}
-				/>
+				{data.length > 0 && (
+					<Table
+						data={data}
+						filter={''}
+						setFilter={() => {
+							console.log('')
+						}}
+					/>
+				)}
 				<Product
 					filter={''}
 					setFilter={() => {
 						console.log('')
 					}}
 				/>
-				<Box
-					sx={{
-						display: 'flex',
-						justifyContent: 'center',
-						alignItems: 'center',
-						flexWrap: 'wrap',
-						gap: 7,
+				<button
+					onClick={handleClick}
+					style={{
+						backgroundColor: '#CB9425',
+						outline: 'none',
+						border: 'none',
+						padding: '10px',
+						cursor: 'pointer',
+						borderRadius: '5px',
+						color: 'white',
+						fontWeight: 500,
 					}}>
-					<BarChart />
-					<PieChart />
-				</Box>
+					{show ? 'HIDE GRAPH' : 'SHOW GRAPH'}
+				</button>
+				{show && (
+					<Box
+						sx={{
+							display: 'flex',
+							justifyContent: 'center',
+							alignItems: 'center',
+							flexWrap: 'wrap',
+							gap: 7,
+						}}>
+						<BarChart />
+						<PieChart />
+					</Box>
+				)}
+				{/* <div>
+					<PDFDownloadLink document={<CreatePDF />} fileName='somename.pdf'>
+						{({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
+					</PDFDownloadLink>
+				</div> */}
 			</View>
 		</div>
 	)

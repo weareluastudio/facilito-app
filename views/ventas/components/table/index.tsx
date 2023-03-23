@@ -10,29 +10,35 @@ import TableHead from '../tablehead/table 1/TableHead'
 import TableBody from '../tablebody/table 1/tableBody'
 
 import Styles from './style.module.scss'
-import { Table } from '@mui/material'
 
 interface ProductListProps {
 	filter: string
 	setFilter: (newFilter: string) => void
+	data: StockHistoryCollection[]
 }
-const Index: React.FC<ProductListProps> = ({ filter, setFilter }) => {
+const Table: React.FC<ProductListProps> = ({ filter, setFilter, data }) => {
 	return (
 		<div className={Styles.container}>
 			<TableContainer component={Paper} style={{ backgroundColor: 'rgb(252, 252, 252)' }}>
-				<Table>
-					<List height={272} itemSize={68} width='100%' itemCount={1}>
-						{({ style }) => (
-							<>
+				<List
+					height={272}
+					itemSize={68}
+					width='100%'
+					className={Styles.listContainer}
+					itemCount={data.length === 0 ? 4 : data.length + 1}>
+					{({ index, style }) => (
+						<>
+							{index === 0 ? (
 								<TableHead style={style} key='header_00' filter={filter} setFilter={setFilter} />
-								<TableBody />
-							</>
-						)}
-					</List>
-				</Table>
+							) : (
+								data && <TableBody data={data[index - 1]} style={style} />
+							)}
+						</>
+					)}
+				</List>
 			</TableContainer>
 		</div>
 	)
 }
 
-export default Index
+export default Table
