@@ -41,12 +41,19 @@ const styles = StyleSheet.create({
 		marginTop: 5,
 		fontSize: 10,
 	},
+	head: {
+		textAlign: 'center',
+		marginBottom: '12px',
+	},
 })
 
 const VentasPdfGenerator = ({ data, filename }: VentasPdfGeneratorProps) => {
 	const pdf = (
 		<Document>
 			<Page style={styles.body}>
+				<View>
+					<Text style={styles.head}>Reporte de Ventas</Text>
+				</View>
 				<View style={styles.table}>
 					<View style={styles.tableRow}>
 						<View style={styles.tableCol}>
@@ -69,13 +76,13 @@ const VentasPdfGenerator = ({ data, filename }: VentasPdfGeneratorProps) => {
 									<Text style={styles.tableCell}>{item?.data?.product?.name}</Text>
 								</View>
 								<View style={styles.tableCol}>
-									<Text style={styles.tableCell}>{item.data.product.sku}</Text>
+									<Text style={styles.tableCell}>{item?.data?.product?.sku}</Text>
 								</View>
 								<View style={styles.tableCol}>
 									<Text style={styles.tableCell}>{item?.date && dateToString(item?.date)}</Text>
 								</View>
 								<View style={styles.tableCol}>
-									<Text style={styles.tableCell}>{item.id}</Text>
+									<Text style={styles.tableCell}>{item?.id}</Text>
 								</View>
 							</View>
 						)
