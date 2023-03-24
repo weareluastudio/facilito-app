@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic'
 import Header from 'components/header'
 import View from 'components/view'
 import React, { useContext, useEffect, useState } from 'react'
@@ -5,12 +6,13 @@ import Table from './components/table'
 import Product from './components/table/Product'
 import BarChart from 'components/charts/barChart'
 import PieChart from 'components/charts/pieChart'
-import { Box, Button } from '@mui/material'
+import { Box } from '@mui/material'
 import BusinessContext from 'context/business'
 // import { getProduct, getProducts } from 'utils/products'
 import { getStockHistory } from 'utils/stockHistory'
-// import { getProducts } from 'utils/products'
-import generatePdfDocument from 'utils/generate-pdf'
+const PDF = dynamic(() => import('./pdf'), {
+	ssr: false,
+})
 
 const Venta = () => {
 	const [show, setshow] = useState(false)
@@ -24,17 +26,6 @@ const Venta = () => {
 
 	// BUSINESS
 	const businessCtx = useContext(BusinessContext)
-
-	const pages = [
-		<Table
-			key={0}
-			data={data}
-			filter={''}
-			setFilter={() => {
-				console.log('')
-			}}
-		/>,
-	]
 
 	useEffect(() => {
 		console.log(data)
@@ -109,12 +100,7 @@ const Venta = () => {
 						<PieChart />
 					</Box>
 				)}
-				<Button
-					onClick={() => {
-						generatePdfDocument(pages, 'document.pdf')
-					}}>
-					Generate PDF
-				</Button>
+				{data && <PDF data={data} />}
 			</View>
 		</div>
 	)
