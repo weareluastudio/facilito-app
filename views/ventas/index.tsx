@@ -100,7 +100,7 @@ const Venta = () => {
 						<PieChart />
 					</Box>
 				)}
-				{data && <PDF data={data} />}
+				{data.length > 0 && <PDF data={data} />}
 			</View>
 		</div>
 	)

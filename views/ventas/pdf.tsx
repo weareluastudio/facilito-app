@@ -1,31 +1,85 @@
-import React, { useState } from 'react'
-import {
-	PDFDownloadLink,
-	PDFViewer,
-	Document,
-	Image,
-	Note,
-	Page,
-	StyleSheet,
-	Text,
-	View,
-} from '@react-pdf/renderer'
+import React from 'react'
+import { PDFDownloadLink, StyleSheet, Document, Page, Text, View } from '@react-pdf/renderer'
+import { dateToString } from 'utils/tools'
 
 interface VentasPdfGeneratorProps {
 	data: StockHistoryCollection[]
 	filename?: string
 }
 
+const styles = StyleSheet.create({
+	body: {
+		padding: '20px',
+	},
+	table: {
+		// display: 'table',
+		width: 'auto',
+		borderStyle: 'solid',
+		borderWidth: 1,
+		borderRightWidth: 0,
+		borderBottomWidth: 0,
+	},
+	tableRow: {
+		margin: 'auto',
+		flexDirection: 'row',
+	},
+	tableHeader: {
+		fontWeight: 600,
+		backgroundColor: 'rgb(0, 0, 0, 0.5)',
+		fontSize: '15px',
+		textAlign: 'center',
+	},
+	tableCol: {
+		width: '25%',
+		borderStyle: 'solid',
+		borderWidth: 1,
+		borderLeftWidth: 0,
+		borderTopWidth: 0,
+	},
+	tableCell: {
+		margin: 'auto',
+		marginTop: 5,
+		fontSize: 10,
+	},
+})
+
 const VentasPdfGenerator = ({ data, filename }: VentasPdfGeneratorProps) => {
 	const pdf = (
 		<Document>
-			<Page wrap>
-				<View>
-					<Text>Dynamic Items:</Text>
-					{data.map((item) => {
-						return <Text key={item.date.toLocaleString()}>{item.data.product.name}</Text>
+			<Page style={styles.body}>
+				<View style={styles.table}>
+					<View style={styles.tableRow}>
+						<View style={styles.tableCol}>
+							<Text style={styles.tableHeader}>Product</Text>
+						</View>
+						<View style={styles.tableCol}>
+							<Text style={styles.tableHeader}>Price Summary</Text>
+						</View>
+						<View style={styles.tableCol}>
+							<Text style={styles.tableHeader}>Date</Text>
+						</View>
+						<View style={styles.tableCol}>
+							<Text style={styles.tableHeader}>Store</Text>
+						</View>
+					</View>
+					{data.map((item, index) => {
+						return (
+							<View key={index} style={styles.tableRow}>
+								<View style={styles.tableCol}>
+									<Text style={styles.tableCell}>{item?.data?.product?.name}</Text>
+								</View>
+								<View style={styles.tableCol}>
+									<Text style={styles.tableCell}>{item.data.product.sku}</Text>
+								</View>
+								<View style={styles.tableCol}>
+									<Text style={styles.tableCell}>{item?.date && dateToString(item?.date)}</Text>
+								</View>
+								<View style={styles.tableCol}>
+									<Text style={styles.tableCell}>{item.id}</Text>
+								</View>
+							</View>
+						)
 					})}
-					<Text>End Dynamic Items</Text>
 				</View>
 			</Page>
 		</Document>
