@@ -5,19 +5,14 @@ import Table from './components/table'
 import Product from './components/table/Product'
 import BarChart from 'components/charts/barChart'
 import PieChart from 'components/charts/pieChart'
-import { Box } from '@mui/material'
+import { Box, Button } from '@mui/material'
 import BusinessContext from 'context/business'
 // import { getProduct, getProducts } from 'utils/products'
 import { getStockHistory } from 'utils/stockHistory'
 // import { getProducts } from 'utils/products'
-import PDFDownlaod from 'components/pdf/download'
-import CreatePDF from 'components/pdf/create'
+import generatePdfDocument from 'utils/generate-pdf'
 
-interface Props {
-	loading: boolean
-}
-
-const Venta: React.FC<Props> = ({ loading }) => {
+const Venta = () => {
 	const [show, setshow] = useState(false)
 	const [data, setData] = useState<StockHistoryCollection[]>([])
 
@@ -29,6 +24,17 @@ const Venta: React.FC<Props> = ({ loading }) => {
 
 	// BUSINESS
 	const businessCtx = useContext(BusinessContext)
+
+	const pages = [
+		<Table
+			key={0}
+			data={data}
+			filter={''}
+			setFilter={() => {
+				console.log('')
+			}}
+		/>,
+	]
 
 	useEffect(() => {
 		console.log(data)
@@ -103,8 +109,12 @@ const Venta: React.FC<Props> = ({ loading }) => {
 						<PieChart />
 					</Box>
 				)}
-				<PDFDownlaod />
-				{/* <CreatePDF /> */}
+				<Button
+					onClick={() => {
+						generatePdfDocument(pages, 'document.pdf')
+					}}>
+					Generate PDF
+				</Button>
 			</View>
 		</div>
 	)

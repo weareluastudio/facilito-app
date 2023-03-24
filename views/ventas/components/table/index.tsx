@@ -18,7 +18,7 @@ interface ProductListProps {
 }
 const Table: React.FC<ProductListProps> = ({ filter, setFilter, data }) => {
 	return (
-		<div className={Styles.container}>
+		<div id='printable' className={Styles.container}>
 			<TableContainer component={Paper} style={{ backgroundColor: 'rgb(252, 252, 252)' }}>
 				<List
 					height={272}

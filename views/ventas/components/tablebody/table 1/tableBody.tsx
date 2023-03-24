@@ -9,25 +9,23 @@ interface TableBodyProps {
 }
 
 const TableBody = ({ style, data }: TableBodyProps) => {
-	const date = new Date(data.date)
-	console.log(date)
 	// STRINGS
 	// const { $ } = useStrings()
 
 	return (
 		<>
-			<div className={Styles.row} style={style} key={data.data.product.sku}>
+			<div className={Styles.row} style={style} key={data?.data?.product?.sku}>
 				<span>
 					<i>{data?.data?.product?.name || ''}</i>
 				</span>
 				<span>
-					<i>{`${data.data.outputs}`}</i>
+					<i>{data?.date && dateToString(data?.date)}</i>
 				</span>
 				<span>
-					<i>{(data.date && dateToString(data.date)) || ''}</i>
+					<i>{(data?.date && dateToString(data?.date)) || ''}</i>
 				</span>
 				<span>
-					<i>{data.id || ''}</i>
+					<i>{data?.id || ''}</i>
 				</span>
 			</div>
 		</>
