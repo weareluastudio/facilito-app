@@ -24,12 +24,18 @@ const BarChart = ({ setImage }: any) => {
 
 	useEffect(() => {
 		if (ref.current) {
-			console.clear()
-			console.log('Ref: ', ref)
-			console.log(ref.current.toBase64Image)
-			const canvas = ref.current.canvas.toDataURL()
-			console.log(canvas)
-			setImage('bar', canvas)
+			const timeout = setTimeout(() => {
+				const canvas = ref.current?.toBase64Image()
+				console.log(canvas)
+				// console.clear()
+				// console.log('Ref: ', ref)
+				// console.log(ref.current.toBase64Image)
+				// const canvas = ref.current.canvas.toDataURL()
+				// console.log(canvas)
+				setImage('bar', canvas)
+			}, 250)
+
+			return () => clearTimeout(timeout)
 		}
 	}, [ref])
 

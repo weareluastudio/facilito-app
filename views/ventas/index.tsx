@@ -107,7 +107,6 @@ const Venta = () => {
 							gap: 7,
 						}}>
 						<BarChart setImage={setChartImage} />
-						<img src={image.bar} />
 						<PieChart />
 					</Box>
 				)}

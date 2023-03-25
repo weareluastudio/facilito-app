@@ -1,7 +1,7 @@
 import React from 'react'
 import { PDFDownloadLink, StyleSheet, Document, Page, Text, View, Image } from '@react-pdf/renderer'
 import { dateToString } from 'utils/tools'
-
+import html2canvas from 'html2canvas'
 interface VentasPdfGeneratorProps {
 	data: StockHistoryCollection[]
 	filename?: string
@@ -10,7 +10,6 @@ interface VentasPdfGeneratorProps {
 		src: string
 	}[]
 }
-
 const styles = StyleSheet.create({
 	body: {
 		padding: '20px',
