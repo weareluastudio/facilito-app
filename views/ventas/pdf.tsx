@@ -1,12 +1,11 @@
 import React from 'react'
 import { PDFDownloadLink, StyleSheet, Document, Page, Text, View, Image } from '@react-pdf/renderer'
 import { dateToString } from 'utils/tools'
-import html2canvas from 'html2canvas'
 interface VentasPdfGeneratorProps {
 	data: StockHistoryCollection[]
 	filename?: string
 	images: {
-		type: 'bar' | 'pie'
+		type: 'bar' | 'pie' | 'line'
 		src: string
 	}[]
 }
@@ -16,6 +15,7 @@ const styles = StyleSheet.create({
 	},
 	table: {
 		// display: 'table',
+		margin: '20px',
 		width: 'auto',
 		borderStyle: 'solid',
 		borderWidth: 1,
@@ -39,6 +39,13 @@ const styles = StyleSheet.create({
 		borderLeftWidth: 0,
 		borderTopWidth: 0,
 	},
+	tableColsecond: {
+		width: '20%',
+		borderStyle: 'solid',
+		borderWidth: 1,
+		borderLeftWidth: 0,
+		borderTopWidth: 0,
+	},
 	tableCell: {
 		margin: 'auto',
 		marginTop: 5,
@@ -48,8 +55,25 @@ const styles = StyleSheet.create({
 		textAlign: 'center',
 		marginBottom: '12px',
 	},
+	Charts: {
+		display: 'flex',
+		flexDirection: 'row',
+		flexWrap: 'wrap',
+		gap: '20px',
+		alignItems: 'center',
+		justifyContent: 'center',
+	},
 	barChart: {
-		marginTop: '12px',
+		paddingTop: '20px',
+		width: '100%',
+	},
+	pieChart: {
+		height: '220px',
+		width: '220px',
+	},
+	lineChart: {
+		width: '300px',
+		// height: '300px',
 	},
 })
 
@@ -96,17 +120,66 @@ const VentasPdfGenerator = ({ data, filename, images }: VentasPdfGeneratorProps)
 						)
 					})}
 				</View>
-				<View>
-					{images.map((image, index) => {
-						// if (image.src.length > 0)
+				<View style={styles.table}>
+					<View style={styles.tableRow}>
+						<View style={styles.tableColsecond}>
+							<Text style={styles.tableHeader}>Product</Text>
+						</View>
+						<View style={styles.tableColsecond}>
+							<Text style={styles.tableHeader}>Price Summary</Text>
+						</View>
+						<View style={styles.tableColsecond}>
+							<Text style={styles.tableHeader}>Date</Text>
+						</View>
+						<View style={styles.tableColsecond}>
+							<Text style={styles.tableHeader}>Customer</Text>
+						</View>
+						<View style={styles.tableColsecond}>
+							<Text style={styles.tableHeader}>Store</Text>
+						</View>
+					</View>
+					{data.map((item, index) => {
 						return (
-							<View key={index}>
-								<Image src={image.src} cache />
+							<View key={index} style={styles.tableRow}>
+								<View style={styles.tableColsecond}>
+									<Text style={styles.tableCell}>{item?.data?.product?.name}</Text>
+								</View>
+								<View style={styles.tableColsecond}>
+									<Text style={styles.tableCell}>{item?.data?.product?.sku}</Text>
+								</View>
+								<View style={styles.tableColsecond}>
+									<Text style={styles.tableCell}>{item?.date && dateToString(item?.date)}</Text>
+								</View>
+								<View style={styles.tableColsecond}>
+									<Text style={styles.tableCell}>{item?.data.customer.name}</Text>
+								</View>
+								<View style={styles.tableColsecond}>
+									<Text style={styles.tableCell}>{item?.id}</Text>
+								</View>
 							</View>
 						)
-						// else {
-						// 	return null
-						// }
+					})}
+				</View>
+			</Page>
+			<Page style={styles.body}>
+				<View>
+					<Text style={styles.head}>Charts de Ventas</Text>
+				</View>
+				<View style={styles.Charts}>
+					{images.map((image, index) => {
+						return (
+							<View
+								key={index}
+								style={
+									image.type === 'line'
+										? styles.lineChart
+										: image.type === 'bar'
+										? styles.barChart
+										: styles.pieChart
+								}>
+								<Image source={image.src} cache />
+							</View>
+						)
 					})}
 				</View>
 			</Page>
@@ -125,12 +198,7 @@ const VentasPdfGenerator = ({ data, filename, images }: VentasPdfGeneratorProps)
 				}}
 				document={pdf}
 				fileName={filename || new Date().getTime() + '.pdf'}>
-				{({ error }) => {
-					if (error) {
-						console.log(error)
-						return 'Sorry! an error occured'
-					}
-
+				{() => {
 					return 'Download Report'
 				}}
 			</PDFDownloadLink>

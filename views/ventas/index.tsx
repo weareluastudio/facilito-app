@@ -10,6 +10,8 @@ import { Box } from '@mui/material'
 import BusinessContext from 'context/business'
 // import { getProduct, getProducts } from 'utils/products'
 import { getStockHistory } from 'utils/stockHistory'
+import LineChart from 'components/charts/lineChart'
+import { getProduct } from 'utils/products'
 const PDF = dynamic(() => import('./pdf'), {
 	ssr: false,
 })
@@ -20,6 +22,7 @@ const Venta = () => {
 	const [image, setImage] = useState({
 		bar: '',
 		pie: '',
+		line: '',
 	})
 
 	const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -28,7 +31,7 @@ const Venta = () => {
 		console.log(!show)
 	}
 
-	const setChartImage = (type: 'bar' | 'pie', src: string) => {
+	const setChartImage = (type: 'bar' | 'pie' | 'line', src: string) => {
 		console.log(type, src)
 		setImage((prev) => ({ ...prev, [type]: src }))
 		console.log(image)
@@ -38,8 +41,17 @@ const Venta = () => {
 	const businessCtx = useContext(BusinessContext)
 
 	useEffect(() => {
-		console.log(data)
-	}, [data])
+		if (data.length > 0) {
+			data.map((item) => {
+				if (item?.data?.product?.sku)
+					getProduct(item?.data?.product?.sku, businessCtx.business?.id)
+						.then((d) => console.log('Data: ', d))
+						.catch((err) => console.log(err))
+
+				return 0
+			})
+		}
+	}, [businessCtx.business?.id, data])
 
 	useEffect(() => {
 		businessCtx.business?.forms?.map((form) => {
@@ -78,6 +90,7 @@ const Venta = () => {
 					/>
 				)}
 				<Product
+					data={data}
 					filter={''}
 					setFilter={() => {
 						console.log('')
@@ -107,11 +120,19 @@ const Venta = () => {
 							gap: 7,
 						}}>
 						<BarChart setImage={setChartImage} />
-						<PieChart />
+						<PieChart setImage={setChartImage} />
+						<LineChart setImage={setChartImage} />
 					</Box>
 				)}
 				{data.length > 0 && image.bar.length > 0 && (
-					<PDF data={data} images={[{ type: 'bar', src: image.bar }]} />
+					<PDF
+						data={data}
+						images={[
+							{ type: 'bar', src: image.bar },
+							{ type: 'pie', src: image.pie },
+							{ type: 'line', src: image.line },
+						]}
+					/>
 				)}
 			</View>
 		</div>

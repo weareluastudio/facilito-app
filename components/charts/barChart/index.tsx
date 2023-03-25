@@ -26,12 +26,6 @@ const BarChart = ({ setImage }: any) => {
 		if (ref.current) {
 			const timeout = setTimeout(() => {
 				const canvas = ref.current?.toBase64Image()
-				console.log(canvas)
-				// console.clear()
-				// console.log('Ref: ', ref)
-				// console.log(ref.current.toBase64Image)
-				// const canvas = ref.current.canvas.toDataURL()
-				// console.log(canvas)
 				setImage('bar', canvas)
 			}, 250)
 

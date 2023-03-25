@@ -19,7 +19,7 @@ const TableBody = ({ style, data }: TableBodyProps) => {
 					<i>{data?.data?.product?.name || ''}</i>
 				</span>
 				<span>
-					<i>{data?.date && dateToString(data?.date)}</i>
+					<i>{data?.data?.product?.sku}</i>
 				</span>
 				<span>
 					<i>{(data?.date && dateToString(data?.date)) || ''}</i>
