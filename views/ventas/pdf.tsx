@@ -1,10 +1,14 @@
 import React from 'react'
-import { PDFDownloadLink, StyleSheet, Document, Page, Text, View } from '@react-pdf/renderer'
+import { PDFDownloadLink, StyleSheet, Document, Page, Text, View, Image } from '@react-pdf/renderer'
 import { dateToString } from 'utils/tools'
 
 interface VentasPdfGeneratorProps {
 	data: StockHistoryCollection[]
 	filename?: string
+	images: {
+		type: 'bar' | 'pie'
+		src: string
+	}[]
 }
 
 const styles = StyleSheet.create({
@@ -47,7 +51,7 @@ const styles = StyleSheet.create({
 	},
 })
 
-const VentasPdfGenerator = ({ data, filename }: VentasPdfGeneratorProps) => {
+const VentasPdfGenerator = ({ data, filename, images }: VentasPdfGeneratorProps) => {
 	const pdf = (
 		<Document>
 			<Page style={styles.body}>
@@ -86,6 +90,19 @@ const VentasPdfGenerator = ({ data, filename }: VentasPdfGeneratorProps) => {
 								</View>
 							</View>
 						)
+					})}
+				</View>
+				<View>
+					{images.map((image, index) => {
+						// if (image.src.length > 0)
+						return (
+							<View key={index}>
+								<Image src={image.src} cache />
+							</View>
+						)
+						// else {
+						// 	return null
+						// }
 					})}
 				</View>
 			</Page>

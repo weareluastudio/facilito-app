@@ -1,14 +1,17 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 
 import { Bar } from 'react-chartjs-2'
 import { Chart, CategoryScale } from 'chart.js/auto'
 import { Box } from '@mui/material'
+import { ChartJSOrUndefined } from 'react-chartjs-2/dist/types'
 
-const BarChart = () => {
+const BarChart = ({ setImage }: any) => {
+	const ref = useRef<ChartJSOrUndefined<'bar', number[], string>>(null)
+
 	Chart.register(CategoryScale)
 	const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July']
 	const data = {
-		labels: labels,
+		labels,
 		datasets: [
 			{
 				label: 'Products',
@@ -18,6 +21,16 @@ const BarChart = () => {
 			},
 		],
 	}
+
+	useEffect(() => {
+		if (ref.current) {
+			const canvas = ref.current.toBase64Image()
+			console.log(canvas)
+			setImage('bar', canvas)
+			console.log(ref)
+		}
+	}, [ref])
+
 	return (
 		<>
 			<Box
@@ -25,7 +38,7 @@ const BarChart = () => {
 					width: 600,
 					height: 300,
 				}}>
-				<Bar data={data} />
+				<Bar ref={ref} data={data} />
 			</Box>
 		</>
 	)

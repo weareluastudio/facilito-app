@@ -17,11 +17,22 @@ const PDF = dynamic(() => import('./pdf'), {
 const Venta = () => {
 	const [show, setshow] = useState(false)
 	const [data, setData] = useState<StockHistoryCollection[]>([])
+	const [image, setImage] = useState({
+		bar: '',
+		pie: '',
+	})
 
 	const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault()
 		setshow((prev) => !prev)
 		console.log(!show)
+	}
+
+	const setChartImage = (type: 'bar' | 'pie', src: string) => {
+		console.clear()
+		console.log(type, src)
+		setImage((prev) => ({ ...prev, [type]: src }))
+		console.log(image)
 	}
 
 	// BUSINESS
@@ -96,11 +107,13 @@ const Venta = () => {
 							flexWrap: 'wrap',
 							gap: 7,
 						}}>
-						<BarChart />
+						<BarChart setImage={setChartImage} />
 						<PieChart />
 					</Box>
 				)}
-				{data.length > 0 && <PDF data={data} />}
+				{data.length > 0 && image.bar.length > 0 && (
+					<PDF data={data} images={[{ type: 'bar', src: image.bar }]} />
+				)}
 			</View>
 		</div>
 	)
