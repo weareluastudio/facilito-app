@@ -49,9 +49,14 @@ const styles = StyleSheet.create({
 		textAlign: 'center',
 		marginBottom: '12px',
 	},
+	barChart: {
+		marginTop: '12px',
+	},
 })
 
 const VentasPdfGenerator = ({ data, filename, images }: VentasPdfGeneratorProps) => {
+	console.log(images)
+
 	const pdf = (
 		<Document>
 			<Page style={styles.body}>

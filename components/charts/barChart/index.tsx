@@ -24,10 +24,12 @@ const BarChart = ({ setImage }: any) => {
 
 	useEffect(() => {
 		if (ref.current) {
-			const canvas = ref.current.toBase64Image()
+			console.clear()
+			console.log('Ref: ', ref)
+			console.log(ref.current.toBase64Image)
+			const canvas = ref.current.canvas.toDataURL()
 			console.log(canvas)
 			setImage('bar', canvas)
-			console.log(ref)
 		}
 	}, [ref])
 

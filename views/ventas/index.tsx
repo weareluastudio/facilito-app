@@ -29,7 +29,6 @@ const Venta = () => {
 	}
 
 	const setChartImage = (type: 'bar' | 'pie', src: string) => {
-		console.clear()
 		console.log(type, src)
 		setImage((prev) => ({ ...prev, [type]: src }))
 		console.log(image)
@@ -108,6 +107,7 @@ const Venta = () => {
 							gap: 7,
 						}}>
 						<BarChart setImage={setChartImage} />
+						<img src={image.bar} />
 						<PieChart />
 					</Box>
 				)}
