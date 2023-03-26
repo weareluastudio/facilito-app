@@ -6,9 +6,10 @@ import { dateToString } from 'utils/tools'
 interface TableBodyProps {
 	data: StockHistoryCollection
 	style: React.CSSProperties
+	pdata: Product[]
 }
 
-const TableBody = ({ style, data }: TableBodyProps) => {
+const TableBody = ({ style, data, pdata }: TableBodyProps) => {
 	// STRINGS
 	// const { $ } = useStrings()
 
@@ -19,7 +20,10 @@ const TableBody = ({ style, data }: TableBodyProps) => {
 					<i>{data?.data?.product?.name || ''}</i>
 				</span>
 				<span>
-					<i>{data?.data?.product?.sku}</i>
+					<i>
+						{Number(pdata.filter((item) => item?.sku === data?.data?.product?.sku)[0]?.price || 0) *
+							Number(data?.data?.outputs || 0)}
+					</i>
 				</span>
 				<span>
 					<i>{(data?.date && dateToString(data?.date)) || ''}</i>

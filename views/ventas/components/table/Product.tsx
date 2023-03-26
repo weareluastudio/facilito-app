@@ -16,8 +16,9 @@ interface ProductListProps {
 	filter: string
 	setFilter: (newFilter: string) => void
 	data: StockHistoryCollection[]
+	pdata: Product[]
 }
-const ProductTable: NextPage<ProductListProps> = ({ filter, setFilter, data }) => {
+const ProductTable: NextPage<ProductListProps> = ({ filter, setFilter, data, pdata }) => {
 	return (
 		<div className={Styles.container}>
 			<TableContainer component={Paper} style={{ backgroundColor: 'rgb(252, 252, 252)' }}>
@@ -32,7 +33,7 @@ const ProductTable: NextPage<ProductListProps> = ({ filter, setFilter, data }) =
 							{index === 0 ? (
 								<TableHead style={style} key='header_00' filter={filter} setFilter={setFilter} />
 							) : (
-								data && <TableBody data={data[index - 1]} style={style} />
+								data && <TableBody data={data[index - 1]} style={style} pdata={pdata} />
 							)}
 						</>
 					)}

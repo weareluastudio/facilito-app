@@ -3,6 +3,7 @@ import { PDFDownloadLink, StyleSheet, Document, Page, Text, View, Image } from '
 import { dateToString } from 'utils/tools'
 interface VentasPdfGeneratorProps {
 	data: StockHistoryCollection[]
+	pdata: Product[]
 	filename?: string
 	images: {
 		type: 'bar' | 'pie' | 'line'
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
 	},
 })
 
-const VentasPdfGenerator = ({ data, filename, images }: VentasPdfGeneratorProps) => {
+const VentasPdfGenerator = ({ data, filename, images, pdata }: VentasPdfGeneratorProps) => {
 	console.log(images)
 
 	const pdf = (
@@ -108,7 +109,12 @@ const VentasPdfGenerator = ({ data, filename, images }: VentasPdfGeneratorProps)
 									<Text style={styles.tableCell}>{item?.data?.product?.name}</Text>
 								</View>
 								<View style={styles.tableCol}>
-									<Text style={styles.tableCell}>{item?.data?.product?.sku}</Text>
+									<Text style={styles.tableCell}>
+										{Number(
+											pdata?.filter((items) => items?.sku === item?.data?.product?.sku)[0]?.price ||
+												0
+										) * Number(item?.data?.outputs || 0)}
+									</Text>
 								</View>
 								<View style={styles.tableCol}>
 									<Text style={styles.tableCell}>{item?.date && dateToString(item?.date)}</Text>
@@ -145,7 +151,12 @@ const VentasPdfGenerator = ({ data, filename, images }: VentasPdfGeneratorProps)
 									<Text style={styles.tableCell}>{item?.data?.product?.name}</Text>
 								</View>
 								<View style={styles.tableColsecond}>
-									<Text style={styles.tableCell}>{item?.data?.product?.sku}</Text>
+									<Text style={styles.tableCell}>
+										{Number(
+											pdata?.filter((items) => items?.sku === item?.data?.product?.sku)[0]?.price ||
+												0
+										) * Number(item?.data?.outputs || 0)}
+									</Text>
 								</View>
 								<View style={styles.tableColsecond}>
 									<Text style={styles.tableCell}>{item?.date && dateToString(item?.date)}</Text>

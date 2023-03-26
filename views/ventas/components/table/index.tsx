@@ -15,8 +15,9 @@ interface ProductListProps {
 	filter: string
 	setFilter: (newFilter: string) => void
 	data: StockHistoryCollection[]
+	pdata: Product[]
 }
-const Table: React.FC<ProductListProps> = ({ filter, setFilter, data }) => {
+const Table: React.FC<ProductListProps> = ({ filter, setFilter, data, pdata }) => {
 	return (
 		<div id='printable' className={Styles.container}>
 			<TableContainer component={Paper} style={{ backgroundColor: 'rgb(252, 252, 252)' }}>
@@ -31,7 +32,7 @@ const Table: React.FC<ProductListProps> = ({ filter, setFilter, data }) => {
 							{index === 0 ? (
 								<TableHead style={style} key='header_00' filter={filter} setFilter={setFilter} />
 							) : (
-								data && <TableBody data={data[index - 1]} style={style} />
+								data && <TableBody data={data[index - 1]} style={style} pdata={pdata} />
 							)}
 						</>
 					)}
