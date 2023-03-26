@@ -89,9 +89,10 @@ const Venta = () => {
 				<Header />
 				{data.length > 0 && (
 					<Table
-						pdata={pdata}
 						data={data}
+						pdata={pdata}
 						filter={''}
+						arraydata={data}
 						setFilter={() => {
 							console.log('')
 						}}

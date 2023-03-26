@@ -1,17 +1,18 @@
-// import useStrings from 'hooks/lang'
 import React from 'react'
 import Styles from './style.module.scss'
 import { dateToString } from 'utils/tools'
 
 interface TableBodyProps {
 	data: StockHistoryCollection
+	arraydata: StockHistoryCollection[]
 	style: React.CSSProperties
 	pdata: Product[]
+	startDate?: Date
+	endDate?: Date
 }
 
-const TableBody = ({ style, data, pdata }: TableBodyProps) => {
-	// STRINGS
-	// const { $ } = useStrings()
+const TableBody = ({ data, style, pdata }: TableBodyProps) => {
+	// filter data by date range
 
 	return (
 		<>
@@ -21,7 +22,7 @@ const TableBody = ({ style, data, pdata }: TableBodyProps) => {
 				</span>
 				<span>
 					<i>
-						{Number(pdata.filter((item) => item?.sku === data?.data?.product?.sku)[0]?.price || 0) *
+						{Number(pdata.filter((p) => p?.sku === data?.data?.product?.sku)[0]?.price || 0) *
 							Number(data?.data?.outputs || 0)}
 					</i>
 				</span>
