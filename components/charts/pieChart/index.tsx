@@ -4,7 +4,13 @@ import { Chart, CategoryScale } from 'chart.js/auto'
 import { Box } from '@mui/material'
 import { ChartJSOrUndefined } from 'react-chartjs-2/dist/types'
 
-const PieChart = ({ setImage }: any) => {
+interface PieProps {
+	labels: string[]
+	output: number[]
+	setImage: any
+}
+
+const PieChart = ({ setImage, output, labels }: PieProps) => {
 	const ref = useRef<ChartJSOrUndefined<'pie', number[], string>>(null)
 
 	useEffect(() => {
@@ -20,12 +26,12 @@ const PieChart = ({ setImage }: any) => {
 
 	Chart.register(CategoryScale)
 	const data = {
-		labels: ['Product', 'Output', 'Price'],
+		labels,
 		datasets: [
 			{
 				fill: true,
 				backgroundColor: ['green', 'orange', 'red'],
-				data: [20, 30, 50],
+				data: output,
 			},
 		],
 	}

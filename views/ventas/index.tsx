@@ -12,6 +12,7 @@ import BusinessContext from 'context/business'
 import { getStockHistory } from 'utils/stockHistory'
 import LineChart from 'components/charts/lineChart'
 import { getProduct } from 'utils/products'
+
 const PDF = dynamic(() => import('./pdf'), {
 	ssr: false,
 })
@@ -25,15 +26,33 @@ const Venta = () => {
 		pie: '',
 		line: '',
 	})
+	const [barlabels, setBarLables] = useState<string[]>([])
+	const [baroutput, setBarOutput] = useState<number[]>([])
+	const [pielabels, setPieLables] = useState<string[]>([])
+	const [pieoutput, setPieOutput] = useState<number[]>([])
+	const [lineoutput] = useState<number[]>([])
+
+	const months = [
+		'January',
+		'February',
+		'March',
+		'April',
+		'May',
+		'June',
+		'July',
+		'August',
+		'September',
+		'October',
+		'November',
+		'December',
+	]
 
 	const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault()
 		setshow((prev) => !prev)
-		console.log(!show)
 	}
 
 	const setChartImage = (type: 'bar' | 'pie' | 'line', src: string) => {
-		console.log(type, src)
 		setImage((prev) => ({ ...prev, [type]: src }))
 		// console.log(image)
 	}
@@ -59,6 +78,51 @@ const Venta = () => {
 	}, [businessCtx.business?.id, data])
 
 	useEffect(() => {
+		const temp = data?.map((item) => {
+			return item?.data?.product?.name
+		})
+		setBarLables(temp)
+
+		const d = data?.map((item) => {
+			return item.data?.outputs
+		})
+		setBarOutput(d)
+	}, [data])
+
+	useEffect(() => {
+		const temp = data?.map((item) => {
+			return item?.data?.product?.name
+		})
+		setPieLables(temp)
+
+		const d = data?.map((item) => {
+			return (
+				Number(pdata.filter((p) => p?.sku === item?.data?.product?.sku)[0]?.price || 0) *
+				Number(item?.data?.outputs || 0)
+			)
+		})
+		console.log(data)
+
+		setPieOutput(d)
+	}, [data, pdata])
+
+	useEffect(() => {
+		console.clear()
+		const d = data?.map((item) => {
+			return {
+				month: months[item.date.toDate().getMonth()],
+				year: item.date.toDate().getFullYear(),
+				data:
+					Number(pdata.filter((p) => p?.sku === item?.data?.product?.sku)[0]?.price || 0) *
+					Number(item?.data?.outputs || 0),
+			}
+		})
+		console.log(d)
+
+		// setLineOutput(d)
+	}, [pdata, data, months])
+
+	useEffect(() => {
 		businessCtx.business?.forms?.map((form) => {
 			getStockHistory(businessCtx.business?.id, form)
 				.then((res) => {
@@ -69,7 +133,6 @@ const Venta = () => {
 								date: res.data()?.dates[index],
 								data: res.data()?.data[index],
 							}
-							console.log(d)
 
 							setData((prev) => [...prev, d])
 							return d
@@ -129,9 +192,9 @@ const Venta = () => {
 							flexWrap: 'wrap',
 							gap: 7,
 						}}>
-						<BarChart setImage={setChartImage} />
-						<PieChart setImage={setChartImage} />
-						<LineChart setImage={setChartImage} />
+						<BarChart setImage={setChartImage} labels={barlabels} output={baroutput} />
+						<PieChart setImage={setChartImage} labels={pielabels} output={pieoutput} />
+						<LineChart setImage={setChartImage} labels={months} output={lineoutput} />
 					</Box>
 				)}
 				{data.length > 0 && image.bar.length > 0 && (

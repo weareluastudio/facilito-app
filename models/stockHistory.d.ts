@@ -13,7 +13,7 @@ interface StockHistoryData {
 
 interface StockHistoryCollection {
 	id: string
-	date: Date
+	date: Timestamp
 	data: StockHistoryData
 }
 

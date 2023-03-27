@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
 })
 
 const VentasPdfGenerator = ({ data, filename, images, pdata }: VentasPdfGeneratorProps) => {
-	console.log(images)
+	// console.log(images)
 
 	const pdf = (
 		<Document>

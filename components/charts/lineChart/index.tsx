@@ -3,20 +3,13 @@ import React, { useEffect, useRef } from 'react'
 import { Line } from 'react-chartjs-2'
 import { ChartJSOrUndefined } from 'react-chartjs-2/dist/types'
 
-const data = {
-	labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
-	datasets: [
-		{
-			label: 'Sales',
-			data: [65, 59, 80, 81, 56, 55, 40],
-			backgroundColor: 'rgba(75,192,192,0.4)',
-			borderColor: 'rgba(75,192,192,1)',
-			fill: false,
-		},
-	],
+interface LineProps {
+	labels: string[]
+	output: number[]
+	setImage: any
 }
 
-const LineChart = ({ setImage }: any) => {
+const LineChart = ({ setImage, labels, output }: LineProps) => {
 	const ref = useRef<ChartJSOrUndefined<'line', number[], string>>(null)
 
 	useEffect(() => {
@@ -29,6 +22,18 @@ const LineChart = ({ setImage }: any) => {
 			return () => clearTimeout(timeout)
 		}
 	}, [ref])
+	const data = {
+		labels,
+		datasets: [
+			{
+				label: 'Sales',
+				data: output,
+				backgroundColor: 'rgba(75,192,192,0.4)',
+				borderColor: 'rgba(75,192,192,1)',
+				fill: false,
+			},
+		],
+	}
 	return (
 		<Box
 			sx={{
