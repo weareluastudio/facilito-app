@@ -8,7 +8,6 @@ import BarChart from 'components/charts/barChart'
 import PieChart from 'components/charts/pieChart'
 import { Box } from '@mui/material'
 import BusinessContext from 'context/business'
-// import { getProduct, getProducts } from 'utils/products'
 import { getStockHistory } from 'utils/stockHistory'
 import LineChart from 'components/charts/lineChart'
 import { getProduct } from 'utils/products'
@@ -16,6 +15,21 @@ import { getProduct } from 'utils/products'
 const PDF = dynamic(() => import('./pdf'), {
 	ssr: false,
 })
+
+const months = [
+	'January',
+	'February',
+	'March',
+	'April',
+	'May',
+	'June',
+	'July',
+	'August',
+	'September',
+	'October',
+	'November',
+	'December',
+]
 
 const Venta = () => {
 	const [show, setshow] = useState(false)
@@ -30,22 +44,7 @@ const Venta = () => {
 	const [baroutput, setBarOutput] = useState<number[]>([])
 	const [pielabels, setPieLables] = useState<string[]>([])
 	const [pieoutput, setPieOutput] = useState<number[]>([])
-	const [lineoutput] = useState<number[]>([])
-
-	const months = [
-		'January',
-		'February',
-		'March',
-		'April',
-		'May',
-		'June',
-		'July',
-		'August',
-		'September',
-		'October',
-		'November',
-		'December',
-	]
+	const [lineoutput, setLineOutput] = useState<number[]>([])
 
 	const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault()
@@ -117,10 +116,25 @@ const Venta = () => {
 					Number(item?.data?.outputs || 0),
 			}
 		})
-		console.log(d)
 
-		// setLineOutput(d)
-	}, [pdata, data, months])
+		const t: number[] = []
+		months.map((m) => {
+			const temp = []
+			temp.push(...d.filter((item) => item.month === m && item.year === new Date().getFullYear()))
+			console.log(m, ' : ', temp)
+
+			let res = 0
+			temp.map((p) => {
+				res += Number(p?.data || 0)
+				return 0
+			})
+
+			t.push(res)
+			return 0
+		})
+
+		setLineOutput(t)
+	}, [data, pdata])
 
 	useEffect(() => {
 		businessCtx.business?.forms?.map((form) => {
@@ -169,20 +183,39 @@ const Venta = () => {
 						console.log('')
 					}}
 				/>
-				<button
-					onClick={handleClick}
+				<Box
 					style={{
-						backgroundColor: '#CB9425',
-						outline: 'none',
-						border: 'none',
-						padding: '10px',
-						cursor: 'pointer',
-						borderRadius: '5px',
-						color: 'white',
-						fontWeight: 500,
+						display: 'flex',
+						alignItems: 'center',
+						gap: '20px',
 					}}>
-					{show ? 'HIDE GRAPH' : 'SHOW GRAPH'}
-				</button>
+					<button
+						onClick={handleClick}
+						style={{
+							backgroundColor: '#CB9425',
+							maxWidth: '200px',
+							outline: 'none',
+							border: 'none',
+							padding: '10px',
+							cursor: 'pointer',
+							borderRadius: '5px',
+							color: 'white',
+							fontWeight: 500,
+						}}>
+						{show ? 'HIDE GRAPH' : 'SHOW GRAPH'}
+					</button>
+					{data.length > 0 && image.bar.length > 0 && (
+						<PDF
+							data={data}
+							pdata={pdata}
+							images={[
+								{ type: 'bar', src: image.bar },
+								{ type: 'pie', src: image.pie },
+								{ type: 'line', src: image.line },
+							]}
+						/>
+					)}
+				</Box>
 				{show && (
 					<Box
 						sx={{
@@ -196,17 +229,6 @@ const Venta = () => {
 						<PieChart setImage={setChartImage} labels={pielabels} output={pieoutput} />
 						<LineChart setImage={setChartImage} labels={months} output={lineoutput} />
 					</Box>
-				)}
-				{data.length > 0 && image.bar.length > 0 && (
-					<PDF
-						data={data}
-						pdata={pdata}
-						images={[
-							{ type: 'bar', src: image.bar },
-							{ type: 'pie', src: image.pie },
-							{ type: 'line', src: image.line },
-						]}
-					/>
 				)}
 			</View>
 		</div>

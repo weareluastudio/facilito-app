@@ -35,11 +35,6 @@ const PieChart = ({ setImage, output, labels }: PieProps) => {
 			},
 		],
 	}
-	// const options = {
-	// 	circumference: 2 * Math.PI,
-	// 	width: 400,
-	// 	height: 400,
-	// }
 
 	return (
 		<>
@@ -48,7 +43,14 @@ const PieChart = ({ setImage, output, labels }: PieProps) => {
 					width: 400,
 					height: 400,
 				}}>
-				<Pie ref={ref} data={data} />
+				<Pie
+					ref={ref}
+					data={data}
+					style={{
+						boxShadow: 'rgba(17, 17, 26, 0.05) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 0px 8px',
+						padding: '5px',
+					}}
+				/>
 			</Box>
 		</>
 	)

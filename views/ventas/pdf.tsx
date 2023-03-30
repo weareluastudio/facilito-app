@@ -201,7 +201,8 @@ const VentasPdfGenerator = ({ data, filename, images, pdata }: VentasPdfGenerato
 		<div>
 			<PDFDownloadLink
 				style={{
-					width: '100%',
+					maxWidth: '200px',
+					border: 'none',
 					backgroundColor: 'rgb(0, 0, 0, 0.5)',
 					color: 'white',
 					padding: '10px',

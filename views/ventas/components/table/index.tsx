@@ -42,8 +42,8 @@ const Table: React.FC<ProductListProps> = ({ filter, setFilter, data, pdata, arr
 	}
 	const handleDateRangeChange = (value: any) => {
 		setDateRange({
-			startDate: value[0],
-			endDate: value[1],
+			startDate: value?.[0],
+			endDate: value?.[1],
 		})
 	}
 

@@ -39,7 +39,13 @@ const LineChart = ({ setImage, labels, output }: LineProps) => {
 			sx={{
 				width: 600,
 			}}>
-			<Line data={data} ref={ref} />
+			<Line
+				data={data}
+				ref={ref}
+				style={{
+					boxShadow: 'rgba(17, 12, 46, 0.15) 0px 48px 100px 0px',
+				}}
+			/>
 		</Box>
 	)
 }
