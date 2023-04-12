@@ -13,21 +13,17 @@ import Styles from './style.module.scss'
 import { DateRangePicker } from 'rsuite'
 
 import Close from '@mui/icons-material/Close'
+import { DateRange } from 'rsuite/esm/DateRangePicker'
 
 interface ProductListProps {
 	filter: string
 	setFilter: (newFilter: string) => void
 	data: StockHistoryCollection[]
-	pdata: Product[]
+	productData: Product[]
 	arraydata: StockHistoryCollection[]
 }
 
-interface DateRangeState {
-	startDate?: Date
-	endDate?: Date
-}
-
-const Table: React.FC<ProductListProps> = ({ filter, setFilter, data, pdata, arraydata }) => {
+const Table: React.FC<ProductListProps> = ({ filter, setFilter, data, productData, arraydata }) => {
 	const [filteredData, setFilteredData] = useState<StockHistoryCollection[]>(data)
 	const [dateRange, setDateRange] = useState<DateRangeState>({
 		startDate: undefined,
@@ -38,9 +34,8 @@ const Table: React.FC<ProductListProps> = ({ filter, setFilter, data, pdata, arr
 
 	const handleStoreClick = () => {
 		setOpen((prev) => !prev)
-		console.log(open)
 	}
-	const handleDateRangeChange = (value: any) => {
+	const handleDateRangeChange = (value: DateRange | null) => {
 		setDateRange({
 			startDate: value?.[0],
 			endDate: value?.[1],
@@ -56,7 +51,7 @@ const Table: React.FC<ProductListProps> = ({ filter, setFilter, data, pdata, arr
 			dateRange.endDate &&
 			dateRange.startDate < dateRange.endDate
 		) {
-			const temp = [...data]?.filter((item: any) => {
+			const temp = [...data]?.filter((item: StockHistoryCollection) => {
 				console.log('Item: ', item)
 				console.log('Date: ', item.date.toDate())
 				return (
@@ -116,7 +111,7 @@ const Table: React.FC<ProductListProps> = ({ filter, setFilter, data, pdata, arr
 											endDate={dateRange.endDate}
 											data={filteredData[index - 1]}
 											style={style}
-											pdata={pdata}
+											pdata={productData}
 											arraydata={arraydata}
 										/>
 									)

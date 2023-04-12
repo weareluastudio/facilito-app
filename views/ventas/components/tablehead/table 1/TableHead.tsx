@@ -9,14 +9,15 @@ import LocalGroceryStoreTwoToneIcon from '@mui/icons-material/LocalGroceryStoreT
 import LocalOfferTwoToneIcon from '@mui/icons-material/LocalOfferTwoTone'
 import EventTwoToneIcon from '@mui/icons-material/EventTwoTone'
 import StoreTwoToneIcon from '@mui/icons-material/StoreTwoTone'
+import SettingsTwoTone from '@mui/icons-material/SettingsTwoTone'
 
 // PROPS
 interface TableHeaderProps {
 	filter: string
 	style: React.CSSProperties
 	setFilter: (newFilter: string) => void
-	setDateRange: any
-	setOpen: any
+	setDateRange: React.Dispatch<React.SetStateAction<DateRangeState>>
+	setOpen: () => void
 }
 
 const TableHead: React.FC<TableHeaderProps> = ({ style, setOpen }) => {
@@ -41,6 +42,9 @@ Resumen de Precio`}
 				</strong>
 				<strong>
 					<StoreTwoToneIcon /> {$`Almacenar`}
+				</strong>
+				<strong>
+					<SettingsTwoTone />
 				</strong>
 			</div>
 		</>

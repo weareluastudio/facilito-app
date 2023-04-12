@@ -74,7 +74,6 @@ const styles = StyleSheet.create({
 	},
 	lineChart: {
 		width: '300px',
-		// height: '300px',
 	},
 })
 

@@ -168,7 +168,7 @@ export const saveProductImages = async (
 export const getProduct = async (
 	sku: string,
 	companyID?: string
-): Promise<any | undefined | null> => {
+): Promise<Product | undefined | null> => {
 	const { doc, getDoc } = await import('firebase/firestore')
 
 	// COLLECTION

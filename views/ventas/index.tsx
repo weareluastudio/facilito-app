@@ -40,9 +40,9 @@ const Venta = () => {
 		pie: '',
 		line: '',
 	})
-	const [barlabels, setBarLables] = useState<string[]>([])
-	const [baroutput, setBarOutput] = useState<number[]>([])
-	const [pielabels, setPieLables] = useState<string[]>([])
+	const [barLabels, setBarLables] = useState<string[]>([])
+	const [barOutput, setbarOutput] = useState<number[]>([])
+	const [pieLabels, setPieLables] = useState<string[]>([])
 	const [pieoutput, setPieOutput] = useState<number[]>([])
 	const [lineoutput, setLineOutput] = useState<number[]>([])
 
@@ -51,9 +51,12 @@ const Venta = () => {
 		setshow((prev) => !prev)
 	}
 
+	const handleEmail = (e: React.MouseEvent<HTMLButtonElement>) => {
+		e.preventDefault()
+	}
+
 	const setChartImage = (type: 'bar' | 'pie' | 'line', src: string) => {
 		setImage((prev) => ({ ...prev, [type]: src }))
-		// console.log(image)
 	}
 
 	// BUSINESS
@@ -61,12 +64,12 @@ const Venta = () => {
 
 	useEffect(() => {
 		if (data.length > 0) {
-			const temp: any[] = []
+			const temp: Product[] = []
 			data.map((item) => {
 				if (item?.data?.product?.sku)
 					getProduct(item?.data?.product?.sku, businessCtx.business?.id)
 						.then((d) => {
-							temp.push(d)
+							if (d) temp.push(d)
 							setPdata(temp)
 						})
 						.catch((err) => console.log(err))
@@ -85,7 +88,7 @@ const Venta = () => {
 		const d = data?.map((item) => {
 			return item.data?.outputs
 		})
-		setBarOutput(d)
+		setbarOutput(d)
 	}, [data])
 
 	useEffect(() => {
@@ -141,7 +144,7 @@ const Venta = () => {
 			getStockHistory(businessCtx.business?.id, form)
 				.then((res) => {
 					if (res?.exists) {
-						res.data()?.dates?.map((_: any, index: number) => {
+						res.data()?.dates?.map((_: unknown, index: number) => {
 							const d = {
 								id: res.id,
 								date: res.data()?.dates[index],
@@ -167,7 +170,7 @@ const Venta = () => {
 				{data.length > 0 && (
 					<Table
 						data={data}
-						pdata={pdata}
+						productData={pdata}
 						filter={''}
 						arraydata={data}
 						setFilter={() => {
@@ -183,37 +186,55 @@ const Venta = () => {
 						console.log('')
 					}}
 				/>
+				<button
+					onClick={handleClick}
+					style={{
+						backgroundColor: '#CB9425',
+						maxWidth: '200px',
+						outline: 'none',
+						border: 'none',
+						padding: '10px',
+						cursor: 'pointer',
+						borderRadius: '5px',
+						color: 'white',
+						fontWeight: 500,
+					}}>
+					{show ? 'HIDE GRAPH' : 'SHOW GRAPH'}
+				</button>
 				<Box
 					style={{
 						display: 'flex',
 						alignItems: 'center',
 						gap: '20px',
 					}}>
-					<button
-						onClick={handleClick}
-						style={{
-							backgroundColor: '#CB9425',
-							maxWidth: '200px',
-							outline: 'none',
-							border: 'none',
-							padding: '10px',
-							cursor: 'pointer',
-							borderRadius: '5px',
-							color: 'white',
-							fontWeight: 500,
-						}}>
-						{show ? 'HIDE GRAPH' : 'SHOW GRAPH'}
-					</button>
 					{data.length > 0 && image.bar.length > 0 && (
-						<PDF
-							data={data}
-							pdata={pdata}
-							images={[
-								{ type: 'bar', src: image.bar },
-								{ type: 'pie', src: image.pie },
-								{ type: 'line', src: image.line },
-							]}
-						/>
+						<>
+							<PDF
+								data={data}
+								pdata={pdata}
+								images={[
+									{ type: 'bar', src: image.bar },
+									{ type: 'pie', src: image.pie },
+									{ type: 'line', src: image.line },
+								]}
+							/>
+
+							<button
+								onClick={handleEmail}
+								style={{
+									backgroundColor: '#CB9425',
+									maxWidth: '200px',
+									outline: 'none',
+									border: 'none',
+									padding: '10px',
+									cursor: 'pointer',
+									borderRadius: '5px',
+									color: 'white',
+									fontWeight: 500,
+								}}>
+								Send Email
+							</button>
+						</>
 					)}
 				</Box>
 				{show && (
@@ -225,8 +246,8 @@ const Venta = () => {
 							flexWrap: 'wrap',
 							gap: 7,
 						}}>
-						<BarChart setImage={setChartImage} labels={barlabels} output={baroutput} />
-						<PieChart setImage={setChartImage} labels={pielabels} output={pieoutput} />
+						<BarChart setImage={setChartImage} labels={barLabels} output={barOutput} />
+						<PieChart setImage={setChartImage} labels={pieLabels} output={pieoutput} />
 						<LineChart setImage={setChartImage} labels={months} output={lineoutput} />
 					</Box>
 				)}

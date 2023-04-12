@@ -6,7 +6,7 @@ import { ChartJSOrUndefined } from 'react-chartjs-2/dist/types'
 interface LineProps {
 	labels: string[]
 	output: number[]
-	setImage: any
+	setImage: (type: 'bar' | 'pie' | 'line', src: string) => void
 }
 
 const LineChart = ({ setImage, labels, output }: LineProps) => {
@@ -16,7 +16,7 @@ const LineChart = ({ setImage, labels, output }: LineProps) => {
 		if (ref.current) {
 			const timeout = setTimeout(() => {
 				const canvas = ref.current?.toBase64Image()
-				setImage('line', canvas)
+				if (canvas) setImage('line', canvas)
 			}, 250)
 
 			return () => clearTimeout(timeout)
@@ -39,11 +39,13 @@ const LineChart = ({ setImage, labels, output }: LineProps) => {
 			sx={{
 				width: 600,
 			}}>
+			<strong style={{ fontSize: '30px' }}> Resumen mensual </strong>
 			<Line
 				data={data}
 				ref={ref}
 				style={{
 					boxShadow: 'rgba(17, 12, 46, 0.15) 0px 48px 100px 0px',
+					padding: '20px',
 				}}
 			/>
 		</Box>
