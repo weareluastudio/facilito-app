@@ -25,6 +25,8 @@ const evaluateToShowTopbar = (path: string): boolean => {
 	else if (path === '/calendario') return true
 	// INVENTARIO
 	else if (path === '/inventario') return true
+	// VENTAS
+	else if (path === '/ventas') return true
 	// OCULTAR
 	else return false
 }

@@ -1,16 +1,17 @@
-import dynamic from 'next/dynamic'
-import Header from 'components/header'
-import View from 'components/view'
-import React, { useContext, useEffect, useState } from 'react'
-import Table from './components/table'
-import Product from './components/table/Product'
 import BarChart from 'components/charts/barChart'
-import PieChart from 'components/charts/pieChart'
-import { Box } from '@mui/material'
 import BusinessContext from 'context/business'
-import { getStockHistory } from 'utils/stockHistory'
+import Header from 'components/header'
 import LineChart from 'components/charts/lineChart'
+import PieChart from 'components/charts/pieChart'
+import View from 'components/view'
+import dynamic from 'next/dynamic'
+import React, { useContext, useEffect, useState } from 'react'
+import { Box, Typography } from '@mui/material'
 import { getProduct } from 'utils/products'
+import { getStockHistory } from 'utils/stockHistory'
+
+import Product from './components/table/Product'
+import Table from './components/table'
 
 const PDF = dynamic(() => import('./pdf'), {
 	ssr: false,
@@ -168,16 +169,28 @@ const Venta = () => {
 			<View>
 				<Header />
 				{data.length > 0 && (
-					<Table
-						data={data}
-						productData={pdata}
-						filter={''}
-						arraydata={data}
-						setFilter={() => {
-							console.log('')
-						}}
-					/>
+					<>
+						<Typography
+							variant='h5'
+							fontWeight='bold'
+							style={{ textAlign: 'left', opacity: '0.7' }}>
+							Resumen de productos vendidos
+						</Typography>
+						<Table
+							data={data}
+							productData={pdata}
+							filter={''}
+							arraydata={data}
+							setFilter={() => {
+								console.log('')
+							}}
+						/>
+					</>
 				)}
+
+				<Typography variant='h5' fontWeight='bold' style={{ textAlign: 'left', opacity: '0.7' }}>
+					Ventas por cliente
+				</Typography>
 				<Product
 					data={data}
 					pdata={pdata}
@@ -195,7 +208,7 @@ const Venta = () => {
 						border: 'none',
 						padding: '10px',
 						cursor: 'pointer',
-						borderRadius: '5px',
+						borderRadius: '10px',
 						color: 'white',
 						fontWeight: 500,
 					}}>
@@ -228,7 +241,7 @@ const Venta = () => {
 									border: 'none',
 									padding: '10px',
 									cursor: 'pointer',
-									borderRadius: '5px',
+									borderRadius: '10px',
 									color: 'white',
 									fontWeight: 500,
 								}}>

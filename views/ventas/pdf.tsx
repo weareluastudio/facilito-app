@@ -1,5 +1,5 @@
 import React from 'react'
-import { PDFDownloadLink, StyleSheet, Document, Page, Text, View, Image } from '@react-pdf/renderer'
+import { Document, Image, PDFDownloadLink, Page, StyleSheet, Text, View } from '@react-pdf/renderer'
 import { dateToString } from 'utils/tools'
 interface VentasPdfGeneratorProps {
 	data: StockHistoryCollection[]
@@ -205,7 +205,7 @@ const VentasPdfGenerator = ({ data, filename, images, pdata }: VentasPdfGenerato
 					backgroundColor: 'rgb(0, 0, 0, 0.5)',
 					color: 'white',
 					padding: '10px',
-					borderRadius: '5px',
+					borderRadius: '10px',
 				}}
 				document={pdf}
 				fileName={filename || new Date().getTime() + '.pdf'}>

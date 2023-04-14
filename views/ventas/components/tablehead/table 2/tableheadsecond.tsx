@@ -1,14 +1,13 @@
-import useStrings from 'hooks/lang'
-import React from 'react'
-
-// ESTILOS
-import Styles from './style.module.scss'
-
+import EventTwoToneIcon from '@mui/icons-material/EventTwoTone'
 // ICONS
 import LocalGroceryStoreTwoToneIcon from '@mui/icons-material/LocalGroceryStoreTwoTone'
 import LocalOfferTwoToneIcon from '@mui/icons-material/LocalOfferTwoTone'
-import EventTwoToneIcon from '@mui/icons-material/EventTwoTone'
+import React from 'react'
 import StoreTwoToneIcon from '@mui/icons-material/StoreTwoTone'
+import useStrings from 'hooks/lang'
+
+// ESTILOS
+import Styles from './style.module.scss'
 
 // PROPS
 interface TableHeaderProps {
@@ -36,7 +35,7 @@ const TableHead: React.FC<TableHeaderProps> = ({ filter, setFilter, style }) => 
 			</strong>
 			<strong onClick={changeFilter('r')}>
 				<LocalOfferTwoToneIcon />
-				{$`Producción`}
+				{$`Salidas`}
 			</strong>
 			<strong onClick={changeFilter('f')}>
 				<EventTwoToneIcon />
