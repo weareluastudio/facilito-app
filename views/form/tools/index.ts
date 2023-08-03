@@ -1,26 +1,26 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 // TODO: IMPROVE THIS S**T
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { orderAnswers, saveFormAnswer } from 'utils/answers';
+import { saveFormCustomer } from 'utils/customers';
+import { saveEvents } from 'utils/events';
 /// TOOLS
-import { changeCouponsCount, changeReservations } from 'utils/forms'
-import { dateToString, openNewWindow, parseDate, sendMail } from 'utils/tools'
+import { changeCouponsCount, changeReservations } from 'utils/forms';
+import { senPushNotification } from 'utils/functions';
 import {
-	getCountryCode,
-	getIP,
-	getPosition,
-	getPostalAndCity,
-	reverseGeocoding,
-} from 'utils/location'
-import { senPushNotification } from 'utils/functions'
-import { bulkUpdateProducts } from 'utils/products'
-import { orderAnswers, saveFormAnswer } from 'utils/answers'
-import { saveEvents } from 'utils/events'
+  getCountryCode,
+  getIP,
+  getPosition,
+  getPostalAndCity,
+  reverseGeocoding,
+} from 'utils/location';
+import { bulkUpdateProducts } from 'utils/products';
+import { saveFormStockHistory } from 'utils/stockHistory';
+import { dateToString, openNewWindow, parseDate, sendMail } from 'utils/tools';
 
+import paymentAlert from '../components/payment';
 // COMPONENTES
-import successAlertComponent from '../components/success/successAlert'
-import paymentAlert from '../components/payment'
-import { saveFormCustomer } from 'utils/customers'
-import { saveFormStockHistory } from 'utils/stockHistory'
+import successAlertComponent from '../components/success/successAlert';
 
 /**
  * Referencias geo
@@ -628,7 +628,7 @@ export const sendForm = async (
 											sendMail(
 												`<h1>${$`Hola`} ${
 													company.name
-												}</h1><br/><p>${$`Facilito te informa que el producto`} <strong>${
+												}</h1><br/><p>${$`TraDo te informa que el producto`} <strong>${
 													product.title
 												}</strong> - ${
 													product.sku

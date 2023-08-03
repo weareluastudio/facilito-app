@@ -1,10 +1,13 @@
+import React from 'react';
 // TOOLS
-import { sendAdmissionRequest, sendAdmissionRequestCompany } from 'utils/business'
-import { stringToUrl } from 'utils/tools'
-import type { User } from '@firebase/auth'
-import React from 'react'
-import showCardForm from 'views/settings/components/tabs/components/payments/components/newCard'
+import {
+  sendAdmissionRequest,
+  sendAdmissionRequestCompany,
+} from 'utils/business';
+import { stringToUrl } from 'utils/tools';
+import showCardForm from 'views/settings/components/tabs/components/payments/components/newCard';
 
+import type { User } from '@firebase/auth'
 /**
  * Guardar todos los datos del negocio
  * @param  {React.Dispatch<React.SetStateAction<Business>>} setBusinessData
@@ -73,7 +76,7 @@ export const saveFormData = (
 				sendAdmissionRequestCompany(user.displayName, businessData).then(() =>
 					window.Alert({
 						title: 'Solicitud enviada',
-						body: 'Ya se envió tu solicitud de empresa, de momento no podrás acceder hasta que se conceda tu acceso en Facilito APP.',
+						body: 'Ya se envió tu solicitud de empresa, de momento no podrás acceder hasta que se conceda tu acceso en TraDo APP.',
 						type: 'window',
 						fixed: true,
 					})

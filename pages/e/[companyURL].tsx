@@ -1,24 +1,17 @@
-// REACT
-import React from 'react'
-
+// COMPONENTES
+import withAuth from 'components/hoc/auth';
+// HOC
+import { useFormBackground } from 'hooks/forms';
 // ADMIN
-import admin from 'keys/firebase-admin'
+import admin from 'keys/firebase-admin';
+// NEXT
+import Head from 'next/head';
+// TOOLS
+import { getBackgroundColors } from 'utils/tools';
+import CompanyView from 'views/company';
 
 // TIPOS
 import type { NextPage, GetServerSideProps } from 'next'
-
-// NEXT
-import Head from 'next/head'
-
-// HOC
-import { useFormBackground } from 'hooks/forms'
-
-// COMPONENTES
-import withAuth from 'components/hoc/auth'
-import CompanyView from 'views/company'
-
-// TOOLS
-import { getBackgroundColors } from 'utils/tools'
 
 // PROPIEDADES DEL SERVIDOR
 interface CompanyPageProps {
@@ -40,7 +33,7 @@ const CompanyPage: NextPage<CompanyPageProps> = (props) => {
 	)
 
 	// TITULO
-	const title = `${props.company?.name} | Facilito`
+	const title = `${props.company?.name} | TraDo`
 
 	return (
 		<>

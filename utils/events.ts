@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 // UTILS
 import type { Unsubscribe } from '@firebase/firestore'
-import { getCollection } from './db'
-import { parseDate, sendMail } from './tools'
+import { getCollection } from './db';
+import { parseDate, sendMail } from './tools';
 
 /**
  * Obtener documentos
@@ -77,7 +77,7 @@ export const deleteAppointment = async (
 					formData.title
 				} para el ${formData.start.toLocaleString(
 					'en-GB'
-				)} ha sido cancelada, si no has sido notificado de este cambio, comunicate con ${companyName} <a href="${companyEmail}" alt="${companyEmail}" >${companyEmail}.</a></p><br/><strong>Att: Equipo de Facilito APP.</strong>`,
+				)} ha sido cancelada, si no has sido notificado de este cambio, comunicate con ${companyName} <a href="${companyEmail}" alt="${companyEmail}" >${companyEmail}.</a></p><br/><strong>Att: Equipo de TraDo APP.</strong>`,
 				'Cita cancelada',
 				formData.resource.email
 			)

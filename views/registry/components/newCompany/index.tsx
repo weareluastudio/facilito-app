@@ -1,22 +1,20 @@
-import React from 'react'
-
 // COMPONENTS
-import FlagPhoneInput from 'components/phoneInput'
-
-// MATERIAL
-import InputAdornment from '@mui/material/InputAdornment'
-import FormControl from '@mui/material/FormControl'
-import InputLabel from '@mui/material/InputLabel'
-import TextField from '@mui/material/TextField'
-import MenuItem from '@mui/material/MenuItem'
-import Select from '@mui/material/Select'
-
+import FlagPhoneInput from 'components/phoneInput';
 // SHARED
-import useStrings from 'hooks/lang'
-import { inputIcons } from '../icons'
+import useStrings from 'hooks/lang';
+import React from 'react';
 
+import FormControl from '@mui/material/FormControl';
+// MATERIAL
+import InputAdornment from '@mui/material/InputAdornment';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import TextField from '@mui/material/TextField';
+
+import { inputIcons } from '../icons';
 // ESTILOS
-import Styles from './style.module.scss'
+import Styles from './style.module.scss';
 
 const NewCompanyForm = (props: NewCompanyFormProps) => {
 	// STRINGS
@@ -114,7 +112,7 @@ const NewCompanyForm = (props: NewCompanyFormProps) => {
 			}}
 			onClick={props.changeForm(true)}>
 			<h1>{$`Registra tu empresa`}</h1>
-			<p>{$`Si eres nuevo en Facilito crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información:`}</p>
+			<p>{$`Si eres nuevo en TraDo crea tu empresa, es totalmente gratis y tendrás formularios ilimitados. Solo necesitamos la siguiente información:`}</p>
 
 			<form onSubmit={preventReload}>
 				{labels.map((label: string, key: number) => (

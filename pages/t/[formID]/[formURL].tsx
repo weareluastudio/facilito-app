@@ -1,26 +1,18 @@
-// REACT
-import React from 'react'
-
+// COMPONENTES
+import withAuth from 'components/hoc/auth';
+// HOC
+import { useFormBackground } from 'hooks/forms';
 // ADMIN
-import admin from 'keys/firebase-admin'
+import admin from 'keys/firebase-admin';
+// NEXT
+import Head from 'next/head';
+// TOOLS
+import { getBackgroundColors } from 'utils/tools';
+// VIEWS
+import AnswerTracking from 'views/answerTracking';
 
 // TIPOS
 import type { NextPage, GetServerSideProps } from 'next'
-
-// NEXT
-import Head from 'next/head'
-
-// VIEWS
-import AnswerTracking from 'views/answerTracking'
-
-// HOC
-import { useFormBackground } from 'hooks/forms'
-
-// COMPONENTES
-import withAuth from 'components/hoc/auth'
-
-// TOOLS
-import { getBackgroundColors } from 'utils/tools'
 
 // PROPIEDADES DEL SERVIDOR
 interface FormPageProps {
@@ -40,7 +32,7 @@ const FormTrackingPage: NextPage<FormPageProps> = (props) => {
 	useFormBackground(props.formData?.background)
 
 	// TITULO
-	const title = `📝${props.formData?.title || ''} - ${props.company?.name || ''} | Facilito`
+	const title = `📝${props.formData?.title || ''} - ${props.company?.name || ''} | TraDo`
 
 	return (
 		<>

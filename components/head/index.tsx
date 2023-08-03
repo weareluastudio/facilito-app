@@ -1,12 +1,11 @@
-// REACT
-import React from 'react'
-
 // NEXT
-import Head from 'next/head'
+import Head from 'next/head';
+// REACT
+import React from 'react';
 
 const MHead: React.FC = () => {
 	// TITULO
-	const title = 'Crea tiendas avanzadas, e-commerce y mucho más | Facilito'
+	const title = 'Crea tiendas avanzadas, e-commerce y mucho más | TraDo'
 
 	return (
 		<Head>
@@ -22,7 +21,7 @@ const MHead: React.FC = () => {
 			<meta name='theme-color' content='#1AA5BB' />
 			<meta property='og:type' content='website' />
 			<meta property='og:title' content={title} />
-			<meta property='og:site_name' content='Facilito' />
+			<meta property='og:site_name' content='TraDo' />
 			<meta property='og:url' content={`https://https://facilito-release.web.app/`} />
 			<meta property='og:description' content='' />
 		</Head>

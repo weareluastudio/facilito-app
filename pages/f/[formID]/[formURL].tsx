@@ -1,27 +1,21 @@
-// REACT
-import React, { useEffect } from 'react'
-
+// COMPONENTES
+import withAuth from 'components/hoc/auth';
+// HOC
+import { useFormBackground } from 'hooks/forms';
+import useStrings from 'hooks/lang';
 // ADMIN
-import admin from 'keys/firebase-admin'
+import admin from 'keys/firebase-admin';
+// NEXT
+import Head from 'next/head';
+// REACT
+import React, { useEffect } from 'react';
+// TOOLS
+import { getBackgroundColors } from 'utils/tools';
+// VIEWS
+import Form from 'views/form';
 
 // TIPOS
 import type { NextPage, GetServerSideProps } from 'next'
-
-// NEXT
-import Head from 'next/head'
-
-// VIEWS
-import Form from 'views/form'
-
-// HOC
-import { useFormBackground } from 'hooks/forms'
-
-// COMPONENTES
-import withAuth from 'components/hoc/auth'
-
-// TOOLS
-import { getBackgroundColors } from 'utils/tools'
-import useStrings from 'hooks/lang'
 
 // PROPIEDADES DEL SERVIDOR
 interface FormPageProps {
@@ -43,7 +37,7 @@ const FormPage: NextPage<FormPageProps> = (props) => {
 	useFormBackground(props.formData?.background)
 
 	// TITULO
-	const title = `📝${props.formData?.title || ''} - ${props.company?.name || ''} | Facilito`
+	const title = `📝${props.formData?.title || ''} - ${props.company?.name || ''} | TraDo`
 
 	// LEGUAJE
 	const formLangCode = props.formData?.lang
@@ -69,7 +63,7 @@ const FormPage: NextPage<FormPageProps> = (props) => {
 				<meta name='theme-color' content={defColors[0]} />
 				<meta property='og:type' content='website' />
 				<meta property='og:title' content={title} />
-				<meta property='og:site_name' content='Facilito' />
+				<meta property='og:site_name' content='TraDo' />
 				<meta
 					property='og:url'
 					content={`https://https://facilito-release.web.app/f/${props.companyURL}/${props.formURL}`}

@@ -1,14 +1,10 @@
-// REACT
-import React from 'react'
+// HOOKS
+import useStrings from 'hooks/lang';
 
 // COMPONENTES
-import BusinessSearch from './components/businessSearch'
-
-// HOOKS
-import useStrings from 'hooks/lang'
-
+import BusinessSearch from './components/businessSearch';
 // ESTILOS
-import Styles from './style.module.scss'
+import Styles from './style.module.scss';
 
 // PROPIEDADES
 const SelectBusinessForm = (props: SelectBusinessFormProps) => {
@@ -23,7 +19,7 @@ const SelectBusinessForm = (props: SelectBusinessFormProps) => {
 				opacity: !props.isNewCompany ? '1' : '0.4',
 			}}>
 			<h1>{$`Busca tu empresa`}</h1>
-			<p>{$`Si ya perteneces a una empresa registrada en Facilito, puedes buscarla y solicitar tu admisión al administrador.`}</p>
+			<p>{$`Si ya perteneces a una empresa registrada en TraDo, puedes buscarla y solicitar tu admisión al administrador.`}</p>
 
 			{/* BUSCADOR POR EMPRESAS */}
 			<BusinessSearch onSelect={props.setSelectedBusiness} onClear={props.setSelectedBusiness} />

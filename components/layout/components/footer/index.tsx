@@ -1,11 +1,10 @@
-// REACT
-import React from 'react'
-
 // HOC
-import useStrings from 'hooks/lang'
+import useStrings from 'hooks/lang';
+// REACT
+import React from 'react';
 
 // ESTILOS
-import Styles from './style.module.scss'
+import Styles from './style.module.scss';
 
 interface FooterProps {
 	hideFooter: boolean
@@ -29,7 +28,7 @@ const Footer: React.FC<FooterProps> = ({ hideFooter, minimize, radius }) => {
 					  }
 					: { display: 'none' }
 			}>
-			<strong>{$`Facilito©`}</strong>
+			<strong>{$`TraDo©`}</strong>
 			<div>
 				<a
 					target='_blank'
