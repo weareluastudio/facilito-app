@@ -1,7 +1,7 @@
 // NEXT
-import Head from 'next/head';
+import Head from 'next/head'
 // REACT
-import React from 'react';
+import React from 'react'
 
 const MHead: React.FC = () => {
 	// TITULO

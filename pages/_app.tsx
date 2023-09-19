@@ -28,9 +28,6 @@ import 'styles/print.css'
 import 'styles/globals.scss'
 import 'styles/mixins.scss'
 
-// RSUITE
-import 'rsuite/dist/rsuite.min.css'
-
 // NEXT
 import dynamic from 'next/dynamic'
 

@@ -1,28 +1,28 @@
-import Link from 'components/link';
+import Link from 'components/link'
 // COMPONENTES
-import PopperMenuList from 'components/popperMenu';
+import PopperMenuList from 'components/popperMenu'
 // CONTEXTO
-import UserContext from 'context/user';
+import UserContext from 'context/user'
 // HOC
-import useStrings from 'hooks/lang';
+import useStrings from 'hooks/lang'
 // REACT
-import React, { useContext, useState } from 'react';
+import React, { useContext, useState } from 'react'
 
 // ICONOS
-import AssignmentTwoTone from '@mui/icons-material/AssignmentTwoTone';
-import CreateTwoTone from '@mui/icons-material/CreateTwoTone';
-import DeleteTwoTone from '@mui/icons-material/DeleteTwoTone';
-import MailTwoTone from '@mui/icons-material/MailTwoTone';
-import MoreHorizTwoTone from '@mui/icons-material/MoreHorizTwoTone';
-import Button from '@mui/material/Button';
+import AssignmentTwoTone from '@mui/icons-material/AssignmentTwoTone'
+import CreateTwoTone from '@mui/icons-material/CreateTwoTone'
+import DeleteTwoTone from '@mui/icons-material/DeleteTwoTone'
+import MailTwoTone from '@mui/icons-material/MailTwoTone'
+import MoreHorizTwoTone from '@mui/icons-material/MoreHorizTwoTone'
+import Button from '@mui/material/Button'
 // MATERIAL
-import IconButton from '@mui/material/IconButton';
-import MenuItem from '@mui/material/MenuItem';
-import Switch from '@mui/material/Switch';
+import IconButton from '@mui/material/IconButton'
+import MenuItem from '@mui/material/MenuItem'
+import Switch from '@mui/material/Switch'
 
 // ESTILOS
-import Styles from './style.module.scss';
-import handleDelete from './tools';
+import Styles from './style.module.scss'
+import handleDelete from './tools'
 
 // RUTAS
 import type { RoutesProps } from 'router/routes'
@@ -71,7 +71,7 @@ const FormCard: React.FC<FormCardProps> = ({
 				{/* TARJETA */}
 				<Link rKey={contentLink} id={form.id} passHref>
 					<div className={Styles.content}>
-						<h6>{form.title}</h6>
+						<h3>{form.title}</h3>
 						<a
 							target='_blank'
 							rel='noopener noreferrer'

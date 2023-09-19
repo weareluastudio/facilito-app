@@ -1,18 +1,18 @@
 // COMPONENTES
-import withAuth from 'components/hoc/auth';
+import withAuth from 'components/hoc/auth'
 // HOC
-import { useFormBackground } from 'hooks/forms';
-import useStrings from 'hooks/lang';
+import { useFormBackground } from 'hooks/forms'
+import useStrings from 'hooks/lang'
 // ADMIN
-import admin from 'keys/firebase-admin';
+import admin from 'keys/firebase-admin'
 // NEXT
-import Head from 'next/head';
+import Head from 'next/head'
 // REACT
-import React, { useEffect } from 'react';
+import React, { useEffect } from 'react'
 // TOOLS
-import { getBackgroundColors } from 'utils/tools';
+import { getBackgroundColors } from 'utils/tools'
 // VIEWS
-import Form from 'views/form';
+import Form from 'views/form'
 
 // TIPOS
 import type { NextPage, GetServerSideProps } from 'next'
