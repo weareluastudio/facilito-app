@@ -21,6 +21,8 @@ export interface RoutesProps {
 
 	calendar: string
 
+	bills: string
+
 	tracking: string
 	trackingSettings: string
 	publicTracking: string
@@ -51,6 +53,9 @@ const ROUTES: RoutesProps = {
 
 	// CALENDARIO
 	calendar: '/calendario',
+
+	// FACTURAS
+	bills: '/facturas',
 
 	// SOLICITUD DE ADMISIÓN
 	admission: '/a/:id',

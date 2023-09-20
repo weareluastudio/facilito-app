@@ -22,6 +22,7 @@ import StorefrontTwoToneIcon from '@mui/icons-material/StorefrontTwoTone'
 import PeopleAltTwoToneIcon from '@mui/icons-material/PeopleAltTwoTone'
 import ArrowBackTwoTone from '@mui/icons-material/ArrowBackTwoTone'
 import TodayTwoTone from '@mui/icons-material/TodayTwoTone'
+import ReceiptTwoTone from '@mui/icons-material/ReceiptTwoTone'
 
 // MATERIAL
 import IconButton from '@mui/material/IconButton'
@@ -171,6 +172,23 @@ const SideBar: React.FC<SideBarProps> = ({ open, onClose, setExpanded, expanded 
 									color: getActiveRoute(path, 'calendario') ? 'var(--primary)' : undefined,
 								}}>
 								{expanded ? $`Ver citas` : ''}
+							</ColorButton>
+						</Link>
+					</li>
+
+					<li>
+						<Link rKey='bills' passHref>
+							<ColorButton
+								fullWidth
+								onClick={onClose}
+								variant='outlined'
+								startIcon={<ReceiptTwoTone />}
+								className={!expanded ? Styles.collapseLink : ''}
+								$style={{
+									borderColor: getActiveRoute(path, 'facturas') ? 'var(--primary)' : undefined,
+									color: getActiveRoute(path, 'facturas') ? 'var(--primary)' : undefined,
+								}}>
+								{expanded ? $`Facturas electrónicas` : ''}
 							</ColorButton>
 						</Link>
 					</li>
