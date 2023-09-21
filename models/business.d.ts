@@ -43,11 +43,20 @@ interface Business {
 	bankAccounts?: CompanyBankAccount[]
 	subscription?: Subscription
 
+	// FACTURA
+	billing?: CompanyBilling
+
 	// PERMISOS
 	permissions?: CompanyPermissions
 
 	// TEMA
 	theme?: CompanyTheme
+}
+
+interface CompanyBilling {
+	nit?: string;
+	privateKey?: string;
+	publicKey?: string;
 }
 
 interface CompanyTheme {

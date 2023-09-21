@@ -12,6 +12,7 @@ import Tab from '@mui/material/Tab'
 // ICONS
 import AccountBalanceTwoToneIcon from '@mui/icons-material/AccountBalanceTwoTone'
 import PeopleAltTwoToneIcon from '@mui/icons-material/PeopleAltTwoTone'
+import ReceiptTwoToneIcon from '@mui/icons-material/ReceiptTwoTone';
 import PaymentTwoToneIcon from '@mui/icons-material/PaymentTwoTone'
 import InfoTwoToneIcon from '@mui/icons-material/InfoTwoTone'
 
@@ -24,6 +25,7 @@ import Bank from './components/bank'
 // HOOKS
 import UserContext from 'context/user'
 import useStrings from 'hooks/lang'
+import Bills from './components/bills'
 
 // PROPS
 interface TabsProps {
@@ -77,12 +79,20 @@ const CustomTabs: React.FC<TabsProps> = ({ tabIndex, setTabIndex }) => {
 							label={width < 730 ? undefined : $`Usuarios`}
 						/>
 					)}
+					{user?.role === 'admin' && (
+						<Tab
+							className={Styles.tab}
+							icon={<ReceiptTwoToneIcon />}
+							label={width < 730 ? undefined : $`Facturación`}
+						/>
+					)}
 				</Tabs>
 
 				<Bank show={tabIndex === 1} />
 				<General show={tabIndex === 0} />
-				{user?.role === 'admin' && <Users show={tabIndex === 3} />}
 				{user?.role === 'admin' && <Payments show={tabIndex === 2} />}
+				{user?.role === 'admin' && <Users show={tabIndex === 3} />}
+				{user?.role === 'admin' && <Bills show={tabIndex === 4} />}
 			</Paper>
 		</div>
 	)

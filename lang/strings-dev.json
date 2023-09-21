@@ -3,11 +3,39 @@
 		"en": "",
 		"es": "$"
 	},
+<<<<<<< HEAD
 	"certifica_anula_descarga_y_visualiza_tus_facturas": {
 		"en": "",
 		"es": "$"
 	},
 	"administra_certifica_anula_y_descarga_tus_facturas": {
+=======
+	"clave_publica_de_tu_cuenta_de_facturacion": {
+		"en": "",
+		"es": "$"
+	},
+	"clave_publica": {
+		"en": "",
+		"es": "$"
+	},
+	"clave_privada_de_tu_cuenta_de_facturacion": {
+		"en": "",
+		"es": "$"
+	},
+	"clave_privada": {
+		"en": "",
+		"es": "$"
+	},
+	"nit": {
+		"en": "",
+		"es": "$"
+	},
+	"numero_de_identificacion_tributaria": {
+		"en": "",
+		"es": "$"
+	},
+	"para_poder_emitir_facturas_electronicas_debes_tener_una_cuenta_de_facturacion_activa": {
+>>>>>>> 52a2919 ([ Add ] settings front)
 		"en": "",
 		"es": "$"
 	},
@@ -15,6 +43,13 @@
 		"en": "",
 		"es": "$"
 	},
+<<<<<<< HEAD
+=======
+	"facturacion": {
+		"en": "",
+		"es": "$"
+	},
+>>>>>>> 52a2919 ([ Add ] settings front)
 	"facturas_electronicas": {
 		"en": "",
 		"es": "$"
