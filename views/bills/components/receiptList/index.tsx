@@ -11,19 +11,24 @@ import Styles from './style.module.scss'
 // REACT WINDOW
 import { FixedSizeList as List } from 'react-window'
 import TableHeader from './components/tableHead'
+import AnswerRow from './components/row'
 
 interface ReceiptListProps {
 	filter: string
+	answers: FormAnswer['data']
 	setFilter: (newFilter: string) => void
 }
 
-const ReceiptList: React.FC<ReceiptListProps> = ({ filter, setFilter }) => {
+const ReceiptList: React.FC<ReceiptListProps> = ({ filter, setFilter, answers }) => {
 	const row = useCallback(
 		({ index, style }: { index: number; style: React.CSSProperties }) => {
 			const newIndex: number = index - 1
+			const answer = answers[newIndex]
 
 			return newIndex === -1 ? (
 				<TableHeader key='header_00' style={style} filter={filter} setFilter={setFilter} />
+			) : answer ? (
+				<AnswerRow data={answer} key={newIndex} style={style} />
 			) : (
 				<div className={Styles.stockSkeleton}>
 					<Skeleton />
@@ -37,6 +42,7 @@ const ReceiptList: React.FC<ReceiptListProps> = ({ filter, setFilter }) => {
 		},
 		[filter, setFilter]
 	)
+
 	return (
 		<div className={Styles.container}>
 			<TableContainer component={Paper} style={{ backgroundColor: 'rgb(252, 252, 252)' }}>
@@ -45,7 +51,7 @@ const ReceiptList: React.FC<ReceiptListProps> = ({ filter, setFilter }) => {
 					itemSize={68}
 					width='100%'
 					className={Styles.listContainer}
-					itemCount={1}>
+					itemCount={answers.length}>
 					{row}
 				</List>
 			</TableContainer>

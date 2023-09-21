@@ -69,6 +69,25 @@ export const answersListener = async (
 }
 
 /**
+ * The function `getAllAnswers` retrieves all form answers for a given company ID from a Firebase
+ * Firestore database.
+ * @param {string} companyID - The companyID parameter is a string that represents the ID of a company
+ * in a database.
+ * @returns The function `getAllAnswers` returns a Promise that resolves to a Record<string,
+ * FormAnswer>.
+ */
+export const getAllAnswers = async (companyID: string): Promise<Record<string, FormAnswer>> => {
+	const { collection, doc, getDocs } = await import('firebase/firestore')
+
+	// LEER
+	const businessCol = await getCollection('business')
+	const businessDoc = doc(businessCol, companyID)
+	const answersCol = collection(businessDoc, 'answers')
+	const answers = await getDocs(answersCol)
+	return Object.fromEntries(answers.docs.map((doc) => [doc.id, doc.data() as FormAnswer]))
+}
+
+/**
  * Comparar respuestas
  * @param  {(FormAnswer|undefined)[]} first
  * @param  {(FormAnswer|undefined)[]} second

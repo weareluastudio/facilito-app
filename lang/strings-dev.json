@@ -1,15 +1,60 @@
 {
-	"12345678": {
+	"seleccionar_cargo": {
 		"en": "",
 		"es": "$"
 	},
-<<<<<<< HEAD
-	"certifica_anula_descarga_y_visualiza_tus_facturas": {
+	"administrador": {
 		"en": "",
 		"es": "$"
 	},
-	"administra_certifica_anula_y_descarga_tus_facturas": {
-=======
+	"grado_de_inclinacion": {
+		"en": "",
+		"es": "$"
+	},
+	"abrir_galeria": {
+		"en": "",
+		"es": "$"
+	},
+	"esto_remplazara_el_fondo_degradado": {
+		"en": "",
+		"es": "$"
+	},
+	"sube_una_imagen_como_fondo": {
+		"en": "",
+		"es": "$"
+	},
+	"selecciona_dos_colores": {
+		"en": "",
+		"es": "$"
+	},
+	"cambiar_fondo": {
+		"en": "",
+		"es": "$"
+	},
+	"la_imagen_puede_ser_de_500px_x_500px": {
+		"en": "",
+		"es": "$"
+	},
+	"sube_un_logo_o_foto_de_tu_negocio": {
+		"en": "",
+		"es": "$"
+	},
+	"clave_privada_de_tu_cuenta_de_facturacion": {
+		"en": "",
+		"es": "$"
+	},
+	"cambiar_foto": {
+		"en": "",
+		"es": "$"
+	},
+	"crea_un_tema_seleccionando_colores_sube_una_imagen_de_portada_y_cambia_tu_foto_de_perfil": {
+		"en": "",
+		"es": "$"
+	},
+	"personalizar": {
+		"en": "",
+		"es": "$"
+	},
 	"clave_publica_de_tu_cuenta_de_facturacion": {
 		"en": "",
 		"es": "$"
@@ -18,15 +63,7 @@
 		"en": "",
 		"es": "$"
 	},
-	"clave_privada_de_tu_cuenta_de_facturacion": {
-		"en": "",
-		"es": "$"
-	},
 	"clave_privada": {
-		"en": "",
-		"es": "$"
-	},
-	"nit": {
 		"en": "",
 		"es": "$"
 	},
@@ -34,820 +71,352 @@
 		"en": "",
 		"es": "$"
 	},
+	"nit": {
+		"en": "",
+		"es": "$"
+	},
 	"para_poder_emitir_facturas_electronicas_debes_tener_una_cuenta_de_facturacion_activa": {
->>>>>>> 52a2919 ([ Add ] settings front)
 		"en": "",
-		"es": "$"
-	},
-	"facturacion_electronica": {
-		"en": "",
-		"es": "$"
-	},
-<<<<<<< HEAD
-=======
-	"facturacion": {
-		"en": "",
-		"es": "$"
-	},
->>>>>>> 52a2919 ([ Add ] settings front)
-	"facturas_electronicas": {
-		"en": "",
-		"es": "$"
-	},
-	"bienvenido_kherin_a_calderon": {
-		"en": "",
-		"es": "$"
-	},
-	"trado": {
-		"en": "",
-		"es": "$"
-	},
-	"salidas": {
-		"en": "",
-		"es": "$"
-	},
-	"almacenar": {
-		"en": "",
-		"es": "$"
-	},
-	"produccion": {
-		"en": "",
-		"es": "$"
-	},
-	"producto": {
-		"en": "",
-		"es": "$"
-	},
-	"resumen_de_precio": {
-		"en": "",
-		"es": "$"
-	},
-	"productos_buscados": {
-		"en": "",
-		"es": "$"
-	},
-	"selecciona": {
-		"en": "",
-		"es": "$"
-	},
-	"cada_opcion_cambia_el_precio_y_stock_del_producto_por_ejemplo_tamano_color_sabor_etc": {
-		"en": "",
-		"es": "$"
-	},
-	"clientes_registrados": {
-		"en": "",
-		"es": "$"
-	},
-	"ver_tiendas": {
-		"en": "",
-		"es": "$"
-	},
-	"telefono": {
-		"en": "",
-		"es": "$"
-	},
-	"correo": {
-		"en": "",
-		"es": "$"
-	},
-	"base_de_clientes_registrados_a_traves_de_las_tiendas": {
-		"en": "",
-		"es": "$"
-	},
-	"ver_respuestas": {
-		"en": "",
-		"es": "$"
-	},
-	"base_de_clientes_registrados_a_traves_de_las_tiendas_de_tu_comercio": {
-		"en": "",
-		"es": "$"
-	},
-	"lista_de_clientes": {
-		"en": "",
-		"es": "$"
-	},
-	"clientess_registrados": {
-		"en": "",
-		"es": "$"
-	},
-	"clientes": {
-		"en": "",
-		"es": "$"
-	},
-	"registrar_clientes": {
-		"en": "",
-		"es": "$"
-	},
-	"este_producto_puede_variar_en_precio_y_cada_variacion_tiene_un_stock_independiente": {
-		"en": "",
-		"es": "$"
-	},
-	"este_producto_puede_variar_en_precios_y_cantidad_en_stock": {
-		"en": "",
-		"es": "$"
-	},
-	"configurar_como_producto_variable": {
-		"en": "",
-		"es": "$"
-	},
-	"los_productos_destacados_se_mostraran_si_anades_un_campo_de_destacado": {
-		"en": "",
-		"es": "$"
-	},
-	"los_productos_marcados_como_inactivos_no_se_mostraran_en_ninguna_tienda": {
-		"en": "",
-		"es": "$"
-	},
-	"atributos": {
-		"en": "",
-		"es": "$"
-	},
-	"ver_productos": {
-		"en": "",
-		"es": "$"
-	},
-	"cliente": {
-		"en": "",
-		"es": "$"
-	},
-	"salida": {
-		"en": "",
-		"es": "$"
-	},
-	"entrada": {
-		"en": "",
-		"es": "$"
-	},
-	"en_esta_seccion_podras_ver_el_historial_de_inventarios": {
-		"en": "",
-		"es": "$"
-	},
-	"esta_funcion_no_esta_disponible_en_dispositivos_moviles_deseas_regresar_a_la_pantalla_de_inicio": {
-		"en": "",
-		"es": "$"
-	},
-	"esta_funcion_no_esta_disponible_en_dispositivos_moviles_prueba_esta_pagina_en_un_ordenador": {
-		"en": "",
-		"es": "$"
-	},
-	"esta_funcion_no_esta_disponible_en_dispositivos_moviles_prueba_en_un_ordenador_o_acerca_la_pantalla": {
-		"en": "",
-		"es": "$"
-	},
-	"esta_funcion_no_esta_disponible_en_dispositivos_moviles": {
-		"en": "",
-		"es": "$"
-	},
-	"en_esta_seccion_podras_ver_el_historial_de_inventarios_de_tu_negocio": {
-		"en": "",
-		"es": "$"
-	},
-	"historial_de_inventarios": {
-		"en": "",
-		"es": "$"
-	},
-	"descargar_datos": {
-		"en": "",
-		"es": "$"
-	},
-	"historial_de_inventario": {
-		"en": "",
-		"es": "$"
-	},
-	"bienvenido_lua_development_studio": {
-		"en": "",
-		"es": "$"
-	},
-	"para_poder_publicar_tu_tienda_debes_configurar_al_menos_tu_correo_electronico": {
-		"en": "",
-		"es": "$"
-	},
-	"para_poder_publicar_tu_tienda_debes_configurar_al_menos_tu_correo_electronico_para_el_envio_de_respuestas": {
-		"en": "",
-		"es": "$"
-	},
-	"oops_olvidaste_algo": {
-		"en": "",
-		"es": "$"
-	},
-	"bienvenido_jennifer_jazmin_arevalo": {
-		"en": "",
-		"es": "$"
-	},
-	"ocurrio_un_error_al_iniciar_sesion_con_tu_cuenta_verifica_que_tu_correo_y_contrasena_sean_correctos": {
-		"en": "",
-		"es": "$"
-	},
-	"las_solicitudes_se_bloquearon_debido_a_una_actividad_inusual_vuelva_a_intentarlo_despues_de_un_tiempo": {
-		"en": "",
-		"es": "$"
-	},
-	"bienvenido_null": {
-		"en": "",
-		"es": "$"
-	},
-	"nuestra_ubicacion": {
-		"en": "",
-		"es": "$"
-	},
-	"comprar": {
-		"en": "",
-		"es": "$"
-	},
-	"impresion": {
-		"en": "Print",
-		"es": "$"
-	},
-	"bienvenido_jonathan_pardo": {
-		"en": "",
-		"es": "$"
-	},
-	"estas_serian_las_siguientes_cuentas_donde_puede_hacer_su_transferencia_al_realizar_por_favor_enviar_captura_de_la_misma": {
-		"en": "",
-		"es": "$"
-	},
-	"banco": {
-		"en": "",
-		"es": "$"
-	},
-	"numero_de_cuenta": {
-		"en": "",
-		"es": "$"
-	},
-	"oferta_con_cupon": {
-		"en": "",
-		"es": "$"
-	},
-	"bienvenido_restaurante_johns": {
-		"en": "",
-		"es": "$"
-	},
-	"contrasena_incorrecta": {
-		"en": "",
-		"es": "$"
-	},
-	"revisa_tu_correo_electronico_para_poder_restablecer_tu_contrasena_recuerda_revisar_el_spam": {
-		"en": "",
-		"es": "$"
-	},
-	"": {
-		"en": "",
-		"es": "$"
-	},
-	"ya_se_envio_tu_solicitud_de_empresa_de_momento_no_podras_acceder_hasta_que_se_conceda_tu_acceso_en_facilito_app": {
-		"en": "",
-		"es": "$"
-	},
-	"se_esta_esta_registrando_tu_empresa_esto_no_suele_tardar_demasiado_por_favor_no_cierres_esta_pestana": {
-		"en": "",
-		"es": "$"
-	},
-	"respuestas_por_email": {
-		"en": "",
-		"es": "$"
-	},
-	"negociable": {
-		"en": "",
-		"es": "$"
-	},
-	"q_negocioable": {
-		"en": "",
-		"es": "$"
-	},
-	"mes_o_ano": {
-		"en": "",
-		"es": "$"
-	},
-	"mes__ano": {
-		"en": "",
-		"es": "$"
-	},
-	"todas_las_funciones": {
-		"en": "",
-		"es": "$"
-	},
-	"espacio_adicional": {
-		"en": "",
-		"es": "$"
-	},
-	"variable": {
-		"en": "",
-		"es": "$"
-	},
-	"precios_ajustables": {
-		"en": "",
-		"es": "$"
-	},
-	"orecios_ajustables": {
-		"en": "",
-		"es": "$"
-	},
-	"seguro_para_precios_ajustables": {
-		"en": "",
-		"es": "$"
-	},
-	"plan_custom": {
-		"en": "",
-		"es": "$"
-	},
-	"recomendado_para_precios_ajustables": {
-		"en": "",
-		"es": "$"
-	},
-	"plan_personalizado": {
-		"en": "",
-		"es": "$"
-	},
-	"order_tracking": {
-		"en": "",
-		"es": "$"
-	},
-	"multi_tiendas": {
-		"en": "",
-		"es": "$"
-	},
-	"productos_ilimitados": {
-		"en": "",
-		"es": "$"
-	},
-	"el_favorito_de_las_pymes": {
-		"en": "",
-		"es": "$"
-	},
-	"cupones": {
-		"en": "",
-		"es": "$"
-	},
-	"q199__mes": {
-		"en": "",
-		"es": "$"
-	},
-	"plan_pro": {
-		"en": "",
-		"es": "$"
-	},
-	"35_productos": {
-		"en": "",
-		"es": "$"
-	},
-	"q99__mes": {
-		"en": "",
-		"es": "$"
-	},
-	"1_tienda": {
-		"en": "",
-		"es": "$"
-	},
-	"ideal_si_estas_empezando": {
-		"en": "",
-		"es": "$"
-	},
-	"seleccionar_plan": {
-		"en": "",
-		"es": "$"
-	},
-	"registrar_empresa": {
-		"en": "",
-		"es": "$"
-	},
-	"crear_cuenta": {
-		"en": "",
-		"es": "$"
-	},
-	"seleccionar_categoria": {
-		"en": "",
-		"es": "$"
-	},
-	"mybusiness": {
-		"en": "",
-		"es": "$"
-	},
-	"mi_negocio": {
-		"en": "",
-		"es": "$"
-	},
-	"se_esta_esta_enviando_tu_solicitud_esto_no_suele_tardar_demasiado_por_favor_no_cierres_esta_pestana": {
-		"en": "",
-		"es": "$"
-	},
-	"registrar_nueva_empresa": {
-		"en": "",
-		"es": "$"
-	},
-	"con_tus_datos_cuando_acepten_tu_solicitud_podras_continuar": {
-		"en": "",
-		"es": "$"
-	},
-	"y_enviaremos_un_correo_a": {
-		"en": "",
-		"es": "$"
-	},
-	"ahora_presiona_el_boton_de": {
-		"en": "",
-		"es": "$"
-	},
-	"ya_se_envio_tu_solicitud_a_la_empresa_de_momento_no_podras_acceder_hasta_que_se_conceda_tu_acceso_por_el_administrador": {
-		"en": "",
-		"es": "$"
-	},
-	"solicitud_enviada": {
-		"en": "",
-		"es": "$"
-	},
-	"se_esta_esta_enviando_tu_solicitud_esto_no_suele_tardar_demasiado": {
-		"en": "",
-		"es": "$"
-	},
-	"nombre_de_la_empresa": {
-		"en": "",
-		"es": "$"
-	},
-	"si_ya_perteneces_a_una_empresa_registrada_en_facilito_puedes_buscarla_y_solicitar_tu_admision_al_administrador": {
-		"en": "",
-		"es": "$"
-	},
-	"busca_tu_empresa": {
-		"en": "",
-		"es": "$"
-	},
-	"si_eres_nuevo_en_facilito_crea_tu_empresa_es_totalmente_gratis_y_tendras_formularios_ilimitados_solo_necesitamos_la_siguiente_informacion": {
-		"en": "",
-		"es": "$"
-	},
-	"registra_tu_empresa": {
-		"en": "",
-		"es": "$"
-	},
-	"nombre_de_tu_empresa": {
-		"en": "",
-		"es": "$"
-	},
-	"continuar": {
-		"en": "",
-		"es": "$"
-	},
-	"pertenezco_a_una_empresa": {
-		"en": "",
-		"es": "$"
-	},
-	"bienvenido_alex_santos": {
-		"en": "",
-		"es": "$"
-	},
-	"impuesto": {
-		"en": "Tax",
-		"es": "$"
-	},
-	"subtotal": {
-		"en": "Subtotal",
-		"es": "$"
-	},
-	"debes_agregar_un_skum_nombre_primero_para_poder_guardar_este_producto": {
-		"en": "You must add a sku, name first to be able to save this product",
-		"es": "$"
-	},
-	"actualmente_no_tienes_los_permisos_necesarios_para_acceder_a_esta_funcionalidad": {
-		"en": "You do not currently have the permits needed to access this functionality",
-		"es": "$"
-	},
-	"es_posible_que_algunos_campos_obligatorios_esten_vacios_por_favor_intenta_nuevamente": {
-		"en": "It is possible that some compulsory fields are empty please try again",
-		"es": "$"
-	},
-	"es_posible_que_algunos_campos_obligatorios_esten_vacios": {
-		"en": "It is possible that some compulsory fields are empty",
-		"es": "$"
-	},
-	"las_opciones_o_extras_cantidad_son_obligatorios_intenta_nuevamente_cuando_se_completen": {
-		"en": "The options or extra quantities are mandatory try again when completed",
-		"es": "$"
-	},
-	"salir": {
-		"en": "Exit",
-		"es": "$"
-	},
-	"opcion_unica": {
-		"en": "Unique option",
-		"es": "$"
-	},
-	"subtotal_de_productos": {
-		"en": "Subtotal products",
-		"es": "$"
-	},
-	"aqui_se_muestra_el_estado_de_tu_pedido_en_tiempo_real": {
-		"en": "Here show your order status in real time",
-		"es": "$"
-	},
-	"aqui_se_mostra_el_estado_de_tu_pedido_en_tiempo_real": {
-		"en": "Here shows your order status in real time",
-		"es": "$"
-	},
-	"pedido_de": {
-		"en": "Order for",
-		"es": "$"
-	},
-	"gracias_por_responder_se_guardaron_tus_respuestas_correctamente_puedes_cerrar_esta_tienda_si_deseasdeseas_ver_tu_orden_en_tiempo_real": {
-		"en": "Thank you for replying your answers were correctly saved you can close this shop if you want to see your order in real time",
-		"es": "$"
-	},
-	"gracias_por_responder_se_guardaron_tus_respuestas_correctamente_puedes_cerrar_esta_tienda_si_deseas": {
-		"en": "Thank you for replying your answers were correctly saved you can close this shop if you want to close it if you want to.",
-		"es": "$"
-	},
-	"para_la_tienda": {
-		"en": "For the shop",
-		"es": "$"
-	},
-	"gracias_por_responder_se_estan_enviando_tus_respuestas_espera_un_momento_esto_no_suele_tardar_mucho_no_te_salgas_de_la_tienda_por_favor": {
-		"en": "Thank you for replying your answers are being sent waiting for a moment this does not take long to send you out of the shop please",
-		"es": "$"
-	},
-	"tienda_sin_titulo": {
-		"en": "Untitled shop",
-		"es": "$"
-	},
-	"este_sku_ya_se_esta_usando_en_otro_producto_los_skus_deben_ser_unicos_escribe_uno_nuevo": {
-		"en": "This sku is already being used in another product skus must be one of its-kind writes a new one",
-		"es": "$"
-	},
-	"este_sku_ya_se_esta_usando_en_otro_producto_los_skus_deben_ser_unicos_por_favor_escribe_uno_nuevo": {
-		"en": "This skus is already being used in another product skus must be unique please write a new one",
-		"es": "$"
-	},
-	"este_sku_ya_se_esta_usando_en_otro_producto_por_favor_escribe_uno_nuevo": {
-		"en": "This sku is already being used on another product please write a new new one",
-		"es": "$"
-	},
-	"debes_agregar_un_sku_y_nombre_primero_para_poder_guardar_este_producto": {
-		"en": "You must add a sku and first name to be able to save this product",
-		"es": "$"
-	},
-	"borrar_producto": {
-		"en": "Delete product",
-		"es": "$"
-	},
-	"agregar_categoria": {
-		"en": "Add category",
-		"es": "$"
-	},
-	"lista_de_todas_las_categorias_creadas_para_tus_productos": {
-		"en": "List of all the categories created for your products",
-		"es": "$"
-	},
-	"lista_de_todas_las_categorias_para_tus_productos": {
-		"en": "List of all categories for your products",
-		"es": "$"
-	},
-	"lista_de_categorias_para_tus_productos": {
-		"en": "List of all categories for your productsa",
-		"es": "$"
-	},
-	"subscripcion": {
-		"en": "Subscription",
-		"es": "$"
-	},
-	"de_esta_manera_se_mostrara_el_producto_en_el_carousel_de_productos_en_todas_tus_tiendas_seleccionadas_el_resto_de_imagenes_se_mostraran_al_seleccionarlo": {
-		"en": "This way the product will be shown in the product carousel in all your selected shops the rest of the images will be shown on selecting them",
-		"es": "$"
-	},
-	"de_esta_manera_se_mostrara_el_producto_en_el_carousel_de_productos_en_todas_tus_tiendas_seleccionadas_el_resto_de_imagenes_se_mostraran_al_seleccionar_el_producto": {
-		"en": "This way the product will be shown in the product carousel in all your selected shops the rest of the images will be shown when selecting the product",
-		"es": "$"
-	},
-	"de_esta_manera_se_mostrara_el_producto_en_el_carousel_de_productos_en_todas_tus_tiendas_seleccionadas": {
-		"en": "This way the product will be shown in the product carousel in all your selected shops",
-		"es": "$"
-	},
-	"debes_agregar_un_sku_nombre_y_categoria_primero_para_poder_guardar_este_producto": {
-		"en": "You must add a sku name and category first to be able to save this product",
-		"es": "$"
-	},
-	"debes_agregar_un_sku_nombre_y_categoria_para_poder_guardar_este_producto": {
-		"en": "You must add a sku name and category to be able to save this product",
-		"es": "$"
-	},
-	"cada_opcion_agrega_un_precio_adicional_al_total_con_diferentes_formas_de_seleccion": {
-		"en": "Each option adds an additional price to the total with different selection forms",
-		"es": "$"
-	},
-	"cada_opcion_agrega_un_precio_adicional_al_total_del_producto_con_diferentes_formas_de_seleccion": {
-		"en": "Each option adds an additional price to the total of the product with different selection forms",
-		"es": "$"
-	},
-	"cada_opcion_agrega_un_precio_adicional_al_total_del_producto_y_tienen_diferentes_formas_de_seleccion": {
-		"en": "Each option adds an additional price to the total of the product and has different selection forms",
-		"es": "$"
-	},
-	"cada_opcion_agrega_un_precio_adicional_al_total_del_producto": {
-		"en": "Each option adds an additional price to the total of the product",
-		"es": "$"
-	},
-	"respuesta_de": {
-		"en": "Answer from",
-		"es": "$"
-	},
-	"configura_los_estados_de_tracking_para_el_pedido_del_cliente": {
-		"en": "Set the Tracking states for the customer's order",
-		"es": "$"
-	},
-	"configura_los_estados_de_tracking_para_el_pedido": {
-		"en": "Configure tracking states for the order",
-		"es": "$"
-	},
-	"configura_los_estados_para_el_pedido": {
-		"en": "Set the states for the order",
-		"es": "$"
-	},
-	"configura_los_estados_de_su_pedido": {
-		"en": "Configure the states of your order",
-		"es": "$"
-	},
-	"respueta_de": {
-		"en": "answer of",
-		"es": "$"
-	},
-	"de_esta_manera_se_mostrara_el_producto_en_tus_tiendas": {
-		"en": "In this way the product will be shown in your stores",
-		"es": "$"
-	},
-	"asi_se_mostrara_en_tus_tiendas": {
-		"en": "so it will be in your stores",
-		"es": "$"
-	},
-	"esta_tarjeta_se_mostrara_en_tus_tiendas_cuando_selecciones_un_carrousel_de_productos": {
-		"en": "This card will be displayed in your stores when you select a product carrousel",
-		"es": "$"
-	},
-	"asi_se_vera_este_producto_en_tus_tiendas": {
-		"en": "This product looks like this product in your stores",
-		"es": "$"
-	},
-	"aplicaciones_moviles": {
-		"en": "Mobile apps",
-		"es": "$"
-	},
-	"estas_seguro_de_querer_borrar_esta_repuesta_este_proceso_sera_permanente": {
-		"en": "you are sure to want to delete this response this process will be permanent",
-		"es": "$"
-	},
-	"aqui_esta_la_url_completa_de_tu_tienda": {
-		"en": "Here is the full URL of your store",
-		"es": "$"
-	},
-	"aqui_se_muestran_todas_las_opciones_para_mostrar_tu_tienda_al_mundo": {
-		"en": "Here are all the options to show your store to the world",
-		"es": "$"
-	},
-	"compartir_tienda": {
-		"en": "Share Shop.",
-		"es": "$"
-	},
-	"configura_el_todo_comportamiento_del_carrito_el_checkout_resumen_de_compra_y_productos_dentro_de_la_tienda": {
-		"en": "Configure the entire behavior of the cart Checkout purchase and products within the store",
-		"es": "$"
-	},
-	"selecciona_una_imagen_de_nuestra_galeria_o_de_tus_fondos_personalizados": {
-		"en": "Select an image of our gallery or your personalized funds",
-		"es": "$"
-	},
-	"galeria_de_fondos": {
-		"en": "Gallery of funds.",
-		"es": "$"
-	},
-	"abrir_galeria": {
-		"en": "Open gallery",
-		"es": "$"
-	},
-	"los_productos_destacados_se_mostraran_automaticamente_si_anades_un_campo_de_destacado": {
-		"en": "Featured products will be automatically shown if Anades a prominent field",
-		"es": "$"
-	},
-	"la_imagen_puede_ser_de_500px_x_500px": {
-		"en": "The image can be 500px x 500px",
-		"es": "$"
-	},
-	"sube_un_logo_o_foto_de_tu_negocio": {
-		"en": "Climb a logo or photo of your business",
-		"es": "$"
-	},
-	"suba_un_logo_o_foto_de_tu_negocio": {
-		"en": "Climb a logo or photo of your business",
-		"es": "$"
-	},
-	"cambiar_foto": {
-		"en": "Change photo",
-		"es": "$"
-	},
-	"crea_un_tema_seleccionando_colores_sube_una_imagen_de_portada_y_cambia_tu_foto_de_perfil": {
-		"en": "Create a theme by selecting colors upload a cover image and change your profile picture",
-		"es": "$"
-	},
-	"tienda_borrada": {
-		"en": "Erased store.",
-		"es": "$"
-	},
-	"estas_seguro_de_que_quieres_borrar_esta_tienda_todos_los_datos_relacionados_se_perderan": {
-		"en": "You are sure you want to delete this store all related data will be lost",
-		"es": "$"
-	},
-	"borrar_tienda": {
-		"en": "Delete store",
-		"es": "$"
-	},
-	"tienda_creada": {
-		"en": "Created store",
-		"es": "$"
-	},
-	"guardar_datos": {
-		"en": "Save data",
-		"es": "$"
-	},
-	"agregar_informacion_general_y_bancaria_sobre_el_negocio": {
-		"en": "Add general and banking information about the business",
-		"es": "$"
-	},
-	"configurar_negocio": {
-		"en": "Configure business",
-		"es": "$"
-	},
-	"selecciona_el_cargo_correspondiente_a_cada_colaborador_dentro_de_tu_negocio": {
-		"en": "Select the charge corresponding to each collaborator within your business",
-		"es": "$"
-	},
-	"usuarios": {
-		"en": "users",
-		"es": "$"
-	},
-	"seleccionar_cargo": {
-		"en": "Select charge",
-		"es": "$"
-	},
-	"administrador": {
-		"en": "administrator",
-		"es": "$"
-	},
-	"administrar_usuarios": {
-		"en": "Manage users",
-		"es": "$"
-	},
-	"selecciona_el_cargo_correspondiente_a_cada_colaborador_en_tu_negocio": {
-		"en": "Select the charge corresponding to each collaborator in your business",
-		"es": "$"
-	},
-	"completa_los_datos_de_tu_tarjeta_y_valida_el_captcha_para_continuar": {
-		"en": "Complete the data of your card and valid the captcha for continuousr",
-		"es": "$"
-	},
-	"principal": {
-		"en": "principal",
 		"es": "$"
 	},
 	"tus_datos_bancarios_son_confidenciales_y_solo_se_usaran_para_procesar_tu_suscripcion": {
-		"en": "Your bank data are confidential and only will be used to process your subscription",
+		"en": "",
 		"es": "$"
 	},
-	"tus_datos_son_confidenciales_y_solo_se_usaran_para_procesar_tu_suscripcion": {
-		"en": "Your data are confidential and only will be used to process your subscription",
+	"selecciona_el_cargo_correspondiente_a_cada_colaborador_dentro_de_tu_negocio": {
+		"en": "",
 		"es": "$"
 	},
-	"tus_datos_bancarios_y_de_pago_son_confidenciales_y_solo_se_usaran_para_procesar_tu_suscripcion": {
-		"en": "Your bank and payment data are confidential and only will be used to process your subscription",
+	"administrar_usuarios": {
+		"en": "",
 		"es": "$"
 	},
-	"tus_datos_bancarios_y_de_pago_son_confidenciales": {
-		"en": "your bank and payment data are confidential",
+	"principal": {
+		"en": "",
+		"es": "$"
+	},
+	"agregar": {
+		"en": "",
+		"es": "$"
+	},
+	"categoria": {
+		"en": "",
 		"es": "$"
 	},
 	"configurar_pagos": {
-		"en": "Configure payments",
+		"en": "",
 		"es": "$"
 	},
-	"eliminar_cuenta": {
-		"en": "Delete account",
+	"nueva_categoria": {
+		"en": "",
 		"es": "$"
 	},
-	"banco_internacional": {
-		"en": "international Bank",
+	"anade_una_descripcion": {
+		"en": "",
 		"es": "$"
 	},
-	"nombre_del_banco": {
-		"en": "name of the bank",
+	"descripcion_del_negocio": {
+		"en": "",
+		"es": "$"
+	},
+	"nombre_legal_de_tu_marca": {
+		"en": "",
+		"es": "$"
+	},
+	"nombre_del_negocio": {
+		"en": "",
+		"es": "$"
+	},
+	"esta_informacion_se_mostrara_en_todas_tus_tiendas_asi_como_en_los_links": {
+		"en": "",
+		"es": "$"
+	},
+	"transporte": {
+		"en": "",
+		"es": "$"
+	},
+	"informacion_general": {
+		"en": "",
+		"es": "$"
+	},
+	"viajes_y_turismo": {
+		"en": "",
+		"es": "$"
+	},
+	"veterinaria": {
+		"en": "",
+		"es": "$"
+	},
+	"vestuario_y_calzado": {
+		"en": "",
+		"es": "$"
+	},
+	"universidades": {
+		"en": "",
+		"es": "$"
+	},
+	"servicios_profesionales": {
+		"en": "",
+		"es": "$"
+	},
+	"tienda_online": {
+		"en": "",
+		"es": "$"
+	},
+	"tecnologia": {
+		"en": "",
+		"es": "$"
+	},
+	"taxi": {
+		"en": "",
+		"es": "$"
+	},
+	"supermercado": {
+		"en": "",
+		"es": "$"
+	},
+	"servicio_tecnico": {
+		"en": "",
+		"es": "$"
+	},
+	"servicio_de_mensajeria": {
+		"en": "",
+		"es": "$"
+	},
+	"salud_y_equipamiento_medico": {
+		"en": "",
+		"es": "$"
+	},
+	"ropa_de_mujer_hombre_y_nino": {
+		"en": "",
+		"es": "$"
+	},
+	"ropa_interior_y_accesorios": {
+		"en": "",
+		"es": "$"
+	},
+	"otros": {
+		"en": "",
+		"es": "$"
+	},
+	"restaurante": {
+		"en": "",
+		"es": "$"
+	},
+	"relojes_y_joyas": {
+		"en": "",
+		"es": "$"
+	},
+	"redes_sociales": {
+		"en": "",
+		"es": "$"
+	},
+	"peliculas": {
+		"en": "",
+		"es": "$"
+	},
+	"panaderia_y_reposteria": {
+		"en": "",
+		"es": "$"
+	},
+	"marca_personal": {
+		"en": "",
+		"es": "$"
+	},
+	"optica": {
+		"en": "",
+		"es": "$"
+	},
+	"musica": {
+		"en": "",
+		"es": "$"
+	},
+	"medico": {
+		"en": "",
+		"es": "$"
+	},
+	"marketing_y_publicidad": {
+		"en": "",
+		"es": "$"
+	},
+	"inmobiliaria": {
+		"en": "",
+		"es": "$"
+	},
+	"libros_revistas_y_comics": {
+		"en": "",
+		"es": "$"
+	},
+	"lavanderia": {
+		"en": "",
+		"es": "$"
+	},
+	"kiosco": {
+		"en": "",
+		"es": "$"
+	},
+	"juegos_y_juguetes": {
+		"en": "",
+		"es": "$"
+	},
+	"herramientas_y_construccion": {
+		"en": "",
+		"es": "$"
+	},
+	"imprenta": {
+		"en": "",
+		"es": "$"
+	},
+	"hosteleria": {
+		"en": "",
+		"es": "$"
+	},
+	"hospedajes": {
+		"en": "",
+		"es": "$"
+	},
+	"hogar_y_muebles": {
+		"en": "",
+		"es": "$"
+	},
+	"farmacia": {
+		"en": "",
+		"es": "$"
+	},
+	"gimnasio": {
+		"en": "",
+		"es": "$"
+	},
+	"fotografia_y_video": {
+		"en": "",
+		"es": "$"
+	},
+	"flete_y_mudanzas": {
+		"en": "",
+		"es": "$"
+	},
+	"finanzas": {
+		"en": "",
+		"es": "$"
+	},
+	"eventos": {
+		"en": "",
+		"es": "$"
+	},
+	"entretenimiento": {
+		"en": "",
+		"es": "$"
+	},
+	"electronica_audio_y_video": {
+		"en": "",
+		"es": "$"
+	},
+	"electrodomesticos": {
+		"en": "",
+		"es": "$"
+	},
+	"educacion": {
+		"en": "",
+		"es": "$"
+	},
+	"computacion_e_informatica": {
+		"en": "",
+		"es": "$"
+	},
+	"diseno_grafico": {
+		"en": "",
+		"es": "$"
+	},
+	"deportes_y_fitness": {
+		"en": "",
+		"es": "$"
+	},
+	"dentista": {
+		"en": "",
+		"es": "$"
+	},
+	"delivery": {
+		"en": "",
+		"es": "$"
+	},
+	"concesionario": {
+		"en": "",
+		"es": "$"
+	},
+	"carpinteria": {
+		"en": "",
+		"es": "$"
+	},
+	"coaching": {
+		"en": "",
+		"es": "$"
+	},
+	"cine": {
+		"en": "",
+		"es": "$"
+	},
+	"cerrajeria_y_ferreteria": {
+		"en": "",
+		"es": "$"
+	},
+	"celulares_y_telefonia": {
+		"en": "",
+		"es": "$"
+	},
+	"carniceria_y_pescaderia": {
+		"en": "",
+		"es": "$"
+	},
+	"cafeteria": {
+		"en": "",
+		"es": "$"
+	},
+	"belleza_y_cuidado_personal": {
+		"en": "",
+		"es": "$"
+	},
+	"bebes_y_maternidad": {
+		"en": "",
+		"es": "$"
+	},
+	"bar": {
+		"en": "",
+		"es": "$"
+	},
+	"automotor": {
+		"en": "",
+		"es": "$"
+	},
+	"aseguradoras": {
+		"en": "",
+		"es": "$"
+	},
+	"arte": {
+		"en": "",
+		"es": "$"
+	},
+	"animales_y_mascotas": {
+		"en": "",
+		"es": "$"
+	},
+	"alimentos_y_bebidas": {
+		"en": "",
 		"es": "$"
 	},
 	"tipo_de_cuenta": {
-		"en": "account type",
+		"en": "",
 		"es": "$"
 	},
-	"empresarial": {
-		"en": "business",
+	"eliminar_cuenta": {
+		"en": "",
 		"es": "$"
 	},
-	"ahorro": {
-		"en": "saving",
+	"banco_internacional": {
+		"en": "",
 		"es": "$"
 	},
-	"monetaria": {
-		"en": "monetary",
+	"nombre_del_banco": {
+		"en": "",
 		"es": "$"
 	},
 	"12316546154": {
@@ -855,2251 +424,211 @@
 		"es": "$"
 	},
 	"numero_de_la_cuenta": {
-		"en": "account number",
-		"es": "$"
-	},
-	"titular_de_cuenta": {
-		"en": "account holder",
-		"es": "$"
-	},
-	"nombre_de_la_cuenta": {
-		"en": "account name",
-		"es": "$"
-	},
-	"agregar_cuenta": {
-		"en": "Add account.",
-		"es": "$"
-	},
-	"tus_datos_bancarios_se_mostraran_al_realizar_pagos_con_transferencia_en_las_tiendas": {
-		"en": "Your bank data will be displayed when making payments with transfer in stores",
-		"es": "$"
-	},
-	"tus_datos_bancarios_se_mostraran_al_realizar_pagos_con_transferencia": {
-		"en": "Your bank data will be displayed when making payments with transfer",
-		"es": "$"
-	},
-	"tus_datos_bancarios_se_mostraran_cuando_hacen_pagos_con_transferencia": {
-		"en": "Your bank details will be displayed when you make transfer payments",
-		"es": "$"
-	},
-	"tus_datos_bancarios_se_mostraran_a_tus_clientes_cuando_hacen_pagos_con_transferencia": {
-		"en": "Your bank data will be shown to your customers when they make transfer payments",
-		"es": "$"
-	},
-	"tus_datos_bancarios_seran_proporcionados_a_tus_clientes_cuando_hacen_pagos_con_transferencia": {
-		"en": "Your bank data will be provided to your customers when they make transfer payments",
-		"es": "$"
-	},
-	"informacion_bancaria": {
-		"en": "Bank information",
-		"es": "$"
-	},
-	"esta_informacion_se_mostrara_en_todas_tus_tiendas_asi_como_en_los_links": {
-		"en": "This information will be shown in all your stores as well as in the links",
-		"es": "$"
-	},
-	"descripcion_del_negocio": {
-		"en": "DESCRIPTION OF BUSINESS",
-		"es": "$"
-	},
-	"nombre_legal_de_tu_marca": {
-		"en": "Legal name of your brand",
-		"es": "$"
-	},
-	"veterinaria": {
-		"en": "Vet",
-		"es": "$"
-	},
-	"nombre_del_negocio": {
-		"en": "Business Name",
-		"es": "$"
-	},
-	"transporte": {
-		"en": "transport",
-		"es": "$"
-	},
-	"esta_informacion_se_mostrara_en_todas_tiendas_asi_como_en_los_links": {
-		"en": "This information will be shown at all stores as well as in the links",
-		"es": "$"
-	},
-	"viajes_y_turismo": {
-		"en": "travels and tourism",
-		"es": "$"
-	},
-	"vestuario_y_calzado": {
-		"en": "Clothing and footwear",
-		"es": "$"
-	},
-	"universidades": {
-		"en": "Universities",
-		"es": "$"
-	},
-	"tienda_online": {
-		"en": "Online store",
-		"es": "$"
-	},
-	"tecnologia": {
-		"en": "technology",
-		"es": "$"
-	},
-	"taxi": {
-		"en": "taxi",
-		"es": "$"
-	},
-	"supermercado": {
-		"en": "supermarket",
-		"es": "$"
-	},
-	"servicios_profesionales": {
-		"en": "professional services",
-		"es": "$"
-	},
-	"restaurante": {
-		"en": "restaurant",
-		"es": "$"
-	},
-	"servicio_tecnico": {
-		"en": "technical service",
-		"es": "$"
-	},
-	"servicio_de_mensajeria": {
-		"en": "Messenger Service",
-		"es": "$"
-	},
-	"salud_y_equipamiento_medico": {
-		"en": "Health and medical equipment",
-		"es": "$"
-	},
-	"ropa_de_mujer_hombre_y_nino": {
-		"en": "Clothes",
-		"es": "$"
-	},
-	"ropa_interior_y_accesorios": {
-		"en": "Underwear and accessories",
-		"es": "$"
-	},
-	"relojes_y_joyas": {
-		"en": "Watches and jewelry",
-		"es": "$"
-	},
-	"redes_sociales": {
-		"en": "social media",
-		"es": "$"
-	},
-	"peliculas": {
-		"en": "films",
-		"es": "$"
-	},
-	"panaderia_y_reposteria": {
-		"en": "bakery and cake shop",
-		"es": "$"
-	},
-	"otros": {
-		"en": "others",
-		"es": "$"
-	},
-	"optica": {
-		"en": "optical",
-		"es": "$"
-	},
-	"musica": {
-		"en": "music",
-		"es": "$"
-	},
-	"medico": {
-		"en": "doctor",
-		"es": "$"
-	},
-	"marketing_y_publicidad": {
-		"en": "marketing and publicity",
-		"es": "$"
-	},
-	"marca_personal": {
-		"en": "personal brand",
-		"es": "$"
-	},
-	"libros_revistas_y_comics": {
-		"en": "Books Magazines and Comics",
-		"es": "$"
-	},
-	"hosteleria": {
-		"en": "hostelry",
-		"es": "$"
-	},
-	"lavanderia": {
-		"en": "laundry",
-		"es": "$"
-	},
-	"kiosco": {
-		"en": "kiosco",
-		"es": "$"
-	},
-	"juegos_y_juguetes": {
-		"en": "Games and toys",
-		"es": "$"
-	},
-	"inmobiliaria": {
-		"en": "Inmobiliary",
-		"es": "$"
-	},
-	"imprenta": {
-		"en": "printing",
-		"es": "$"
-	},
-	"fotografia_y_video": {
-		"en": "photography and video",
-		"es": "$"
-	},
-	"hospedajes": {
-		"en": "lodging",
-		"es": "$"
-	},
-	"hogar_y_muebles": {
-		"en": "Home and furniture",
-		"es": "$"
-	},
-	"herramientas_y_construccion": {
-		"en": "Tools and Construction",
-		"es": "$"
-	},
-	"gimnasio": {
-		"en": "Gym",
-		"es": "$"
-	},
-	"entretenimiento": {
-		"en": "entertainment",
-		"es": "$"
-	},
-	"flete_y_mudanzas": {
-		"en": "Freight and moving",
-		"es": "$"
-	},
-	"finanzas": {
-		"en": "finance",
-		"es": "$"
-	},
-	"farmacia": {
-		"en": "Pharmacy",
-		"es": "$"
-	},
-	"eventos": {
-		"en": "Events",
-		"es": "$"
-	},
-	"deportes_y_fitness": {
-		"en": "Sports and fitness.",
-		"es": "$"
-	},
-	"electronica_audio_y_video": {
-		"en": "Audio and video",
-		"es": "$"
-	},
-	"electrodomesticos": {
-		"en": "home appliances",
-		"es": "$"
-	},
-	"educacion": {
-		"en": "education",
-		"es": "$"
-	},
-	"diseno_grafico": {
-		"en": "graphic design",
-		"es": "$"
-	},
-	"dentista": {
-		"en": "Dentista",
-		"es": "$"
-	},
-	"delivery": {
-		"en": "Delivery",
-		"es": "$"
-	},
-	"concesionario": {
-		"en": "concessionaire",
-		"es": "$"
-	},
-	"computacion_e_informatica": {
-		"en": "Computing and Informatica",
-		"es": "$"
-	},
-	"coaching": {
-		"en": "Coaching",
-		"es": "$"
-	},
-	"cafeteria": {
-		"en": "Cofee",
-		"es": "$"
-	},
-	"cine": {
-		"en": "Cine",
-		"es": "$"
-	},
-	"cerrajeria_y_ferreteria": {
-		"en": "Locksmith and hardware store.",
-		"es": "$"
-	},
-	"celulares_y_telefonia": {
-		"en": "Cell phones and telephony",
-		"es": "$"
-	},
-	"carpinteria": {
-		"en": "carpinteria",
-		"es": "$"
-	},
-	"carniceria_y_pescaderia": {
-		"en": "Butcher and fishmonger",
-		"es": "$"
-	},
-	"bar": {
-		"en": "bar",
-		"es": "$"
-	},
-	"automotor": {
-		"en": "automotive",
-		"es": "$"
-	},
-	"arte": {
-		"en": "Art",
-		"es": "$"
-	},
-	"aseguradoras": {
-		"en": "Insurers.",
-		"es": "$"
-	},
-	"belleza_y_cuidado_personal": {
-		"en": "Beauty and personal care",
-		"es": "$"
-	},
-	"bebes_y_maternidad": {
-		"en": "Babies and maternity",
-		"es": "$"
-	},
-	"animales_y_mascotas": {
-		"en": "Animals and pets",
-		"es": "$"
-	},
-	"alimentos_y_bebidas": {
-		"en": "food and drinks",
-		"es": "$"
-	},
-	"usuario": {
-		"en": "Username",
-		"es": "$"
-	},
-	"pago": {
-		"en": "payment",
-		"es": "$"
-	},
-	"bancaria": {
-		"en": "banking",
-		"es": "$"
-	},
-	"tiendas_creadas": {
-		"en": "Created stores",
-		"es": "$"
-	},
-	"tiendas_creados": {
-		"en": "Created stores",
-		"es": "$"
-	},
-	"nombre_en_tienda": {
-		"en": "Store name",
-		"es": "$"
-	},
-	"abrir_tienda": {
-		"en": "Open store",
-		"es": "$"
-	},
-	"imprime_y_visualiza_todas_las_respuestas_de_esta_tienda": {
-		"en": "Print and view all the answers of this store",
-		"es": "$"
-	},
-	"administra_los_eventos_creados_desde_todas_tus_tiendass": {
-		"en": "Administers the events created from all your stores",
-		"es": "$"
-	},
-	"ir_a_tiendas": {
-		"en": "Go to stores",
-		"es": "$"
-	},
-	"los_productos_marcados_como_inactivos_no_se_mostraran_en_ninguna_tienda_en_donde_se_haya_agregado": {
-		"en": "The products marked as inactive will not be shown at no store where it has been added",
-		"es": "$"
-	},
-	"los_productos_destacados_se_mostraran_automaticamente_si_anades_un_campo_de_destacado_en_tu_tienda": {
-		"en": "Featured products will be automatically shown if Anades a prominent field in your store",
-		"es": "$"
-	},
-	"esta_informacion_sera_utilizada_en_el_carrito_y_en_el_resumen_de_compra_en_tus_tiendas": {
-		"en": "This information will be used in the cart and in the purchase summary in your stores",
-		"es": "$"
-	},
-	"estos_datos_se_mostraran_en_las_tarjetas_de_producto_en_tus_tiendas_seleccionadas": {
-		"en": "These data will be displayed on the product cards in your selected stores",
-		"es": "$"
-	},
-	"te_gustaria_ver_tu_tienda_ahora": {
-		"en": "Would you like to see your store now",
-		"es": "$"
-	},
-	"ahora_tu_tienda_sera_visible_para_todos_puedes_compartirles_el_siguiente_link": {
-		"en": "Now your store will be visible to all you can share the following link",
-		"es": "$"
-	},
-	"tienda_publicada": {
-		"en": "Published shop",
-		"es": "$"
-	},
-	"se_esta_publicando_tu_tienda_esto_no_suele_tardar_mucho_no_te_salgas_de_la_aplicacion_por_favor": {
-		"en": "you are publishing your store this usually does not take long do not come out of the application please",
-		"es": "$"
-	},
-	"si_anulas_la_publicacion_esta_tienda_solo_sera_visible_para_tu_empresa_y_no_podras_recibir_respuestas_hasta_que_lo_vuelvas_a_publicar": {
-		"en": "If you cancel the publication this store will only be visible to your company and you can not receive answers until you publish it again",
-		"es": "$"
-	},
-	"url_de_la_tienda": {
-		"en": "URL of the store",
-		"es": "$"
-	},
-	"configura_el_tu_link_dinamico_fclt_y_las_opciones_de_envio_de_respuestas_para_tu_tienda": {
-		"en": "Configure your Dynamic Link FCLT and the shipping options for your store",
-		"es": "$"
-	},
-	"descripcion_de_la_tienda": {
-		"en": "Description of the shop",
-		"es": "$"
-	},
-	"agrega_una_portada_a_tu_tienda": {
-		"en": "Add a cover to your store",
-		"es": "$"
-	},
-	"titulo_de_la_tienda": {
-		"en": "title of the store",
-		"es": "$"
-	},
-	"para_crear_una_nueva_tienda_escribe_el_titulo_este_tambien_se_mostrara_como_la_url_publica": {
-		"en": "To create a new store writes the title this will also be displayed as the public URL",
-		"es": "$"
-	},
-	"mi_tienda": {
-		"en": "My shop",
-		"es": "$"
-	},
-	"buscar_tiendas_productos": {
-		"en": "Search shops, products",
-		"es": "$"
-	},
-	"crea_tus_tiendas_desde_disenos_personalizados": {
-		"en": "Create your stores from personalized designs",
-		"es": "$"
-	},
-	"tienda": {
-		"en": "Shop",
-		"es": "$"
-	},
-	"tiendasss_creados": {
-		"en": "Shop(s) created",
-		"es": "$"
-	},
-	"valor_menor": {
-		"en": "Menor value",
-		"es": "$"
-	},
-	"valor_mayor": {
-		"en": "Major value",
-		"es": "$"
-	},
-	"ver_citas": {
-		"en": "See Appointments",
-		"es": "$"
-	},
-	"configurar_tracking": {
-		"en": "Tracking settings",
-		"es": "$"
-	},
-	"crear_tienda": {
-		"en": "Create a store",
-		"es": "$"
-	},
-	"crear_productos": {
-		"en": "Create products",
-		"es": "$"
-	},
-	"se_esta_subiendo_tu_archivo_esto_dependera_de_tu_velocidad_no_te_salgas_de_la_aplicacion_por_favor": {
-		"en": "You are uploading your file This will depend on your speed Do not come out of the application please",
-		"es": "$"
-	},
-	"espera": {
-		"en": "waiting",
-		"es": "$"
-	},
-	"mostrar_cupones": {
-		"en": "Show coupons",
-		"es": "$"
-	},
-	"describe_el_titulo_de_tus_cupones": {
-		"en": "Describe the title of your coupons",
-		"es": "$"
-	},
-	"en_tu_compra": {
-		"en": "on your purchase",
-		"es": "$"
-	},
-	"tipo_de_cupon": {
-		"en": "Coupon type",
-		"es": "$"
-	},
-	"codigo_aqui": {
-		"en": "code here",
-		"es": "$"
-	},
-	"promocion": {
-		"en": "promotion",
-		"es": "$"
-	},
-	"descuento": {
-		"en": "discount",
-		"es": "$"
-	},
-	"aqui_puedes_editar_tu_cupon_y_tambien_compartir_como_imagen": {
-		"en": "Here you can edit your coupon and also share as image",
-		"es": "$"
-	},
-	"utiliza_el_siguiente_buscador_para_seleccionar_un_producto_y_agregarlo_a_tu_bloque_de_productos_solo_puedes_seleccionar_un_producto_a_la_vez": {
-		"en": "Use the following search engine to select a product and add it to your product block You can only select a product at a time",
-		"es": "$"
-	},
-	"escribe_tu_enlace_aqui_ej_httpsexamplecom": {
-		"en": "Write your link here eg httpsexamplecom",
-		"es": "$"
-	},
-	"describe_el_titulo_del_enlace": {
-		"en": "Describe the title of the link",
-		"es": "$"
-	},
-	"agrega_un_enlace_a_la_imagen": {
-		"en": "Add a link to the image",
-		"es": "$"
-	},
-	"agrega_una_descripcion_a_la_imagen": {
-		"en": "Add a description to the image",
-		"es": "$"
-	},
-	"agregar_producto": {
-		"en": "Add product",
-		"es": "$"
-	},
-	"buscar_producto": {
-		"en": "Find Product.",
-		"es": "$"
-	},
-	"describe_el_titulo_de_estos_productos": {
-		"en": "Describe the title of these products",
-		"es": "$"
-	},
-	"ocultar_mapa": {
-		"en": "Hide map",
-		"es": "$"
-	},
-	"enviar_ubicacion_del_cliente": {
-		"en": "Send customer location",
-		"es": "$"
-	},
-	"ciudad": {
-		"en": "town",
-		"es": "$"
-	},
-	"pais": {
-		"en": "country",
-		"es": "$"
-	},
-	"agrega_un_enlace_al_video": {
-		"en": "Add a link to video",
-		"es": "$"
-	},
-	"agrega_una_descripcion_al_video": {
-		"en": "Add a DESCRIPTION TO VIDEO",
-		"es": "$"
-	},
-	"selecciona_un_archivo_maximo_10mb_por_archivo": {
-		"en": "Select a maximum 10 MB file for file",
-		"es": "$"
-	},
-	"describe_tu_pregunta_aqui_respuesta_con_maximo_de_60_caracteres": {
-		"en": "Describe your question here answer with maximum of 60 characters",
-		"es": "$"
-	},
-	"hasta_hhmm": {
-		"en": "patient hhmm",
-		"es": "$"
-	},
-	"desde_hhmm": {
-		"en": "from HHMM.",
-		"es": "$"
-	},
-	"ocupaciones": {
-		"en": "activities",
-		"es": "$"
-	},
-	"selecciona_una_cantidad_de_ocupaciones": {
-		"en": "Select a number of occupations",
-		"es": "$"
-	},
-	"duracion_horas": {
-		"en": "Duration Hours",
-		"es": "$"
-	},
-	"selecciona_las_horas_disponibles": {
-		"en": "Select the available times",
-		"es": "$"
-	},
-	"habilitar_intervalos": {
-		"en": "Enable intervals",
-		"es": "$"
-	},
-	"selecciona_los_dias_de_la_semana_disponibles": {
-		"en": "Select the days of the week available",
-		"es": "$"
-	},
-	"duplicar": {
-		"en": "Double",
-		"es": "$"
-	},
-	"jueves": {
-		"en": "Thursday",
-		"es": "$"
-	},
-	"viernes": {
-		"en": "Friday",
-		"es": "$"
-	},
-	"agrega_una_descripcion": {
-		"en": "add a description",
-		"es": "$"
-	},
-	"describe_el_titulo_de_esta_seccion": {
-		"en": "Describe the title of this section",
-		"es": "$"
-	},
-	"sabado": {
-		"en": "Saturday",
-		"es": "$"
-	},
-	"miercoles": {
-		"en": "Wednesday",
-		"es": "$"
-	},
-	"martes": {
-		"en": "Tuesday",
-		"es": "$"
-	},
-	"lunes": {
-		"en": "Monday",
-		"es": "$"
-	},
-	"domingo": {
-		"en": "Sunday",
-		"es": "$"
-	},
-	"todos": {
-		"en": "All",
-		"es": "$"
-	},
-	"describe_tu_pregunta_aqui_respuesta_con_caracteres_ilimitados": {
-		"en": "Describe your question here Answer with unlimited characters",
-		"es": "$"
-	},
-	"texto_de_la_opcion": {
-		"en": "Option text",
-		"es": "$"
-	},
-	"agrega_un_texto_de_ayuda": {
-		"en": "Add a help text",
-		"es": "$"
-	},
-	"describe_el_titulo_o_pregunta_para_las_opciones": {
-		"en": "Describe the title or question for the options",
-		"es": "$"
-	},
-	"preguntar_datos_personales": {
-		"en": "Ask personal data",
-		"es": "$"
-	},
-	"mover": {
-		"en": "Move",
-		"es": "$"
-	},
-	"haz_click_en_personalizar": {
-		"en": "Click on Customize",
-		"es": "$"
-	},
-	"agrega_una_portada_a_tu_formulario": {
-		"en": "Add a cover to your form",
-		"es": "$"
-	},
-	"descripcion_del_formulario": {
-		"en": "Description of the form",
-		"es": "$"
-	},
-	"secciones": {
-		"en": "Sections",
-		"es": "$"
-	},
-	"carrito": {
-		"en": "Shopping cart",
-		"es": "$"
-	},
-	"multimedia": {
-		"en": "Multimedia",
-		"es": "$"
-	},
-	"basicos": {
-		"en": "Basics",
-		"es": "$"
-	},
-	"configuracion": {
-		"en": "Settings",
-		"es": "$"
-	},
-	"cupon": {
-		"en": "Coupon",
-		"es": "$"
-	},
-	"mapa": {
-		"en": "Map",
-		"es": "$"
-	},
-	"video": {
-		"en": "Video",
-		"es": "$"
-	},
-	"imagen": {
-		"en": "Image",
-		"es": "$"
-	},
-	"enlace": {
-		"en": "Link",
-		"es": "$"
-	},
-	"fecha_y_hora": {
-		"en": "Date and Time",
-		"es": "$"
-	},
-	"desplegable": {
-		"en": "Drop down",
-		"es": "$"
-	},
-	"casillas": {
-		"en": "Checks",
-		"es": "$"
-	},
-	"varias_opciones": {
-		"en": "Many options",
-		"es": "$"
-	},
-	"parrafo": {
-		"en": "Oaragraph",
-		"es": "$"
-	},
-	"respuesta_corta": {
-		"en": "Short answer",
-		"es": "$"
-	},
-	"copiar_link": {
-		"en": "Copy link",
-		"es": "$"
-	},
-	"esto_remplazara_el_fondo_degradado": {
-		"en": "this replaced the degraded background",
-		"es": "$"
-	},
-	"esto_remplazara_el_degradado": {
-		"en": "this replaced the gradient",
-		"es": "$"
-	},
-	"esta_imagen_remplazara_el_degradado": {
-		"en": "This image replaced the gradient",
-		"es": "$"
-	},
-	"remplazara_el_fondo_degradado": {
-		"en": "Replace the degraded background",
-		"es": "$"
-	},
-	"selecciona_dos_colores": {
-		"en": "Select two colors",
-		"es": "$"
-	},
-	"sube_una_imagen_de_portada": {
-		"en": "Upload a cover image",
-		"es": "$"
-	},
-	"grado_de_inclinacion": {
-		"en": "Degree of inclination",
-		"es": "$"
-	},
-	"archivo_subido_correctamente": {
-		"en": "File uploaded correctly",
-		"es": "$"
-	},
-	"sube_una_imagen_de_650px_x_250px": {
-		"en": "Climb an image of 650px x 250px",
-		"es": "$"
-	},
-	"cambiar_portada": {
-		"en": "Change cover",
-		"es": "$"
-	},
-	"personalizar_formulario": {
-		"en": "Customize Form",
-		"es": "$"
-	},
-	"esta_imagen_remplazara_el_fondo_degradado": {
-		"en": "This image replaced the background_drawn",
-		"es": "$"
-	},
-	"sube_una_imagen_como_fondo": {
-		"en": "Climb an image as a background",
-		"es": "$"
-	},
-	"selecciona_dos_colores_para_el_degradado": {
-		"en": "Select two colors for the gradient",
-		"es": "$"
-	},
-	"cambiar_fondo": {
-		"en": "Change background",
-		"es": "$"
-	},
-	"ahora_tu_formulario_sera_visible_para_todos_puedes_compartirles_el_siguiente_link": {
-		"en": "Now your form will be visible to all you can share the following link",
-		"es": "$"
-	},
-	"ver_ahora": {
-		"en": "watch now",
-		"es": "$"
-	},
-	"ahora_tu_formulario_sera_visible_para_todos_puedes_compartirles_el_siguiente_link_para_que_respondan": {
-		"en": "Now your form will be visible to all you can share the following link to answer",
-		"es": "$"
-	},
-	"formulario_publicado": {
-		"en": "Form published",
-		"es": "$"
-	},
-	"te_gustaria_ver_tu_formulario_ahora": {
-		"en": "Would you like to see your form_ahora",
-		"es": "$"
-	},
-	"se_esta_publicando_tu_formulario_esto_no_suele_tardar_mucho_no_te_salgas_de_la_aplicacion_por_favor": {
-		"en": "your form is being published this does not usually take a long time do not come out of the application please",
-		"es": "$"
-	},
-	"preferencias": {
-		"en": "preferences",
-		"es": "$"
-	},
-	"guardando_ajustes": {
-		"en": "Keeping settings.",
-		"es": "$"
-	},
-	"numero_no_valido": {
-		"en": "Number not valid",
-		"es": "$"
-	},
-	"configura_el_tu_link_dinamico_fclt_y_las_opciones_de_envio_de_respuestas_para_tu_formulario": {
-		"en": "Configure your Dynamic Link FveloE and the Shipping Options for Your Form",
-		"es": "$"
-	},
-	"configura_el_tu_link_dinamico_fclt_y_las_opciones_de_envio_para_tu_formulario": {
-		"en": "Configure your Dynamic Link FCLT and shipping options for your form",
-		"es": "$"
-	},
-	"configura_el_link_y_las_opciones_de_envio_para_tu_formulario": {
-		"en": "Configure the link and shipping options for your form",
-		"es": "$"
-	},
-	"ajustes_globales": {
-		"en": "Global settings",
-		"es": "$"
-	},
-	"correo_electronico_no_valido": {
-		"en": "Email not valid",
-		"es": "$"
-	},
-	"esta_url_ya_esta_en_uso": {
-		"en": "This URL is already in use",
-		"es": "$"
-	},
-	"formulario_creado": {
-		"en": "Created form",
-		"es": "$"
-	},
-	"codigo_copiado": {
-		"en": "Copy code",
-		"es": "$"
-	},
-	"aqui_se_muestran_todas_las_opciones_para_mostrar_tu_formulario_al_mundo": {
-		"en": "Here are all options to show your form to the world",
-		"es": "$"
-	},
-	"ya_no_hay_ocupaciones_disponibles_en_este_horario_intenta_de_nuevo_mas_tarde": {
-		"en": "There are no longer occupations available at this time try again later",
-		"es": "$"
-	},
-	"descargar_qr": {
-		"en": "download Qr",
-		"es": "$"
-	},
-	"insertar_codigo": {
-		"en": "Insert code",
-		"es": "$"
-	},
-	"algunos_bloques_tienen_campos_vacios_es_probable_que_algunos_bloques_no_se_muestren_como_deseas": {
-		"en": "Some blocks have empty fields are likely that some blocks are not displayed as desired",
-		"es": "$"
-	},
-	"campos_vacios": {
-		"en": "empty fields",
-		"es": "$"
-	},
-	"largo": {
-		"en": "large",
-		"es": "$"
-	},
-	"selecciona_un_tamano": {
-		"en": "Select a size",
-		"es": "$"
-	},
-	"mediano": {
-		"en": "medium",
-		"es": "$"
-	},
-	"pequeno": {
-		"en": "small",
-		"es": "$"
-	},
-	"copiar_codigo": {
-		"en": "Copy code",
-		"es": "$"
-	},
-	"compartir_formulario": {
-		"en": "Share form",
-		"es": "$"
-	},
-	"tambien_puedes_compartir_la_url_en_un_link_corto": {
-		"en": "You can also share the URL on a short link",
-		"es": "$"
-	},
-	"aqui_esta_la_url_completa_de_tu_formulario": {
-		"en": "Here is the full URL of your form",
-		"es": "$"
-	},
-	"configura_el_todo_comportamiento_del_carrito_el_checkout_resumen_de_compra_y_productos_dentro_del_formulario": {
-		"en": "Configure the all behavior of the cart Checkout purchase summary and products within the form",
-		"es": "$"
-	},
-	"configura_el_todo_comportamiento_del_carrito_el_checkout_resumen_de_compra_y_productos_dentro_de_este_formulario": {
-		"en": "Configure the all behavior of the cart Checkout purchase summary and products within this form",
-		"es": "$"
-	},
-	"configura_el_todo_comportamiento_del_carrito_el_checkout_resumen_de_compra_y_productos_dentro_este_formulario": {
-		"en": "Configure the all behavior of the cart Checkout purchase summary and products within this form",
-		"es": "$"
-	},
-	"configura_el_todo_comportamiento_del_carrito_el_checkout_resumen_de_compra_y_productos_en_este_formulario": {
-		"en": "Configure the all behavior of the cart Checkout purchase and product summary on this form",
-		"es": "$"
-	},
-	"configura_el_comportamiento_del_carrito_el_checkout_resumen_de_compra_y_productos_en_este_formulario": {
-		"en": "Configure the behavior of the cart Checkout purchase and product summary on this form",
-		"es": "$"
-	},
-	"guardar": {
-		"en": "Save",
-		"es": "$"
-	},
-	"guardar_cambios": {
-		"en": "save Changes",
-		"es": "$"
-	},
-	"si_anulas_la_publicacion_este_formulario_solo_sera_visible_para_tu_empresa_y_no_podras_recibir_respuestas_hasta_que_lo_vuelvas_a_publicar": {
-		"en": "If you cancel the publication this form will only be visible to your company and you can not receive answers until you return it to publicr",
-		"es": "$"
-	},
-	"anular_publicacion": {
-		"en": "Annulate publication",
-		"es": "$"
-	},
-	"publicando": {
-		"en": "Publish.",
-		"es": "$"
-	},
-	"formulario_sin_titulo": {
-		"en": "Form without title",
-		"es": "$"
-	},
-	"se_han_guardado_tus_cambios_correctamente": {
-		"en": "Your changes have been saved correctly",
-		"es": "$"
-	},
-	"guardando_cambios": {
-		"en": "keeping changes",
-		"es": "$"
-	},
-	"configura_el_comportamiento_del_carrito_el_checkout_y_productos_en_este_formulario": {
-		"en": "Configure the behavior of the checkout and products on this form",
-		"es": "$"
-	},
-	"acordeon_de_productos": {
-		"en": "Accordion of products",
-		"es": "$"
-	},
-	"mostrar_buscador": {
-		"en": "Show search engine",
-		"es": "$"
-	},
-	"modo_vitrina": {
-		"en": "vitrine",
-		"es": "$"
-	},
-	"monto_minimo_de_compra": {
-		"en": "Minimum purchase amount",
-		"es": "$"
-	},
-	"configura_los_metodos_de_envio_y_precios_correspondientes_disponibles_para_tus_clientes": {
-		"en": "Configure the shipping methods and corresponding prices available for your clients",
-		"es": "$"
-	},
-	"publicar": {
-		"en": "Publish",
-		"es": "$"
-	},
-	"desc": {
-		"en": "Desc",
-		"es": "$"
-	},
-	"conectado_a_email": {
-		"en": "connected to email",
-		"es": "$"
-	},
-	"numero_de_whatsapp": {
-		"en": "WHATSAPP NUMBER.",
-		"es": "$"
-	},
-	"conectado_a_whatsapp": {
-		"en": "connected to whatsapp.",
-		"es": "$"
-	},
-	"url_del_formulario": {
-		"en": "Form URL.",
-		"es": "$"
-	},
-	"descargar_codigo_qr": {
-		"en": "Download QR code",
-		"es": "$"
-	},
-	"insertar_formulario": {
-		"en": "Insert form",
-		"es": "$"
-	},
-	"compartir_enlace": {
-		"en": "Share url",
-		"es": "$"
-	},
-	"ocultar": {
-		"en": "Hide",
-		"es": "$"
-	},
-	"ajustes": {
-		"en": "Settings",
-		"es": "$"
-	},
-	"titulo_del_formulario": {
-		"en": "Title of the form",
-		"es": "$"
-	},
-	"checkout": {
-		"en": "checkout",
-		"es": "$"
-	},
-	"compartir": {
-		"en": "to share",
-		"es": "$"
-	},
-	"personalizar": {
-		"en": "personalize",
-		"es": "$"
-	},
-	"gracias_por_responder_se_guardaron_tus_respuestas_correctamente_puedes_cerrar_este_formulario_si_deseasdeseas_ver_tu_orden_en_tiempo_real": {
-		"en": "Thank you for answering you kept your answers correctly you can close this form if you want to see your order in real time",
-		"es": "$"
-	},
-	"respuestas_enviadas": {
-		"en": "Answers sent.",
-		"es": "$"
-	},
-	"deseas_ver_tu_orden_en_tiempo_real": {
-		"en": "You want to see your order in real time",
-		"es": "$"
-	},
-	"gracias_por_responder_se_guardaron_tus_respuestas_correctamente_puedes_cerrar_este_formulario_si_deseas": {
-		"en": "Thanks for answering, you saved your answers correctly You can close this form if you want",
-		"es": "$"
-	},
-	"nueva_respuesta": {
-		"en": "New response",
-		"es": "$"
-	},
-	"enviado_el": {
-		"en": "sent on",
-		"es": "$"
-	},
-	"para_el_formulario": {
-		"en": "For the form",
-		"es": "$"
-	},
-	"deseas_verlo_ahora": {
-		"en": "You want to see it now",
-		"es": "$"
-	},
-	"hola_hay_una_nueva_respuesta_de": {
-		"en": "Hello, there is a new response from",
-		"es": "$"
-	},
-	"envio": {
-		"en": "Send",
-		"es": "$"
-	},
-	"gracias_por_responder_se_estan_enviando_tus_respuestas_espera_un_momento_esto_no_suele_tardar_mucho_no_te_salgas_del_formulario_por_favor": {
-		"en": "Thanks for answering you are sending your answers wait a moment this does not usually take a long time do not come out of the form please",
-		"es": "$"
-	},
-	"enviando_respuestas": {
-		"en": "Sending answers",
-		"es": "$"
-	},
-	"falto_verificar_el_captcha": {
-		"en": "I miss verify the captcha",
-		"es": "$"
-	},
-	"solo_numeros_sin_espacios": {
-		"en": "Only numbers without spaces",
-		"es": "$"
-	},
-	"2_digitos": {
-		"en": "2 digits.",
-		"es": "$"
-	},
-	"sin_espacios": {
-		"en": "Without spaces",
-		"es": "$"
-	},
-	"tu_pago_no_se_proceso_correctamente_intenta_nuevamente_asegurate_de_tener_los_fondos_necesarios_y_tu_tarjeta_habilitada": {
-		"en": "Your payment is not properly tried to try again to make sure you have the necessary funds and your enabled card",
-		"es": "$"
-	},
-	"se_esta_procesando_tu_pago_no_salgas_de_esta_pagina_o_no_se_completara_tu_orden": {
-		"en": "you are processing your payment do not leave this page or your order is not completed",
-		"es": "$"
-	},
-	"espera_un_momento": {
-		"en": "wait a minute",
-		"es": "$"
-	},
-	"cvv2": {
-		"en": "Cvv2",
-		"es": "$"
-	},
-	"ano": {
-		"en": "Year",
-		"es": "$"
-	},
-	"numero_de_tarjeta": {
-		"en": "Card number",
-		"es": "$"
-	},
-	"titular_de_tarjeta": {
-		"en": "cardholder",
-		"es": "$"
-	},
-	"llena_el_siguiente_formulario_para_procesar_tu_pago_tus_datos_son_confidenciales_y_no_seran_compartidos_con_nadie": {
-		"en": "Fill out the following form to process your payment your data are confidential and will not be shared with anyone",
-		"es": "$"
-	},
-	"agregar_tarjeta": {
-		"en": "Add card",
-		"es": "$"
-	},
-	"esta_opcion_mostrara_un_mensaje_de_no_disponible_cuando_el_producto_se_acabe": {
-		"en": "This option show a message from not available when the product runs out",
-		"es": "$"
-	},
-	"previsualizar": {
-		"en": "preview",
-		"es": "$"
-	},
-	"visualizar": {
-		"en": "to view",
-		"es": "$"
-	},
-	"filtro_descendente": {
-		"en": "Descending filter",
-		"es": "$"
-	},
-	"filtro_ascendente": {
-		"en": "Ascending Filter",
-		"es": "$"
-	},
-	"invitado": {
-		"en": "guest",
-		"es": "$"
-	},
-	"de": {
-		"en": "of",
-		"es": "$"
-	},
-	"este_cupon_solo_se_puede_seleccionar_desde_el_formulario_busca_la_seccion_y_seleccionalo_para_que_se_aplique_tu_oferta": {
-		"en": "This coupon can only be selected from the form searches for the section and select it so that your offer is applied",
-		"es": "$"
-	},
-	"seleccionar_cupon": {
-		"en": "Select Coupon.",
-		"es": "$"
-	},
-	"seleccionar_cupones": {
-		"en": "Select coupons",
-		"es": "$"
-	},
-	"de_descuento": {
-		"en": "off",
-		"es": "$"
-	},
-	"porcentaje_de_tarjeta": {
-		"en": "Percentage of card",
-		"es": "$"
-	},
-	"porcentaje_de_impuesto": {
-		"en": "Percentage of tax",
-		"es": "$"
-	},
-	"impuesto_no_incluido": {
-		"en": "Tax not included",
-		"es": "$"
-	},
-	"tu_cupon_ya_no_es_valido_para_esta_compra_o_ya_caduco": {
-		"en": "your coupon is no longer valid for this purchase or already caduco",
-		"es": "$"
-	},
-	"cupon_invalido": {
-		"en": "Invalido coupon",
-		"es": "$"
-	},
-	"escribe_aqui_el_codigo_de_tu_cupon_y_recibe_una_promocion_directamente_al_precio_total_solo_es_posible_agregar_un_cupon_por_pedido": {
-		"en": "Write here the code of your coupon and receives a promotion directly at the total price, it is only possible to add a coupon by order",
-		"es": "$"
-	},
-	"agregar_cupon": {
-		"en": "Add Cupon.",
-		"es": "$"
-	},
-	"codigo_del_cupon": {
-		"en": "Coupon code",
-		"es": "$"
-	},
-	"envio_no_incluido": {
-		"en": "Shipping not included",
-		"es": "$"
-	},
-	"tienes_un_cupon": {
-		"en": "You have a coupon",
-		"es": "$"
-	},
-	"valor": {
-		"en": "Value",
-		"es": "$"
-	},
-	"items_en_carrito": {
-		"en": "Items in cart.",
-		"es": "$"
-	},
-	"resumen_de_orden": {
-		"en": "Order Summary",
-		"es": "$"
-	},
-	"pago_en_efectivo": {
-		"en": "cash payment",
-		"es": "$"
-	},
-	"metodo_de_pago": {
-		"en": "payment method",
-		"es": "$"
-	},
-	"transferencia": {
-		"en": "transfer",
-		"es": "$"
-	},
-	"tarifas_de_envio": {
-		"en": "Shipping rates",
-		"es": "$"
-	},
-	"resumen_de_compra": {
-		"en": "Summary of purchase",
-		"es": "$"
-	},
-	"total_de_tu_orden": {
-		"en": "Total of your order",
-		"es": "$"
-	},
-	"pago_con_tarjeta": {
-		"en": "card payment",
-		"es": "$"
-	},
-	"carrito_de_compras": {
-		"en": "Shopping cart",
-		"es": "$"
-	},
-	"agrega": {
-		"en": "Add.",
-		"es": "$"
-	},
-	"selecciona_al_menos_un_producto_para_poder_agregar_al_carrito_o_cierra_esta_ventana": {
-		"en": "Select at least one product to be able to add to cart or close this window",
-		"es": "$"
-	},
-	"restantes": {
-		"en": "remaining",
-		"es": "$"
-	},
-	"opciones_completadas": {
-		"en": "Completed options",
-		"es": "$"
-	},
-	"te_quedan": {
-		"en": "left",
-		"es": "$"
-	},
-	"restante": {
-		"en": "remaining",
-		"es": "$"
-	},
-	"hamburguesas": {
-		"en": "burgers",
-		"es": "$"
-	},
-	"gratis": {
-		"en": "Free",
-		"es": "$"
-	},
-	"ejemplo": {
-		"en": "Example",
-		"es": "$"
-	},
-	"ej": {
-		"en": "Ex",
-		"es": "$"
-	},
-	"buscar_productos": {
-		"en": "Search products",
-		"es": "$"
-	},
-	"sin_productos": {
-		"en": "No products",
-		"es": "$"
-	},
-	"no_disponible": {
-		"en": "not available",
-		"es": "$"
-	},
-	"te_queda": {
-		"en": "left",
-		"es": "$"
-	},
-	"seleccionar": {
-		"en": "to select",
-		"es": "$"
-	},
-	"confirmar": {
-		"en": "confirm",
-		"es": "$"
-	},
-	"agregar_a_carrito": {
-		"en": "Add to cart.",
-		"es": "$"
-	},
-	"sin_inventario": {
-		"en": "without stock",
-		"es": "$"
-	},
-	"en_oferta": {
-		"en": "in offer",
-		"es": "$"
-	},
-	"aqui_tienes_una_lista_de_horas_disponibles_selecciona_una_y_luego_haz_click_en_aceptar": {
-		"en": "Here you have a list of available hours selects one and then click OK",
-		"es": "$"
-	},
-	"horarios": {
-		"en": "Schedule",
-		"es": "$"
-	},
-	"error": {
-		"en": "Error",
-		"es": "$"
-	},
-	"aqui_tienes_una_lista_de_horas_disponibles_selecciona_una_y_haz_click_en_aceptar": {
-		"en": "Here you have a list of available hours Select one and click OK",
-		"es": "$"
-	},
-	"seleccionar_horarios": {
-		"en": "Select schedules",
-		"es": "$"
-	},
-	"indica_instrucciones_y_opiniones": {
-		"en": "Indicates instructions and opinions",
-		"es": "$"
-	},
-	"la_direccion_debe_incluir_el_pais": {
-		"en": "The address must include the_pais",
-		"es": "$"
-	},
-	"observaciones": {
-		"en": "observations",
-		"es": "$"
-	},
-	"verifica_que_tenga_un_formato_correcto": {
-		"en": "Verify that you have a correct format",
-		"es": "$"
-	},
-	"direccion": {
-		"en": "Address",
-		"es": "$"
-	},
-	"recuerda_agregar_la_extension": {
-		"en": "Remember Add the Extension",
-		"es": "$"
-	},
-	"numero_de_telefono": {
-		"en": "Phone number",
-		"es": "$"
-	},
-	"escribe_tu_nombre": {
-		"en": "write your name",
-		"es": "$"
-	},
-	"campo": {
-		"en": "Field",
-		"es": "$"
-	},
-	"campo_obligatorio": {
-		"en": "Obligatory field",
-		"es": "$"
-	},
-	"nombre_completo": {
-		"en": "full name",
-		"es": "$"
-	},
-	"el_nombre_es_obligatorio": {
-		"en": "The name is mandatory",
-		"es": "$"
-	},
-	"title": {
-		"en": "Titulo",
-		"es": "$"
-	},
-	"enviar": {
-		"en": "Send",
-		"es": "$"
-	},
-	"cerrando_sesion": {
-		"en": "Closing session",
-		"es": "$"
-	},
-	"filtrar_descendente": {
-		"en": "Filter downward",
-		"es": "$"
-	},
-	"recuerdeme_en_este_dispositivo": {
-		"en": "Remember me on this device",
-		"es": "$"
-	},
-	"el_precio_original_se_mostrara_tachado_con_rojo_y_el_precio_promocional_se_mostrara_primero": {
-		"en": "The original price will be tacked with red and the promotional price will be firsto",
-		"es": "$"
-	},
-	"ver_como_visitante": {
-		"en": "See as a visitor",
-		"es": "$"
-	},
-	"subiendo_imagenes": {
-		"en": "Uploading images",
-		"es": "$"
-	},
-	"visualizar_producto": {
-		"en": "Product preview",
-		"es": "$"
-	},
-	"configura_los_aspectos_mas_importantes_de_tu_producto": {
-		"en": "Set the most important things to be show in your product.",
-		"es": "$"
-	},
-	"editar_producto": {
-		"en": "Edit product",
-		"es": "$"
-	},
-	"tamano_maximo_2mb": {
-		"en": "Maximum size: 2MB",
-		"es": "$"
-	},
-	"medidas_recomendadas_800_x_800": {
-		"en": "Recommended size: 800 x 800",
-		"es": "$"
-	},
-	"fotos_del_producto": {
-		"en": "Product pictures",
-		"es": "$"
-	},
-	"agregar_imagen": {
-		"en": "Add new image",
-		"es": "$"
-	},
-	"muestra_este_producto_como_destacado_activa_su_precio_promocional_y_deshabilitar": {
-		"en": "Show this product as featured activate your promotional price and disable.",
-		"es": "$"
-	},
-	"desde": {
-		"en": "From",
-		"es": "$"
-	},
-	"cerrar": {
-		"en": "Close",
-		"es": "$"
-	},
-	"hasta": {
-		"en": "To",
-		"es": "$"
-	},
-	"programado_el": {
-		"en": "Scheduled on",
-		"es": "$"
-	},
-	"la_contrasena_debe_tener_al_menos_8_caracteres_para_considerarla_segura": {
-		"en": "The password should have at least 8 characters to consider secure.",
-		"es": "$"
-	},
-	"ocurrio_un_error": {
-		"en": "An error occurred",
-		"es": "$"
-	},
-	"ingresa_el_correo_electronico_al_que_deseas_que_enviemos_un_link_de_recuperacion": {
-		"en": "Enter the email to what you want for send a recovery link.",
-		"es": "$"
-	},
-	"recuperar": {
-		"en": "Get it back",
-		"es": "$"
-	},
-	"habilitar_producto": {
-		"en": "Show as featured product",
-		"es": "$"
-	},
-	"mostrar_como_producto_destacado": {
 		"en": "",
 		"es": "$"
 	},
-	"activar_precio_promocional": {
-		"en": "Enable promotional price",
+	"titular_de_cuenta": {
+		"en": "",
 		"es": "$"
 	},
-	"los_productos_marcados_como_inactivos_no_se_mostraran_en_ningun_formulario_en_donde_se_haya_agregado": {
-		"en": "Products marked as inactive not shown in any form where they have been added.",
+	"nombre_de_la_cuenta": {
+		"en": "",
 		"es": "$"
 	},
-	"estado_actual": {
-		"en": "Current state",
+	"empresarial": {
+		"en": "",
 		"es": "$"
 	},
-	"los_productos_destacados_se_mostraran_automaticamente_si_anades_un_campo_de_destacado_en_tu_formulario": {
-		"en": "Featured products will shown automatically if add a featured field in your form.",
+	"facturacion": {
+		"en": "",
 		"es": "$"
 	},
-	"producto_destacado": {
-		"en": "Featured product",
+	"ahorro": {
+		"en": "",
 		"es": "$"
 	},
-	"el_precio_original_se_motrara_tachado_con_rojo_y_el_precio_promocional_se_mostrara_primero": {
-		"en": "The original price is tracked with red blackout and the promotional price is shown first.",
+	"monetaria": {
+		"en": "",
 		"es": "$"
 	},
-	"configuracion_y_comportamiento": {
-		"en": "Configuration and behavior",
+	"tus_datos_bancarios_se_mostraran_al_realizar_pagos_con_transferencia_en_las_tiendas": {
+		"en": "",
 		"es": "$"
 	},
-	"agregar_opcion": {
-		"en": "Add option",
+	"informacion_bancaria": {
+		"en": "",
 		"es": "$"
 	},
-	"nombre": {
-		"en": "Name",
+	"impresion": {
+		"en": "",
 		"es": "$"
 	},
-	"estos_datos_se_mostraran_en_las_tarjetas_de_producto_en_tus_formularios_seleccionados": {
-		"en": "This data will shown on the product cards in your selected forms.",
+	"usuarios": {
+		"en": "",
 		"es": "$"
 	},
-	"esta_informacion_sera_utilizada_en_el_carrito_y_en_el_resumen_de_compra_en_tus_formularios": {
-		"en": "This information will be used in the cart and the Shopping Summary in your forms.",
+	"pago": {
+		"en": "",
 		"es": "$"
 	},
-	"caracteristicas_en_stock": {
-		"en": "Features in stock",
-		"es": "$"
-	},
-	"informacion_general": {
-		"en": "General information",
-		"es": "$"
-	},
-	"cantidad": {
-		"en": "Amount",
-		"es": "$"
-	},
-	"obligatorio": {
-		"en": "Required",
-		"es": "$"
-	},
-	"por_cantidad": {
-		"en": "By quantity",
-		"es": "$"
-	},
-	"seleccion_multiple": {
-		"en": "Multiple choice",
-		"es": "$"
-	},
-	"seleccion_unica": {
-		"en": "Unique selection",
-		"es": "$"
-	},
-	"tipo_de_variable": {
-		"en": "Variable type",
-		"es": "$"
-	},
-	"opciones": {
-		"en": "Options",
+	"bancaria": {
+		"en": "",
 		"es": "$"
 	},
 	"general": {
-		"en": "General",
+		"en": "",
 		"es": "$"
 	},
-	"agregar": {
-		"en": "Add",
+	"agregar_informacion_general_y_bancaria_sobre_el_negocio": {
+		"en": "",
 		"es": "$"
 	},
-	"son_opciones_o_extras_agregadas_a_tu_producto_con_diferentes_formas_de_seleccion": {
-		"en": "Are options or extras added to your product with different selection ways",
+	"configurar_negocio": {
+		"en": "",
 		"es": "$"
 	},
-	"variables_dinamicas": {
-		"en": "Dynamic variables",
-		"es": "$"
-	},
-	"extras": {
-		"en": "Extras",
-		"es": "$"
-	},
-	"esta_opcion_creara_valores_negativos_en_tu_stock_cuando_el_producto_se_encuentre_agotado": {
-		"en": "This option will create negative values ​​in your stock when the product is out of stock.",
-		"es": "$"
-	},
-	"esta_opcion_permite_que_el_valor_del_stock_nunca_termine_y_el_producto_siempre_este_disponible": {
-		"en": "This option allows that the value of the stock never ends and the product is always available.",
-		"es": "$"
-	},
-	"esta_opcion_mostrara_un_mensaje_de_no_disponible_cuando_el_producto_se_acabe_en_tu_stock": {
-		"en": "This option will show a \"Not available\" message when the product out in your stock",
-		"es": "$"
-	},
-	"stock_sin_limites_de_venta": {
-		"en": "Stock without selling limits",
-		"es": "$"
-	},
-	"abrir_informacion": {
-		"en": "Open information",
-		"es": "$"
-	},
-	"continuar_vendiendo_sin_stock": {
-		"en": "Continue selling with no stock",
-		"es": "$"
-	},
-	"stock_limitado_a_disponibilidad": {
-		"en": "Stock limited by availability",
-		"es": "$"
-	},
-	"opcion_de_stock": {
-		"en": "Stock option",
-		"es": "$"
-	},
-	"unidad": {
-		"en": "Unit",
-		"es": "$"
-	},
-	"porcion_caja_bolsa": {
-		"en": "Part, Box, Bag",
-		"es": "$"
-	},
-	"nombre_de_unidad": {
-		"en": "Unit name",
-		"es": "$"
-	},
-	"cantidad_en_inventario": {
-		"en": "Count in stock",
-		"es": "$"
-	},
-	"cantidad_en_stock": {
-		"en": "Count in stock",
-		"es": "$"
-	},
-	"sku_codigo_unico_del_producto": {
-		"en": "SKU (Stock Keeping Unit)",
-		"es": "$"
-	},
-	"correlativo": {
-		"en": "Correlative",
-		"es": "$"
-	},
-	"precio_de_oferta": {
-		"en": "Offer price",
-		"es": "$"
-	},
-	"precio_promocional": {
-		"en": "Promotional price",
-		"es": "$"
-	},
-	"precio_del_producto": {
-		"en": "Product price",
-		"es": "$"
-	},
-	"precio_real": {
-		"en": "Real price",
-		"es": "$"
-	},
-	"catalogo": {
-		"en": "Stock",
-		"es": "$"
-	},
-	"anade_una_categoria": {
-		"en": "Add a category",
-		"es": "$"
-	},
-	"categoria_del_producto": {
-		"en": "Product category",
-		"es": "$"
-	},
-	"sin_categoria": {
-		"en": " Without category",
-		"es": "$"
-	},
-	"categorias": {
-		"en": "Categories",
-		"es": "$"
-	},
-	"anade_una_descripcion": {
-		"en": "Add a description",
-		"es": "$"
-	},
-	"descripcion_del_producto": {
-		"en": "Product description",
-		"es": "$"
-	},
-	"anade_un_titulo_corto": {
-		"en": "Add short title",
-		"es": "$"
-	},
-	"titulo_del_producto": {
-		"en": "Product title",
-		"es": "$"
-	},
-	"informacion": {
-		"en": "Information",
-		"es": "$"
-	},
-	"guardar_producto": {
-		"en": "Save product",
-		"es": "$"
-	},
-	"ir_a_productos": {
-		"en": "Go to products",
-		"es": "$"
-	},
-	"formulario_guardado": {
-		"en": "Form saved",
-		"es": "$"
-	},
-	"creando": {
-		"en": "Creating...",
-		"es": "$"
-	},
-	"formulario_borrado": {
-		"en": "Form deleted",
-		"es": "$"
-	},
-	"respuesta_borrada": {
-		"en": "Answer deleted",
-		"es": "$"
-	},
-	"borrando": {
-		"en": "Deleting...",
-		"es": "$"
-	},
-	"tracking_actualizado": {
-		"en": "Tracking updated",
-		"es": "$"
-	},
-	"actualizando": {
-		"en": "Updating...",
-		"es": "$"
-	},
-	"productos_guardados": {
-		"en": "Products saved",
-		"es": "$"
-	},
-	"guardando": {
-		"en": "Saving...",
-		"es": "$"
-	},
-	"guardado_correctamente": {
-		"en": "Saved correctly",
-		"es": "$"
-	},
-	"terminar": {
-		"en": "End",
-		"es": "$"
-	},
-	"estas_seguro_se_querer_borrar_este_estado_presiona_guardar_estados_para_hacer_efectivos_los_cambios": {
-		"en": "Are you sure you want to delete this state?, press save states to make changes effective",
-		"es": "$"
-	},
-	"borrar_estado": {
-		"en": "Delete state",
-		"es": "$"
-	},
-	"maximo_250_caracteres": {
-		"en": "Maximum 250 characters",
-		"es": "$"
-	},
-	"descripcion": {
-		"en": "Description",
-		"es": "$"
-	},
-	"una_palabra": {
-		"en": "One word",
-		"es": "$"
-	},
-	"agregar_estado": {
-		"en": "Add new state",
-		"es": "$"
-	},
-	"asigna_titulos_descripciones_y_colores_para_cada_estado": {
-		"en": "Assigns titles, descriptions and colors for each state.",
-		"es": "$"
-	},
-	"configura_tus_estados": {
-		"en": "Set your states",
-		"es": "$"
-	},
-	"guardar_estados": {
-		"en": "Save states",
-		"es": "$"
-	},
-	"para_crear_un_nuevo_formulario_escribe_el_titulo_este_tambien_se_mostrara_como_la_url_publica": {
-		"en": "To create a new form write the title, this also shown as the public url.",
-		"es": "$"
-	},
-	"mi_formulario": {
-		"en": "My form",
-		"es": "$"
-	},
-	"crear_formulario": {
-		"en": "Create form",
-		"es": "$"
-	},
-	"estas_seguro_de_querer_borrar_este_producto_de_tu_inventario_esta_accion_sera_permanente": {
-		"en": "Are you sure you want to delete this product from your inventory? This action will be permanent.",
-		"es": "$"
-	},
-	"borrar_productos": {
-		"en": "Delete products",
-		"es": "$"
-	},
-	"estas_seguro_de_que_quieres_borrar_este_formulario_todos_los_datos_relacionados_se_perderan": {
-		"en": "Are you sure you want to delete this form, all related data will be lost?",
-		"es": "$"
-	},
-	"borrar_formulario": {
-		"en": "Delete form",
-		"es": "$"
-	},
-	"estados": {
-		"en": "state(s)",
-		"es": "$"
-	},
-	"estas_seguro_de_que_quieres_borrar_todos_los_estados_de_tracking_presentes_en_este_formulario": {
-		"en": "Are you sure you want to delete all the tracking statuses present in this form?",
-		"es": "$"
-	},
-	"borrar_tracking": {
-		"en": "Delete tracking",
-		"es": "$"
-	},
-	"iniciar": {
-		"en": "Start",
-		"es": "$"
-	},
-	"respuestas": {
-		"en": "answer(s)",
-		"es": "$"
-	},
-	"estas_seguro_de_querer_borrar_esta_repuesta_este_proceso_sera_permamente": {
-		"en": "Are you sure you want to delete this response? This process will be permanently",
-		"es": "$"
-	},
-	"borrar_respuesta": {
-		"en": "Delete answer",
-		"es": "$"
-	},
-	"descripcion_no_disponible_en_este_momento": {
-		"en": "Description not available at this time",
-		"es": "$"
-	},
-	"regresar": {
-		"en": "Back",
-		"es": "$"
-	},
-	"fecha_de_envio": {
-		"en": "Send date",
+	"guardar_datos": {
+		"en": "",
 		"es": "$"
 	},
 	"total": {
-		"en": "Total",
+		"en": "",
 		"es": "$"
 	},
-	"estado": {
-		"en": "State",
-		"es": "$"
-	},
-	"nombre_en_formulario": {
-		"en": "Name in form",
-		"es": "$"
-	},
-	"eliminar": {
-		"en": "Delete",
-		"es": "$"
-	},
-	"imprimir": {
-		"en": "Print",
-		"es": "$"
-	},
-	"ver_todo": {
-		"en": "See all",
-		"es": "$"
-	},
-	"abrir_formulario": {
-		"en": "Open form",
-		"es": "$"
-	},
-	"imprime_y_visualiza_todas_las_respuestas_de_este_formulario": {
-		"en": "Print and view all the answers of this form by customers.",
-		"es": "$"
-	},
-	"lista_de_respuestas": {
-		"en": "Answers list",
-		"es": "$"
-	},
-	"descargar_todo": {
-		"en": "Download all",
-		"es": "$"
-	},
-	"respuesta": {
-		"en": "Answer",
-		"es": "$"
-	},
-	"pregunta": {
-		"en": "Question",
-		"es": "$"
-	},
-	"respuestas_creadas": {
-		"en": "answer(s) created",
-		"es": "$"
-	},
-	"configura_los_mensajes_y_pasos_para_todas_las_ordenes": {
-		"en": "Set custom messages and steps for all orders in forms.",
-		"es": "$"
-	},
-	"tracking_de_ordenes": {
-		"en": "Order tracking",
-		"es": "$"
-	},
-	"nueva_categoria": {
-		"en": "New category",
-		"es": "$"
-	},
-	"precio": {
-		"en": "Price",
-		"es": "$"
-	},
-	"categoria": {
-		"en": "Category",
-		"es": "$"
-	},
-	"sku": {
-		"en": "SKU",
-		"es": "$"
-	},
-	"titulo": {
-		"en": "Title",
-		"es": "$"
-	},
-	"abrir_categorias": {
-		"en": "Open Categories",
-		"es": "$"
-	},
-	"agrega_productos_al_inventario_y_muestralos_en_el_carrito": {
-		"en": "Add products to inventory and show them in the cart.",
-		"es": "$"
-	},
-	"catalogo_de_productos": {
-		"en": "Products stock",
-		"es": "$"
-	},
-	"crear_producto": {
-		"en": "Create product",
-		"es": "$"
-	},
-	"productos_creados": {
-		"en": "product(s) created",
-		"es": "$"
-	},
-	"borrar": {
-		"en": "Delete",
-		"es": "$"
-	},
-	"editar": {
-		"en": "Edit",
-		"es": "$"
-	},
-	"filtrar_desendente": {
-		"en": "Descending filter",
-		"es": "$"
-	},
-	"crea_tus_formularios_desde_disenos_personalizados": {
-		"en": "Create your forms from custom templates.",
-		"es": "$"
-	},
-	"iniciar_con_plantilla": {
-		"en": "Start with template",
-		"es": "$"
-	},
-	"formulario": {
-		"en": "Form",
-		"es": "$"
-	},
-	"crear": {
-		"en": "Create",
-		"es": "$"
-	},
-	"formularios_creados": {
-		"en": "form(s) created",
-		"es": "$"
-	},
-	"filtrar_ascendente": {
-		"en": "Ascending filter",
-		"es": "$"
-	},
-	"iniciar_con_google": {
-		"en": "Signing with Google",
-		"es": "$"
-	},
-	"iniciar_con_facebook": {
-		"en": "Signing with Facebook",
-		"es": "$"
-	},
-	"registrarme": {
-		"en": "Signing",
-		"es": "$"
-	},
-	"olvidaste_tu_contrasena": {
-		"en": "Forgot your password",
-		"es": "$"
-	},
-	"iniciar_sesion": {
-		"en": "Login",
-		"es": "$"
-	},
-	"recuerdame_en_este_dispositivo": {
-		"en": "Remember in this device",
-		"es": "$"
-	},
-	"securepass124": {
-		"en": "securepass124",
-		"es": "$"
-	},
-	"contrasena": {
-		"en": "Password",
-		"es": "$"
-	},
-	"exampledomaincom": {
-		"en": "example@domain.com",
-		"es": "$"
-	},
-	"correo_electronico": {
-		"en": "Email",
-		"es": "$"
-	},
-	"nombre_de_usuario": {
-		"en": "User name",
-		"es": "$"
-	},
-	"john_doe": {
-		"en": "John Doe",
-		"es": "$"
-	},
-	"espanol": {
-		"en": "Español",
-		"es": "$"
-	},
-	"politicas_de_privacidad": {
-		"en": "Privacy policies",
-		"es": "$"
-	},
-	"terminos_y_condiciones": {
-		"en": "Terms and Conditions",
-		"es": "$"
-	},
-	"facilito": {
-		"en": "Facilito©",
-		"es": "$"
-	},
-	"dia": {
-		"en": "Day",
-		"es": "$"
-	},
-	"mes": {
-		"en": "Month",
-		"es": "$"
-	},
-	"hoy": {
-		"en": "Today",
+	"metodo_de_pago": {
+		"en": "",
 		"es": "$"
 	},
 	"fecha": {
-		"en": "Date",
+		"en": "",
 		"es": "$"
 	},
-	"semana": {
-		"en": "Week",
+	"cliente": {
+		"en": "",
 		"es": "$"
 	},
-	"tiempo": {
-		"en": "Time",
+	"estado": {
+		"en": "",
 		"es": "$"
 	},
-	"agenda": {
-		"en": "Agenda",
+	"certifica_anula_descarga_y_visualiza_tus_facturas": {
+		"en": "",
 		"es": "$"
 	},
-	"siguiente": {
-		"en": "Next",
+	"facturacion_electronica": {
+		"en": "",
 		"es": "$"
 	},
-	"atras": {
-		"en": "Back",
+	"ir_a_tiendas": {
+		"en": "",
 		"es": "$"
 	},
-	"ayer": {
-		"en": "Yesterday",
+	"borrar": {
+		"en": "",
 		"es": "$"
 	},
-	"manana": {
-		"en": "Tomorrow",
+	"editar": {
+		"en": "",
 		"es": "$"
 	},
-	"todo_el_dia": {
-		"en": "All day",
+	"respuestas": {
+		"en": "",
 		"es": "$"
 	},
-	"semana_de_trabajo": {
-		"en": "Work week",
+	"tiendas_creadas": {
+		"en": "",
 		"es": "$"
 	},
-	"sin_eventos_en_este_periodo": {
-		"en": "No events in this period",
+	"crea_tus_tiendas_desde_disenos_personalizados": {
+		"en": "",
 		"es": "$"
 	},
-	"ver_como": {
-		"en": "See as ",
+	"iniciar_con_plantilla": {
+		"en": "",
 		"es": "$"
 	},
-	"administra_los_eventos_creados_desde_todos_tus_formularios": {
-		"en": "Manage the events created from all your forms.",
+	"tienda": {
+		"en": "",
 		"es": "$"
 	},
-	"calendario_y_eventos": {
-		"en": "Calendar and Events",
+	"crear": {
+		"en": "",
 		"es": "$"
 	},
-	"ir_a_formularios": {
-		"en": "Go to forms",
-		"es": "$"
-	},
-	"ver_como_visitiante": {
-		"en": "See as guest",
+	"ver_como_visitante": {
+		"en": "",
 		"es": "$"
 	},
 	"plan_basico": {
-		"en": "Basic plan",
+		"en": "",
 		"es": "$"
 	},
-	"eventos_creados": {
-		"en": "event(s) created",
+	"filtro_ascendente": {
+		"en": "",
 		"es": "$"
 	},
-	"configuraciones": {
-		"en": "Settings",
+	"salir": {
+		"en": "",
 		"es": "$"
 	},
-	"cerrar_sesion": {
-		"en": "Logout",
+	"ajustes": {
+		"en": "",
 		"es": "$"
 	},
-	"buscar_formularios_productos": {
-		"en": "Search forms, products...",
+	"buscar_tiendas_productos": {
+		"en": "",
 		"es": "$"
 	},
-	"calendario": {
-		"en": "Calendar",
+	"facturas_electronicas": {
+		"en": "",
 		"es": "$"
 	},
-	"productos": {
-		"en": "Products",
+	"ver_citas": {
+		"en": "",
 		"es": "$"
 	},
-	"tracking": {
-		"en": "Tracking",
+	"configurar_tracking": {
+		"en": "",
 		"es": "$"
 	},
-	"formularios": {
-		"en": "Forms",
+	"crear_tienda": {
+		"en": "",
 		"es": "$"
 	},
-	"english": {
-		"en": "English",
+	"clientes_registrados": {
+		"en": "",
+		"es": "$"
+	},
+	"historial_de_inventario": {
+		"en": "",
+		"es": "$"
+	},
+	"crear_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"espanol": {
+		"en": "",
+		"es": "$"
+	},
+	"politicas_de_privacidad": {
+		"en": "",
+		"es": "$"
+	},
+	"terminos_y_condiciones": {
+		"en": "",
+		"es": "$"
+	},
+	"trado": {
+		"en": "",
 		"es": "$"
 	},
 	"aceptar": {
-		"en": "Confirm",
+		"en": "",
 		"es": "$"
 	},
 	"cancelar": {
-		"en": "Cancel",
+		"en": "",
 		"es": "$"
 	}
 }

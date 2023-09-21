@@ -7,33 +7,34 @@ import Styles from './style.module.scss'
 
 // PROPS
 interface RowProps {
-	data: StockHistorySelf
-	style: React.CSSProperties
+	data: FormAnswerItemContainer
+	style?: React.CSSProperties
 }
 
-const StockRow: React.FC<RowProps> = ({ style, data }) => {
+const AnswerRow: React.FC<RowProps> = ({ style, data }) => {
+	console.log(data)
 	return (
 		<div className={Styles.row} style={style}>
-			<span>
-				<i>{data?.data.product?.name || ''}</i>
+			<span style={{ minWidth: 170 }}>
+				<i>{data?.store?.answer}</i>
 			</span>
 			<span>
-				<i>{data?.data?.inputs || ''}</i>
+				<i>{data?.['personal_name_0']?.answer}</i>
 			</span>
 			<span>
-				<i>{data?.data?.outputs || ''}</i>
+				<i>{data?.['date']?.answer && dateToString(data?.['date']?.answer as unknown as Date)}</i>
 			</span>
 			<span>
-				<i>{data?.date && dateToString(data.date)}</i>
+				<i>{data?.['payMethod']?.answer}</i>
 			</span>
 			<span>
-				<i>{data?.data?.customer?.name || ''}</i>
+				<i>{data?.['total']?.answer}</i>
 			</span>
 			<span>
-				<i>{data?.formId || ''}</i>
+				<i>Generado</i>
 			</span>
 		</div>
 	)
 }
 
-export default StockRow
+export default AnswerRow
