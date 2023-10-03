@@ -19,6 +19,7 @@ import MoneyOff from '@mui/icons-material/MoneyOff'
 // COMPONENTES
 import ProductSidebarList from './components/productSidebarCard'
 import ShippingMethods from './components/shippingMethods'
+import InvoiceType from './components/invoiceType'
 import PayMethods from './components/payMethods'
 
 // REACT HOOK FORM
@@ -137,6 +138,14 @@ const ProductSidebar: React.FC<ProductSidebarProps> = (props: ProductSidebarProp
 
 					{/* MÉTODOS DE PAGO */}
 					<div className={Styles.methods}>
+						<PayMethods
+							value={props.summaryData.payMethodValue}
+							className={Styles.shippingOrPayMethod}
+							setSummaryData={props.setSummaryData}
+							permissions={props.permissions}
+							setFieldValue={props.setValue}
+						/>
+
 						{props.formData?.checkout?.shippingPrices &&
 							props.formData?.checkout?.shippingPrices?.length !== 0 && (
 								<ShippingMethods
@@ -147,7 +156,8 @@ const ProductSidebar: React.FC<ProductSidebarProps> = (props: ProductSidebarProp
 									setFieldValue={props.setValue}
 								/>
 							)}
-						<PayMethods
+
+						<InvoiceType
 							value={props.summaryData.payMethodValue}
 							className={Styles.shippingOrPayMethod}
 							setSummaryData={props.setSummaryData}
