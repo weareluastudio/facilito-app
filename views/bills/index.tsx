@@ -6,7 +6,7 @@ import Info from './components/info'
 import ReceiptList from './components/receiptList'
 
 import useDefaultFilter from 'hooks/filters'
-import { changeFilter } from 'utils/tools'
+import { changeFilter, parseDate } from 'utils/tools'
 import { getAllAnswers } from 'utils/answers'
 import BusinessContext from 'context/business'
 
@@ -34,11 +34,17 @@ const Bills = () => {
 		.map(([key, value]) =>
 			value.data.map((item, index) => ({
 				...item,
+				id: { answer: index + 1 },
 				date: { answer: value.dates[index] },
 				store: { answer: key },
 			}))
 		)
-		.flat() as unknown as FormAnswerItemContainer[]
+		.flat()
+		.sort(
+			(a, b) =>
+				(parseDate(b?.['date']?.answer)?.getTime() ?? 0) -
+				(parseDate(a?.['date']?.answer)?.getTime() ?? 0)
+		) as unknown as FormAnswerItemContainer[]
 
 	return (
 		<View>

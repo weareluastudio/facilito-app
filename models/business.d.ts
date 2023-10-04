@@ -55,8 +55,8 @@ interface Business {
 
 interface CompanyBilling {
 	nit?: string;
-	privateKey?: string;
-	publicKey?: string;
+	username?: string;
+	password?: string;
 }
 
 interface CompanyTheme {

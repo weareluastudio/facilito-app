@@ -1,4 +1,736 @@
 {
+	"recuerda_agregar_la_extension": {
+		"en": "",
+		"es": "$"
+	},
+	"gracias_por_responder_se_guardaron_tus_respuestas_correctamente_puedes_cerrar_esta_tienda_si_deseas": {
+		"en": "",
+		"es": "$"
+	},
+	"respuestas_enviadas": {
+		"en": "",
+		"es": "$"
+	},
+	"enviado_el": {
+		"en": "",
+		"es": "$"
+	},
+	"deseas_verlo_ahora": {
+		"en": "",
+		"es": "$"
+	},
+	"para_la_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"hola_hay_una_nueva_respuesta_de": {
+		"en": "",
+		"es": "$"
+	},
+	"nueva_respuesta": {
+		"en": "",
+		"es": "$"
+	},
+	"gracias_por_responder_se_estan_enviando_tus_respuestas_espera_un_momento_esto_no_suele_tardar_mucho_no_te_salgas_de_la_tienda_por_favor": {
+		"en": "",
+		"es": "$"
+	},
+	"enviando_respuestas": {
+		"en": "",
+		"es": "$"
+	},
+	"subtotal": {
+		"en": "",
+		"es": "$"
+	},
+	"tienes_un_cupon": {
+		"en": "",
+		"es": "$"
+	},
+	"items_en_carrito": {
+		"en": "",
+		"es": "$"
+	},
+	"valor": {
+		"en": "",
+		"es": "$"
+	},
+	"descripcion": {
+		"en": "",
+		"es": "$"
+	},
+	"resumen_de_orden": {
+		"en": "",
+		"es": "$"
+	},
+	"seleccionar": {
+		"en": "",
+		"es": "$"
+	},
+	"confirmar": {
+		"en": "",
+		"es": "$"
+	},
+	"agregar_a_carrito": {
+		"en": "",
+		"es": "$"
+	},
+	"transferencia": {
+		"en": "",
+		"es": "$"
+	},
+	"pago_en_efectivo": {
+		"en": "",
+		"es": "$"
+	},
+	"resumen_de_compra": {
+		"en": "",
+		"es": "$"
+	},
+	"precios_ajustables": {
+		"en": "",
+		"es": "$"
+	},
+	"espacio_adicional": {
+		"en": "",
+		"es": "$"
+	},
+	"todas_las_funciones": {
+		"en": "",
+		"es": "$"
+	},
+	"multi_tiendas": {
+		"en": "",
+		"es": "$"
+	},
+	"negociable": {
+		"en": "",
+		"es": "$"
+	},
+	"plan_custom": {
+		"en": "",
+		"es": "$"
+	},
+	"calendario": {
+		"en": "",
+		"es": "$"
+	},
+	"cupones": {
+		"en": "",
+		"es": "$"
+	},
+	"order_tracking": {
+		"en": "",
+		"es": "$"
+	},
+	"35_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"productos_ilimitados": {
+		"en": "",
+		"es": "$"
+	},
+	"q199__mes": {
+		"en": "",
+		"es": "$"
+	},
+	"el_favorito_de_las_pymes": {
+		"en": "",
+		"es": "$"
+	},
+	"1_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"q99__mes": {
+		"en": "",
+		"es": "$"
+	},
+	"seleccionar_plan": {
+		"en": "",
+		"es": "$"
+	},
+	"plan_pro": {
+		"en": "",
+		"es": "$"
+	},
+	"ideal_si_estas_empezando": {
+		"en": "",
+		"es": "$"
+	},
+	"registrar_empresa": {
+		"en": "",
+		"es": "$"
+	},
+	"crear_cuenta": {
+		"en": "",
+		"es": "$"
+	},
+	"acciones": {
+		"en": "",
+		"es": "$"
+	},
+	"subscripcion": {
+		"en": "",
+		"es": "$"
+	},
+	"contrasena_de_tu_cuenta_de_facturacion": {
+		"en": "",
+		"es": "$"
+	},
+	"contrasena": {
+		"en": "",
+		"es": "$"
+	},
+	"nombre_de_usuario": {
+		"en": "",
+		"es": "$"
+	},
+	"usuario_de_tu_cuenta_de_facturacion": {
+		"en": "",
+		"es": "$"
+	},
+	"enviar": {
+		"en": "",
+		"es": "$"
+	},
+	"total_de_tu_orden": {
+		"en": "",
+		"es": "$"
+	},
+	"carrito_de_compras": {
+		"en": "",
+		"es": "$"
+	},
+	"pago_con_tarjeta": {
+		"en": "",
+		"es": "$"
+	},
+	"escribe_tu_nombre": {
+		"en": "",
+		"es": "$"
+	},
+	"indica_instrucciones_y_opiniones": {
+		"en": "",
+		"es": "$"
+	},
+	"la_direccion_debe_incluir_el_pais": {
+		"en": "",
+		"es": "$"
+	},
+	"verifica_que_tenga_un_formato_correcto": {
+		"en": "",
+		"es": "$"
+	},
+	"ejemplo": {
+		"en": "",
+		"es": "$"
+	},
+	"buscar_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"sin_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"hamburguesas": {
+		"en": "",
+		"es": "$"
+	},
+	"comprar": {
+		"en": "",
+		"es": "$"
+	},
+	"haz_click_en_personalizar": {
+		"en": "",
+		"es": "$"
+	},
+	"agrega_una_portada_a_tu_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"guardando_cambios": {
+		"en": "",
+		"es": "$"
+	},
+	"registrar_clientes": {
+		"en": "",
+		"es": "$"
+	},
+	"configura_el_todo_comportamiento_del_carrito_el_checkout_resumen_de_compra_y_productos_dentro_de_la_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"modo_vitrina": {
+		"en": "",
+		"es": "$"
+	},
+	"impuesto_no_incluido": {
+		"en": "",
+		"es": "$"
+	},
+	"acordeon_de_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"mostrar_buscador": {
+		"en": "",
+		"es": "$"
+	},
+	"envio_no_incluido": {
+		"en": "",
+		"es": "$"
+	},
+	"tarifas_de_envio": {
+		"en": "",
+		"es": "$"
+	},
+	"porcentaje_de_impuesto": {
+		"en": "",
+		"es": "$"
+	},
+	"monto_minimo_de_compra": {
+		"en": "",
+		"es": "$"
+	},
+	"porcentaje_de_tarjeta": {
+		"en": "",
+		"es": "$"
+	},
+	"mostrar_cupones": {
+		"en": "",
+		"es": "$"
+	},
+	"agrega_un_enlace_a_la_imagen": {
+		"en": "",
+		"es": "$"
+	},
+	"agrega_una_descripcion_a_la_imagen": {
+		"en": "",
+		"es": "$"
+	},
+	"mover": {
+		"en": "",
+		"es": "$"
+	},
+	"describe_el_titulo_de_tus_cupones": {
+		"en": "",
+		"es": "$"
+	},
+	"de_descuento": {
+		"en": "",
+		"es": "$"
+	},
+	"en_tu_compra": {
+		"en": "",
+		"es": "$"
+	},
+	"agrega_un_texto_de_ayuda": {
+		"en": "",
+		"es": "$"
+	},
+	"describe_el_titulo_de_estos_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"buscar_producto": {
+		"en": "",
+		"es": "$"
+	},
+	"agregar_producto": {
+		"en": "",
+		"es": "$"
+	},
+	"agrega_un_enlace_al_video": {
+		"en": "",
+		"es": "$"
+	},
+	"agrega_una_descripcion_al_video": {
+		"en": "",
+		"es": "$"
+	},
+	"agrega_una_descripcion": {
+		"en": "",
+		"es": "$"
+	},
+	"describe_el_titulo_de_esta_seccion": {
+		"en": "",
+		"es": "$"
+	},
+	"ocultar_mapa": {
+		"en": "",
+		"es": "$"
+	},
+	"escribe_tu_enlace_aqui_ej_httpsexamplecom": {
+		"en": "",
+		"es": "$"
+	},
+	"describe_el_titulo_del_enlace": {
+		"en": "",
+		"es": "$"
+	},
+	"pais": {
+		"en": "",
+		"es": "$"
+	},
+	"enviar_ubicacion_del_cliente": {
+		"en": "",
+		"es": "$"
+	},
+	"direccion": {
+		"en": "",
+		"es": "$"
+	},
+	"ciudad": {
+		"en": "",
+		"es": "$"
+	},
+	"viernes": {
+		"en": "",
+		"es": "$"
+	},
+	"sabado": {
+		"en": "",
+		"es": "$"
+	},
+	"domingo": {
+		"en": "",
+		"es": "$"
+	},
+	"jueves": {
+		"en": "",
+		"es": "$"
+	},
+	"miercoles": {
+		"en": "",
+		"es": "$"
+	},
+	"martes": {
+		"en": "",
+		"es": "$"
+	},
+	"lunes": {
+		"en": "",
+		"es": "$"
+	},
+	"texto_de_la_opcion": {
+		"en": "",
+		"es": "$"
+	},
+	"todos": {
+		"en": "",
+		"es": "$"
+	},
+	"describe_el_titulo_o_pregunta_para_las_opciones": {
+		"en": "",
+		"es": "$"
+	},
+	"describe_tu_pregunta_aqui_respuesta_con_caracteres_ilimitados": {
+		"en": "",
+		"es": "$"
+	},
+	"describe_tu_pregunta_aqui_respuesta_con_maximo_de_60_caracteres": {
+		"en": "",
+		"es": "$"
+	},
+	"correo_electronico": {
+		"en": "",
+		"es": "$"
+	},
+	"el_nombre_es_obligatorio": {
+		"en": "",
+		"es": "$"
+	},
+	"preguntar_datos_personales": {
+		"en": "",
+		"es": "$"
+	},
+	"observaciones": {
+		"en": "",
+		"es": "$"
+	},
+	"numero_de_telefono": {
+		"en": "",
+		"es": "$"
+	},
+	"secciones": {
+		"en": "",
+		"es": "$"
+	},
+	"descripcion_de_la_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"carrito": {
+		"en": "",
+		"es": "$"
+	},
+	"multimedia": {
+		"en": "",
+		"es": "$"
+	},
+	"imagen": {
+		"en": "",
+		"es": "$"
+	},
+	"basicos": {
+		"en": "",
+		"es": "$"
+	},
+	"cupon": {
+		"en": "",
+		"es": "$"
+	},
+	"productos": {
+		"en": "",
+		"es": "$"
+	},
+	"video": {
+		"en": "",
+		"es": "$"
+	},
+	"varias_opciones": {
+		"en": "",
+		"es": "$"
+	},
+	"enlace": {
+		"en": "",
+		"es": "$"
+	},
+	"mapa": {
+		"en": "",
+		"es": "$"
+	},
+	"fecha_y_hora": {
+		"en": "",
+		"es": "$"
+	},
+	"desplegable": {
+		"en": "",
+		"es": "$"
+	},
+	"sube_una_imagen_de_portada": {
+		"en": "",
+		"es": "$"
+	},
+	"opcion_unica": {
+		"en": "",
+		"es": "$"
+	},
+	"parrafo": {
+		"en": "",
+		"es": "$"
+	},
+	"respuesta_corta": {
+		"en": "",
+		"es": "$"
+	},
+	"sube_una_imagen_de_650px_x_250px": {
+		"en": "",
+		"es": "$"
+	},
+	"titulo_de_la_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"cambiar_portada": {
+		"en": "",
+		"es": "$"
+	},
+	"guardar": {
+		"en": "",
+		"es": "$"
+	},
+	"visualizar": {
+		"en": "",
+		"es": "$"
+	},
+	"configuracion": {
+		"en": "",
+		"es": "$"
+	},
+	"compartir": {
+		"en": "",
+		"es": "$"
+	},
+	"checkout": {
+		"en": "",
+		"es": "$"
+	},
+	"ocultar": {
+		"en": "",
+		"es": "$"
+	},
+	"preferencias": {
+		"en": "",
+		"es": "$"
+	},
+	"estados": {
+		"en": "",
+		"es": "$"
+	},
+	"tracking_de_ordenes": {
+		"en": "",
+		"es": "$"
+	},
+	"configura_los_mensajes_y_pasos_para_todas_las_ordenes": {
+		"en": "",
+		"es": "$"
+	},
+	"tracking_actualizado": {
+		"en": "",
+		"es": "$"
+	},
+	"actualizando": {
+		"en": "",
+		"es": "$"
+	},
+	"siguiente": {
+		"en": "",
+		"es": "$"
+	},
+	"regresar": {
+		"en": "",
+		"es": "$"
+	},
+	"descripcion_no_disponible_en_este_momento": {
+		"en": "",
+		"es": "$"
+	},
+	"configura_los_estados_de_tracking_para_el_pedido_del_cliente": {
+		"en": "",
+		"es": "$"
+	},
+	"respuesta_de": {
+		"en": "",
+		"es": "$"
+	},
+	"descargar_todo": {
+		"en": "",
+		"es": "$"
+	},
+	"respuesta": {
+		"en": "",
+		"es": "$"
+	},
+	"pregunta": {
+		"en": "",
+		"es": "$"
+	},
+	"fecha_de_envio": {
+		"en": "",
+		"es": "$"
+	},
+	"ver_todo": {
+		"en": "",
+		"es": "$"
+	},
+	"nombre_en_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"eliminar": {
+		"en": "",
+		"es": "$"
+	},
+	"tracking": {
+		"en": "",
+		"es": "$"
+	},
+	"imprimir": {
+		"en": "",
+		"es": "$"
+	},
+	"abrir_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"imprime_y_visualiza_todas_las_respuestas_de_esta_tienda": {
+		"en": "",
+		"es": "$"
+	},
+	"lista_de_respuestas": {
+		"en": "",
+		"es": "$"
+	},
+	"respuestas_creadas": {
+		"en": "",
+		"es": "$"
+	},
+	"precio": {
+		"en": "",
+		"es": "$"
+	},
+	"sku": {
+		"en": "",
+		"es": "$"
+	},
+	"titulo": {
+		"en": "",
+		"es": "$"
+	},
+	"agregar_categoria": {
+		"en": "",
+		"es": "$"
+	},
+	"lista_de_todas_las_categorias_creadas_para_tus_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"categorias": {
+		"en": "",
+		"es": "$"
+	},
+	"abrir_categorias": {
+		"en": "",
+		"es": "$"
+	},
+	"agrega_productos_al_inventario_y_muestralos_en_el_carrito": {
+		"en": "",
+		"es": "$"
+	},
+	"catalogo_de_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"crear_producto": {
+		"en": "",
+		"es": "$"
+	},
+	"nombre": {
+		"en": "",
+		"es": "$"
+	},
+	"ver_productos": {
+		"en": "",
+		"es": "$"
+	},
+	"en_esta_seccion_podras_ver_el_historial_de_inventarios": {
+		"en": "",
+		"es": "$"
+	},
+	"historial_de_inventarios": {
+		"en": "",
+		"es": "$"
+	},
+	"salida": {
+		"en": "",
+		"es": "$"
+	},
+	"entrada": {
+		"en": "",
+		"es": "$"
+	},
+	"descargar_datos": {
+		"en": "",
+		"es": "$"
+	},
+	"productos_creados": {
+		"en": "",
+		"es": "$"
+	},
 	"seleccionar_cargo": {
 		"en": "",
 		"es": "$"

@@ -57,7 +57,7 @@ const TableHeader: React.FC<TableHeaderProps> = ({ filter, setFilter, style }) =
 			</strong>
 			<strong onClick={changeFilter('s')}>
 				<CreditScoreTwoTone />
-				{$`Estado`}
+				{$`Acciones`}
 			</strong>
 		</div>
 	)

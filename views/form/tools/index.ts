@@ -1,26 +1,26 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 // TODO: IMPROVE THIS S**T
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { orderAnswers, saveFormAnswer } from 'utils/answers';
-import { saveFormCustomer } from 'utils/customers';
-import { saveEvents } from 'utils/events';
+import { orderAnswers, saveFormAnswer } from 'utils/answers'
+import { saveFormCustomer } from 'utils/customers'
+import { saveEvents } from 'utils/events'
 /// TOOLS
-import { changeCouponsCount, changeReservations } from 'utils/forms';
-import { senPushNotification } from 'utils/functions';
+import { changeCouponsCount, changeReservations } from 'utils/forms'
+import { senPushNotification } from 'utils/functions'
 import {
-  getCountryCode,
-  getIP,
-  getPosition,
-  getPostalAndCity,
-  reverseGeocoding,
-} from 'utils/location';
-import { bulkUpdateProducts } from 'utils/products';
-import { saveFormStockHistory } from 'utils/stockHistory';
-import { dateToString, openNewWindow, parseDate, sendMail } from 'utils/tools';
+	getCountryCode,
+	getIP,
+	getPosition,
+	getPostalAndCity,
+	reverseGeocoding,
+} from 'utils/location'
+import { bulkUpdateProducts } from 'utils/products'
+import { saveFormStockHistory } from 'utils/stockHistory'
+import { dateToString, openNewWindow, parseDate, sendMail } from 'utils/tools'
 
-import paymentAlert from '../components/payment';
+import paymentAlert from '../components/payment'
 // COMPONENTES
-import successAlertComponent from '../components/success/successAlert';
+import successAlertComponent from '../components/success/successAlert'
 
 /**
  * Referencias geo
@@ -545,9 +545,9 @@ export const sendForm = async (
 					const appointment: EventAppointment = {
 						startDate,
 						endDate,
-						title: formData?.title || 'Tienda sin titulo',
-						background: defColors[0],
 						id: formData?.id || '',
+						background: defColors[0],
+						title: formData?.title || 'Tienda sin titulo',
 						email: filterData.personal_email_0 ? filterData.personal_email_0.answer.toString() : '',
 						name: filterData.personal_name_0.answer.toString(),
 					}
@@ -739,6 +739,23 @@ export const sendForm = async (
 							instructions: filterData.personal_instructions_0?.answer?.toString() ?? '',
 						})
 					}
+
+					// CREAR FACTURA
+					if (company?.id)
+						fetch('https://digifact-dmnqz23a2a-uc.a.run.app/cert', {
+							method: 'POST',
+							headers: {
+								'Content-Type': 'application/json',
+							},
+							body: JSON.stringify({
+								businessId: company?.id,
+								products: productIds,
+								formId: formData.id,
+								data: filterData,
+								answerId: index,
+								dteType: '1',
+							}),
+						})
 
 					// ENVIAR A WHATSAPP
 					if (company && formData?.answersConnection?.methods.includes('whatsapp')) {

@@ -4,15 +4,17 @@ import { dateToString } from 'utils/tools'
 
 // ESTILOS
 import Styles from './style.module.scss'
+import { IconButton } from '@mui/material'
+import SettingsTwoTone from '@mui/icons-material/SettingsTwoTone'
 
 // PROPS
 interface RowProps {
+	onOpenBillingModal: () => void
 	data: FormAnswerItemContainer
 	style?: React.CSSProperties
 }
 
-const AnswerRow: React.FC<RowProps> = ({ style, data }) => {
-	console.log(data)
+const AnswerRow: React.FC<RowProps> = ({ style, data, onOpenBillingModal }) => {
 	return (
 		<div className={Styles.row} style={style}>
 			<span style={{ minWidth: 170 }}>
@@ -31,7 +33,9 @@ const AnswerRow: React.FC<RowProps> = ({ style, data }) => {
 				<i>{data?.['total']?.answer}</i>
 			</span>
 			<span>
-				<i>Generado</i>
+				<IconButton size='small' onClick={onOpenBillingModal}>
+					<SettingsTwoTone />
+				</IconButton>
 			</span>
 		</div>
 	)
