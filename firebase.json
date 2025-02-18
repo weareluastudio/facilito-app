@@ -14,7 +14,7 @@
 	"functions": {
 		"source": ".",
 		"predeploy": [],
-		"runtime": "nodejs16",
+		"runtime": "nodejs18",
 		"ignore": [".firebase/**", ".firebaserc", "firebase.json", "**/node_modules/**", "**/public/**"]
 	},
 	"firestore": {
