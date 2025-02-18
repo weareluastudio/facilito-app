@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import getFirebase from 'keys/firebase'
 import type { StorageReference, UploadResult } from '@firebase/storage'
 
@@ -130,6 +131,7 @@ export const saveFile = (path: string, background: File | string): Promise<strin
 						.catch(reject)
 				})
 				.catch(reject)
+			// @ts-ignore
 		} else resolve(background)
 	})
 }

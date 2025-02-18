@@ -1,4 +1,5 @@
-module.exports = {
+const withTM = require('next-transpile-modules')(['@mui/material'])
+module.exports = withTM({
 	reactStrictMode: false,
 	images: {
 		unoptimized: true,
@@ -11,4 +12,4 @@ module.exports = {
 			'firebasestorage.googleapis.com',
 		],
 	},
-}
+})

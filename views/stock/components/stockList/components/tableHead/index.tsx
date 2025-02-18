@@ -11,7 +11,7 @@ import useStrings from 'hooks/lang'
 import PersonOutlineTwoToneIcon from '@mui/icons-material/PersonOutlineTwoTone'
 import FormatColorTextTwoTone from '@mui/icons-material/FormatColorTextTwoTone'
 import StorefrontTwoToneIcon from '@mui/icons-material/StorefrontTwoTone'
-import OutputTwoToneIcon from '@mui/icons-material/OutputTwoTone'
+import OutputTwoToneIcon from '@mui/icons-material/InputTwoTone'
 import EventTwoToneIcon from '@mui/icons-material/EventTwoTone'
 
 // PROPS

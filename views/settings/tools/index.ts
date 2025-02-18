@@ -29,7 +29,7 @@ const saveBusiness = (
 			if (backgroundRef.current) {
 				if (typeof backgroundRef.current === 'object') {
 					const backUrl = await saveFile(
-						`/${companyId}/gallery/${backgroundRef.current.name}`,
+						`/${companyId}/gallery/${(backgroundRef.current as File).name}`,
 						backgroundRef.current
 					)
 					businessRef.current.backgroundImage = backUrl
@@ -49,12 +49,12 @@ const saveBusiness = (
 						deg: '042',
 					}
 				} else {
-					if (backgroundRef.current.startsWith('transparent linear-gradient')) {
-						businessRef.current.background = backgroundRef.current
+					if ((backgroundRef.current as string).startsWith('transparent linear-gradient')) {
+						businessRef.current.background = backgroundRef.current as string
 						businessRef.current.backgroundImage = ''
 
 						// COLORES
-						const colors = getBackgroundColors(backgroundRef.current)
+						const colors = getBackgroundColors(backgroundRef.current as string)
 						businessRef.current.theme = {
 							primary: colors[0],
 							secondary: colors[1],
@@ -62,10 +62,10 @@ const saveBusiness = (
 							deg: colors[2],
 						}
 					} else {
-						businessRef.current.backgroundImage = backgroundRef.current
+						businessRef.current.backgroundImage = backgroundRef.current as string
 						businessRef.current.background = ''
 
-						const vibrantColors = await getVibrant(backgroundRef.current)
+						const vibrantColors = await getVibrant(backgroundRef.current as string)
 						businessRef.current.theme = {
 							primary: vibrantColors[0],
 							secondary: vibrantColors[1],
@@ -81,7 +81,7 @@ const saveBusiness = (
 				let picUrl = bannerRef.current
 				if (typeof bannerRef.current === 'object')
 					picUrl = await saveFile(
-						`/${companyId}/pictures/${bannerRef.current.name}`,
+						`/${companyId}/pictures/${(bannerRef.current as File).name}`,
 						bannerRef.current
 					)
 
