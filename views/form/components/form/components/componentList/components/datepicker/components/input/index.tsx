@@ -30,10 +30,10 @@ const dateInput =
 								.replace('{{ from }}', hourToString(props.time[0]))
 								.replace('{{ to }}', hourToString(props.time[1]))
 						) : (
-							<pre>{props.helper}</pre>
+							<span>{props.helper}</span>
 						)
 					) : (
-						<pre>{props.helper}</pre> || undefined
+						<span>{props.helper}</span> || undefined
 					)
 				}
 			/>
@@ -53,10 +53,10 @@ const dateInput =
 									.replace('{{ from }}', hourToString(props.time[0]))
 									.replace('{{ to }}', hourToString(props.time[1]))
 							) : (
-								<pre>{props.helper}</pre>
+								<span>{props.helper}</span>
 							)
 						) : (
-							<pre>{props.helper}</pre> || undefined
+							<span>{props.helper}</span> || undefined
 						)
 					}
 				/>

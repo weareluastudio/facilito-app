@@ -14,6 +14,7 @@ import FormContext from '../../context'
 import { setComponentValue, useComponentRegister } from '../../hooks'
 import computeLabelTop from './tools'
 import useLabelTop from './hooks'
+import { Typography } from '@mui/material'
 
 // PROPIEDADES DE TEXTO
 interface TextComponent {
@@ -43,25 +44,32 @@ const TextInput: React.FC<TextComponent> = (eProps: TextComponent) => {
 	})
 
 	return (
-		<TextField
-			onChange={setComponentValue(props.setValue, props.name, props.id)}
-			name={`${eProps.name || props.name}_${eProps.id || props.id}`}
-			id={`${eProps.name || props.name}_${eProps.id || props.id}`}
-			inputProps={eProps.isLong ? undefined : { maxLength: 60 }}
-			helperText={props.helper ? <pre>{props.helper}</pre> : undefined}
-			className={Styles.textField}
-			onFocus={computeLabelFocus}
-			required={props.required}
-			onBlur={computeLabelBlur}
-			multiline={eProps.isLong}
-			label={props.label}
-			error={props.error}
-			variant='standard'
-			type={eProps.type}
-			defaultValue=''
-			color='primary'
-			ref={fieldRef}
-		/>
+		<>
+			<TextField
+				onChange={setComponentValue(props.setValue, props.name, props.id)}
+				name={`${eProps.name || props.name}_${eProps.id || props.id}`}
+				id={`${eProps.name || props.name}_${eProps.id || props.id}`}
+				inputProps={eProps.isLong ? undefined : { maxLength: 60 }}
+				className={Styles.textField}
+				onFocus={computeLabelFocus}
+				required={props.required}
+				onBlur={computeLabelBlur}
+				multiline={eProps.isLong}
+				label={props.label}
+				error={props.error}
+				variant='standard'
+				type={eProps.type}
+				defaultValue=''
+				color='primary'
+				ref={fieldRef}
+			/>
+
+			{props.helper && (
+				<Typography style={{ color: 'rgba(0, 0, 0, 0.6)' }} fontSize={12}>
+					{props.helper}
+				</Typography>
+			)}
+		</>
 	)
 }
 

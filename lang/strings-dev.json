@@ -3,6 +3,54 @@
 		"en": "",
 		"es": "$"
 	},
+	"factura_sujeto_excluido": {
+		"en": "",
+		"es": "$"
+	},
+	"comprobante_de_donacion": {
+		"en": "",
+		"es": "$"
+	},
+	"factura_de_exportacion": {
+		"en": "",
+		"es": "$"
+	},
+	"documento_contable_de_liquidacion": {
+		"en": "",
+		"es": "$"
+	},
+	"comprobante_de_liquidacion": {
+		"en": "",
+		"es": "$"
+	},
+	"nota_de_credito": {
+		"en": "",
+		"es": "$"
+	},
+	"comprobante_de_retencion": {
+		"en": "",
+		"es": "$"
+	},
+	"nota_de_debito": {
+		"en": "",
+		"es": "$"
+	},
+	"factura": {
+		"en": "",
+		"es": "$"
+	},
+	"nota_de_remision": {
+		"en": "",
+		"es": "$"
+	},
+	"comprobante_de_credito_fiscal": {
+		"en": "",
+		"es": "$"
+	},
+	"tipo_de_factura": {
+		"en": "",
+		"es": "$"
+	},
 	"certifica_anula_descarga_y_visualiza_tus_facturas": {
 		"en": "",
 		"es": "$"
