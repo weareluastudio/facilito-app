@@ -35,4 +35,4 @@ jobs:
         with:
           args: deploy --only hosting,functions:nextServer
         env:
-          FIREBASE_TOKEN: 1//05VLdLArHCMV6CgYIARAAGAUSNgF-L9Irp8erVGVYbEtH16oJ_Lc9kjV-avdAVrf_W9swOj0MrekcEK4ecExNz6Txia0gPqU4Ag
+          FIREBASE_TOKEN: 1//05MuygGONnjcwCgYIARAAGAUSNgF-L9IrM-Ycv5rAs1jxOAj0DIFz34c6kfhlN1d7yHwB3WwWxuh4ZSbswVwi2VytbN8rRMQ8Yw
