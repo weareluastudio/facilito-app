@@ -1,33 +1,23 @@
-// REACT
-import React, { useContext, Suspense, useState } from 'react'
-
-// COMPONENTES
-import StockListItemSkeleton from './components/stockList/components/skeleton'
-import Header from 'components/header'
-import Info from './components/info'
-import View from 'components/view'
-
 // MATERIAL
 import ColorButton from 'components/button'
+import Header from 'components/header'
+import View from 'components/view'
+// CONTEXTO
+import BusinessContext from 'context/business'
+import FormsContext from 'context/forms'
+import useDefaultFilter from 'hooks/filters'
+// STRINGS
+import useStrings from 'hooks/lang'
+// REACT
+import React, { useContext, useState } from 'react'
+import { changeFilter } from 'utils/tools'
 
 // ICONS
 import FileDownloadTwoToneIcon from '@mui/icons-material/FileDownloadTwoTone'
 
-// STRINGS
-import useStrings from 'hooks/lang'
-
-// CONTEXTO
-import BusinessContext from 'context/business'
-
+import Info from './components/info'
+import StockList from './components/stockList'
 import { useFilters, useStockRows } from './hooks'
-import useDefaultFilter from 'hooks/filters'
-import { changeFilter } from 'utils/tools'
-import FormsContext from 'context/forms'
-import dynamic from 'next/dynamic'
-
-const StockList = dynamic(() => import('./components/stockList'), {
-	suspense: true,
-})
 
 const Stock: React.FC = () => {
 	// STRINGS
@@ -78,9 +68,7 @@ const Stock: React.FC = () => {
 			<Info />
 
 			{/* LISTA DE INVENTARIO */}
-			<Suspense fallback={<StockListItemSkeleton />}>
-				<StockList stockRows={stockRows} filter={filter} setFilter={changeFilterEv} />
-			</Suspense>
+			<StockList stockRows={stockRows} filter={filter} setFilter={changeFilterEv} />
 		</View>
 	)
 }

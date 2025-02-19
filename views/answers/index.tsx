@@ -1,31 +1,23 @@
-// REACT
-import React, { useState, useContext, Suspense } from 'react'
-
-// COMPONENTES
-import AnswersListSkeleton from './components/answersList/components/skeleton'
 import Header from 'components/header'
-import Info from './components/info'
 import View from 'components/view'
-
-// HOOKS
-import { updateLocalAnswerState } from './tools'
-import useDefaultFilter from 'hooks/filters'
-import { useFilters } from './hooks'
-import { changeFilter } from 'utils/tools'
-import { useForm } from 'hooks/forms'
-
-// STRINGS
-import useStrings from 'hooks/lang'
-
 // CONTEXTOS
 import FormsContext from 'context/forms'
+import useDefaultFilter from 'hooks/filters'
+import { useForm } from 'hooks/forms'
+// STRINGS
+import useStrings from 'hooks/lang'
+// REACT
+import React, { useContext, useState } from 'react'
+import { changeFilter } from 'utils/tools'
 
+import AnswersList from './components/answersList'
 // NEXT
-import dynamic from 'next/dynamic'
-const DownloadAnswers = dynamic(() => import('./components/download'))
-const AnswersList = dynamic(() => import('./components/answersList'), { suspense: true })
+import DownloadAnswers from './components/download'
+import Info from './components/info'
+import { useFilters } from './hooks'
+// HOOKS
+import { updateLocalAnswerState } from './tools'
 
-// PROPS
 interface AnswersProps {
 	formID: string
 }
@@ -66,17 +58,15 @@ const Answers: React.FC<AnswersProps> = ({ formID }) => {
 
 			<Info formID={formID} />
 
-			<Suspense fallback={<AnswersListSkeleton />}>
-				<AnswersList
-					filter={filter}
-					formID={formID}
-					answers={answers}
-					setFilter={changeFilterEv}
-					updateAnswerState={updateAnswerState}
-					tracking={currentForm?.tracking || []}
-					components={currentForm?.components || []}
-				/>
-			</Suspense>
+			<AnswersList
+				filter={filter}
+				formID={formID}
+				answers={answers}
+				setFilter={changeFilterEv}
+				updateAnswerState={updateAnswerState}
+				tracking={currentForm?.tracking || []}
+				components={currentForm?.components || []}
+			/>
 		</View>
 	)
 }

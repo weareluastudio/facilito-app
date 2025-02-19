@@ -1,22 +1,20 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 // REACT
 import React from 'react'
-
-// NEXT
-import dynamic from 'next/dynamic'
 
 // MATERIAL
 import Checkbox from '@mui/material/Checkbox'
 import Radio from '@mui/material/Radio'
 
 // COMPONENTS
-const FormMultipleOptions = dynamic(() => import('../../../multipleOptions'))
-const ProductSlider = dynamic(() => import('../../../productSlider'))
-const SectionText = dynamic(() => import('../../../sectionText'))
-const DatePicker = dynamic(() => import('../../../datepicker'))
-const TextInput = dynamic(() => import('../../../textInput'))
-const Geolocation = dynamic(() => import('../../../geo'))
-const FormMedia = dynamic(() => import('../../../media'))
-const Coupon = dynamic(() => import('../../../coupon'))
+import FormMultipleOptions from '../../../multipleOptions'
+import ProductSlider from '../../../productSlider'
+import SectionText from '../../../sectionText'
+import DatePicker from '../../../datepicker'
+import TextInput from '../../../textInput'
+import Geolocation from '../../../geo'
+import FormMedia from '../../../media'
+import Coupon from '../../../coupon'
 
 // OBTENER COMPONENTE
 interface ComponentSwitcherProps {
@@ -29,6 +27,7 @@ const ComponentSwitcher: React.FC<ComponentSwitcherProps> = ({ name }) => {
 		case 'long':
 			return <TextInput isLong />
 		case 'radios':
+			// @ts-ignore
 			return <FormMultipleOptions InputElement={Radio} isRadio />
 		case 'checkboxes':
 			return <FormMultipleOptions InputElement={Checkbox} />

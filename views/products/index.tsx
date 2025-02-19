@@ -1,34 +1,26 @@
-// REACT
-import React, { useContext, useState, Suspense } from 'react'
-
-// COMPONENTES
-import ProductListSkeleton from './components/productsList/components/skeleton'
-import SideBar from './components/sidebar'
-import Header from 'components/header'
-import Info from './components/info'
-import Link from 'components/link'
-import View from 'components/view'
-
-// HOOKS
-import useDefaultFilter from 'hooks/filters'
-import { changeFilter } from 'utils/tools'
-import { useFilters } from './hooks'
-
 // MATERIAL
 import ColorButton from 'components/button'
+import Header from 'components/header'
+import Link from 'components/link'
+import View from 'components/view'
+// CONTEXTO
+import BusinessContext from 'context/business'
+import ProductsContext from 'context/products'
+// HOOKS
+import useDefaultFilter from 'hooks/filters'
+// STRINGS
+import useStrings from 'hooks/lang'
+// REACT
+import React, { useContext, useState } from 'react'
+import { changeFilter } from 'utils/tools'
 
 // ICONS
 import ShoppingCartTwoTone from '@mui/icons-material/ShoppingCartTwoTone'
 
-// STRINGS
-import useStrings from 'hooks/lang'
-
-// CONTEXTO
-import BusinessContext from 'context/business'
-import ProductsContext from 'context/products'
-
-import dynamic from 'next/dynamic'
-const ProductsList = dynamic(() => import('./components/productsList'), { suspense: true })
+import Info from './components/info'
+import ProductsList from './components/productsList'
+import SideBar from './components/sidebar'
+import { useFilters } from './hooks'
 
 const Products: React.FC = () => {
 	// STRINGS
@@ -85,14 +77,12 @@ const Products: React.FC = () => {
 			<Info onOpenSideBar={handleSideBar(true)} />
 
 			{/* LISTA DE PRODUCTOS */}
-			<Suspense fallback={<ProductListSkeleton />}>
-				<ProductsList
-					filter={filter}
-					products={products}
-					setFilter={changeFilterEv}
-					setProducts={setProducts}
-				/>
-			</Suspense>
+			<ProductsList
+				filter={filter}
+				products={products}
+				setFilter={changeFilterEv}
+				setProducts={setProducts}
+			/>
 
 			{/* SIDEBAR DE CATEGORÍAS */}
 			<SideBar open={openSideBar} onClose={handleSideBar(false)} />

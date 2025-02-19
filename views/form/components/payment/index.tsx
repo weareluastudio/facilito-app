@@ -1,14 +1,11 @@
 // REACT
 import React from 'react'
 
-// NEXT
-import dynamic from 'next/dynamic'
-
 // HOOKS
 import { makePaymentWithFormData } from './tools'
 
 // COMPONENTES
-const CardForm = dynamic(() => import('./components/card'))
+import CardForm from './components/card'
 
 // MOSTRAR ALERTA DE PAGO GENERAL
 export const paymentAlert = (

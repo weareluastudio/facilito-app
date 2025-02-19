@@ -1,30 +1,24 @@
-// REACT
-import React, { useContext, useState, Suspense } from 'react'
-
-// COMPONENTES
-import CustomersListSkeleton from './components/customersList/components/skeleton'
-import CustomersList from './components/customersList'
-import Header from 'components/header'
-import Info from './components/info'
-import View from 'components/view'
-
 // MATERIAL
 import ColorButton from 'components/button'
+import Header from 'components/header'
+import View from 'components/view'
+// CONTEXTO
+import BusinessContext from 'context/business'
+import FormsContext from 'context/forms'
+import useDefaultFilter from 'hooks/filters'
+// STRINGS
+import useStrings from 'hooks/lang'
+// REACT
+import React, { useContext, useState } from 'react'
+import { changeFilter } from 'utils/tools'
 
 // ICONS
 import FileDownloadTwoToneIcon from '@mui/icons-material/FileDownloadTwoTone'
 
-// STRINGS
-import useStrings from 'hooks/lang'
-
-// CONTEXTO
-import BusinessContext from 'context/business'
-import FormsContext from 'context/forms'
-
+import CustomersList from './components/customersList'
+import Info from './components/info'
 // HOOKS
 import { useCustomers, useFilters } from './hooks'
-import useDefaultFilter from 'hooks/filters'
-import { changeFilter } from 'utils/tools'
 
 const Customers: React.FC = () => {
 	// STRINGS
@@ -76,9 +70,7 @@ const Customers: React.FC = () => {
 			<Info />
 
 			{/* LISTA DE INVENTARIO */}
-			<Suspense fallback={<CustomersListSkeleton />}>
-				<CustomersList filter={filter} customers={customers} setFilter={changeFilterEv} />
-			</Suspense>
+			<CustomersList filter={filter} customers={customers} setFilter={changeFilterEv} />
 		</View>
 	)
 }

@@ -20,8 +20,7 @@ import Footer from './components/footer'
 import { useTheme } from '@mui/material/styles'
 
 // NEXT
-import dynamic from 'next/dynamic'
-const Topbar = dynamic(() => import('./components/topbar'))
+import Topbar from './components/topbar'
 
 const Layout: React.FC<{
 	children: React.ReactNode

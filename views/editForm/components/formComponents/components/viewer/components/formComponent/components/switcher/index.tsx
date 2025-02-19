@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 // REACT
 import React from 'react'
 
@@ -76,6 +77,7 @@ export const getComponent = (name: string): JSX.Element => {
 		case 'long':
 			return <TextInput isLong />
 		case 'radios':
+			// @ts-ignore
 			return <FormMultipleOptions InputElement={Radio} />
 		case 'checkboxes':
 			return <FormMultipleOptions InputElement={Checkbox} />

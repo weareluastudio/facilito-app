@@ -1,9 +1,6 @@
 // REACT
 import React, { useState, useRef, useContext } from 'react'
 
-// NEXT
-import dynamic from 'next/dynamic'
-
 // ESTILOS
 import Styles from './style.module.scss'
 
@@ -27,7 +24,7 @@ import AuthContext from 'context/auth'
 import usePaletteColors from 'hooks/theme'
 
 // FORM
-const HookForm = dynamic(() => import('./components/form'))
+import HookForm from './components/form'
 
 // PROPS
 interface FormProps {

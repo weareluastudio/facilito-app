@@ -6,9 +6,6 @@ import FormComponents from './components/formComponents'
 import CustomizeMenu from './components/customize'
 import FormTopbar from './components/formTopbar'
 
-// NEXT
-import dynamic from 'next/dynamic'
-
 // HOOKS
 import usePaletteColors from 'hooks/theme'
 import { useRouter } from 'next/router'
@@ -32,7 +29,7 @@ import FormsContext from 'context/forms'
 import Styles from './style.module.scss'
 
 // DYNAMIC COMPONENTS
-const AlertProvider = dynamic(() => import('providers/alerts'))
+import AlertProvider from 'providers/alerts'
 
 // PROPIEDADES
 interface FormViewProps {

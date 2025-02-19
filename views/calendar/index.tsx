@@ -19,8 +19,7 @@ import View from 'components/view'
 import BusinessContext from 'context/business'
 
 // NEXT
-import dynamic from 'next/dynamic'
-const Scheduler = dynamic(() => import('./components/scheduler'))
+import Scheduler from './components/scheduler'
 
 const Calendar: React.FC = () => {
 	// STRINGS
